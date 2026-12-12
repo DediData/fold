@@ -1,0 +1,32 @@
+{
+    "name": "dedidata/fold",
+    "description": "Fold is a lightning-fast, highly customizable WordPress theme by DediData.",
+    "type": "wordpress-theme",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://dedidata.com/fold",
+    "authors": [
+        {
+            "name": "DediData",
+            "homepage": "https://dedidata.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "wp-coding-standards/wpcs": "^3.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "DediData\\": "includes/DediData/",
+            "Fold\\": "includes/Fold/"
+        }
+    }
+}

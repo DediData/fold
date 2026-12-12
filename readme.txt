@@ -20,6 +20,10 @@ For more information about Fold please go to https://dedidata.com/fold.
 4. Go to https://dedidata.com/fold for a guide on how to customize this theme.
 5. Navigate to Appearance > Customize in your admin panel and customize to taste.
 
+== Development ==
+
+For development, clone the theme repository and run `composer install` in the theme root. This installs the development dependencies declared in `composer.json`, including WordPress Coding Standards (`wp-coding-standards/wpcs`), and generates `vendor/autoload.php`. The `composer.json` autoload section maps the `DediData\` namespace to `includes/DediData/` and the `Fold\` namespace to `includes/Fold/` using PSR-4 autoloading. Run `php tests/composer-autoload-check.php` after installing dependencies to verify the autoload configuration.
+
 == Copyright ==
 
 Fold WordPress Theme, Copyright 2025 DediData.com

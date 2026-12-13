@@ -35,9 +35,9 @@ final class AssetEnqueueTest extends \PHPUnit\Framework\TestCase {
 	 */
 	private function enqueue_sources(): string {
 		$files   = array(
-			'includes/Fold/class-fold.php',
-			'includes/Fold/class-pwa.php',
-			'includes/Fold/class-customizer.php',
+			'includes/Fold/Fold.php',
+			'includes/Fold/PWA.php',
+			'includes/Fold/Customizer.php',
 		);
 		$root    = $this->theme_root();
 		$sources = '';

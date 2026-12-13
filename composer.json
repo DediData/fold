@@ -1,12 +1,34 @@
 {
     "name": "dedidata/fold",
-    "description": "Fold WordPress theme. Composer is only used for development tooling (tests); the theme does not require Composer at runtime.",
+    "description": "Fold is a lightning-fast, highly customizable WordPress theme by DediData. Composer is only used for development tooling (tests); the theme does not require Composer at runtime.",
+    "type": "wordpress-theme",
     "license": "GPL-3.0-or-later",
+    "homepage": "https://dedidata.com/fold",
+    "authors": [
+        {
+            "name": "DediData",
+            "homepage": "https://dedidata.com"
+        }
+    ],
     "require": {
         "php": ">=7.4"
     },
     "require-dev": {
-        "phpunit/phpunit": "^9.6"
+        "phpunit/phpunit": "^9.6",
+        "wp-coding-standards/wpcs": "^3.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "DediData\\": "includes/DediData/",
+            "Fold\\": "includes/Fold/"
+        }
     },
     "scripts": {
         "test": "phpunit tests/AssetEnqueueTest.php || php tests/test-assets.php"

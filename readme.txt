@@ -61,6 +61,7 @@ https://github.com/FortAwesome/Font-Awesome
 * Persian Vazirmatn font is now loaded as woff2 only (no TTF fallback)
 * Preconnect hints are only printed when the matching resource is loaded
 * RTL (including Persian) styles are unchanged and still load bootstrap.rtl.min.css and style-rtl.css
+* Added automated PHPUnit tests for asset enqueuing (tests/AssetEnqueueTest.php, run with: composer install && vendor/bin/phpunit)
 
 = 5.0.0 =
 * Totally Rewritten Theme Codes

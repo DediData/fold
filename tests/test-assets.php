@@ -10,7 +10,8 @@
  *
  * Run from the theme root: php tests/test-assets.php
  * Exit code 0 means all checks passed (warnings are allowed), 1 means
- * at least one check failed.
+ * at least one check failed. The same checks also run as PHPUnit tests
+ * in tests/AssetEnqueueTest.php (vendor/bin/phpunit).
  *
  * @package Fold
  */

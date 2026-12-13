@@ -1,0 +1,14 @@
+{
+    "name": "dedidata/fold",
+    "description": "Fold WordPress theme. Composer is only used for development tooling (tests); the theme does not require Composer at runtime.",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6"
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}

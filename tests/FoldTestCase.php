@@ -52,6 +52,8 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_locale']               = 'en_US';
 		$GLOBALS['fold_stub_is_singular']          = false;
 		$GLOBALS['fold_stub_is_single']            = false;
+		$GLOBALS['fold_stub_is_page']              = false;
+		$GLOBALS['fold_stub_is_search']            = false;
 		$GLOBALS['fold_stub_author_display_name']  = '';
 		$GLOBALS['fold_stub_the_author']           = '';
 		$GLOBALS['fold_stub_has_post_thumbnail']   = false;

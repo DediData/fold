@@ -5,6 +5,16 @@
  * @package Fold
  */
 
+/*
+ * Heading hierarchy: the home/front slide captions in this part are
+ * rendered before the page H1 (printed by index.php, archive.php or
+ * entry-header.php), so they must not be headings themselves -- an
+ * h4/h5 here skipped levels, and a multi-slide carousel would emit
+ * one heading per slide. They now use <p> elements with the .h4/.h5
+ * classes, which keep the caption appearance (see the matching
+ * selectors in style.css). On singular views this carousel is instead
+ * the owner of the page <h1> via print_title() in the branch below.
+ */
 $attachments      = get_uploaded_header_images();
 $header_image     = get_custom_header();
 $header_image_url = is_string( $header_image->url ) ? $header_image->url : '';
@@ -70,14 +80,14 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 					<?php
 					if ( isset( $attachment['title'] ) ) {
 						?>
-						<h4>
+						<p class="h4">
 							<a href="<?php echo esc_url( $attachment['alt'] ); ?>" title="<?php echo esc_attr( $attachment['title'] ); ?>"><?php echo esc_html( $attachment['title'] ); ?></a>
-						</h4>
+						</p>
 						<?php
 					}
 					if ( isset( $attachment['caption'] ) ) {
 						?>
-						<h5 class="d-none d-sm-block"><?php echo esc_html( $attachment['caption'] ); ?></h5>
+						<p class="h5 d-none d-sm-block"><?php echo esc_html( $attachment['caption'] ); ?></p>
 						<?php
 					}
 					if ( isset( $attachment['description'] ) ) {
@@ -127,8 +137,8 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 				if ( display_header_text() ) {
 					?>
 					<div class="carousel-caption">
-						<h4><?php echo esc_html( get_bloginfo() ); ?></h4>
-						<h5 class="d-none d-sm-block"><?php echo esc_html( get_bloginfo( 'description' ) ); ?></h5>
+						<p class="h4"><?php echo esc_html( get_bloginfo() ); ?></p>
+						<p class="h5 d-none d-sm-block"><?php echo esc_html( get_bloginfo( 'description' ) ); ?></p>
 					</div>
 				<?php
 				}
@@ -204,6 +214,7 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 					}//end if
 				}//end if
 				?>
+				<?php // Category archives normally get their <h1> from archive.php (header.php does not load this carousel there); print_title() here is only a fallback for direct use of this part. ?>
 				<div class="carousel-caption"><?php \Fold\Theme_Service::print_title(); ?></div>
 			</div>
 		</div>
@@ -267,7 +278,20 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 					}//end if
 				}//end if
 				?>
-				<div class="carousel-caption"><?php \Fold\Theme_Service::print_title(); ?></div>
+				<?php
+				/*
+				 * Heading hierarchy: on singular views print_title() prints
+				 * the page's single <h1> here and entry-header.php prints
+				 * none on those views. On search results index.php prints
+				 * the <h1> instead, so print_title() must not run here or
+				 * the page would have two <h1> elements.
+				 */
+				if ( is_singular() ) {
+					?>
+					<div class="carousel-caption"><?php \Fold\Theme_Service::print_title(); ?></div>
+					<?php
+				}
+				?>
 			</div>
 		</div>
 	</div>

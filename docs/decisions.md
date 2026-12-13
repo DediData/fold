@@ -2,6 +2,12 @@
 
 <!-- Managed by AutoDev. Decisions are edited in AutoDev (project page, Decisions) and reach this file through a pull request. Edits made here directly are read back into AutoDev on the next repository sync. -->
 
+## D-003: How to Display SEO Audit Results
+
+Status: active
+
+The plan assumes an admin-facing way to present audit findings. We must decide whether to show the list in a dedicated admin page, as dashboard widgets, or via debug logs. A simple, non‑intrusive approach is a separate admin page under Settings → SEO Audit, using the Settings API for persistence and permissions. This keeps the audit isolated from core theme code and allows future customization.
+
 ## D-002: Sitemap Caching Strategy
 
 Status: active

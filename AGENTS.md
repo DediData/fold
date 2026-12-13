@@ -11,6 +11,7 @@ The source of truth is this repository: rules in `docs/rules.md`, decisions in `
 
 ### Active decisions
 
+- D-003 How to Display SEO Audit Results: The plan assumes an admin-facing way to present audit findings.
 - D-002 Sitemap Caching Strategy: Generating sitemap.xml on every request can be costly.
 - D-001 Structured Data Output Method: Structured data for blog posts will be embedded inline in the page head as a <script type="application/ld+json"> tag.
 <!-- autodev:end -->

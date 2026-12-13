@@ -11,5 +11,5 @@ The source of truth is this repository: rules in `docs/rules.md`, decisions in `
 
 ### Active decisions
 
-_None._
+- D-001 Structured Data Output Method: Structured data for blog posts will be embedded inline in the page head as a <script type="application/ld+json"> tag.
 <!-- autodev:end -->

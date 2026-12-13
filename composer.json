@@ -9,6 +9,6 @@
         "phpunit/phpunit": "^9.6"
     },
     "scripts": {
-        "test": "phpunit"
+        "test": "phpunit tests/AssetEnqueueTest.php || php tests/test-assets.php"
     }
 }

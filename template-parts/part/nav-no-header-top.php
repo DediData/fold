@@ -83,7 +83,7 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'second-top-bar' ) || true === $
 					}
 
 					if ( true === $theme_mod_display_login_link ) {
-						$login_link_texts                = FOLD()::login_link_texts();
+						$login_link_texts                = \Fold\Theme_Service::login_link_texts();
 						$theme_mod_login_link_text       = get_theme_mod( 'login_link_text', 'Login' );
 						$theme_mod_login_link_text       = is_string( $theme_mod_login_link_text ) ? $theme_mod_login_link_text : '';
 						$theme_mod_login_link_text_value = array_key_exists( $theme_mod_login_link_text, $login_link_texts ) ? $login_link_texts[ $theme_mod_login_link_text ] : '';

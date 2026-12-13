@@ -384,7 +384,7 @@ final class Customizer {
 					'type'           => 'select',
 					// Additional input types such as 'email', 'url', 'number', 'hidden', and 'date' are supported implicitly. Default 'text'.
 					// List of choices for 'radio' or 'select' type controls
-					'choices'        => FOLD()::login_link_texts(),
+					'choices'        => Theme_Service::login_link_texts(),
 				)
 			)
 		);
@@ -828,7 +828,7 @@ final class Customizer {
 	 * @return boolean Return
 	 */
 	static public function sanitize_checkbox( bool $input ): bool {
-		return $input;
+		return Customizer_Service::get_instance()->sanitize_checkbox( $input );
 	}
 
 	/**
@@ -838,7 +838,7 @@ final class Customizer {
 	 * @return string Return
 	 */
 	static public function sanitize_login_link_texts( string $input ): string {
-		return array_key_exists( $input, FOLD()::login_link_texts() ) ? $input : 'Login';
+		return Customizer_Service::get_instance()->sanitize_login_link_texts( $input );
 	}
 
 	/**
@@ -850,7 +850,7 @@ final class Customizer {
 	 * @return string The sanitized text.
 	 */
 	static public function sanitize_text( string $input ): string {
-		return sanitize_text_field( $input );
+		return Customizer_Service::get_instance()->sanitize_text( $input );
 	}
 
 	/**
@@ -864,7 +864,7 @@ final class Customizer {
 	 * @return string The sanitized login form system.
 	 */
 	static public function sanitize_login_form_systems( string $input ): string {
-		return in_array( $input, self::$login_form_systems, true ) ? $input : 'WordPress';
+		return Customizer_Service::get_instance()->sanitize_login_form_systems( $input );
 	}
 
 	/**
@@ -882,21 +882,7 @@ final class Customizer {
 	 * @return string The image filename if the extension is allowed; otherwise, the setting default.
 	 */
 	static public function sanitize_image( string $image, \WP_Customize_Setting $setting ): string {
-		/*
-		 * Array of valid image file types.
-		 *
-		 * The array includes image mime types that are included in wp_get_mime_types()
-		 */
-		$mimes = array(
-			'jpg|jpeg|jpe' => 'image/jpeg',
-			'gif'          => 'image/gif',
-			'png'          => 'image/png',
-			'tif|tiff'     => 'image/tiff',
-		);
-		// Return an array with file extension and mime_type.
-		$file = wp_check_filetype( $image, $mimes );
-		// If $image has a valid mime_type, return it; otherwise, return the default.
-		return false !== $file['ext'] ? $image : $setting->default;
+		return Customizer_Service::get_instance()->sanitize_image( $image, $setting );
 	}
 
 	/**

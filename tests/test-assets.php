@@ -69,8 +69,10 @@ function fold_asset_bytes( $root, $files ) {
 
 $fold_test_php_files = array(
 	'includes/Fold/Fold.php',
+	'includes/Fold/Theme_Service.php',
 	'includes/Fold/PWA.php',
 	'includes/Fold/Customizer.php',
+	'includes/Fold/Customizer_Service.php',
 );
 
 $fold_test_php = '';

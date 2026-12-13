@@ -210,7 +210,7 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 					}//end if
 				}//end if
 				?>
-				<div class="carousel-caption"><?php FOLD()::print_title(); ?></div>
+				<div class="carousel-caption"><?php \Fold\Theme_Service::print_title(); ?></div>
 			</div>
 		</div>
 	</div>
@@ -284,7 +284,7 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 					}//end if
 				}//end if
 				?>
-				<div class="carousel-caption"><?php FOLD()::print_title(); ?></div>
+				<div class="carousel-caption"><?php \Fold\Theme_Service::print_title(); ?></div>
 			</div>
 		</div>
 	</div>

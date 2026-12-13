@@ -46,7 +46,7 @@ final class AssetEnqueueTest extends \PHPUnit\Framework\TestCase {
 		foreach ( $files as $file ) {
 			$path = $root . '/' . $file;
 			if ( file_exists( $path ) ) {
-				$sources .= file_get_contents( $path );
+				$sources .= file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone test, WordPress is not loaded.
 			}
 		}
 		return $sources;
@@ -56,7 +56,7 @@ final class AssetEnqueueTest extends \PHPUnit\Framework\TestCase {
 	 * Returns the total size in bytes of the given theme-relative files.
 	 *
 	 * @param array<string> $files Theme-relative file paths.
-	 * @return integer Total size in bytes.
+	 * @return int Total size in bytes.
 	 */
 	private function asset_bytes( array $files ): int {
 		$total = 0;
@@ -143,9 +143,9 @@ final class AssetEnqueueTest extends \PHPUnit\Framework\TestCase {
 		$this->assertStringContainsString( "wp_style_add_data( 'theme-style', 'rtl', 'replace' )", $sources );
 
 		$root = $this->theme_root();
-		$this->assertStringContainsString( 'direction: rtl', (string) file_get_contents( $root . '/style-rtl.css' ) );
+		$this->assertStringContainsString( 'direction: rtl', (string) file_get_contents( $root . '/style-rtl.css' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone test, WordPress is not loaded.
 
-		$persian = (string) file_get_contents( $root . '/assets/fonts/persian-fonts.css' );
+		$persian = (string) file_get_contents( $root . '/assets/fonts/persian-fonts.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone test, WordPress is not loaded.
 		$this->assertStringContainsString( 'vazirmatn-persian.woff2', $persian );
 		$this->assertStringNotContainsString( 'vazirmatn.ttf', $persian );
 
@@ -164,7 +164,7 @@ final class AssetEnqueueTest extends \PHPUnit\Framework\TestCase {
 			preg_match( '/if \( is_singular\(\)\s*\) \{\s+wp_enqueue_style\( \'lightbox2\'/', $this->enqueue_sources() )
 		);
 
-		$dedidata = (string) file_get_contents( $this->theme_root() . '/assets/js/dedidata.js' );
+		$dedidata = (string) file_get_contents( $this->theme_root() . '/assets/js/dedidata.js' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone test, WordPress is not loaded.
 		$this->assertStringContainsString( 'window.lightbox', $dedidata );
 	}
 

@@ -24,7 +24,7 @@ if ( ! function_exists( 'add_action' ) ) {
 	 * @param int    $arguments Number of arguments.
 	 * @return bool
 	 */
-	function add_action( $tag, $callback, $priority = 10, $arguments = 1 ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+	function add_action( $tag, $callback, $priority = 10, $arguments = 1 ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
 		$GLOBALS['fold_stub_hooks'][] = array( $tag, $callback );
 		return true;
 	}
@@ -40,7 +40,7 @@ if ( ! function_exists( 'add_filter' ) ) {
 	 * @param int    $arguments Number of arguments.
 	 * @return bool
 	 */
-	function add_filter( $tag, $callback, $priority = 10, $arguments = 1 ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+	function add_filter( $tag, $callback, $priority = 10, $arguments = 1 ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
 		$GLOBALS['fold_stub_hooks'][] = array( $tag, $callback );
 		return true;
 	}
@@ -67,7 +67,7 @@ if ( ! function_exists( 'get_option' ) ) {
 	 * @param mixed  $default Default value.
 	 * @return mixed
 	 */
-	function get_option( $option, $default = false ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+	function get_option( $option, $default = false ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
 		return $default;
 	}
 }
@@ -139,13 +139,24 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 	}
 
 	/**
+	 * Returns the contents of a file.
+	 *
+	 * @param string $path File path.
+	 * @return string File contents, or an empty string on failure.
+	 */
+	private function file_contents( string $path ): string {
+		$contents = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone test, WordPress is not loaded.
+		return is_string( $contents ) ? $contents : '';
+	}
+
+	/**
 	 * functions.php must be a minimal bootstrap with no procedural
 	 * functions, and it must boot the new services.
 	 *
 	 * @return void
 	 */
 	public function test_functions_php_is_minimal_bootstrap_without_functions(): void {
-		$source = (string) file_get_contents( $this->theme_root() . '/functions.php' );
+		$source = $this->file_contents( $this->theme_root() . '/functions.php' );
 		$this->assertStringNotContainsString( 'function FOLD', $source );
 		$this->assertSame( 0, preg_match( '/^\s*function\s+\w+\s*\(/m', $source ), 'functions.php defines no global functions' );
 		$this->assertStringContainsString( 'includes/DediData/Theme_Autoloader.php', $source );
@@ -181,11 +192,11 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 	 * @return void
 	 */
 	public function test_services_register_expected_hooks(): void {
-		$theme_source = (string) file_get_contents( $this->theme_root() . '/includes/Fold/Theme_Service.php' );
+		$theme_source = $this->file_contents( $this->theme_root() . '/includes/Fold/Theme_Service.php' );
 		foreach ( array( 'after_setup_theme', 'widgets_init', 'wp_enqueue_scripts', 'body_class', 'excerpt_length' ) as $expected_tag ) {
 			$this->assertStringContainsString( "'{$expected_tag}'", $theme_source, "Theme_Service registers the {$expected_tag} hook" );
 		}
-		$customizer_source = (string) file_get_contents( $this->theme_root() . '/includes/Fold/Customizer_Service.php' );
+		$customizer_source = $this->file_contents( $this->theme_root() . '/includes/Fold/Customizer_Service.php' );
 		foreach ( array( 'customize_register', 'customize_preview_init' ) as $expected_tag ) {
 			$this->assertStringContainsString( "'{$expected_tag}'", $customizer_source, "Customizer_Service registers the {$expected_tag} hook" );
 		}
@@ -358,7 +369,7 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 		$this->assertNotEmpty( $template_files );
 
 		foreach ( $template_files as $template_file ) {
-			$source = (string) file_get_contents( $template_file );
+			$source = $this->file_contents( $template_file );
 			$name   = str_replace( $root . '/', '', $template_file );
 			$this->assertStringNotContainsString( 'FOLD()', $source, $name . ' must not call FOLD()' );
 			$this->assertSame( 0, preg_match( '/\bnew\s+(?!\\\\|self\b|static\b)[A-Z][A-Za-z0-9_]*\s*\(/', $source ), $name . ' must not instantiate unqualified classes' );
@@ -373,22 +384,22 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 			'template-parts/part/nav-header-bottom.php'        => '\\Fold\\Theme_Service::get_menu_mode()',
 		);
 		foreach ( $expected_calls as $relative_file => $expected_call ) {
-			$this->assertStringContainsString( $expected_call, (string) file_get_contents( $root . '/' . $relative_file ), $relative_file . ' must call ' . $expected_call );
+			$this->assertStringContainsString( $expected_call, $this->file_contents( $root . '/' . $relative_file ), $relative_file . ' must call ' . $expected_call );
 		}
 		foreach ( array( 'template-parts/part/nav-header-top.php', 'template-parts/part/nav-no-header-top.php', 'template-parts/part/popup-login.php' ) as $relative_file ) {
-			$this->assertStringContainsString( '\\Fold\\Theme_Service::get_login_link_text()', (string) file_get_contents( $root . '/' . $relative_file ), $relative_file . ' must call get_login_link_text()' );
+			$this->assertStringContainsString( '\\Fold\\Theme_Service::get_login_link_text()', $this->file_contents( $root . '/' . $relative_file ), $relative_file . ' must call get_login_link_text()' );
 		}
 
 		// The bootstrap theme, menu mode and login link text theme mods
 		// are now interpreted by Theme_Service, not by the templates.
 		foreach ( array( 'header.php', 'footer.php' ) as $relative_file ) {
-			$this->assertStringNotContainsString( "get_theme_mod( 'bootstrap_theme'", (string) file_get_contents( $root . '/' . $relative_file ), $relative_file . ' must not read the bootstrap_theme mod itself' );
+			$this->assertStringNotContainsString( "get_theme_mod( 'bootstrap_theme'", $this->file_contents( $root . '/' . $relative_file ), $relative_file . ' must not read the bootstrap_theme mod itself' );
 		}
 		foreach ( array( 'template-parts/part/nav-header-top.php', 'template-parts/part/nav-no-header-top.php', 'template-parts/part/nav-header-bottom.php' ) as $relative_file ) {
-			$this->assertStringNotContainsString( "get_theme_mod( 'menu_mode'", (string) file_get_contents( $root . '/' . $relative_file ), $relative_file . ' must not read the menu_mode mod itself' );
+			$this->assertStringNotContainsString( "get_theme_mod( 'menu_mode'", $this->file_contents( $root . '/' . $relative_file ), $relative_file . ' must not read the menu_mode mod itself' );
 		}
 		foreach ( array( 'template-parts/part/nav-header-top.php', 'template-parts/part/nav-no-header-top.php', 'template-parts/part/popup-login.php' ) as $relative_file ) {
-			$this->assertStringNotContainsString( "get_theme_mod( 'login_link_text'", (string) file_get_contents( $root . '/' . $relative_file ), $relative_file . ' must not read the login_link_text mod itself' );
+			$this->assertStringNotContainsString( "get_theme_mod( 'login_link_text'", $this->file_contents( $root . '/' . $relative_file ), $relative_file . ' must not read the login_link_text mod itself' );
 		}
 	}
 
@@ -408,7 +419,7 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 			if ( ! is_string( $file ) || basename( $file ) === 'class-fold.php' ) {
 				continue;
 			}
-			$source = (string) file_get_contents( $file );
+			$source = $this->file_contents( $file );
 			$this->assertStringNotContainsString( 'FOLD()', $source, basename( $file ) . ' must not call FOLD()' );
 		}
 	}

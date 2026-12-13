@@ -15,9 +15,9 @@ $root_dir  = dirname( __DIR__ );
 $failures  = array();
 $check     = static function ( $condition, $message ) use ( &$failures ) {
 	if ( $condition ) {
-		echo "PASS: {$message}\n";
+		echo "PASS: {$message}\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI check, WordPress is not loaded.
 	} else {
-		echo "FAIL: {$message}\n";
+		echo "FAIL: {$message}\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI check, WordPress is not loaded.
 		$failures[] = $message;
 	}
 };
@@ -129,14 +129,23 @@ if ( file_exists( $root_dir . '/vendor/autoload.php' ) ) {
 	// extend WordPress core classes that are not loaded here; minimal stubs
 	// stand in for those parent classes so the files can be loaded.
 	if ( ! class_exists( 'Walker_Nav_Menu' ) ) {
+		/**
+		 * Stub for the WordPress core Walker_Nav_Menu class.
+		 */
 		class Walker_Nav_Menu { // phpcs:ignore WordPress.NamingConventions.ValidClassName.UseUnderscores -- Stub for WordPress core class, not loaded in this standalone check.
 		}
 	}
 	if ( ! class_exists( 'Walker_Comment' ) ) {
+		/**
+		 * Stub for the WordPress core Walker_Comment class.
+		 */
 		class Walker_Comment { // phpcs:ignore WordPress.NamingConventions.ValidClassName.UseUnderscores -- Stub for WordPress core class, not loaded in this standalone check.
 		}
 	}
 	if ( ! class_exists( 'WP_Customize_Control' ) ) {
+		/**
+		 * Stub for the WordPress core WP_Customize_Control class.
+		 */
 		class WP_Customize_Control { // phpcs:ignore WordPress.NamingConventions.ValidClassName.UseUnderscores -- Stub for WordPress core class, not loaded in this standalone check.
 		}
 	}
@@ -154,7 +163,7 @@ if ( file_exists( $root_dir . '/vendor/autoload.php' ) ) {
 }
 
 if ( ! empty( $failures ) ) {
-	fwrite( STDERR, "\n" . count( $failures ) . " check(s) failed.\n" );
+	fwrite( STDERR, "\n" . count( $failures ) . " check(s) failed.\n" ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI check, WordPress is not loaded.
 	exit( 1 );
 }
-echo "\nAll checks passed.\n";
+echo "\nAll checks passed.\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI check, WordPress is not loaded.

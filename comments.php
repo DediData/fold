@@ -32,7 +32,7 @@ if ( post_password_required() ) {
 			} else {
 				printf(
 					esc_html(
-						/* translators: 1: number of comments, 2: post title */
+						/* translators: %1$s: number of comments, %2$s: post title */
 						_n(
 							'%1$s Reply to &ldquo;%2$s&rdquo;',
 							'%1$s Replies to &ldquo;%2$s&rdquo;',
@@ -58,14 +58,14 @@ if ( post_password_required() ) {
 			?>
 			<ol id="comment-list">
 				<?php
-					wp_list_comments(
-						array(
-							'walker'      => new \Fold\Walker_Bootstrap_Comment(),
-							'avatar_size' => 100,
-							'style'       => 'ol',
-							'short_ping'  => true,
-						)
-					);
+				wp_list_comments(
+					array(
+						'walker'      => new \Fold\Walker_Bootstrap_Comment(),
+						'avatar_size' => 100,
+						'style'       => 'ol',
+						'short_ping'  => true,
+					)
+				);
 				?>
 			</ol>
 			<?php

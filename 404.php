@@ -34,7 +34,7 @@ if ( $sidebar_condition ) {
 			get_template_part( 'template-parts/sidebars/sidebar' );
 			?>
 	</div>
-			<?php
+		<?php
 		}
 		?>
 </div>

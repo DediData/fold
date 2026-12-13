@@ -31,11 +31,15 @@
 		if (
 			! is_home() &&
 			! is_front_page() &&
-			( is_404() || is_archive() || 'template-no-header.php' === get_page_template_slug() ||
 			(
-			function_exists( 'is_woocommerce' ) &&
-			( is_woocommerce() || is_shop() || is_cart() || is_checkout() || is_account_page() || is_product() || is_product_category() || is_product_tag() )
-			) )
+				is_404() ||
+				is_archive() ||
+				'template-no-header.php' === get_page_template_slug() ||
+				(
+					function_exists( 'is_woocommerce' ) &&
+					( is_woocommerce() || is_shop() || is_cart() || is_checkout() || is_account_page() || is_product() || is_product_category() || is_product_tag() )
+				)
+			)
 		) {
 			get_template_part( 'template-parts/part/nav-no-header-top' );
 		} else {

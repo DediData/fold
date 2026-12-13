@@ -18,7 +18,7 @@
 			// If not a single post, highlight the gallery.
 			if ( '' !== $post_gallery ) {
 				echo '<div class="entry-gallery">';
-					echo wp_kses_post( $post_gallery );
+				echo wp_kses_post( $post_gallery );
 				echo '</div>';
 			}
 		}

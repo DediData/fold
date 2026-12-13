@@ -2,7 +2,7 @@
 /**
  * Add controls for arbitrary heading, description, line
  *
- * @package     Customizer_Library
+ * @package Fold
  */
 
 namespace Fold;

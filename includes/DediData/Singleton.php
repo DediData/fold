@@ -16,10 +16,10 @@ abstract class Singleton {
 
 	/**
 	 * This variable is used to store the single instance of the class that is created and
-	 * returned by the `getInstance()` method. It ensures that only one instance of the class is created
+	 * returned by the `get_instance()` method. It ensures that only one instance of the class is created
 	 * and that it can be accessed globally.
 	 *
-	 * @var array<object> instance
+	 * @var array<string, object> $instances
 	 */
 	private static $instances = array();
 

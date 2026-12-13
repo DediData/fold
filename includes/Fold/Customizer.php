@@ -800,7 +800,6 @@ final class Customizer {
 			)
 		);
 
-
 		$setting_blog_name = $wp_customize->get_setting( 'blogname' );
 		if ( null !== $setting_blog_name ) {
 			$setting_blog_name->transport = 'postMessage';
@@ -824,10 +823,10 @@ final class Customizer {
 	/**
 	 * Takes an input and checks if it is set and evaluates to true.
 	 *
-	 * @param boolean $input Input value.
-	 * @return boolean Return
+	 * @param bool $input Input value.
+	 * @return bool Return
 	 */
-	static public function sanitize_checkbox( bool $input ): bool {
+	public static function sanitize_checkbox( bool $input ): bool {
 		return Customizer_Service::get_instance()->sanitize_checkbox( $input );
 	}
 
@@ -837,7 +836,7 @@ final class Customizer {
 	 * @param string $input Input value.
 	 * @return string Return
 	 */
-	static public function sanitize_login_link_texts( string $input ): string {
+	public static function sanitize_login_link_texts( string $input ): string {
 		return Customizer_Service::get_instance()->sanitize_login_link_texts( $input );
 	}
 
@@ -849,7 +848,7 @@ final class Customizer {
 	 * @param string $input The text input to be sanitized.
 	 * @return string The sanitized text.
 	 */
-	static public function sanitize_text( string $input ): string {
+	public static function sanitize_text( string $input ): string {
 		return Customizer_Service::get_instance()->sanitize_text( $input );
 	}
 
@@ -863,7 +862,7 @@ final class Customizer {
 	 * @param string $input The login form system to be sanitized.
 	 * @return string The sanitized login form system.
 	 */
-	static public function sanitize_login_form_systems( string $input ): string {
+	public static function sanitize_login_form_systems( string $input ): string {
 		return Customizer_Service::get_instance()->sanitize_login_form_systems( $input );
 	}
 
@@ -881,7 +880,7 @@ final class Customizer {
 	 * @param \WP_Customize_Setting $setting Setting instance.
 	 * @return string The image filename if the extension is allowed; otherwise, the setting default.
 	 */
-	static public function sanitize_image( string $image, \WP_Customize_Setting $setting ): string {
+	public static function sanitize_image( string $image, \WP_Customize_Setting $setting ): string {
 		return Customizer_Service::get_instance()->sanitize_image( $image, $setting );
 	}
 

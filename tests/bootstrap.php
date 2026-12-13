@@ -117,6 +117,9 @@ namespace {
 	$GLOBALS['fold_stub_tag_title']            = 'News Tag';
 	$GLOBALS['fold_stub_blog_name']            = 'Fold Test Site';
 	$GLOBALS['fold_stub_blog_description']     = null;
+	$GLOBALS['fold_stub_wp_title']             = null;
+	$GLOBALS['fold_stub_wp_title_args']        = null;
+	$GLOBALS['fold_stub_wp_title_calls']       = 0;
 	$GLOBALS['fold_stub_the_excerpt']          = '';
 	$GLOBALS['fold_stub_has_excerpt']          = false;
 	$GLOBALS['fold_stub_theme_version']        = '1.2.3';
@@ -1783,6 +1786,62 @@ namespace {
 		 */
 		function get_the_archive_title() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
 			return (string) fold_stub_value( 'fold_stub_archive_title', 'Category: News' );
+		}
+	}
+
+	if ( ! function_exists( 'wp_title' ) ) {
+		/**
+		 * Stub for wp_title(), building the raw core title.
+		 *
+		 * The raw title is taken from the fold_stub_wp_title global
+		 * when one is configured; otherwise it is built from the
+		 * tag, archive or post title (or the site name plus tagline
+		 * on the home/front page) and the site name is appended on
+		 * the right or prepended on the left with the separator,
+		 * like WordPress core. The call arguments are recorded in
+		 * the fold_stub_wp_title_args global.
+		 *
+		 * @param string $sep         Separator.
+		 * @param bool   $display     Whether to display.
+		 * @param string $seplocation Separator location.
+		 * @return string Raw title.
+		 */
+		function wp_title( $sep = '|', $display = true, $seplocation = '' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$GLOBALS['fold_stub_wp_title_args']  = array( $sep, $display, $seplocation );
+			$GLOBALS['fold_stub_wp_title_calls'] = isset( $GLOBALS['fold_stub_wp_title_calls'] ) ? (int) $GLOBALS['fold_stub_wp_title_calls'] + 1 : 1;
+			$raw                                 = fold_stub_value( 'fold_stub_wp_title', null );
+			if ( null === $raw ) {
+				$site_name = (string) fold_stub_value( 'fold_stub_blog_name', 'Fold Test Site' );
+				$is_home   = ( function_exists( 'is_home' ) && is_home() ) || ( function_exists( 'is_front_page' ) && is_front_page() );
+				if ( $is_home ) {
+					$raw     = $site_name;
+					$tagline = get_bloginfo( 'description' );
+					if ( is_string( $tagline ) && '' !== trim( $tagline ) && $tagline !== $site_name ) {
+						$raw .= ' | ' . $tagline;
+					}
+				} else {
+					if ( function_exists( 'is_tag' ) && is_tag() ) {
+						$page_title = single_tag_title( '', false );
+					} elseif ( function_exists( 'is_archive' ) && is_archive() ) {
+						$page_title = get_the_archive_title();
+					} else {
+						$page_title = get_the_title();
+					}
+					$raw = is_string( $page_title ) ? $page_title : '';
+					if ( '' !== trim( $site_name ) && '' !== trim( $raw ) ) {
+						if ( 'left' === $seplocation ) {
+							$raw = $site_name . ' ' . $sep . ' ' . $raw;
+						} elseif ( 'right' === $seplocation ) {
+							$raw .= ' ' . $sep . ' ' . $site_name;
+						}
+					}
+				}
+			}
+			$raw = is_string( $raw ) ? $raw : ( $raw ? (string) $raw : '' );
+			if ( $display ) {
+				echo $raw; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Stub prints its raw title markup.
+			}
+			return $raw;
 		}
 	}
 

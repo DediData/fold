@@ -82,6 +82,9 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_tag_title']            = 'News Tag';
 		$GLOBALS['fold_stub_blog_name']            = 'Fold Test Site';
 		$GLOBALS['fold_stub_blog_description']     = null;
+		$GLOBALS['fold_stub_wp_title']             = null;
+		$GLOBALS['fold_stub_wp_title_args']        = null;
+		$GLOBALS['fold_stub_wp_title_calls']       = 0;
 		$GLOBALS['fold_stub_the_excerpt']          = '';
 		$GLOBALS['fold_stub_has_excerpt']          = false;
 		$GLOBALS['fold_stub_theme_version']        = '1.2.3';

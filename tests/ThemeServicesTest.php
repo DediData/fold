@@ -259,6 +259,8 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 			'print_canonical_link',
 			'get_article_structured_data',
 			'print_article_structured_data',
+			'get_document_title',
+			'filter_wp_title',
 		);
 		foreach ( $theme_methods as $method ) {
 			$this->assertTrue( method_exists( 'Fold\\Theme_Service', $method ), "Theme_Service has method {$method}()" );

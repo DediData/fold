@@ -43,7 +43,7 @@ final class FoldThemeTest extends FoldTestCase {
 		$before = $this->hook_count();
 		new \Fold\Theme_Service();
 		$tags = $this->hook_tags_since( $before );
-		foreach ( array( 'after_setup_theme', 'widgets_init', 'wp_enqueue_scripts', 'wp_head', 'excerpt_more', 'wp_link_pages_link', 'comment_form_default_fields', 'comment_form_defaults', 'widget_nav_menu_args', 'body_class', 'wp_get_attachment_image_attributes', 'excerpt_length', 'comment_reply_link', 'edit_comment_link', 'jcs/enable_public_walker', 'get_the_archive_title_prefix' ) as $expected_tag ) {
+		foreach ( array( 'after_setup_theme', 'widgets_init', 'wp_enqueue_scripts', 'wp_head', 'wp_title', 'excerpt_more', 'wp_link_pages_link', 'comment_form_default_fields', 'comment_form_defaults', 'widget_nav_menu_args', 'body_class', 'wp_get_attachment_image_attributes', 'excerpt_length', 'comment_reply_link', 'edit_comment_link', 'jcs/enable_public_walker', 'get_the_archive_title_prefix' ) as $expected_tag ) {
 			$this->assertContains( $expected_tag, $tags, 'Hook ' . $expected_tag . ' is registered' );
 		}
 		$this->assertNotContains( 'posts_clauses', $tags, 'WooCommerce hooks stay off without WooCommerce' );
@@ -72,9 +72,13 @@ final class FoldThemeTest extends FoldTestCase {
 		$this->assertSame( 'fold', $GLOBALS['fold_stub_textdomains'][0][0] );
 
 		$supports = $GLOBALS['fold_stub_theme_supports'];
-		foreach ( array( 'starter-content', 'custom-background', 'custom-header', 'automatic-feed-links', 'title-tag', 'post-thumbnails', 'customize-selective-refresh-widgets', 'woocommerce', 'wc-product-gallery-lightbox', 'html5', 'post-formats', 'custom-logo', 'wp-block-styles', 'responsive-embeds', 'align-wide', 'editor-styles', 'rank-math-breadcrumbs', 'yoast-breadcrumbs' ) as $feature ) {
+		foreach ( array( 'starter-content', 'custom-background', 'custom-header', 'automatic-feed-links', 'post-thumbnails', 'customize-selective-refresh-widgets', 'woocommerce', 'wc-product-gallery-lightbox', 'html5', 'post-formats', 'custom-logo', 'wp-block-styles', 'responsive-embeds', 'align-wide', 'editor-styles', 'rank-math-breadcrumbs', 'yoast-breadcrumbs' ) as $feature ) {
 			$this->assertArrayHasKey( $feature, $supports, 'Theme supports ' . $feature );
 		}
+		// header.php prints the <title> tag itself via wp_title(), so
+		// title-tag support must not be declared or WordPress would
+		// print a second title tag on wp_head.
+		$this->assertArrayNotHasKey( 'title-tag', $supports, 'Theme does not declare title-tag support' );
 		$this->assertContains( 'search-form', $supports['html5'] );
 		$this->assertContains( 'gallery', $supports['post-formats'] );
 		$this->assertSame( 80, $supports['custom-logo']['width'] );

@@ -29,7 +29,6 @@
             "Fold\\": "includes/Fold/"
         },
         "classmap": [
-            "includes/DediData/",
             "includes/Fold/"
         ]
     }

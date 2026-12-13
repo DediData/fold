@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 if ( ! class_exists( '\DediData\Theme_Autoloader' ) ) {
-	require __DIR__ . '/includes/DediData/class-theme-autoloader.php';
+	require __DIR__ . '/includes/DediData/Theme_Autoloader.php';
 }
 // Set name spaces we use in this plugin
 new \DediData\Theme_Autoloader( array( 'DediData', 'Fold' ) );

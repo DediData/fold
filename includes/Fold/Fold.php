@@ -1287,6 +1287,63 @@ final class Fold extends \DediData\Singleton {
 	}
 
 	/**
+	 * Returns the meta description for the current page, for use in
+	 * the <meta name="description"> tag in header.php.
+	 *
+	 * The queried post's excerpt is used when the page has one;
+	 * otherwise the site description (the blogdescription option,
+	 * via get_bloginfo('description')) is used. The result is plain
+	 * text with collapsed whitespace, truncated to at most 160
+	 * characters on a word boundary when possible.
+	 *
+	 * @return string Meta description, or an empty string when
+	 *                neither an excerpt nor a site description exists.
+	 */
+	public static function get_meta_description(): string {
+		$description = '';
+
+		$post = function_exists( 'get_queried_object' ) ? get_queried_object() : null;
+		if ( is_object( $post ) && isset( $post->post_excerpt ) && is_string( $post->post_excerpt ) && '' !== trim( $post->post_excerpt ) ) {
+			$description = $post->post_excerpt;
+		}
+		if ( '' === trim( $description ) && function_exists( 'is_singular' ) && is_singular() && function_exists( 'has_excerpt' ) && has_excerpt() && function_exists( 'get_the_excerpt' ) ) {
+			$excerpt = get_the_excerpt();
+			if ( is_string( $excerpt ) && '' !== trim( $excerpt ) ) {
+				$description = $excerpt;
+			}
+		}
+		if ( '' === trim( $description ) && function_exists( 'get_bloginfo' ) ) {
+			$site_description = get_bloginfo( 'description' );
+			if ( is_string( $site_description ) && '' !== trim( $site_description ) ) {
+				$description = $site_description;
+			}
+		}
+		if ( '' === trim( $description ) && function_exists( 'get_option' ) ) {
+			$option_description = get_option( 'blogdescription' );
+			if ( is_string( $option_description ) && '' !== trim( $option_description ) ) {
+				$description = $option_description;
+			}
+		}
+
+		$description = function_exists( 'wp_strip_all_tags' ) ? wp_strip_all_tags( $description ) : strip_tags( $description );
+		$description = html_entity_decode( $description, ENT_QUOTES, 'UTF-8' );
+		$collapsed   = preg_replace( '/\s+/u', ' ', $description );
+		$description = trim( is_string( $collapsed ) ? $collapsed : $description );
+
+		$length = function_exists( 'mb_strlen' ) ? mb_strlen( $description, 'UTF-8' ) : strlen( $description );
+		if ( $length > 160 ) {
+			$description = function_exists( 'mb_substr' ) ? mb_substr( $description, 0, 160, 'UTF-8' ) : substr( $description, 0, 160 );
+			$last_space  = function_exists( 'mb_strrpos' ) ? mb_strrpos( $description, ' ', 0, 'UTF-8' ) : strrpos( $description, ' ' );
+			if ( false !== $last_space && $last_space > 0 ) {
+				$description = function_exists( 'mb_substr' ) ? mb_substr( $description, 0, (int) $last_space, 'UTF-8' ) : substr( $description, 0, (int) $last_space );
+			}
+			$description = rtrim( $description );
+		}
+
+		return $description;
+	}
+
+	/**
 	 * Modifies the comment form output to include data validation attributes.
 	 *
 	 * @return void Return

@@ -254,6 +254,7 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 			'get_menu_mode',
 			'get_bootstrap_theme_attribute',
 			'show_theme_toggle',
+			'get_meta_description',
 		);
 		foreach ( $theme_methods as $method ) {
 			$this->assertTrue( method_exists( 'Fold\\Theme_Service', $method ), "Theme_Service has method {$method}()" );

@@ -5,14 +5,10 @@
  * @package Fold
  */
 
-$theme_mod_display_login_link = get_theme_mod( 'display_login_link', false );
+$theme_mod_display_login_link  = get_theme_mod( 'display_login_link', false );
+$theme_mod_login_form_system = get_theme_mod( 'login_form_system', 'WordPress' );
 if ( isset( $theme_mod_display_login_link ) ) {
-	$login_link_texts            = \Fold\Theme_Service::login_link_texts();
-	$login_link_text             = get_theme_mod( 'login_link_text', 'Login' );
-	$login_link_text             = is_string( $login_link_text ) ? $login_link_text : 'Login';
-	$theme_mod_login_form_system = get_theme_mod( 'login_form_system', 'WordPress' );
-	$login_link_text_value       = array_key_exists( $login_link_text, $login_link_texts ) ? $login_link_texts[ $login_link_text ] : '';
-	$login_link_text_value       = is_string( $login_link_text_value ) ? $login_link_text_value : '';
+	$login_link_text_value = \Fold\Theme_Service::get_login_link_text();
 
 	if ( 'WordPress' === $theme_mod_login_form_system ) {
 		?>

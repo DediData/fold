@@ -8,15 +8,8 @@
  * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
  */
 
-$mod_bs_theme = get_theme_mod( 'bootstrap_theme', 'light' );
-$extra_prop   = '';
-if ( 'light-only' === $mod_bs_theme || 'light' === $mod_bs_theme ) {
-	$extra_prop = 'light';
-} elseif ( 'dark-only' === $mod_bs_theme || 'dark' === $mod_bs_theme ) {
-	$extra_prop = 'dark';
-}
 ?><!DOCTYPE html>
-<html <?php language_attributes(); ?> itemscope itemtype="https://schema.org/WebPage" data-bs-theme="<?php echo esc_attr( $extra_prop ); ?>">
+<html <?php language_attributes(); ?> itemscope itemtype="https://schema.org/WebPage" data-bs-theme="<?php echo esc_attr( \Fold\Theme_Service::get_bootstrap_theme_attribute() ); ?>">
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge" />

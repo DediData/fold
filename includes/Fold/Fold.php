@@ -200,10 +200,12 @@ final class Fold extends \DediData\Singleton {
 		add_theme_support( 'automatic-feed-links' );
 
 		/*
-		 * Let WordPress manage the document title. By adding theme support, we declare that this theme does not use a
-		 * hard-coded <title> tag in the document head, and expect WordPress to provide it for us.
+		 * The theme prints its own <title> tag in header.php using
+		 * wp_title() (see get_document_title()), formatted as the unique
+		 * page title followed by the site name, separated by a dash.
+		 * Title-tag support is intentionally not declared here: doing so
+		 * would make WordPress print a second <title> tag on wp_head.
 		 */
-		add_theme_support( 'title-tag' );
 
 		/*
 		 * Enable support for Post Thumbnails on posts and pages.
@@ -1355,6 +1357,186 @@ final class Fold extends \DediData\Singleton {
 		}
 
 		return $description;
+	}
+
+	/**
+	 * Returns the document title for the current page, for use in
+	 * the <title> tag in header.php.
+	 *
+	 * The raw title is built by WordPress core's wp_title() with a
+	 * dash separator and the site name on the right (after the page
+	 * title), unless a raw title is passed in. The result is then
+	 * normalized by normalize_document_title(): markup and entities
+	 * are removed, whitespace is collapsed, archive prefixes such as
+	 * "Category:" are stripped, and every occurrence of the site
+	 * name is removed from the page title before the site name is
+	 * appended exactly once. The final form is therefore the unique
+	 * page title followed by the site name, separated by " - ", or
+	 * just the site name on the home/front page and in any other
+	 * view without a page title. The normalization is idempotent, so
+	 * a title already formatted by the wp_title filter (see
+	 * filter_wp_title()) is returned unchanged.
+	 *
+	 * @param string|null $raw_title Optional raw title, usually the
+	 *                               result of wp_title( '-', false, 'right' )
+	 *                               in header.php. When null or empty,
+	 *                               wp_title() is called here, falling
+	 *                               back to the archive, tag or post title.
+	 * @return string Document title, or an empty string when neither
+	 *                a page title nor a site name exists.
+	 */
+	public static function get_document_title( $raw_title = null ): string {
+		$title = '';
+		if ( is_string( $raw_title ) && '' !== trim( $raw_title ) ) {
+			$title = $raw_title;
+		}
+		if ( '' === trim( $title ) && function_exists( 'wp_title' ) ) {
+			$core_title = wp_title( '-', false, 'right' );
+			if ( is_string( $core_title ) && '' !== trim( $core_title ) ) {
+				$title = $core_title;
+			}
+		}
+		if ( '' === trim( $title ) && function_exists( 'is_archive' ) && is_archive() && function_exists( 'get_the_archive_title' ) ) {
+			$archive_title = get_the_archive_title();
+			if ( is_string( $archive_title ) && '' !== trim( $archive_title ) ) {
+				$title = $archive_title;
+			}
+		}
+		if ( '' === trim( $title ) && function_exists( 'is_tag' ) && is_tag() && function_exists( 'single_tag_title' ) ) {
+			$tag_title = single_tag_title( '', false );
+			if ( is_string( $tag_title ) && '' !== trim( $tag_title ) ) {
+				$title = $tag_title;
+			}
+		}
+		if ( '' === trim( $title ) && function_exists( 'get_the_title' ) ) {
+			$post_title = get_the_title();
+			if ( is_string( $post_title ) && '' !== trim( $post_title ) ) {
+				$title = $post_title;
+			}
+		}
+		return self::normalize_document_title( $title );
+	}
+
+	/**
+	 * Formats a title passed through the wp_title filter.
+	 *
+	 * Registered on the wp_title filter by Theme_Service so that
+	 * every wp_title() call (including the one in header.php) gets
+	 * the same formatting as get_document_title(): a unique page
+	 * title followed by the site name, separated by a dash, with
+	 * no duplicated site name and no unnecessary archive prefixes.
+	 * The separator and separator-location arguments core passes
+	 * to the filter are intentionally ignored because the final
+	 * separator is always normalized to a dash.
+	 *
+	 * @param string $title        Raw title from wp_title().
+	 * @param string $sep          Separator passed to wp_title() (unused).
+	 * @param string $seplocation  Separator location passed to wp_title() (unused).
+	 * @return string Formatted document title.
+	 */
+	public static function filter_wp_title( string $title, string $sep = '', string $seplocation = '' ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- The separator is normalized to a dash, see the method summary.
+		return self::normalize_document_title( $title );
+	}
+
+	/**
+	 * Normalizes a raw document title.
+	 *
+	 * Markup, entities and runs of whitespace are reduced to plain
+	 * single-line text. Every occurrence of the site name (and, on
+	 * the home/front page, of the site tagline) is removed from the
+	 * page title, spaced separators are normalized to a dash, and
+	 * an archive prefix such as "Category:", "Tag:" or "Author:"
+	 * is stripped. The site name is then appended exactly once, so
+	 * the result is "Page Title - Site Name", just "Site Name" when
+	 * no page title remains, or just the page title when the site
+	 * has no name.
+	 *
+	 * @param string $title Raw title to normalize.
+	 * @return string Normalized document title.
+	 */
+	private static function normalize_document_title( string $title ): string {
+		$site_name = '';
+		if ( function_exists( 'get_bloginfo' ) ) {
+			$blog_name = get_bloginfo( 'name' );
+			if ( is_string( $blog_name ) && '' !== trim( $blog_name ) ) {
+				$site_name = $blog_name;
+			}
+		}
+		if ( '' === trim( $site_name ) && function_exists( 'get_option' ) ) {
+			$option_name = get_option( 'blogname' );
+			if ( is_string( $option_name ) && '' !== trim( $option_name ) ) {
+				$site_name = $option_name;
+			}
+		}
+		$site_name = self::normalize_structured_data_text( $site_name );
+		$title     = self::normalize_structured_data_text( $title );
+		if ( '' === $title ) {
+			return $site_name;
+		}
+
+		if ( '' !== $site_name ) {
+			$title = self::remove_title_phrase( $title, $site_name );
+		}
+
+		$is_home_context = ( function_exists( 'is_front_page' ) && is_front_page() ) || ( function_exists( 'is_home' ) && is_home() );
+		if ( $is_home_context ) {
+			$tagline = '';
+			if ( function_exists( 'get_bloginfo' ) ) {
+				$blog_description = get_bloginfo( 'description' );
+				if ( is_string( $blog_description ) && '' !== trim( $blog_description ) ) {
+					$tagline = $blog_description;
+				}
+			}
+			if ( '' === trim( $tagline ) && function_exists( 'get_option' ) ) {
+				$option_description = get_option( 'blogdescription' );
+				if ( is_string( $option_description ) && '' !== trim( $option_description ) ) {
+					$tagline = $option_description;
+				}
+			}
+			$tagline = self::normalize_structured_data_text( $tagline );
+			if ( '' !== $tagline && $tagline !== $site_name ) {
+				$title = self::remove_title_phrase( $title, $tagline );
+			}
+		}
+
+		$normalized = preg_replace( '/\s+[-–—|»•·]+\s+/u', ' - ', $title );
+		$title      = is_string( $normalized ) ? $normalized : $title;
+
+		$without_prefix = preg_replace( '/^(?:Category Archives|Tag Archives|Category|Tag|Author|Archives?|Year|Month|Day|Date|دسته|برچسب|نویسنده|آرشیو)\s*:\s*/iu', '', $title );
+		$title          = is_string( $without_prefix ) ? $without_prefix : $title;
+
+		$title = self::normalize_structured_data_text( $title );
+
+		$trimmed = preg_replace( '/^[\s\-–—|»•·:]+|[\s\-–—|»•·:]+$/u', '', $title );
+		$title   = is_string( $trimmed ) ? trim( $trimmed ) : $title;
+
+		if ( '' === $title ) {
+			return $site_name;
+		}
+		if ( '' === $site_name || $title === $site_name ) {
+			return '' === $site_name ? $title : $site_name;
+		}
+		return $title . ' - ' . $site_name;
+	}
+
+	/**
+	 * Removes every occurrence of a phrase from a title.
+	 *
+	 * Occurrences glued to a letter or digit are kept, so a site
+	 * name that is only a substring of a longer word in the page
+	 * title is not damaged.
+	 *
+	 * @param string $text   Title text to remove the phrase from.
+	 * @param string $phrase Site name or tagline to remove.
+	 * @return string Title text without the phrase.
+	 */
+	private static function remove_title_phrase( string $text, string $phrase ): string {
+		if ( '' === trim( $phrase ) ) {
+			return $text;
+		}
+		$pattern  = '/(?<![\p{L}\p{N}])' . preg_quote( $phrase, '/' ) . '(?![\p{L}\p{N}])/iu';
+		$removed  = preg_replace( $pattern, ' ', $text );
+		return is_string( $removed ) ? $removed : $text;
 	}
 
 	/**

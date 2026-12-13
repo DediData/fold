@@ -38,6 +38,10 @@ final class Theme_Service extends Fold {
 		add_action( 'wp_head', array( $this, 'print_canonical_link' ) );
 		// Print schema.org Article JSON-LD structured data for single posts.
 		add_action( 'wp_head', array( $this, 'print_article_structured_data' ) );
+		// Format every wp_title() result (the <title> tag in header.php is
+		// built from wp_title() by get_document_title()) as the unique page
+		// title followed by the site name, separated by a dash.
+		add_filter( 'wp_title', array( $this, 'filter_wp_title' ), 10, 1 );
 		add_filter( 'excerpt_more', array( $this, 'excerpt_more' ) );
 		add_filter( 'wp_link_pages_link', array( $this, 'bs_link_pages' ) );
 		add_filter( 'comment_form_default_fields', array( $this, 'bootstrap_comment_form_fields' ) );

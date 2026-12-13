@@ -22,7 +22,7 @@ For more information about Fold please go to https://dedidata.com/fold.
 
 == Development ==
 
-For development, clone the theme repository and run `composer install` in the theme root. This installs the development dependencies declared in `composer.json`, including WordPress Coding Standards (`wp-coding-standards/wpcs` as a dev dependency, with `minimum-stability` set to `stable`), and generates `vendor/autoload.php`. The `composer.json` autoload section maps the `DediData\` namespace to `includes/DediData/` and the `Fold\` namespace to `includes/Fold/` using PSR-4 autoloading. The classes in `includes/DediData/` and `includes/Fold/` follow PSR-4 naming, so each file name matches its class name (for example `DediData\Singleton` in `Singleton.php`, `DediData\Theme_Autoloader` in `Theme_Autoloader.php`, `Fold\Fold` in `Fold.php` and `Fold\Walker_Bootstrap_Nav` in `Walker_Bootstrap_Nav.php`). Run `php tests/composer-autoload-check.php` after installing dependencies to verify the autoload configuration.
+For development, clone the theme repository and run `composer install` in the theme root. This installs the development dependencies declared in `composer.json`, including WordPress Coding Standards (`wp-coding-standards/wpcs` as a dev dependency, with `minimum-stability` set to `stable`), and generates `vendor/autoload.php`. The `composer.json` autoload section maps the `DediData\` namespace to `includes/DediData/` and the `Fold\` namespace to `includes/Fold/` using PSR-4 autoloading. The classes in `includes/DediData/` and `includes/Fold/` follow PSR-4 naming, so each file name matches its class name (for example `DediData\Singleton` in `Singleton.php`, `DediData\Theme_Autoloader` in `Theme_Autoloader.php`, `Fold\Fold` in `Fold.php` and `Fold\Walker_Bootstrap_Nav` in `Walker_Bootstrap_Nav.php`). Run `php tests/composer-autoload-check.php` after installing dependencies to verify the autoload configuration. `functions.php` is a minimal bootstrap only: it registers the autoloader and boots the singleton services `Fold\Theme_Service` (theme setup, widgets, enqueues and filters) and `Fold\Customizer_Service` (Customizer registration, live preview and sanitizers) in `includes/Fold/Theme_Service.php` and `includes/Fold/Customizer_Service.php`, which register their own hooks; the former `Fold\Fold` and `Fold\Customizer` classes remain available for backward compatibility, and `Fold\PWA` and the walker classes are unchanged.
 
 == Copyright ==
 
@@ -59,6 +59,7 @@ https://github.com/FortAwesome/Font-Awesome
 == Changelog ==
 
 = 5.7.10 =
+* Migrated `functions.php` to OO services: removed the procedural `FOLD()` helper, `functions.php` is now a minimal bootstrap that boots the singleton `Fold\Theme_Service` and `Fold\Customizer_Service` classes, which register the theme, Customizer and PWA hooks; templates now call `Fold\Theme_Service` directly
 * Asset optimization: only minified vendor builds are enqueued (Bootstrap bundle JS and the LTR or RTL minified CSS build, LightBox2 minified CSS/JS, Font Awesome minified CSS)
 * LightBox2 is now only loaded on singular views instead of every page
 * Added minified builds for the PWA install and Customizer preview scripts

@@ -13,7 +13,7 @@
 		?>
 		<div class="col <?php echo is_archive() ? 'float-start' : 'col-12'; ?>">
 			<?php
-			$icons     = FOLD()::get_post_icon();
+			$icons     = \Fold\Theme_Service::get_post_icon();
 			$id_number = get_the_ID();
 			$id_number = is_int( $id_number ) ? $id_number : 0;
 			if ( is_single() || is_page() ) {

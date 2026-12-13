@@ -71,6 +71,8 @@ if ( is_array( $dedidata_files ) ) {
 // PSR-4 naming for the Fold namespace: each file name matches its class name.
 $fold_classes = array(
 	'Fold'                         => 'class-fold.php',
+	'Theme_Service'                => 'class-theme-service.php',
+	'Customizer_Service'           => 'class-customizer-service.php',
 	'Customizer'                   => 'class-customizer.php',
 	'Customizer_Library_Content' => 'class-customizer-library-content.php',
 	'PWA'                          => 'class-pwa.php',
@@ -141,6 +143,8 @@ if ( file_exists( $root_dir . '/vendor/autoload.php' ) ) {
 	$check( class_exists( 'DediData\\Singleton' ), 'DediData\\Singleton is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'DediData\\Theme_Autoloader' ), 'DediData\\Theme_Autoloader is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\Fold' ), 'Fold\\Fold is autoloadable via vendor/autoload.php' );
+	$check( class_exists( 'Fold\\Theme_Service' ), 'Fold\\Theme_Service is autoloadable via vendor/autoload.php' );
+	$check( class_exists( 'Fold\\Customizer_Service' ), 'Fold\\Customizer_Service is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\Customizer' ), 'Fold\\Customizer is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\Customizer_Library_Content' ), 'Fold\\Customizer_Library_Content is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\PWA' ), 'Fold\\PWA is autoloadable via vendor/autoload.php' );

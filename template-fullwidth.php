@@ -24,7 +24,7 @@ get_header(); ?>
 			*/
 			get_template_part( 'template-parts/post/content', (string) get_post_format() );
 		}
-		FOLD()::posts_pagination(
+		\Fold\Theme_Service::posts_pagination(
 			array(
 				'prev_text' => '<span>' . esc_html__( 'Previous', 'fold' ) . '</span>',
 				'next_text' => '<span>' . esc_html__( 'Next', 'fold' ) . '</span>',

@@ -36,8 +36,8 @@
 			</span>
 		</div>
 		<div class="footer-item">
-			<?php FOLD()::posted_on(); ?>
-			<?php FOLD()::modified_on(); ?>
+			<?php \Fold\Theme_Service::posted_on(); ?>
+			<?php \Fold\Theme_Service::modified_on(); ?>
 		</div>
 		<?php
 	}//end if

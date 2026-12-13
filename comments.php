@@ -48,7 +48,7 @@ if ( post_password_required() ) {
 		</h2>
 		<div>
 			<?php
-			FOLD()::comments_pagination(
+			\Fold\Theme_Service::comments_pagination(
 				array(
 					'prev_text' => '<span>' . esc_html__( 'Previous', 'fold' ) . '</span>',
 					'next_text' => '<span>' . esc_html__( 'Next', 'fold' ) . '</span>',
@@ -69,7 +69,7 @@ if ( post_password_required() ) {
 				?>
 			</ol>
 			<?php
-			FOLD()::comments_pagination(
+			\Fold\Theme_Service::comments_pagination(
 				array(
 					'prev_text' => '<span>' . esc_html__( 'Previous', 'fold' ) . '</span>',
 					'next_text' => '<span>' . esc_html__( 'Next', 'fold' ) . '</span>',
@@ -87,5 +87,5 @@ if ( post_password_required() ) {
 		<?php
 	}
 	?>
-	<?php FOLD()::validate_comment_form(); ?>
+	<?php \Fold\Theme_Service::validate_comment_form(); ?>
 </div>

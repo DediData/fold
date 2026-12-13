@@ -42,7 +42,7 @@ if ( is_active_sidebar( 'sidebar-1' ) ) {
 					?>
 				</div>
 				<?php
-				FOLD()::posts_pagination(
+				\Fold\Theme_Service::posts_pagination(
 					array(
 						'prev_text' => '<span>' . esc_html__( 'Previous', 'fold' ) . '</span>',
 						'next_text' => '<span>' . esc_html__( 'Next', 'fold' ) . '</span>',

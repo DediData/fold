@@ -13,41 +13,29 @@ namespace Fold;
 final class Fold extends \DediData\Singleton {
 
 	/**
+	 * Primary background mode class, set by body_classes().
+	 *
+	 * @var string $primary_bg_mode
+	 */
+	public $primary_bg_mode = 'bg-light';
+
+	/**
+	 * Secondary background mode class, set by body_classes().
+	 *
+	 * @var string $secondary_bg_mode
+	 */
+	public $secondary_bg_mode = 'bg-dark';
+
+	/**
 	 * Constructor
+	 *
+	 * Hook registration moved to Theme_Service, the singleton service
+	 * booted by functions.php. This class now only holds the theme
+	 * behaviour (setup, widgets, enqueues, filters and template helpers)
+	 * that Theme_Service registers and exposes.
 	 */
 	public function __construct() {
-		add_action( 'after_setup_theme', array( $this, 'setup' ), 10, 0 );
-		add_action( 'widgets_init', array( $this, 'widgets_init' ), 10, 0 );
-		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_all' ), 10, 0 );
-		add_action( 'customize_register', array( '\Fold\Customizer', 'register' ) );
-		/** @psalm-suppress PossiblyInvalidArgument */
-		add_action( 'customize_preview_init', array( '\Fold\Customizer', 'live_preview' ) );
-		add_action( 'wp_head', array( $this, 'add_preconnect_links' ) );
-		add_filter( 'excerpt_more', array( $this, 'excerpt_more' ) );
-		add_filter( 'wp_link_pages_link', array( $this, 'bs_link_pages' ) );
-		add_filter( 'comment_form_default_fields', array( $this, 'bootstrap_comment_form_fields' ) );
-		/** @psalm-suppress MixedArgumentTypeCoercion */
-		add_filter( 'comment_form_defaults', array( $this, 'bootstrap_comment_form' ) );
-		add_filter( 'widget_nav_menu_args', array( $this, 'add_div_nav_widget' ) );
-		add_filter( 'body_class', array( $this, 'body_classes' ) );
-		/** @psalm-suppress MixedArgumentTypeCoercion */
-		add_filter( 'wp_get_attachment_image_attributes', array( $this, 'custom_image_attributes' ), 10, 1 );
-		add_filter( 'excerpt_length', array( $this, 'custom_excerpt_length' ), 999 );
-		add_filter( 'comment_reply_link', array( $this, 'comment_reply_link' ), 10, 1 );
-		add_filter( 'edit_comment_link', array( $this, 'edit_comment_link' ), 10, 1 );
-		// To support JC Submenu plugin
-		/** @psalm-suppress HookNotFound */
-		add_filter( 'jcs/enable_public_walker', array( $this, 'jc_disable_public_walker' ) );
-		add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
-		// Check if WooCommerce is active
-		$active_plugins = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
-		if ( is_array( $active_plugins ) && in_array( 'woocommerce/woocommerce.php', $active_plugins, true ) ) {
-			// Order product collections by stock status, in stock products first.
-			/** @psalm-suppress MixedArgumentTypeCoercion */
-			add_filter( 'posts_clauses', array( $this, 'order_by_stock_status' ), 2000 );
-			add_filter( 'woocommerce_add_to_cart_fragments', array( $this, 'refresh_cart_count_corner' ) );
-		}
-		new \Fold\PWA();
+		// Intentionally empty: see Theme_Service::__construct().
 	}
 
 	/**
@@ -899,12 +887,12 @@ final class Fold extends \DediData\Singleton {
 		}
 		$mod_bs_theme            .= '-theme';
 		$classes[]                = esc_html( $mod_bs_theme );
-		FOLD()->primary_bg_mode   = 'bg-light';
-		FOLD()->secondary_bg_mode = 'bg-dark';
+		$this->primary_bg_mode   = 'bg-light';
+		$this->secondary_bg_mode = 'bg-dark';
 		if ( 'dark-theme' === $mod_bs_theme || 'dark-only-theme' === $mod_bs_theme ) {
 			$classes[]                = 'is-dark-theme';
-			FOLD()->primary_bg_mode   = 'bg-dark';
-			FOLD()->secondary_bg_mode = 'bg-light';
+			$this->primary_bg_mode   = 'bg-dark';
+			$this->secondary_bg_mode = 'bg-light';
 		}
 
 		if ( ! ( has_nav_menu( 'primary' ) || get_theme_mod( 'display_login_link', false ) ) ) {

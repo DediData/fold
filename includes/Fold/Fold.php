@@ -437,9 +437,15 @@ final class Fold extends \DediData\Singleton {
 	 * @return void Return
 	 */
 	public function add_preconnect_links(): void {
-		// echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
-		echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
-		echo '<link rel="preconnect" href="https://secure.gravatar.com/" crossorigin>' . "\n";
+		$current_locale = get_locale();
+		// Google Fonts are not loaded on Persian locales (the local Vazirmatn font is used instead).
+		if ( 'fa_IR' !== $current_locale && 'fa_AF' !== $current_locale ) {
+			echo '<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>' . "\n";
+			echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+		}
+		if ( is_singular() && comments_open() ) {
+			echo '<link rel="preconnect" href="https://secure.gravatar.com/" crossorigin>' . "\n";
+		}
 	}
 
 	/**
@@ -453,11 +459,13 @@ final class Fold extends \DediData\Singleton {
 		/** @psalm-suppress RedundantConditionGivenDocblockType, DocblockTypeContradiction */
 		$theme_version = ! is_array( $theme_version ) ? $theme_version : '';
 
-		// bootstrap js css load in footer
+		$dir_uri = get_stylesheet_directory_uri();
+
+		// Bootstrap JS (bundle build includes Popper, so jQuery is not needed) loaded in footer.
 		wp_enqueue_script(
 			'bootstrap',
-			get_stylesheet_directory_uri() . '/assets/bootstrap/js/bootstrap.bundle.min.js',
-			array( 'jquery' ),
+			$dir_uri . '/assets/bootstrap/js/bootstrap.bundle.min.js',
+			array(),
 			$theme_version,
 			array(
 				'strategy'  => 'defer',
@@ -465,44 +473,47 @@ final class Fold extends \DediData\Singleton {
 			)
 		);
 
-		if ( ! is_rtl() ) {
-			wp_enqueue_style( 'bootstrap', get_stylesheet_directory_uri() . '/assets/bootstrap/css/bootstrap.min.css', array(), $theme_version, 'all' );
-		} elseif ( is_rtl() ) {
-			wp_enqueue_style( 'bootstrap-rtl', get_stylesheet_directory_uri() . '/assets/bootstrap/css/bootstrap.rtl.min.css', array(), $theme_version, 'all' );
+		// Bootstrap CSS: only the minified LTR or RTL build is loaded, never both.
+		if ( is_rtl() ) {
+			wp_enqueue_style( 'bootstrap-rtl', $dir_uri . '/assets/bootstrap/css/bootstrap.rtl.min.css', array(), $theme_version, 'all' );
+			$bootstrap_handle = 'bootstrap-rtl';
+		} else {
+			wp_enqueue_style( 'bootstrap', $dir_uri . '/assets/bootstrap/css/bootstrap.min.css', array(), $theme_version, 'all' );
+			$bootstrap_handle = 'bootstrap';
 		}
 
-		// LightBox2
-		wp_enqueue_style( 'lightbox2', get_stylesheet_directory_uri() . '/assets/lightbox2/css/lightbox.min.css', array(), $theme_version, 'all' );
-		// load in footer
-		wp_enqueue_script(
-			'lightbox2',
-			get_stylesheet_directory_uri() . '/assets/lightbox2/js/lightbox.min.js',
-			array( 'jquery' ),
-			$theme_version,
-			array(
-				'strategy'  => 'defer',
-				'in_footer' => true,
-			)
-		);
+		// LightBox2 is only needed on singular views, where post content can
+		// contain galleries or links to images. Loaded in footer.
+		if ( is_singular() ) {
+			wp_enqueue_style( 'lightbox2', $dir_uri . '/assets/lightbox2/css/lightbox.min.css', array(), $theme_version, 'all' );
+			wp_enqueue_script(
+				'lightbox2',
+				$dir_uri . '/assets/lightbox2/js/lightbox.min.js',
+				array( 'jquery' ),
+				$theme_version,
+				array(
+					'strategy'  => 'defer',
+					'in_footer' => true,
+				)
+			);
+		}
 
 		// Font Awesome CSS
 		if ( ! is_plugin_active( 'font-awesome/index.php' ) ) {
-			wp_enqueue_style( 'font-awesome', get_stylesheet_directory_uri() . '/assets/font-awesome/css/all.min.css', array(), $theme_version, 'all' );
+			wp_enqueue_style( 'font-awesome', $dir_uri . '/assets/font-awesome/css/all.min.css', array(), $theme_version, 'all' );
 		}
 
-		// main css
-		if ( ! is_rtl() ) {
-			wp_enqueue_style( 'theme-style', get_stylesheet_uri(), array(), $theme_version, 'all' );
-		} elseif ( is_rtl() ) {
-			wp_enqueue_style( 'theme-style', get_stylesheet_uri(), array(), $theme_version, 'all' );
+		// Main CSS. style-rtl.css replaces style.css automatically in RTL locales.
+		wp_enqueue_style( 'theme-style', get_stylesheet_uri(), array( $bootstrap_handle ), $theme_version, 'all' );
+		if ( is_rtl() ) {
 			wp_style_add_data( 'theme-style', 'rtl', 'replace' );
 		}
 
-		// dedidata js load in footer
+		// Theme JS loaded in footer.
 		wp_enqueue_script(
 			'dedidata',
-			get_stylesheet_directory_uri() . '/assets/js/dedidata.js',
-			array( 'jquery' ),
+			$dir_uri . '/assets/js/dedidata.js',
+			array( 'jquery', 'bootstrap' ),
 			$theme_version,
 			array(
 				'strategy'  => 'defer',

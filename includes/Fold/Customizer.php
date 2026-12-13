@@ -912,11 +912,14 @@ final class Customizer {
 	 */
 	public static function live_preview(): void {
 		$theme_version = wp_get_theme()->get( 'Version' );
+		/** @psalm-suppress RedundantConditionGivenDocblockType, DocblockTypeContradiction */
+		$theme_version = ! is_array( $theme_version ) ? $theme_version : '';
+		$theme_uri     = get_template_directory_uri();
 		wp_enqueue_script(
 			// Give the script a unique ID
 			'fold-theme-customizer',
 			// Define the path to the JS file
-			get_template_directory_uri() . '/assets/js/theme-customizer.js',
+			$theme_uri . '/assets/js/theme-customizer.js',
 			// Define dependencies
 			array( 'jquery', 'customize-preview' ),
 			// Define a version (optional)

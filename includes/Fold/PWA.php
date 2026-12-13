@@ -432,7 +432,7 @@ final class PWA extends \DediData\Singleton {
 		wp_enqueue_script(
 			'pwa-install',
 			get_stylesheet_directory_uri() . '/assets/js/pwa-install.js',
-			array(),
+			array( 'bootstrap' ),
 			$theme_version,
 			array(
 				'strategy'  => 'defer',

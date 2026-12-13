@@ -58,6 +58,15 @@ https://github.com/FortAwesome/Font-Awesome
 
 == Changelog ==
 
+= 5.7.10 =
+* Asset optimization: only minified vendor builds are enqueued (Bootstrap bundle JS and the LTR or RTL minified CSS build, LightBox2 minified CSS/JS, Font Awesome minified CSS)
+* LightBox2 is now only loaded on singular views instead of every page
+* Added minified builds for the PWA install and Customizer preview scripts
+* Persian Vazirmatn font is now loaded as woff2 only (no TTF fallback)
+* Preconnect hints are only printed when the matching resource is loaded
+* RTL (including Persian) styles are unchanged and still load bootstrap.rtl.min.css and style-rtl.css
+* Added automated PHPUnit tests for asset enqueuing (tests/AssetEnqueueTest.php, run with: composer install && vendor/bin/phpunit)
+
 = 5.0.0 =
 * Totally Rewritten Theme Codes
 

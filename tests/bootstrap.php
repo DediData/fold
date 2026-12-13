@@ -72,6 +72,7 @@ namespace {
 	// Default stub state. Tests override the $GLOBALS['fold_stub_*']
 	// values; FoldTestCase::reset_stub_state() restores these defaults.
 	$GLOBALS['fold_stub_hooks']                = array();
+	$GLOBALS['fold_stub_removed_actions']      = array();
 	$GLOBALS['fold_stub_headers']              = array();
 	$GLOBALS['fold_stub_options']              = array(
 		'active_plugins'     => array(),
@@ -90,6 +91,11 @@ namespace {
 	$GLOBALS['fold_stub_is_customize_preview'] = false;
 	$GLOBALS['fold_stub_has_nav_menu']         = false;
 	$GLOBALS['fold_stub_is_archive']           = false;
+	$GLOBALS['fold_stub_is_home']              = false;
+	$GLOBALS['fold_stub_is_front_page']        = false;
+	$GLOBALS['fold_stub_canonical_url']        = false;
+	$GLOBALS['fold_stub_canonical_url_calls']  = 0;
+	$GLOBALS['fold_stub_term_link']            = 'https://example.test/category/news/';
 	$GLOBALS['fold_stub_is_tag']               = false;
 	$GLOBALS['fold_stub_is_sticky']            = false;
 	$GLOBALS['fold_stub_is_ssl']               = false;
@@ -759,6 +765,21 @@ namespace {
 		}
 	}
 
+	if ( ! function_exists( 'remove_action' ) ) {
+		/**
+		 * Stub for remove_action().
+		 *
+		 * @param string $tag      Hook name.
+		 * @param mixed  $callback Callback.
+		 * @param int    $priority Hook priority.
+		 * @return bool
+		 */
+		function remove_action( $tag, $callback, $priority = 10 ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$GLOBALS['fold_stub_removed_actions'][] = array( $tag, $callback, $priority );
+			return true;
+		}
+	}
+
 	if ( ! function_exists( 'apply_filters' ) ) {
 		/**
 		 * Stub for apply_filters(): returns the filtered value unchanged.
@@ -896,6 +917,28 @@ namespace {
 		 */
 		function is_archive() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
 			return fold_stub_bool( 'fold_stub_is_archive', false );
+		}
+	}
+
+	if ( ! function_exists( 'is_home' ) ) {
+		/**
+		 * Stub for is_home().
+		 *
+		 * @return bool
+		 */
+		function is_home() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			return fold_stub_bool( 'fold_stub_is_home', false );
+		}
+	}
+
+	if ( ! function_exists( 'is_front_page' ) ) {
+		/**
+		 * Stub for is_front_page().
+		 *
+		 * @return bool
+		 */
+		function is_front_page() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			return fold_stub_bool( 'fold_stub_is_front_page', false );
 		}
 	}
 
@@ -1625,6 +1668,32 @@ namespace {
 		 */
 		function get_permalink( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
 			return fold_stub_value( 'fold_stub_permalink', 'https://example.test/sample-post' );
+		}
+	}
+
+	if ( ! function_exists( 'wp_get_canonical_url' ) ) {
+		/**
+		 * Stub for wp_get_canonical_url().
+		 *
+		 * @param mixed $post Post reference.
+		 * @return mixed Configured canonical URL, or false when none is configured.
+		 */
+		function wp_get_canonical_url( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			$GLOBALS['fold_stub_canonical_url_calls'] = ( isset( $GLOBALS['fold_stub_canonical_url_calls'] ) ? (int) $GLOBALS['fold_stub_canonical_url_calls'] : 0 ) + 1;
+			return fold_stub_value( 'fold_stub_canonical_url', false );
+		}
+	}
+
+	if ( ! function_exists( 'get_term_link' ) ) {
+		/**
+		 * Stub for get_term_link().
+		 *
+		 * @param mixed  $term     Term reference.
+		 * @param string $taxonomy Taxonomy name.
+		 * @return mixed Configured term link.
+		 */
+		function get_term_link( $term = null, $taxonomy = '' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			return fold_stub_value( 'fold_stub_term_link', 'https://example.test/category/news/' );
 		}
 	}
 

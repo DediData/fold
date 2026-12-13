@@ -37,6 +37,7 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		// start to still be present when it calls get_instance().
 		// Hook-focused tests snapshot the list length and inspect only
 		// the hooks recorded after the snapshot (see hook_tags_since()).
+		// fold_stub_removed_actions is likewise not cleared here.
 		$GLOBALS['fold_stub_headers']              = array();
 		$GLOBALS['fold_stub_options']              = array(
 			'active_plugins'     => array(),
@@ -55,6 +56,11 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_is_customize_preview'] = false;
 		$GLOBALS['fold_stub_has_nav_menu']         = false;
 		$GLOBALS['fold_stub_is_archive']           = false;
+		$GLOBALS['fold_stub_is_home']              = false;
+		$GLOBALS['fold_stub_is_front_page']        = false;
+		$GLOBALS['fold_stub_canonical_url']        = false;
+		$GLOBALS['fold_stub_canonical_url_calls']  = 0;
+		$GLOBALS['fold_stub_term_link']            = 'https://example.test/category/news/';
 		$GLOBALS['fold_stub_is_tag']               = false;
 		$GLOBALS['fold_stub_is_sticky']            = false;
 		$GLOBALS['fold_stub_is_ssl']               = false;
@@ -108,6 +114,9 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_paginate_links_args']     = null;
 		unset( $GLOBALS['wp_query'], $GLOBALS['wpdb'], $GLOBALS['wpp_settings'] );
 		unset( $_SERVER['HTTP_HOST'], $_SERVER['REQUEST_URI'] );
+		$canonical_printed = new \ReflectionProperty( 'Fold\\Fold', 'canonical_link_printed' );
+		$canonical_printed->setAccessible( true );
+		$canonical_printed->setValue( null, false );
 	}
 
 	/**

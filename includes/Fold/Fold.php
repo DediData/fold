@@ -27,6 +27,13 @@ final class Fold extends \DediData\Singleton {
 	public $secondary_bg_mode = 'bg-dark';
 
 	/**
+	 * Whether print_canonical_link() has already printed the tag.
+	 *
+	 * @var bool $canonical_link_printed
+	 */
+	private static $canonical_link_printed = false;
+
+	/**
 	 * Constructor
 	 *
 	 * Hook registration moved to Theme_Service, the singleton service
@@ -1341,6 +1348,138 @@ final class Fold extends \DediData\Singleton {
 		}
 
 		return $description;
+	}
+
+	/**
+	 * Returns the canonical URL for the current view.
+	 *
+	 * WordPress core's wp_get_canonical_url() is used when it is
+	 * available and returns a URL; it resolves singular posts and
+	 * pages, archives and the home/front page itself. When it is
+	 * unavailable or returns no URL, the canonical URL is built
+	 * from the queried object (get_permalink() for singular views,
+	 * get_term_link() for term archives), from the home or posts
+	 * page URL for the home/front page, or from the current
+	 * request URL. The result has no query string or fragment and
+	 * never contains duplicated slashes; an empty string is
+	 * returned for views that should not carry a canonical link
+	 * (search, 404 and similar views).
+	 *
+	 * @return string Canonical URL, or an empty string when none applies.
+	 */
+	public static function get_canonical_url(): string {
+		if ( function_exists( 'wp_get_canonical_url' ) ) {
+			$canonical_url = wp_get_canonical_url();
+			if ( is_string( $canonical_url ) && '' !== trim( $canonical_url ) ) {
+				return self::normalize_canonical_url( $canonical_url );
+			}
+		}
+
+		$is_singular = function_exists( 'is_singular' ) && is_singular();
+		$is_front    = function_exists( 'is_front_page' ) && is_front_page();
+		$is_home     = ( function_exists( 'is_home' ) && is_home() ) || $is_front;
+		$is_archive  = function_exists( 'is_archive' ) && is_archive();
+
+		if ( ! $is_singular && ! $is_home && ! $is_archive ) {
+			return '';
+		}
+
+		$queried_object = function_exists( 'get_queried_object' ) ? get_queried_object() : null;
+
+		if ( $is_singular && function_exists( 'get_permalink' ) ) {
+			$permalink = is_object( $queried_object ) ? get_permalink( $queried_object ) : get_permalink();
+			if ( is_string( $permalink ) && '' !== trim( $permalink ) ) {
+				return self::normalize_canonical_url( $permalink );
+			}
+		}
+
+		if ( $is_home ) {
+			$page_for_posts = function_exists( 'get_option' ) ? get_option( 'page_for_posts' ) : false;
+			if ( ! $is_front && is_numeric( $page_for_posts ) && (int) $page_for_posts > 0 && function_exists( 'get_permalink' ) ) {
+				$permalink = get_permalink( (int) $page_for_posts );
+				if ( is_string( $permalink ) && '' !== trim( $permalink ) ) {
+					return self::normalize_canonical_url( $permalink );
+				}
+			}
+			if ( function_exists( 'home_url' ) ) {
+				$home_url = home_url( '/' );
+				if ( is_string( $home_url ) && '' !== trim( $home_url ) ) {
+					return self::normalize_canonical_url( $home_url );
+				}
+			}
+		}
+
+		if ( $is_archive && is_object( $queried_object ) && isset( $queried_object->term_id, $queried_object->taxonomy ) && function_exists( 'get_term_link' ) ) {
+			$term_link = get_term_link( $queried_object );
+			if ( is_string( $term_link ) && '' !== trim( $term_link ) ) {
+				return self::normalize_canonical_url( $term_link );
+			}
+		}
+
+		$instance    = new self();
+		$current_url = $instance->get_current_page_url();
+		if ( '' !== trim( $current_url ) ) {
+			return self::normalize_canonical_url( $current_url );
+		}
+
+		return '';
+	}
+
+	/**
+	 * Normalizes a canonical URL.
+	 *
+	 * The query string and fragment are removed and duplicated
+	 * slashes in the path are collapsed to a single slash, so a
+	 * legitimate trailing slash is kept exactly once and the root
+	 * (home) URL keeps its single trailing slash.
+	 *
+	 * @param string $url URL to normalize.
+	 * @return string Normalized URL, or an empty string for an empty URL.
+	 */
+	private static function normalize_canonical_url( string $url ): string {
+		$url = trim( $url );
+		if ( '' === $url ) {
+			return '';
+		}
+
+		$without_query = preg_split( '/[?#]/', $url, 2 );
+		$url           = is_array( $without_query ) && isset( $without_query[0] ) ? $without_query[0] : $url;
+
+		$parsed = function_exists( 'wp_parse_url' ) ? wp_parse_url( $url ) : parse_url( $url );
+		if ( is_array( $parsed ) && isset( $parsed['host'] ) && is_string( $parsed['host'] ) && '' !== $parsed['host'] ) {
+			$scheme = isset( $parsed['scheme'] ) && is_string( $parsed['scheme'] ) && '' !== $parsed['scheme'] ? $parsed['scheme'] : 'https';
+			$path   = isset( $parsed['path'] ) && is_string( $parsed['path'] ) ? $parsed['path'] : '';
+			$path   = preg_replace( '#/+#', '/', $path );
+			$path   = is_string( $path ) && '' !== $path ? $path : '/';
+			$port   = isset( $parsed['port'] ) ? ':' . (int) $parsed['port'] : '';
+			return $scheme . '://' . $parsed['host'] . $port . $path;
+		}
+
+		$normalized = preg_replace( '#/+#', '/', $url );
+		return is_string( $normalized ) ? $normalized : $url;
+	}
+
+	/**
+	 * Prints the canonical link tag for the current view, once.
+	 *
+	 * Hooked to wp_head by Theme_Service, which also removes
+	 * WordPress core's rel_canonical callback so that exactly one
+	 * canonical tag is printed. Calling this method again in the
+	 * same request prints nothing. Views without a canonical URL
+	 * (search, 404 and similar views) print nothing.
+	 *
+	 * @return void
+	 */
+	public static function print_canonical_link(): void {
+		if ( self::$canonical_link_printed ) {
+			return;
+		}
+		$canonical_url = self::get_canonical_url();
+		if ( '' === $canonical_url ) {
+			return;
+		}
+		self::$canonical_link_printed = true;
+		echo '<link rel="canonical" href="' . esc_url( $canonical_url ) . '">' . "\n";
 	}
 
 	/**

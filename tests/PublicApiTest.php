@@ -49,6 +49,7 @@ final class PublicApiTest extends FoldTestCase {
 				'enqueue_fonts',
 				'excerpt_more',
 				'get_bootstrap_theme_attribute',
+				'get_canonical_url',
 				'get_current_page_url',
 				'get_login_link_text',
 				'get_menu_mode',
@@ -60,6 +61,7 @@ final class PublicApiTest extends FoldTestCase {
 				'order_by_stock_status',
 				'posted_on',
 				'posts_pagination',
+				'print_canonical_link',
 				'print_title',
 				'refresh_cart_count_corner',
 				'setup',
@@ -112,7 +114,7 @@ final class PublicApiTest extends FoldTestCase {
 		}
 		// The suite exercises every method listed here; this count is
 		// the denominator of the 80% coverage criterion.
-		$this->assertSame( 82, $total );
+		$this->assertSame( 84, $total );
 	}
 
 	/**

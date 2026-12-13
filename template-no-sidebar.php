@@ -27,7 +27,7 @@ get_header(); ?>
 			}
 			\Fold\Theme_Service::posts_pagination(
 				array(
-					'prev_text' => '<span >' . esc_html__( 'Previous', 'fold' ) . '</span>',
+					'prev_text' => '<span>' . esc_html__( 'Previous', 'fold' ) . '</span>',
 					'next_text' => '<span>' . esc_html__( 'Next', 'fold' ) . '</span>',
 					'type'      => 'list',
 					'end_size'  => 3,

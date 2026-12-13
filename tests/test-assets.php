@@ -23,17 +23,17 @@ $fold_test_warnings = array();
 /**
  * Records a single check result.
  *
- * @param boolean $condition Whether the check passed.
+ * @param bool $condition Whether the check passed.
  * @param string  $message   Check description.
  * @return void
  */
 function fold_asset_check( $condition, $message ) {
 	global $fold_test_failures;
 	if ( $condition ) {
-		echo 'PASS: ' . $message . "\n";
+		echo 'PASS: ' . $message . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI script, WordPress is not loaded.
 	} else {
 		$fold_test_failures[] = $message;
-		echo 'FAIL: ' . $message . "\n";
+		echo 'FAIL: ' . $message . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI script, WordPress is not loaded.
 	}
 }
 
@@ -46,7 +46,7 @@ function fold_asset_check( $condition, $message ) {
 function fold_asset_warn( $message ) {
 	global $fold_test_warnings;
 	$fold_test_warnings[] = $message;
-	echo 'WARN: ' . $message . "\n";
+	echo 'WARN: ' . $message . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI script, WordPress is not loaded.
 }
 
 /**
@@ -54,7 +54,7 @@ function fold_asset_warn( $message ) {
  *
  * @param string   $root  Theme root path.
  * @param string[] $files Theme-relative file paths.
- * @return integer
+ * @return int Total size in bytes.
  */
 function fold_asset_bytes( $root, $files ) {
 	$total = 0;
@@ -78,7 +78,7 @@ $fold_test_php_files = array(
 $fold_test_php = '';
 foreach ( $fold_test_php_files as $fold_test_file ) {
 	$fold_test_path = $fold_test_root . '/' . $fold_test_file;
-	$fold_test_php .= file_exists( $fold_test_path ) ? file_get_contents( $fold_test_path ) : '';
+	$fold_test_php .= file_exists( $fold_test_path ) ? file_get_contents( $fold_test_path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone CLI script, WordPress is not loaded.
 }
 
 // ---------------------------------------------------------------------------
@@ -157,12 +157,12 @@ fold_asset_check(
 
 $fold_test_style_rtl = $fold_test_root . '/style-rtl.css';
 fold_asset_check(
-	file_exists( $fold_test_style_rtl ) && false !== strpos( file_get_contents( $fold_test_style_rtl ), 'direction: rtl' ),
+	file_exists( $fold_test_style_rtl ) && false !== strpos( file_get_contents( $fold_test_style_rtl ), 'direction: rtl' ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone CLI script, WordPress is not loaded.
 	'style-rtl.css exists and sets direction: rtl (Persian mode)'
 );
 
 $fold_test_persian_css = $fold_test_root . '/assets/fonts/persian-fonts.css';
-$fold_test_persian     = file_exists( $fold_test_persian_css ) ? file_get_contents( $fold_test_persian_css ) : '';
+$fold_test_persian     = file_exists( $fold_test_persian_css ) ? file_get_contents( $fold_test_persian_css ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone CLI script, WordPress is not loaded.
 fold_asset_check(
 	false !== strpos( $fold_test_persian, 'vazirmatn-persian.woff2' ),
 	'Persian stylesheet loads the local Vazirmatn woff2 font'
@@ -188,7 +188,7 @@ fold_asset_check(
 	'LightBox2 CSS/JS are only enqueued on singular views'
 );
 
-$fold_test_dedidata = file_get_contents( $fold_test_root . '/assets/js/dedidata.js' );
+$fold_test_dedidata = file_get_contents( $fold_test_root . '/assets/js/dedidata.js' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone CLI script, WordPress is not loaded.
 fold_asset_check(
 	false !== strpos( $fold_test_dedidata, 'window.lightbox' ),
 	'dedidata.js guards the lightbox.option() call with window.lightbox'
@@ -234,10 +234,10 @@ $fold_test_rtl_bytes    = fold_asset_bytes( $fold_test_root, $fold_test_after_rt
 $fold_test_saved        = $fold_test_before_bytes - $fold_test_after_bytes;
 $fold_test_percent      = $fold_test_before_bytes > 0 ? round( ( $fold_test_saved / $fold_test_before_bytes ) * 100, 1 ) : 0;
 
-echo "\nBenchmark (enqueued local CSS/JS bytes, measured with filesize):\n";
-echo '  Before, front page LTR:      ' . number_format( $fold_test_before_bytes / 1024, 1 ) . " KB\n";
-echo '  After,  front page LTR:      ' . number_format( $fold_test_after_bytes / 1024, 1 ) . " KB (saved {$fold_test_percent}%)\n";
-echo '  After,  singular RTL fa_IR:  ' . number_format( $fold_test_rtl_bytes / 1024, 1 ) . " KB\n";
+echo "\nBenchmark (enqueued local CSS/JS bytes, measured with filesize):\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI script, WordPress is not loaded.
+echo '  Before, front page LTR:      ' . number_format( $fold_test_before_bytes / 1024, 1 ) . " KB\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI script, WordPress is not loaded.
+echo '  After,  front page LTR:      ' . number_format( $fold_test_after_bytes / 1024, 1 ) . " KB (saved {$fold_test_percent}%)\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI script, WordPress is not loaded.
+echo '  After,  singular RTL fa_IR:  ' . number_format( $fold_test_rtl_bytes / 1024, 1 ) . " KB\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI script, WordPress is not loaded.
 
 fold_asset_check(
 	$fold_test_after_bytes < $fold_test_before_bytes,
@@ -307,10 +307,10 @@ foreach ( array( 'assets/images/category-image.webp', 'assets/images/content-ima
 	}
 }
 
-echo "\n";
+echo "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI script, WordPress is not loaded.
 if ( ! empty( $fold_test_failures ) ) {
-	echo 'FAILED: ' . count( $fold_test_failures ) . " check(s) failed.\n";
+	echo 'FAILED: ' . count( $fold_test_failures ) . " check(s) failed.\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI script, WordPress is not loaded.
 	exit( 1 );
 }
-echo "OK: all asset checks passed" . ( ! empty( $fold_test_warnings ) ? ' (with warnings above)' : '' ) . "\n";
+echo "OK: all asset checks passed" . ( ! empty( $fold_test_warnings ) ? ' (with warnings above)' : '' ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone CLI script, WordPress is not loaded.
 exit( 0 );

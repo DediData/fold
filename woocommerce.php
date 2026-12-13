@@ -9,7 +9,7 @@ get_header(); ?>
 <div class="container pb-1">
 	<?php
 	$sidebar_condition = is_active_sidebar( 'sidebar-1' );
-	$extra_class = '';
+	$extra_class       = '';
 	if ( $sidebar_condition ) {
 		$extra_class = ' col-md-8 col-lg-9 order-1 order-md-2 p-2';
 		echo '<div class="row">';

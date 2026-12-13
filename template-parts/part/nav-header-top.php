@@ -16,10 +16,10 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'second-top-bar' ) || true === $
 			<button class="navbar-toggler z-3" type="button" data-bs-toggle="collapse" data-bs-target="#top-navbar-collapse" aria-controls="top-navbar-collapse" aria-expanded="false" aria-label="<?php esc_attr_e( 'Toggle navigation', 'fold' ); ?>">
 				<span class="navbar-toggler-icon"></span>
 			</button>
-			<a class="navbar-brand d-block d-md-none" href="<?php echo esc_url( home_url() ); ?>" title="<?php bloginfo( 'name' ); ?>"><i class="fas fa-home fa-lg" aria-hidden="true"></i></a>
+			<a class="navbar-brand d-block d-md-none" href="<?php echo esc_url( home_url() ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"><i class="fas fa-home fa-lg" aria-hidden="true"></i></a>
 			<div id="top-navbar-collapse" class="collapse navbar-collapse">
 				<div id="first-header-bar" class="header-bar d-flex justify-content-center align-items-center bg-gradient transition">
-					<a class="navbar-brand d-none d-md-block" href="<?php echo esc_url( home_url() ); ?>" title="<?php bloginfo( 'name' ); ?>"><i class="fas fa-home fa-lg" aria-hidden="true"></i></a>
+					<a class="navbar-brand d-none d-md-block" href="<?php echo esc_url( home_url() ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"><i class="fas fa-home fa-lg" aria-hidden="true"></i></a>
 					<?php
 					wp_nav_menu(
 						array(
@@ -37,11 +37,11 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'second-top-bar' ) || true === $
 					?>
 				</div>
 				<div id="header-logo" class="px-4 position-relative d-none d-lg-block">
-				<?php
-				if ( has_custom_logo() ) {
-					the_custom_logo();
-				}
-				?>
+					<?php
+					if ( has_custom_logo() ) {
+						the_custom_logo();
+					}
+					?>
 				</div>
 				<div id="second-header-bar" class="header-bar d-flex justify-content-center align-items-center navbar-nav bg-gradient transition">
 					<?php

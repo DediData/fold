@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<ruleset name="Fold">
+	<description>PHP_CodeSniffer ruleset for the Fold WordPress theme. Applies the WordPress Coding Standards to all PHP files in the theme.</description>
+
+	<!-- The vendor directory contains third-party packages (PHPUnit,
+	     PHP_CodeSniffer and WordPress Coding Standards themselves),
+	     which must not be checked against the WordPress standard. -->
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+
+	<rule ref="WordPress" />
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="fold"/>
+			</property>
+		</properties>
+	</rule>
+
+	<arg name="extensions" value="php"/>
+</ruleset>

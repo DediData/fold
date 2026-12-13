@@ -167,6 +167,7 @@ final class PWA extends \DediData\Singleton {
 		);
 
 		// OUTPUT JSON
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON manifest response body; wp_json_encode() returns JSON-encoded data.
 		echo wp_json_encode(
 			array(
 				'id'                => site_url( '/' ),

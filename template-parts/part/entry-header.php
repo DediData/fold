@@ -11,11 +11,9 @@
 	<?php
 	if ( is_archive() || is_front_page() || is_home() || is_search() ) {
 		?>
-		<div class="col <?php echo is_archive() ? 'float-start' : 'col-12'; ?>">
+		<div class="col <?php echo esc_attr( is_archive() ? 'float-start' : 'col-12' ); ?>">
 			<?php
-			$icons     = \Fold\Theme_Service::get_post_icon();
-			$id_number = get_the_ID();
-			$id_number = is_int( $id_number ) ? $id_number : 0;
+			$icons = \Fold\Theme_Service::get_post_icon();
 			if ( is_single() || is_page() ) {
 				the_title( '<h1 class="entry-title">' . $icons, '</h1>' );
 			} else {
@@ -25,7 +23,7 @@
 			}
 			?>
 		</div>
-			<?php
+	<?php
 	}
 	?>
 	</div>

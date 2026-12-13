@@ -71,8 +71,8 @@ final class Customizer_Service extends \DediData\Singleton {
 	/**
 	 * Sanitizes a checkbox input.
 	 *
-	 * @param boolean $input Input value.
-	 * @return boolean
+	 * @param bool $input Input value.
+	 * @return bool
 	 */
 	public function sanitize_checkbox( bool $input ): bool {
 		return $input;

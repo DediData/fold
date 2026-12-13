@@ -5,9 +5,7 @@
  * @package Fold
  */
 
-/**
- * Display breadcrumbs
- */
+// Display breadcrumbs.
 if (
 	( ! is_home() && ! is_front_page() ) &&
 	! ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_shop() || is_cart() || is_checkout() || is_account_page() || is_product() || is_product_category() || is_product_tag() ) )
@@ -15,7 +13,7 @@ if (
 	if ( function_exists( 'rank_math_the_breadcrumbs' ) ) {
 		?>
 		<section id="breadcrumbs" class="px-1">
-		<?php rank_math_the_breadcrumbs(); ?>
+			<?php rank_math_the_breadcrumbs(); ?>
 		</section>
 		<?php
 	}
@@ -32,4 +30,3 @@ if ( is_active_sidebar( 'content-top' ) ) {
 	</section>
 	<?php
 }
-

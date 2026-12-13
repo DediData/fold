@@ -1,6 +1,6 @@
 {
     "name": "dedidata/fold",
-    "description": "Fold is a lightning-fast, highly customizable WordPress theme by DediData. Composer is only used for development tooling (tests); the theme does not require Composer at runtime.",
+    "description": "Fold is a lightning-fast, highly customizable WordPress theme by DediData. Composer is only used for development tooling (tests and coding standards); the theme does not require Composer at runtime.",
     "type": "wordpress-theme",
     "license": "GPL-3.0-or-later",
     "homepage": "https://dedidata.com/fold",
@@ -30,9 +30,12 @@
         }
     },
     "suggest": {
-        "wp-coding-standards/wpcs": "WordPress Coding Standards for PHP_CodeSniffer. Add it to require-dev and run composer update to install it and refresh composer.lock."
+        "dealerdirect/phpcodesniffer-composer-installer": "Composer installer plugin that registers the WordPress Coding Standards with PHP_CodeSniffer. Install it (with squizlabs/php_codesniffer and wp-coding-standards/wpcs) as a dev dependency to run the coding standards check: composer require --dev squizlabs/php_codesniffer wp-coding-standards/wpcs dealerdirect/phpcodesniffer-composer-installer",
+        "squizlabs/php_codesniffer": "PHP_CodeSniffer. Install it as a dev dependency (composer require --dev squizlabs/php_codesniffer) to run the coding standards check with composer phpcs.",
+        "wp-coding-standards/wpcs": "WordPress Coding Standards for PHP_CodeSniffer. Install it as a dev dependency (composer require --dev wp-coding-standards/wpcs) to run the coding standards check with composer phpcs."
     },
     "scripts": {
-        "test": "phpunit || php tests/test-assets.php"
+        "test": "phpunit || php tests/test-assets.php",
+        "phpcs": "phpcs"
     }
 }

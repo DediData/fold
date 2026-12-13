@@ -1159,7 +1159,7 @@ final class Fold extends \DediData\Singleton {
 	/**
 	 * Returns false to disable the public walker.
 	 *
-	 * @return boolean Return
+	 * @return bool Return
 	 */
 	public function jc_disable_public_walker(): bool {
 		return false;
@@ -1294,7 +1294,7 @@ final class Fold extends \DediData\Singleton {
 	public static function validate_comment_form(): void {
 		ob_start();
 		comment_form();
-		//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- comment_form() output is generated and escaped by WordPress core; only the novalidate attribute is replaced.
 		echo str_replace( 'novalidate', 'data-toggle="validator" ', ob_get_clean() );
 	}
 
@@ -1379,14 +1379,14 @@ final class Fold extends \DediData\Singleton {
 	 * of the template hierarchy and their content. Helpful when/if the single-page
 	 * layout with multiple posts/pages shown gets confusing.
 	 *
-	 * @return boolean Return
+	 * @return bool Return
 	 */
 	public static function edit_link(): bool {
 		edit_post_link(
 			sprintf(
 				/* translators: %s: Name of current post */
 				'<i class="fas fa-pencil fa-lg" title="%s" aria-hidden="true"></i>',
-				esc_attr( __( 'Edit ', 'fold' ) . get_the_title() )
+				esc_attr( __( 'Edit', 'fold' ) . ' ' . get_the_title() )
 			),
 			'<span class="edit-link">',
 			'</span>'

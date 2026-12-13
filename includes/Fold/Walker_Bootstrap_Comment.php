@@ -39,7 +39,7 @@ final class Walker_Bootstrap_Comment extends \Walker_Comment {
 			<div id="comment-content" class="shadow rounded mb-3 p-2">
 				<header class="has-arrow-right">
 					<?php
-					printf( '<i class="fas fa-user" aria-hidden="true"></i> <b class="fn">%s</b>', get_comment_author_link( $comment ) );
+					printf( '<i class="fas fa-user" aria-hidden="true"></i> <b class="fn">%s</b>', wp_kses_post( get_comment_author_link( $comment ) ) );
 					?>
 					<div class="float-end">
 						<i class="fas fa-clock-o" aria-hidden="true"></i>
@@ -51,6 +51,7 @@ final class Walker_Bootstrap_Comment extends \Walker_Comment {
 							if (
 								is_array( $active_plugins ) &&
 								in_array( 'wp-parsidate/wp-parsidate.php', $active_plugins, true ) &&
+								isset( $wpp_settings['persian_date'] ) &&
 								'enable' === $wpp_settings['persian_date']
 							) {
 								$time_string = \gregdate( 'c', \eng_number( get_comment_time( 'c' ) ) );

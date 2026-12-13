@@ -86,6 +86,12 @@ namespace {
 	$GLOBALS['fold_stub_is_rtl']               = false;
 	$GLOBALS['fold_stub_locale']               = 'en_US';
 	$GLOBALS['fold_stub_is_singular']          = false;
+	$GLOBALS['fold_stub_is_single']            = false;
+	$GLOBALS['fold_stub_author_display_name']  = '';
+	$GLOBALS['fold_stub_the_author']           = '';
+	$GLOBALS['fold_stub_has_post_thumbnail']   = false;
+	$GLOBALS['fold_stub_post_thumbnail_url']   = '';
+	$GLOBALS['fold_stub_post_thumbnail_id']    = 0;
 	$GLOBALS['fold_stub_comments_open']        = false;
 	$GLOBALS['fold_stub_is_multi_author']      = false;
 	$GLOBALS['fold_stub_is_customize_preview'] = false;
@@ -857,6 +863,18 @@ namespace {
 		 */
 		function is_singular() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
 			return fold_stub_bool( 'fold_stub_is_singular', false );
+		}
+	}
+
+	if ( ! function_exists( 'is_single' ) ) {
+		/**
+		 * Stub for is_single().
+		 *
+		 * @param mixed $post Post reference.
+		 * @return bool
+		 */
+		function is_single( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			return fold_stub_bool( 'fold_stub_is_single', false );
 		}
 	}
 
@@ -1809,6 +1827,76 @@ namespace {
 				return '2026-01-03T10:00:00+00:00';
 			}
 			return '2026-01-03';
+		}
+	}
+
+	if ( ! function_exists( 'get_the_author_meta' ) ) {
+		/**
+		 * Stub for get_the_author_meta().
+		 *
+		 * @param string $field   User meta field.
+		 * @param mixed  $user_id User ID (unused).
+		 * @return string
+		 */
+		function get_the_author_meta( $field, $user_id = false ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			if ( 'display_name' === $field ) {
+				return (string) fold_stub_value( 'fold_stub_author_display_name', '' );
+			}
+			return '';
+		}
+	}
+
+	if ( ! function_exists( 'get_the_author' ) ) {
+		/**
+		 * Stub for get_the_author().
+		 *
+		 * @return string
+		 */
+		function get_the_author() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			return (string) fold_stub_value( 'fold_stub_the_author', '' );
+		}
+	}
+
+	if ( ! function_exists( 'has_post_thumbnail' ) ) {
+		/**
+		 * Stub for has_post_thumbnail().
+		 *
+		 * @param mixed $post Post reference.
+		 * @return bool
+		 */
+		function has_post_thumbnail( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( is_object( $post ) && isset( $post->_thumbnail_id ) && is_numeric( $post->_thumbnail_id ) && (int) $post->_thumbnail_id > 0 ) {
+				return true;
+			}
+			return fold_stub_bool( 'fold_stub_has_post_thumbnail', false );
+		}
+	}
+
+	if ( ! function_exists( 'get_post_thumbnail_id' ) ) {
+		/**
+		 * Stub for get_post_thumbnail_id().
+		 *
+		 * @param mixed $post Post reference.
+		 * @return mixed
+		 */
+		function get_post_thumbnail_id( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( is_object( $post ) && isset( $post->_thumbnail_id ) ) {
+				return $post->_thumbnail_id;
+			}
+			return fold_stub_value( 'fold_stub_post_thumbnail_id', 0 );
+		}
+	}
+
+	if ( ! function_exists( 'get_the_post_thumbnail_url' ) ) {
+		/**
+		 * Stub for get_the_post_thumbnail_url().
+		 *
+		 * @param mixed  $post Post reference (unused).
+		 * @param string $size Image size name (unused).
+		 * @return string
+		 */
+		function get_the_post_thumbnail_url( $post = null, $size = 'post-thumbnail' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			return (string) fold_stub_value( 'fold_stub_post_thumbnail_url', '' );
 		}
 	}
 

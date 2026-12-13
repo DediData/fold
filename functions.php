@@ -25,3 +25,6 @@ new \DediData\Theme_Autoloader( array( 'DediData', 'Fold' ) );
 // repeated calls here harmless.
 \Fold\Theme_Service::get_instance();
 \Fold\Customizer_Service::get_instance();
+// Register the Fold SEO Audit page under Tools in the admin area. The
+// SEO_Audit helper is otherwise inert until run() is called.
+\DediData\SEO_Audit::register_admin_page();

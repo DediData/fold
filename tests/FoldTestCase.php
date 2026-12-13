@@ -85,6 +85,7 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_theme_supports']       = array();
 		$GLOBALS['fold_stub_sidebars']             = array();
 		$GLOBALS['fold_stub_nav_menus']            = array();
+		$GLOBALS['fold_stub_menu_pages']           = array();
 		$GLOBALS['fold_stub_image_sizes']          = array();
 		$GLOBALS['fold_stub_editor_styles']        = array();
 		$GLOBALS['fold_stub_inline_styles']        = array();

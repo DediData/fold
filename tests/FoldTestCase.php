@@ -43,6 +43,7 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 			'require_name_email' => 1,
 			'site_icon'          => false,
 			'thread_comments'    => true,
+			'blogdescription'    => '',
 		);
 		$GLOBALS['fold_stub_theme_mods']           = array();
 		$GLOBALS['fold_stub_is_admin']             = true;
@@ -68,6 +69,9 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_archive_title']        = 'Category: News';
 		$GLOBALS['fold_stub_tag_title']            = 'News Tag';
 		$GLOBALS['fold_stub_blog_name']            = 'Fold Test Site';
+		$GLOBALS['fold_stub_blog_description']     = null;
+		$GLOBALS['fold_stub_the_excerpt']          = '';
+		$GLOBALS['fold_stub_has_excerpt']          = false;
 		$GLOBALS['fold_stub_theme_version']        = '1.2.3';
 		$GLOBALS['fold_stub_background_image']     = '';
 		$GLOBALS['fold_stub_background_color']     = 'ffffff';

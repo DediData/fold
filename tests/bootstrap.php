@@ -78,6 +78,7 @@ namespace {
 		'require_name_email' => 1,
 		'site_icon'          => false,
 		'thread_comments'    => true,
+		'blogdescription'    => '',
 	);
 	$GLOBALS['fold_stub_theme_mods']           = array();
 	$GLOBALS['fold_stub_is_admin']             = true;
@@ -103,6 +104,9 @@ namespace {
 	$GLOBALS['fold_stub_archive_title']        = 'Category: News';
 	$GLOBALS['fold_stub_tag_title']            = 'News Tag';
 	$GLOBALS['fold_stub_blog_name']            = 'Fold Test Site';
+	$GLOBALS['fold_stub_blog_description']     = null;
+	$GLOBALS['fold_stub_the_excerpt']          = '';
+	$GLOBALS['fold_stub_has_excerpt']          = false;
 	$GLOBALS['fold_stub_theme_version']        = '1.2.3';
 	$GLOBALS['fold_stub_background_image']     = '';
 	$GLOBALS['fold_stub_background_color']     = 'ffffff';
@@ -1058,7 +1062,10 @@ namespace {
 		 * @param string $show Data to retrieve.
 		 * @return string
 		 */
-		function get_bloginfo( $show = '' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+		function get_bloginfo( $show = '' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( 'description' === $show && array_key_exists( 'fold_stub_blog_description', $GLOBALS ) && null !== $GLOBALS['fold_stub_blog_description'] ) {
+				return (string) $GLOBALS['fold_stub_blog_description'];
+			}
 			return (string) fold_stub_value( 'fold_stub_blog_name', 'Fold Test Site' );
 		}
 	}
@@ -1630,6 +1637,36 @@ namespace {
 		 */
 		function get_the_title( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
 			return (string) fold_stub_value( 'fold_stub_the_title', 'Sample Post' );
+		}
+	}
+
+	if ( ! function_exists( 'has_excerpt' ) ) {
+		/**
+		 * Stub for has_excerpt().
+		 *
+		 * @param mixed $post Post reference (unused unless it carries an excerpt).
+		 * @return bool
+		 */
+		function has_excerpt( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( is_object( $post ) && isset( $post->post_excerpt ) && is_string( $post->post_excerpt ) && '' !== trim( $post->post_excerpt ) ) {
+				return true;
+			}
+			return fold_stub_bool( 'fold_stub_has_excerpt', false );
+		}
+	}
+
+	if ( ! function_exists( 'get_the_excerpt' ) ) {
+		/**
+		 * Stub for get_the_excerpt().
+		 *
+		 * @param mixed $post Post reference.
+		 * @return string
+		 */
+		function get_the_excerpt( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( is_object( $post ) && isset( $post->post_excerpt ) && is_string( $post->post_excerpt ) ) {
+				return $post->post_excerpt;
+			}
+			return (string) fold_stub_value( 'fold_stub_the_excerpt', '' );
 		}
 	}
 

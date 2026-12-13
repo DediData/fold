@@ -45,7 +45,10 @@ $check(
 );
 $check( is_dir( $root_dir . '/includes/DediData' ), 'includes/DediData directory exists' );
 $check( is_dir( $root_dir . '/includes/Fold' ), 'includes/Fold directory exists' );
-$check( isset( $config['minimum-stability'] ), 'minimum-stability is set' );
+$check(
+	isset( $config['minimum-stability'] ) && is_string( $config['minimum-stability'] ) && '' !== $config['minimum-stability'],
+	'minimum-stability is set to a non-empty value'
+);
 $check(
 	isset( $config['require-dev']['wp-coding-standards/wpcs'] ),
 	'WordPress Coding Standards (wp-coding-standards/wpcs) is a dev dependency'
@@ -54,6 +57,18 @@ $check(
 	file_exists( $root_dir . '/vendor/autoload.php' ),
 	'vendor/autoload.php exists (run `composer install` first)'
 );
+
+if ( file_exists( $root_dir . '/vendor/autoload.php' ) ) {
+	// phpcs:ignore -- Standalone CLI check, WordPress is not loaded.
+	require $root_dir . '/vendor/autoload.php';
+	// The theme classes live in WordPress-style `class-*.php` files, so the
+	// generated autoloader must resolve them via the classmap in addition to
+	// the PSR-4 prefixes declared in composer.json. Loading the classes only
+	// (without instantiating them) is safe outside WordPress.
+	$check( class_exists( 'DediData\\Singleton' ), 'DediData\\Singleton is autoloadable via vendor/autoload.php' );
+	$check( class_exists( 'DediData\\Theme_Autoloader' ), 'DediData\\Theme_Autoloader is autoloadable via vendor/autoload.php' );
+	$check( class_exists( 'Fold\\Fold' ), 'Fold\\Fold is autoloadable via vendor/autoload.php' );
+}
 
 if ( ! empty( $failures ) ) {
 	fwrite( STDERR, "\n" . count( $failures ) . " check(s) failed.\n" );

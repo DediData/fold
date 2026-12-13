@@ -34,6 +34,13 @@ final class Fold extends \DediData\Singleton {
 	private static $canonical_link_printed = false;
 
 	/**
+	 * Whether print_article_structured_data() has already printed the script.
+	 *
+	 * @var bool $article_structured_data_printed
+	 */
+	private static $article_structured_data_printed = false;
+
+	/**
 	 * Constructor
 	 *
 	 * Hook registration moved to Theme_Service, the singleton service
@@ -1480,6 +1487,259 @@ final class Fold extends \DediData\Singleton {
 		}
 		self::$canonical_link_printed = true;
 		echo '<link rel="canonical" href="' . esc_url( $canonical_url ) . '">' . "\n";
+	}
+
+	/**
+	 * Whether the current view is a single blog post.
+	 *
+	 * @return bool True on single-post views.
+	 */
+	private static function is_single_post_view(): bool {
+		if ( function_exists( 'is_single' ) ) {
+			return (bool) is_single();
+		}
+		if ( function_exists( 'is_singular' ) ) {
+			return (bool) is_singular( 'post' );
+		}
+		return false;
+	}
+
+	/**
+	 * Reduces text to plain single-line text for structured data.
+	 *
+	 * Markup is stripped, entities are decoded and runs of whitespace
+	 * are collapsed to a single space.
+	 *
+	 * @param string $text Text to normalize.
+	 * @return string Normalized plain text.
+	 */
+	private static function normalize_structured_data_text( string $text ): string {
+		$text      = function_exists( 'wp_strip_all_tags' ) ? wp_strip_all_tags( $text ) : strip_tags( $text );
+		$text      = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+		$collapsed = preg_replace( '/\s+/u', ' ', $text );
+		return trim( is_string( $collapsed ) ? $collapsed : $text );
+	}
+
+	/**
+	 * Returns schema.org Article structured data for a single post.
+	 *
+	 * The returned array is meant to be JSON-encoded into an inline
+	 * JSON-LD script tag in the page head
+	 * (see print_article_structured_data()). It carries the post
+	 * title as `headline`, its excerpt as `description`, the author
+	 * as a Person, `datePublished` (and `dateModified` when the
+	 * modified date resolves) in ISO 8601 format, the featured
+	 * image URL as `image`, and the post URL as `url` (also repeated
+	 * as the `mainEntityOfPage` WebPage). Fields that cannot be
+	 * resolved to a non-empty value are omitted instead of being
+	 * printed empty, so the markup stays valid schema.org Article.
+	 * An empty array is returned outside single-post views.
+	 *
+	 * @return array<string, mixed> Article structured data, or an
+	 *                              empty array when none applies.
+	 */
+	public static function get_article_structured_data(): array {
+		if ( ! self::is_single_post_view() ) {
+			return array();
+		}
+
+		$post = function_exists( 'get_queried_object' ) ? get_queried_object() : null;
+		if ( is_object( $post ) && isset( $post->post_type ) && is_string( $post->post_type ) && '' !== $post->post_type && 'post' !== $post->post_type ) {
+			return array();
+		}
+		$post_arg = is_object( $post ) ? $post : null;
+
+		$headline = '';
+		if ( is_object( $post ) && isset( $post->post_title ) && is_string( $post->post_title ) && '' !== trim( $post->post_title ) ) {
+			$headline = $post->post_title;
+		}
+		if ( '' === trim( $headline ) && function_exists( 'get_the_title' ) ) {
+			$title = get_the_title( $post_arg );
+			if ( is_string( $title ) && '' !== trim( $title ) ) {
+				$headline = $title;
+			}
+		}
+		$headline = self::normalize_structured_data_text( $headline );
+
+		$description = '';
+		if ( is_object( $post ) && isset( $post->post_excerpt ) && is_string( $post->post_excerpt ) && '' !== trim( $post->post_excerpt ) ) {
+			$description = $post->post_excerpt;
+		}
+		if ( '' === trim( $description ) && function_exists( 'has_excerpt' ) && has_excerpt( $post_arg ) && function_exists( 'get_the_excerpt' ) ) {
+			$excerpt = get_the_excerpt( $post_arg );
+			if ( is_string( $excerpt ) && '' !== trim( $excerpt ) ) {
+				$description = $excerpt;
+			}
+		}
+		if ( '' === trim( $description ) && function_exists( 'get_the_excerpt' ) ) {
+			$excerpt = get_the_excerpt( $post_arg );
+			if ( is_string( $excerpt ) && '' !== trim( $excerpt ) ) {
+				$description = $excerpt;
+			}
+		}
+		$description = self::normalize_structured_data_text( $description );
+
+		$author_name = '';
+		$author_id   = 0;
+		if ( is_object( $post ) && isset( $post->post_author ) && is_numeric( $post->post_author ) ) {
+			$author_id = (int) $post->post_author;
+		}
+		if ( $author_id > 0 && function_exists( 'get_the_author_meta' ) ) {
+			$author_meta = get_the_author_meta( 'display_name', $author_id );
+			if ( is_string( $author_meta ) && '' !== trim( $author_meta ) ) {
+				$author_name = $author_meta;
+			}
+		}
+		if ( '' === trim( $author_name ) && function_exists( 'get_the_author_meta' ) ) {
+			$author_meta = get_the_author_meta( 'display_name' );
+			if ( is_string( $author_meta ) && '' !== trim( $author_meta ) ) {
+				$author_name = $author_meta;
+			}
+		}
+		if ( '' === trim( $author_name ) && function_exists( 'get_the_author' ) ) {
+			$author = get_the_author();
+			if ( is_string( $author ) && '' !== trim( $author ) ) {
+				$author_name = $author;
+			}
+		}
+		$author_name = self::normalize_structured_data_text( $author_name );
+
+		$date_published = '';
+		if ( function_exists( 'get_the_date' ) ) {
+			$published = get_the_date( \DATE_W3C, $post_arg );
+			if ( is_string( $published ) && '' !== trim( $published ) ) {
+				$date_published = trim( $published );
+			}
+		}
+		if ( '' === $date_published && is_object( $post ) ) {
+			foreach ( array( 'post_date_gmt', 'post_date' ) as $date_field ) {
+				if ( isset( $post->$date_field ) && is_string( $post->$date_field ) && '' !== trim( $post->$date_field ) ) {
+					$timestamp = strtotime( $post->$date_field );
+					if ( false !== $timestamp ) {
+						$date_published = 'post_date_gmt' === $date_field ? gmdate( \DATE_W3C, $timestamp ) : date( \DATE_W3C, $timestamp );
+						break;
+					}
+				}
+			}
+		}
+
+		$date_modified = '';
+		if ( function_exists( 'get_the_modified_date' ) ) {
+			$modified = get_the_modified_date( \DATE_W3C, $post_arg );
+			if ( is_string( $modified ) && '' !== trim( $modified ) ) {
+				$date_modified = trim( $modified );
+			}
+		}
+		if ( '' === $date_modified && is_object( $post ) ) {
+			foreach ( array( 'post_modified_gmt', 'post_modified' ) as $date_field ) {
+				if ( isset( $post->$date_field ) && is_string( $post->$date_field ) && '' !== trim( $post->$date_field ) ) {
+					$timestamp = strtotime( $post->$date_field );
+					if ( false !== $timestamp ) {
+						$date_modified = 'post_modified_gmt' === $date_field ? gmdate( \DATE_W3C, $timestamp ) : date( \DATE_W3C, $timestamp );
+						break;
+					}
+				}
+			}
+		}
+
+		$url = '';
+		if ( function_exists( 'get_permalink' ) ) {
+			$permalink = get_permalink( $post_arg );
+			if ( is_string( $permalink ) && '' !== trim( $permalink ) ) {
+				$url = trim( $permalink );
+			}
+		}
+		if ( '' === $url ) {
+			$url = self::get_canonical_url();
+		}
+
+		$image         = '';
+		$has_thumbnail = true;
+		if ( function_exists( 'has_post_thumbnail' ) ) {
+			$has_thumbnail = (bool) has_post_thumbnail( $post_arg );
+		}
+		if ( $has_thumbnail && function_exists( 'get_the_post_thumbnail_url' ) ) {
+			$thumbnail_url = get_the_post_thumbnail_url( $post_arg, 'full' );
+			if ( is_string( $thumbnail_url ) && '' !== trim( $thumbnail_url ) ) {
+				$image = trim( $thumbnail_url );
+			}
+		}
+		if ( '' === $image && function_exists( 'get_post_thumbnail_id' ) && function_exists( 'wp_get_attachment_image_url' ) ) {
+			$thumbnail_id = get_post_thumbnail_id( $post_arg );
+			if ( is_numeric( $thumbnail_id ) && (int) $thumbnail_id > 0 ) {
+				$attachment_url = wp_get_attachment_image_url( (int) $thumbnail_id, 'full' );
+				if ( is_string( $attachment_url ) && '' !== trim( $attachment_url ) ) {
+					$image = trim( $attachment_url );
+				}
+			}
+		}
+
+		$data = array(
+			'@context' => 'https://schema.org',
+			'@type'    => 'Article',
+		);
+		if ( '' !== $url ) {
+			$data['mainEntityOfPage'] = array(
+				'@type' => 'WebPage',
+				'@id'   => $url,
+			);
+		}
+		if ( '' !== $headline ) {
+			$data['headline'] = $headline;
+		}
+		if ( '' !== $description ) {
+			$data['description'] = $description;
+		}
+		if ( '' !== $author_name ) {
+			$data['author'] = array(
+				'@type' => 'Person',
+				'name'  => $author_name,
+			);
+		}
+		if ( '' !== $date_published ) {
+			$data['datePublished'] = $date_published;
+		}
+		if ( '' !== $date_modified ) {
+			$data['dateModified'] = $date_modified;
+		}
+		if ( '' !== $image ) {
+			$data['image'] = $image;
+		}
+		if ( '' !== $url ) {
+			$data['url'] = $url;
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Prints the Article JSON-LD structured data script, once.
+	 *
+	 * Hooked to wp_head by Theme_Service, so the inline JSON-LD
+	 * script tag appears in the head of single posts. Nothing is
+	 * printed outside single-post views, or
+	 * when the headline, publication date or URL cannot be resolved,
+	 * or when this method has already printed the script in the same
+	 * request.
+	 *
+	 * @return void
+	 */
+	public static function print_article_structured_data(): void {
+		if ( self::$article_structured_data_printed ) {
+			return;
+		}
+		$data = self::get_article_structured_data();
+		if ( empty( $data ) || empty( $data['headline'] ) || empty( $data['datePublished'] ) || empty( $data['url'] ) ) {
+			return;
+		}
+		$json_options = \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_HEX_TAG | \JSON_HEX_AMP;
+		$json         = function_exists( 'wp_json_encode' ) ? wp_json_encode( $data, $json_options ) : json_encode( $data, $json_options ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- Fallback when wp_json_encode() is unavailable.
+		if ( ! is_string( $json ) || '' === $json ) {
+			return;
+		}
+		self::$article_structured_data_printed = true;
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON is encoded with JSON_HEX_TAG, so values cannot break out of the script tag.
+		echo '<script type="application/ld+json">' . $json . '</script>' . "\n";
 	}
 
 	/**

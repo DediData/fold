@@ -51,6 +51,12 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_is_rtl']               = false;
 		$GLOBALS['fold_stub_locale']               = 'en_US';
 		$GLOBALS['fold_stub_is_singular']          = false;
+		$GLOBALS['fold_stub_is_single']            = false;
+		$GLOBALS['fold_stub_author_display_name']  = '';
+		$GLOBALS['fold_stub_the_author']           = '';
+		$GLOBALS['fold_stub_has_post_thumbnail']   = false;
+		$GLOBALS['fold_stub_post_thumbnail_url']   = '';
+		$GLOBALS['fold_stub_post_thumbnail_id']    = 0;
 		$GLOBALS['fold_stub_comments_open']        = false;
 		$GLOBALS['fold_stub_is_multi_author']      = false;
 		$GLOBALS['fold_stub_is_customize_preview'] = false;
@@ -117,6 +123,9 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$canonical_printed = new \ReflectionProperty( 'Fold\\Fold', 'canonical_link_printed' );
 		$canonical_printed->setAccessible( true );
 		$canonical_printed->setValue( null, false );
+		$article_printed = new \ReflectionProperty( 'Fold\\Fold', 'article_structured_data_printed' );
+		$article_printed->setAccessible( true );
+		$article_printed->setValue( null, false );
 	}
 
 	/**

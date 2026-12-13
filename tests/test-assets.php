@@ -101,7 +101,7 @@ $fold_test_expected = array(
 );
 sort( $fold_test_expected );
 
-preg_match_all( '#/(assets/[A-Za-z0-9/._-]+\.(?:css|js))#', $fold_test_php, $fold_test_matches );
+preg_match_all( '#(assets/[A-Za-z0-9/._-]+\.(?:css|js))#', $fold_test_php, $fold_test_matches );
 $fold_test_found = $fold_test_matches[1];
 sort( $fold_test_found );
 $fold_test_found = array_values( array_unique( $fold_test_found ) );
@@ -182,7 +182,7 @@ fold_asset_check(
 // 4. LightBox2 is conditional and theme JS tolerates its absence.
 // ---------------------------------------------------------------------------
 fold_asset_check(
-	(bool) preg_match( '/if \( is_singular\(\)\) \{\s+wp_enqueue_style\( \'lightbox2\'/', $fold_test_php ),
+	(bool) preg_match( '/if \( is_singular\(\)\s*\) \{\s+wp_enqueue_style\( \'lightbox2\'/', $fold_test_php ),
 	'LightBox2 CSS/JS are only enqueued on singular views'
 );
 

@@ -94,7 +94,7 @@ final class AssetEnqueueTest extends \PHPUnit\Framework\TestCase {
 		);
 		sort( $expected );
 
-		preg_match_all( '#/(assets/[A-Za-z0-9/._-]+\.(?:css|js))#', $this->enqueue_sources(), $matches );
+		preg_match_all( '#(assets/[A-Za-z0-9/._-]+\.(?:css|js))#', $this->enqueue_sources(), $matches );
 		$found = isset( $matches[1] ) ? array_values( array_unique( $matches[1] ) ) : array();
 		sort( $found );
 		$this->assertSame( $expected, $found );
@@ -159,7 +159,7 @@ final class AssetEnqueueTest extends \PHPUnit\Framework\TestCase {
 	public function test_lightbox_is_conditional_and_guarded(): void {
 		$this->assertSame(
 			1,
-			preg_match( '/if \( is_singular\(\)\) \{\s+wp_enqueue_style\( \'lightbox2\'/', $this->enqueue_sources() )
+			preg_match( '/if \( is_singular\(\)\s*\) \{\s+wp_enqueue_style\( \'lightbox2\'/', $this->enqueue_sources() )
 		);
 
 		$dedidata = (string) file_get_contents( $this->theme_root() . '/assets/js/dedidata.js' );

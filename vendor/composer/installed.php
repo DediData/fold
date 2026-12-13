@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'dedidata/fold',
-        'pretty_version' => '1.0.0+no-version-set',
-        'version' => '1.0.0.0',
-        'reference' => null,
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => '28848e10d520b6eeb5504ed5c5e8003fc6594160',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'dedidata/fold' => array(
-            'pretty_version' => '1.0.0+no-version-set',
-            'version' => '1.0.0.0',
-            'reference' => null,
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '28848e10d520b6eeb5504ed5c5e8003fc6594160',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

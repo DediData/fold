@@ -14,8 +14,7 @@
         "php": ">=7.4"
     },
     "require-dev": {
-        "phpunit/phpunit": "^9.6",
-        "wp-coding-standards/wpcs": "^3.0"
+        "phpunit/phpunit": "^9.6"
     },
     "config": {
         "allow-plugins": {
@@ -29,6 +28,9 @@
             "DediData\\": "includes/DediData/",
             "Fold\\": "includes/Fold/"
         }
+    },
+    "suggest": {
+        "wp-coding-standards/wpcs": "WordPress Coding Standards for PHP_CodeSniffer. Add it to require-dev and run composer update to install it and refresh composer.lock."
     },
     "scripts": {
         "test": "phpunit tests/AssetEnqueueTest.php || php tests/test-assets.php"

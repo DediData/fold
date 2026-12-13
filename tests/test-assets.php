@@ -94,8 +94,8 @@ $fold_test_expected = array(
 	'assets/font-awesome/css/all.min.css',
 	'assets/fonts/persian-fonts.css',
 	'assets/js/dedidata.js',
-	'assets/js/pwa-install.min.js',
-	'assets/js/theme-customizer.min.js',
+	'assets/js/pwa-install.js',
+	'assets/js/theme-customizer.js',
 	'assets/lightbox2/css/lightbox.min.css',
 	'assets/lightbox2/js/lightbox.min.js',
 );
@@ -212,7 +212,7 @@ $fold_test_after_front = array(
 	'assets/font-awesome/css/all.min.css',
 	'style.css',
 	'assets/js/dedidata.js',
-	'assets/js/pwa-install.min.js',
+	'assets/js/pwa-install.js',
 );
 $fold_test_after_rtl_singular = array(
 	'assets/bootstrap/js/bootstrap.bundle.min.js',
@@ -222,7 +222,7 @@ $fold_test_after_rtl_singular = array(
 	'assets/font-awesome/css/all.min.css',
 	'style-rtl.css',
 	'assets/js/dedidata.js',
-	'assets/js/pwa-install.min.js',
+	'assets/js/pwa-install.js',
 	'assets/fonts/persian-fonts.css',
 );
 
@@ -272,9 +272,7 @@ $fold_test_keep = array(
 	'assets/fonts/vazirmatn-latin-etx.woff2'               => true,
 	'assets/js/dedidata.js'                                => true,
 	'assets/js/pwa-install.js'                             => true,
-	'assets/js/pwa-install.min.js'                         => true,
 	'assets/js/theme-customizer.js'                        => true,
-	'assets/js/theme-customizer.min.js'                    => true,
 	'assets/css/editor-style.css'                          => true,
 	'assets/css/editor-style-rtl.css'                      => true,
 );

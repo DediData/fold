@@ -87,8 +87,8 @@ final class AssetEnqueueTest extends \PHPUnit\Framework\TestCase {
 			'assets/font-awesome/css/all.min.css',
 			'assets/fonts/persian-fonts.css',
 			'assets/js/dedidata.js',
-			'assets/js/pwa-install.min.js',
-			'assets/js/theme-customizer.min.js',
+			'assets/js/pwa-install.js',
+			'assets/js/theme-customizer.js',
 			'assets/lightbox2/css/lightbox.min.css',
 			'assets/lightbox2/js/lightbox.min.js',
 		);
@@ -189,7 +189,7 @@ final class AssetEnqueueTest extends \PHPUnit\Framework\TestCase {
 			'assets/font-awesome/css/all.min.css',
 			'style.css',
 			'assets/js/dedidata.js',
-			'assets/js/pwa-install.min.js',
+			'assets/js/pwa-install.js',
 		);
 		$after_rtl_singular = array(
 			'assets/bootstrap/js/bootstrap.bundle.min.js',
@@ -199,7 +199,7 @@ final class AssetEnqueueTest extends \PHPUnit\Framework\TestCase {
 			'assets/font-awesome/css/all.min.css',
 			'style-rtl.css',
 			'assets/js/dedidata.js',
-			'assets/js/pwa-install.min.js',
+			'assets/js/pwa-install.js',
 			'assets/fonts/persian-fonts.css',
 		);
 

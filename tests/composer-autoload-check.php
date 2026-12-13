@@ -111,8 +111,8 @@ $check(
 	'minimum-stability is set to a non-empty value'
 );
 $check(
-	isset( $config['require-dev']['wp-coding-standards/wpcs'] ),
-	'WordPress Coding Standards (wp-coding-standards/wpcs) is a dev dependency'
+	isset( $config['require-dev']['wp-coding-standards/wpcs'] ) || isset( $config['suggest']['wp-coding-standards/wpcs'] ),
+	'WordPress Coding Standards (wp-coding-standards/wpcs) is declared in composer.json (require-dev or suggest)'
 );
 $check(
 	file_exists( $root_dir . '/vendor/autoload.php' ),

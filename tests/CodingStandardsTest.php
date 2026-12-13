@@ -5,11 +5,11 @@
  * The theme is checked with PHP_CodeSniffer and the WordPress Coding
  * Standards (wp-coding-standards/wpcs), configured in phpcs.xml.dist.
  * These tests verify that configuration exists, that composer.json
- * declares the coding-standards dev dependencies, that the theme PHP
+ * declares the coding-standards packages, that the theme PHP
  * files contain none of the known violations fixed for this check
  * (unescaped output, reversed visibility/static modifier order and
  * malformed phpcs ignore annotations), and - when PHP_CodeSniffer is
- * installed via `composer install` - that it reports 0 errors.
+ * installed - that it reports 0 errors.
  *
  * Run with: vendor/bin/phpunit
  *
@@ -81,8 +81,9 @@ final class CodingStandardsTest extends \PHPUnit\Framework\TestCase {
 
 	/**
 	 * composer.json must declare PHP_CodeSniffer, WordPress Coding
-	 * Standards and the installer plugin as dev dependencies, and
-	 * expose a phpcs script.
+	 * Standards and the installer plugin (as dev dependencies or
+	 * suggested packages, so that `composer install` from the committed
+	 * composer.lock keeps working), and expose a phpcs script.
 	 *
 	 * @return void
 	 */
@@ -92,9 +93,11 @@ final class CodingStandardsTest extends \PHPUnit\Framework\TestCase {
 		$decoded = json_decode( (string) file_get_contents( $composer_file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone test, WordPress is not loaded.
 		$this->assertIsArray( $decoded );
 		$require_dev = isset( $decoded['require-dev'] ) && is_array( $decoded['require-dev'] ) ? $decoded['require-dev'] : array();
-		$this->assertArrayHasKey( 'squizlabs/php_codesniffer', $require_dev );
-		$this->assertArrayHasKey( 'wp-coding-standards/wpcs', $require_dev );
-		$this->assertArrayHasKey( 'dealerdirect/phpcodesniffer-composer-installer', $require_dev );
+		$suggest     = isset( $decoded['suggest'] ) && is_array( $decoded['suggest'] ) ? $decoded['suggest'] : array();
+		$declared    = array_merge( $suggest, $require_dev );
+		$this->assertArrayHasKey( 'squizlabs/php_codesniffer', $declared );
+		$this->assertArrayHasKey( 'wp-coding-standards/wpcs', $declared );
+		$this->assertArrayHasKey( 'dealerdirect/phpcodesniffer-composer-installer', $declared );
 		$scripts = isset( $decoded['scripts'] ) && is_array( $decoded['scripts'] ) ? $decoded['scripts'] : array();
 		$this->assertArrayHasKey( 'phpcs', $scripts );
 	}

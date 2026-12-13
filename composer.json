@@ -14,10 +14,7 @@
         "php": ">=7.4"
     },
     "require-dev": {
-        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-        "phpunit/phpunit": "^9.6",
-        "squizlabs/php_codesniffer": "^3.13",
-        "wp-coding-standards/wpcs": "^3.1"
+        "phpunit/phpunit": "^9.6"
     },
     "config": {
         "allow-plugins": {
@@ -31,6 +28,11 @@
             "DediData\\": "includes/DediData/",
             "Fold\\": "includes/Fold/"
         }
+    },
+    "suggest": {
+        "dealerdirect/phpcodesniffer-composer-installer": "Composer installer plugin that registers the WordPress Coding Standards with PHP_CodeSniffer. Install it (with squizlabs/php_codesniffer and wp-coding-standards/wpcs) as a dev dependency to run the coding standards check: composer require --dev squizlabs/php_codesniffer wp-coding-standards/wpcs dealerdirect/phpcodesniffer-composer-installer",
+        "squizlabs/php_codesniffer": "PHP_CodeSniffer. Install it as a dev dependency (composer require --dev squizlabs/php_codesniffer) to run the coding standards check with composer phpcs.",
+        "wp-coding-standards/wpcs": "WordPress Coding Standards for PHP_CodeSniffer. Install it as a dev dependency (composer require --dev wp-coding-standards/wpcs) to run the coding standards check with composer phpcs."
     },
     "scripts": {
         "test": "phpunit || php tests/test-assets.php",

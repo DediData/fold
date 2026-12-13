@@ -27,9 +27,6 @@
         "psr-4": {
             "DediData\\": "includes/DediData/",
             "Fold\\": "includes/Fold/"
-        },
-        "classmap": [
-            "includes/Fold/"
-        ]
+        }
     }
 }

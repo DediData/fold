@@ -74,8 +74,8 @@ final class Theme_Autoloader {
 			require $psr4_file_full_path;
 			return;
 		}
-		// Fall back to the WordPress-style file name used by other theme
-		// classes, e.g. Fold/class-fold.php.
+		// Fall back to the legacy WordPress-style file name (class-*.php)
+		// for any class that has not been migrated to a PSR-4 file name.
 		$class_file         = $name_space . '/class-' . strtolower( str_replace( '_', '-', $class_part ) . '.php' );
 		$file_full_path     = $theme_path . '/includes/' . $class_file;
 		// phpcs:ignore SlevomatCodingStandard.ControlStructures.EarlyExit.EarlyExitNotUsed

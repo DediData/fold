@@ -45,6 +45,34 @@ $check(
 );
 $check( is_dir( $root_dir . '/includes/DediData' ), 'includes/DediData directory exists' );
 $check( is_dir( $root_dir . '/includes/Fold' ), 'includes/Fold directory exists' );
+
+// PSR-4 naming for the DediData namespace: each file name matches its class name.
+$check( file_exists( $root_dir . '/includes/DediData/Singleton.php' ), 'includes/DediData/Singleton.php exists (PSR-4 file name matches DediData\\Singleton)' );
+$check( file_exists( $root_dir . '/includes/DediData/Theme_Autoloader.php' ), 'includes/DediData/Theme_Autoloader.php exists (PSR-4 file name matches DediData\\Theme_Autoloader)' );
+$check( ! file_exists( $root_dir . '/includes/DediData/class-singleton.php' ), 'WordPress-style includes/DediData/class-singleton.php no longer exists' );
+$check( ! file_exists( $root_dir . '/includes/DediData/class-theme-autoloader.php' ), 'WordPress-style includes/DediData/class-theme-autoloader.php no longer exists' );
+
+$dedidata_files = glob( $root_dir . '/includes/DediData/*.php' );
+if ( is_array( $dedidata_files ) ) {
+	foreach ( $dedidata_files as $dedidata_file ) {
+		$dedidata_contents = file_get_contents( $dedidata_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone CLI check, WordPress is not loaded.
+		$file_class_name   = basename( $dedidata_file, '.php' );
+		$check(
+			false !== strpos( $dedidata_contents, 'namespace DediData;' ),
+			'File ' . $file_class_name . '.php declares namespace DediData;'
+		);
+		$check(
+			1 === preg_match( '/(?:^|\s)(?:abstract\s+|final\s+)?class\s+' . preg_quote( $file_class_name, '/' ) . '\s/', $dedidata_contents ),
+			'File ' . $file_class_name . '.php file name matches the class it declares'
+		);
+	}
+}
+
+$functions_contents = file_exists( $root_dir . '/functions.php' ) ? file_get_contents( $root_dir . '/functions.php' ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Standalone CLI check, WordPress is not loaded.
+$check(
+	false !== strpos( $functions_contents, "includes/DediData/Theme_Autoloader.php" ) && false === strpos( $functions_contents, 'class-theme-autoloader.php' ),
+	'functions.php loads Theme_Autoloader from its PSR-4 file name'
+);
 $check(
 	isset( $config['minimum-stability'] ) && is_string( $config['minimum-stability'] ) && '' !== $config['minimum-stability'],
 	'minimum-stability is set to a non-empty value'
@@ -61,10 +89,11 @@ $check(
 if ( file_exists( $root_dir . '/vendor/autoload.php' ) ) {
 	// phpcs:ignore -- Standalone CLI check, WordPress is not loaded.
 	require $root_dir . '/vendor/autoload.php';
-	// The theme classes live in WordPress-style `class-*.php` files, so the
-	// generated autoloader must resolve them via the classmap in addition to
-	// the PSR-4 prefixes declared in composer.json. Loading the classes only
-	// (without instantiating them) is safe outside WordPress.
+	// The DediData classes live in PSR-4 files whose names match the class
+	// names, so the PSR-4 prefix in composer.json resolves them. The Fold
+	// classes still live in WordPress-style `class-*.php` files, so the
+	// generated autoloader must also resolve those via the classmap. Loading
+	// the classes only (without instantiating them) is safe outside WordPress.
 	$check( class_exists( 'DediData\\Singleton' ), 'DediData\\Singleton is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'DediData\\Theme_Autoloader' ), 'DediData\\Theme_Autoloader is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\Fold' ), 'Fold\\Fold is autoloadable via vendor/autoload.php' );

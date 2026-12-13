@@ -1,0 +1,2 @@
+Probe file created while checking whether an empty write deletes a file.
+Delete this file; it is not part of the change.

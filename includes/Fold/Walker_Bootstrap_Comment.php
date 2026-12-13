@@ -30,9 +30,17 @@ final class Walker_Bootstrap_Comment extends \Walker_Comment {
 			<div id="comment-author" class="shadow rounded mb-3">
 				<?php
 				if ( isset( $args['avatar_size'] ) && 0 !== $args['avatar_size'] ) {
+					$comment_author  = isset( $comment->comment_author ) && is_string( $comment->comment_author ) ? $comment->comment_author : '';
+					if ( '' === trim( $comment_author ) && function_exists( 'get_comment_author' ) ) {
+						$author_name     = get_comment_author( $comment );
+						$comment_author  = is_string( $author_name ) ? $author_name : '';
+					}
+					/* translators: %s: Comment author name. */
+					$avatar_candidate = '' !== trim( $comment_author ) ? sprintf( __( 'Avatar of %s', 'fold' ), trim( $comment_author ) ) : '';
+					$avatar_alt_text  = \Fold\Theme_Service::get_image_alt_text( array( $avatar_candidate ), __( 'Comment author avatar', 'fold' ) );
 					$other_args          = array();
 					$other_args['class'] = 'rounded shadow';
-					echo get_avatar( $comment, intval( $args['avatar_size'] ), '', 'avatar', $other_args );
+					echo get_avatar( $comment, intval( $args['avatar_size'] ), '', $avatar_alt_text, $other_args );
 				}
 				?>
 			</div>

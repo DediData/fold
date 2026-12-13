@@ -741,7 +741,7 @@ body > header a {
 }
 
 #HeaderCarousel .carousel-caption h1,
-#HeaderCarousel .carousel-caption h4 {
+#HeaderCarousel .carousel-caption .h4 {
 	font-size: 2.5vw;
 	opacity: 0;
 	-webkit-transition: 1s all ease-in-out .1s;
@@ -751,7 +751,7 @@ body > header a {
 	transition: 1s all ease-in-out .1s;
 }
 
-#HeaderCarousel .carousel-caption h5 {
+#HeaderCarousel .carousel-caption .h5 {
 	font-size: 2vw;
 	opacity: 0;
 	-webkit-transition: 1s all ease-in-out .1s;
@@ -783,7 +783,7 @@ body > header a {
 }
 
 #HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h1,
-#HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h4 {
+#HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption .h4 {
 	opacity: 1;
 	-webkit-transition: 1s all ease-in-out .1s;
 	-moz-transition: 1s all ease-in-out .1s;
@@ -792,7 +792,7 @@ body > header a {
 	transition: 1s all ease-in-out .1s;
 }
 
-#HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h5 {
+#HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption .h5 {
 	opacity: 1;
 	-webkit-transition: 1s all ease-in-out .1s;
 	-moz-transition: 1s all ease-in-out .1s;
@@ -860,7 +860,7 @@ body > header a {
 @media screen and (max-width: 576px) {
 
 	#HeaderCarousel .carousel-caption h1,
-	#HeaderCarousel .carousel-caption h4 {
+	#HeaderCarousel .carousel-caption .h4 {
 		font-size: 5vw;
 	}
 
@@ -1572,7 +1572,7 @@ span a .fa {
 	transition: background 0.7s ease, transform 0.7s ease;
 }
 
-.flip-back h3,
+.flip-back .h3,
 .flip-back p {
 	opacity: 0;
 	transform: translatey(18px);
@@ -1580,13 +1580,13 @@ span a .fa {
 	transition: opacity .5s ease-out, transform .5s ease-out, filter .5s ease-out;
 }
 
-.flip-wrapper:hover .flip-back h3,
+.flip-wrapper:hover .flip-back .h3,
 .flip-wrapper:hover .flip-back p {
 	opacity: 1;
 	transform: translatey(0);
 }
 
-.flip-back h3 {
+.flip-back .h3 {
 	margin: 0 0 12px;
 }
 
@@ -1594,7 +1594,7 @@ span a .fa {
 	margin: 0;
 }
 
-.flip-wrapper:hover .flip-back h3 {
+.flip-wrapper:hover .flip-back .h3 {
 	opacity: 1;
 	transform: translatey(0);
 	filter: blur(0);

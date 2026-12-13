@@ -151,6 +151,7 @@ if ( file_exists( $root_dir . '/vendor/autoload.php' ) ) {
 	}
 	$check( class_exists( 'DediData\\Singleton' ), 'DediData\\Singleton is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'DediData\\Theme_Autoloader' ), 'DediData\\Theme_Autoloader is autoloadable via vendor/autoload.php' );
+	$check( class_exists( 'DediData\\SEO_Audit' ), 'DediData\\SEO_Audit is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\Fold' ), 'Fold\\Fold is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\Theme_Service' ), 'Fold\\Theme_Service is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\Customizer_Service' ), 'Fold\\Customizer_Service is autoloadable via vendor/autoload.php' );

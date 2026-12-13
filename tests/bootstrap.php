@@ -120,6 +120,7 @@ namespace {
 	$GLOBALS['fold_stub_theme_supports']       = array();
 	$GLOBALS['fold_stub_sidebars']             = array();
 	$GLOBALS['fold_stub_nav_menus']            = array();
+	$GLOBALS['fold_stub_menu_pages']           = array();
 	$GLOBALS['fold_stub_image_sizes']          = array();
 	$GLOBALS['fold_stub_editor_styles']        = array();
 	$GLOBALS['fold_stub_inline_styles']        = array();
@@ -1454,6 +1455,31 @@ namespace {
 		 */
 		function register_nav_menus( $locations ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
 			$GLOBALS['fold_stub_nav_menus'] = $locations;
+		}
+	}
+
+	if ( ! function_exists( 'add_management_page' ) ) {
+		/**
+		 * Stub for add_management_page().
+		 *
+		 * @param string $page_title Page title.
+		 * @param string $menu_title Menu title.
+		 * @param string $capability Capability required.
+		 * @param string $menu_slug  Menu slug.
+		 * @param mixed  $callback   Render callback.
+		 * @param string $position   Menu position (unused).
+		 * @return string Menu slug.
+		 */
+		function add_management_page( $page_title, $menu_title, $capability, $menu_slug, $callback = '', $position = '' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			$GLOBALS['fold_stub_menu_pages'][] = array(
+				'page_title' => $page_title,
+				'menu_title' => $menu_title,
+				'capability' => $capability,
+				'menu_slug'  => $menu_slug,
+				'callback'   => $callback,
+				'position'   => $position,
+			);
+			return $menu_slug;
 		}
 	}
 

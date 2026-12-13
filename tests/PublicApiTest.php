@@ -29,6 +29,7 @@ final class PublicApiTest extends FoldTestCase {
 		$expected = array(
 			'DediData\\Singleton'          => array( 'get', 'get_instance', 'set' ),
 			'DediData\\Theme_Autoloader'   => array( '__construct', 'autoloader' ),
+			'DediData\\SEO_Audit'          => array( 'audit_html', 'log_issues', 'register_admin_page', 'render_admin_page', 'run' ),
 			'Fold\\Fold'                   => array(
 				'__construct',
 				'add_div_nav_widget',
@@ -110,7 +111,7 @@ final class PublicApiTest extends FoldTestCase {
 		}
 		// The suite exercises every method listed here; this count is
 		// the denominator of the 80% coverage criterion.
-		$this->assertSame( 76, $total );
+		$this->assertSame( 81, $total );
 	}
 
 	/**

@@ -49,8 +49,7 @@
 	</div>
 </footer>
 <?php
-$mod_bs_theme = get_theme_mod( 'bootstrap_theme', 'light' );
-if ( 'light' === $mod_bs_theme || 'dark' === $mod_bs_theme ) {
+if ( \Fold\Theme_Service::show_theme_toggle() ) {
 	?>
 	<button id="theme-toggle" class="theme-toggle">🌙</button>
 	<?php

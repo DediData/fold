@@ -92,6 +92,9 @@ if ( ! function_exists( 'get_theme_mod' ) ) {
 	 * @return mixed
 	 */
 	function get_theme_mod( $name, $default = false ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+		if ( isset( $GLOBALS['fold_stub_theme_mods'] ) && is_array( $GLOBALS['fold_stub_theme_mods'] ) && array_key_exists( $name, $GLOBALS['fold_stub_theme_mods'] ) ) {
+			return $GLOBALS['fold_stub_theme_mods'][ $name ];
+		}
 		return $default;
 	}
 }
@@ -236,6 +239,10 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 			'edit_link',
 			'posted_on',
 			'modified_on',
+			'get_login_link_text',
+			'get_menu_mode',
+			'get_bootstrap_theme_attribute',
+			'show_theme_toggle',
 		);
 		foreach ( $theme_methods as $method ) {
 			$this->assertTrue( method_exists( 'Fold\\Theme_Service', $method ), "Theme_Service has method {$method}()" );
@@ -279,6 +286,110 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 		$this->assertSame( 'Management', $customizer->sanitize_login_link_texts( 'Management' ) );
 		$this->assertSame( 'WordPress', $customizer->sanitize_login_form_systems( 'Something Else' ) );
 		$this->assertSame( 'text', $customizer->sanitize_text( '  text  ' ) );
+	}
+
+	/**
+	 * The template helper methods moved from header.php, footer.php and
+	 * the nav/login template parts keep their previous behaviour:
+	 * valid login link texts and menu modes pass through, unknown
+	 * values fall back, and the Bootstrap theme attribute and the
+	 * theme toggle follow the light/dark theme modes.
+	 *
+	 * @return void
+	 */
+	public function test_template_helper_methods_behave_as_before(): void {
+		try {
+			$GLOBALS['fold_stub_theme_mods'] = array( 'login_link_text' => 'Management' );
+			$this->assertSame( 'Management', \Fold\Theme_Service::get_login_link_text() );
+			$GLOBALS['fold_stub_theme_mods'] = array( 'login_link_text' => 'Not A Real Text' );
+			$this->assertSame( '', \Fold\Theme_Service::get_login_link_text() );
+			$GLOBALS['fold_stub_theme_mods'] = array();
+			$this->assertSame( 'Login', \Fold\Theme_Service::get_login_link_text() );
+
+			$GLOBALS['fold_stub_theme_mods'] = array( 'menu_mode' => 'normal-menu' );
+			$this->assertSame( 'normal-menu', \Fold\Theme_Service::get_menu_mode() );
+			$GLOBALS['fold_stub_theme_mods'] = array( 'menu_mode' => 'mega-menu' );
+			$this->assertSame( 'mega-menu', \Fold\Theme_Service::get_menu_mode() );
+			$GLOBALS['fold_stub_theme_mods'] = array( 'menu_mode' => 'bogus' );
+			$this->assertSame( 'mega-menu', \Fold\Theme_Service::get_menu_mode() );
+			$GLOBALS['fold_stub_theme_mods'] = array();
+			$this->assertSame( 'mega-menu', \Fold\Theme_Service::get_menu_mode() );
+
+			foreach ( array( 'light' => 'light', 'light-only' => 'light', 'dark' => 'dark', 'dark-only' => 'dark', 'bogus' => '' ) as $theme_mod => $expected_attribute ) {
+				$GLOBALS['fold_stub_theme_mods'] = array( 'bootstrap_theme' => $theme_mod );
+				$this->assertSame( $expected_attribute, \Fold\Theme_Service::get_bootstrap_theme_attribute(), "Bootstrap theme attribute for {$theme_mod}" );
+			}
+			$GLOBALS['fold_stub_theme_mods'] = array();
+			$this->assertSame( 'light', \Fold\Theme_Service::get_bootstrap_theme_attribute() );
+
+			foreach ( array( 'light' => true, 'dark' => true, 'light-only' => false, 'dark-only' => false, 'bogus' => false ) as $theme_mod => $expected_toggle ) {
+				$GLOBALS['fold_stub_theme_mods'] = array( 'bootstrap_theme' => $theme_mod );
+				$this->assertSame( $expected_toggle, \Fold\Theme_Service::show_theme_toggle(), "Theme toggle for {$theme_mod}" );
+			}
+			$GLOBALS['fold_stub_theme_mods'] = array();
+			$this->assertTrue( \Fold\Theme_Service::show_theme_toggle() );
+		} finally {
+			unset( $GLOBALS['fold_stub_theme_mods'] );
+		}
+	}
+
+	/**
+	 * All template files must reference the service and walker classes
+	 * by fully qualified names (for example \Fold\Theme_Service), must
+	 * not instantiate unqualified classes, and header.php, footer.php
+	 * and the nav/login template parts must call the Theme_Service
+	 * template helpers instead of reading the theme mods themselves.
+	 *
+	 * @return void
+	 */
+	public function test_templates_reference_service_classes_by_fully_qualified_names(): void {
+		$root = $this->theme_root();
+
+		$template_files = array();
+		foreach ( array( 'header.php', 'footer.php', '404.php', 'archive.php', 'index.php', 'comments.php', 'template-fullwidth.php', 'template-no-header.php', 'template-no-sidebar.php', 'woocommerce.php' ) as $template_file ) {
+			$template_files[] = $root . '/' . $template_file;
+		}
+		$iterator = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $root . '/template-parts', \FilesystemIterator::SKIP_DOTS ) );
+		foreach ( $iterator as $file_info ) {
+			if ( 'php' === $file_info->getExtension() ) {
+				$template_files[] = $file_info->getPathname();
+			}
+		}
+		$this->assertNotEmpty( $template_files );
+
+		foreach ( $template_files as $template_file ) {
+			$source = (string) file_get_contents( $template_file );
+			$name   = str_replace( $root . '/', '', $template_file );
+			$this->assertStringNotContainsString( 'FOLD()', $source, $name . ' must not call FOLD()' );
+			$this->assertSame( 0, preg_match( '/\bnew\s+(?!\\\\|self\b|static\b)[A-Z][A-Za-z0-9_]*\s*\(/', $source ), $name . ' must not instantiate unqualified classes' );
+			$this->assertSame( 0, preg_match( '/(?<!\\\\)\b(?:Theme_Service|Customizer_Service|Walker_Bootstrap_Nav|Walker_Bootstrap_Comment|Walker_Bootstrap_Nav_Widget|Fold|PWA)\s*::/', $source ), $name . ' must reference Fold classes by fully qualified names' );
+		}
+
+		$expected_calls = array(
+			'header.php'                                       => '\\Fold\\Theme_Service::get_bootstrap_theme_attribute()',
+			'footer.php'                                       => '\\Fold\\Theme_Service::show_theme_toggle()',
+			'template-parts/part/nav-header-top.php'           => '\\Fold\\Theme_Service::get_menu_mode()',
+			'template-parts/part/nav-no-header-top.php'        => '\\Fold\\Theme_Service::get_menu_mode()',
+			'template-parts/part/nav-header-bottom.php'        => '\\Fold\\Theme_Service::get_menu_mode()',
+		);
+		foreach ( $expected_calls as $relative_file => $expected_call ) {
+			$this->assertStringContainsString( $expected_call, (string) file_get_contents( $root . '/' . $relative_file ), $relative_file . ' must call ' . $expected_call );
+		}
+		foreach ( array( 'template-parts/part/nav-header-top.php', 'template-parts/part/nav-no-header-top.php', 'template-parts/part/popup-login.php' ) as $relative_file ) {
+			$this->assertStringContainsString( '\\Fold\\Theme_Service::get_login_link_text()', (string) file_get_contents( $root . '/' . $relative_file ), $relative_file . ' must call get_login_link_text()' );
+		}
+
+		// The bootstrap theme, menu mode and login link text theme mods
+		// are now interpreted by Theme_Service, not by the templates.
+		foreach ( array( 'header.php', 'footer.php' ) as $relative_file ) {
+			$this->assertStringNotContainsString( "get_theme_mod( 'bootstrap_theme'", (string) file_get_contents( $root . '/' . $relative_file ), $relative_file . ' must not read the bootstrap_theme mod itself' );
+		}
+		foreach ( array( 'template-parts/part/nav-header-top.php', 'template-parts/part/nav-no-header-top.php', 'template-parts/part/nav-header-bottom.php' ) as $relative_file ) {
+			$this->assertStringNotContainsString( "get_theme_mod( 'menu_mode'", (string) file_get_contents( $root . '/' . $relative_file ), $relative_file . ' must not read the menu_mode mod itself' );
+		}
+		foreach ( array( 'template-parts/part/nav-header-top.php', 'template-parts/part/nav-no-header-top.php', 'template-parts/part/popup-login.php' ) as $relative_file ) {
+			$this->assertStringNotContainsString( "get_theme_mod( 'login_link_text'", (string) file_get_contents( $root . '/' . $relative_file ), $relative_file . ' must not read the login_link_text mod itself' );
+		}
 	}
 
 	/**

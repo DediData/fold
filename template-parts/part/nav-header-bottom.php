@@ -6,10 +6,7 @@
  */
 
 if ( has_nav_menu( 'header' ) || has_nav_menu( 'header-right' ) || is_customize_preview() ) {
-	$menu_mode = get_theme_mod( 'menu_mode', 'mega-menu' );
-	if ( false === in_array( $menu_mode, array( 'mega-menu', 'normal-menu' ), true ) ) {
-		$menu_mode = 'mega-menu';
-	}
+	$menu_mode = \Fold\Theme_Service::get_menu_mode();
 	?>
 	<nav id="header-menu" class="navbar navbar-expand-md shadow container rounded bg-gradient <?php echo esc_attr( \Fold\Theme_Service::get_instance()->primary_bg_mode ); ?>">
 		<div class="container-fluid">

@@ -1236,6 +1236,57 @@ final class Fold extends \DediData\Singleton {
 	}
 
 	/**
+	 * Returns the login link text selected in the Customizer.
+	 *
+	 * @return string Translated login link text, or an empty string when
+	 *                the selected text is not in login_link_texts().
+	 */
+	public static function get_login_link_text(): string {
+		$login_link_text       = get_theme_mod( 'login_link_text', 'Login' );
+		$login_link_text       = is_string( $login_link_text ) ? $login_link_text : '';
+		$login_link_texts      = self::login_link_texts();
+		$login_link_text_value = array_key_exists( $login_link_text, $login_link_texts ) ? $login_link_texts[ $login_link_text ] : '';
+		return is_string( $login_link_text_value ) ? $login_link_text_value : '';
+	}
+
+	/**
+	 * Returns the menu mode selected in the Customizer.
+	 *
+	 * @return string 'mega-menu' or 'normal-menu'.
+	 */
+	public static function get_menu_mode(): string {
+		$menu_mode = get_theme_mod( 'menu_mode', 'mega-menu' );
+		$menu_mode = is_string( $menu_mode ) && in_array( $menu_mode, array( 'mega-menu', 'normal-menu' ), true ) ? $menu_mode : 'mega-menu';
+		return $menu_mode;
+	}
+
+	/**
+	 * Returns the value for the data-bs-theme attribute of the <html> tag.
+	 *
+	 * @return string 'light', 'dark' or an empty string for other modes.
+	 */
+	public static function get_bootstrap_theme_attribute(): string {
+		$mod_bs_theme = get_theme_mod( 'bootstrap_theme', 'light' );
+		if ( 'light-only' === $mod_bs_theme || 'light' === $mod_bs_theme ) {
+			return 'light';
+		}
+		if ( 'dark-only' === $mod_bs_theme || 'dark' === $mod_bs_theme ) {
+			return 'dark';
+		}
+		return '';
+	}
+
+	/**
+	 * Whether the theme toggle button should be shown in the footer.
+	 *
+	 * @return bool True when the Bootstrap theme can be switched by the visitor.
+	 */
+	public static function show_theme_toggle(): bool {
+		$mod_bs_theme = get_theme_mod( 'bootstrap_theme', 'light' );
+		return 'light' === $mod_bs_theme || 'dark' === $mod_bs_theme;
+	}
+
+	/**
 	 * Modifies the comment form output to include data validation attributes.
 	 *
 	 * @return void Return

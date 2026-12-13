@@ -760,12 +760,14 @@ jQuery( document ).ready(
 				);
 			}
 		);
-		lightbox.option(
-			{
-				'alwaysShowNavOnTouchDevices': true,
-				'wrapAround': true
-			}
-		);
+		if ( window.lightbox ) {
+			lightbox.option(
+				{
+					'alwaysShowNavOnTouchDevices': true,
+					'wrapAround': true
+				}
+			);
+		}
 
 		// add class to woocommerce product categories
 		$( '.widget_product_categories .cat-item' ).not( '.cat-parent' ).addClass( 'shadow-sm rounded p-2 my-2' );

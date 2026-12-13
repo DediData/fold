@@ -916,7 +916,7 @@ final class Customizer {
 			// Give the script a unique ID
 			'fold-theme-customizer',
 			// Define the path to the JS file
-			get_template_directory_uri() . '/assets/js/theme-customizer.js',
+			get_template_directory_uri() . '/assets/js/theme-customizer.min.js',
 			// Define dependencies
 			array( 'jquery', 'customize-preview' ),
 			// Define a version (optional)

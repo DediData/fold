@@ -5,7 +5,8 @@
  * Minimal bootstrap only: this file registers the theme autoloader and
  * boots the singleton service classes. All theme logic lives in the
  * service classes under includes/Fold/ (Theme_Service, Customizer_Service
- * and PWA), which register their own WordPress hooks. There are no
+ * and PWA), which register their own WordPress hooks, including the
+ * canonical link printed on wp_head by Theme_Service. There are no
  * procedural functions in this file.
  *
  * @package Fold

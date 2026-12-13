@@ -32,6 +32,10 @@ final class Theme_Service extends Fold {
 		add_action( 'widgets_init', array( $this, 'widgets_init' ), 10, 0 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_all' ), 10, 0 );
 		add_action( 'wp_head', array( $this, 'add_preconnect_links' ) );
+		// Print the canonical link from Fold::print_canonical_link() instead of
+		// core's rel_canonical(), so exactly one canonical tag is output.
+		remove_action( 'wp_head', 'rel_canonical' );
+		add_action( 'wp_head', array( $this, 'print_canonical_link' ) );
 		add_filter( 'excerpt_more', array( $this, 'excerpt_more' ) );
 		add_filter( 'wp_link_pages_link', array( $this, 'bs_link_pages' ) );
 		add_filter( 'comment_form_default_fields', array( $this, 'bootstrap_comment_form_fields' ) );

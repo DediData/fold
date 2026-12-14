@@ -10,7 +10,7 @@ namespace Fold;
 /**
  * Class Fold
  */
-final class Fold extends \DediData\Singleton {
+class Fold extends \DediData\Singleton {
 
 	/**
 	 * Primary background mode class, set by body_classes().
@@ -928,14 +928,105 @@ final class Fold extends \DediData\Singleton {
 	/**
 	 * Filter attributes for the current gallery image tag.
 	 *
+	 * A non-empty alt text is copied to the title attribute, as
+	 * before. An empty or missing alt text is filled from the
+	 * title attribute, from the site name for a custom logo, or
+	 * from a humanized file name derived from src, so every image
+	 * rendered through wp_get_attachment_image() has a non-empty
+	 * alt text that is specific to that image instead of a generic
+	 * duplicate shared by unrelated images.
+	 *
 	 * @param array<mixed> $attr Gallery image tag attributes.
 	 * @return array<mixed> filtered gallery image tag attributes.
 	 */
 	public function custom_image_attributes( array $attr ): array {
-		if ( isset( $attr['alt'] ) && '' !== $attr['alt'] ) {
-			$attr['title'] = $attr['alt'];
+		$alt_text = self::normalize_image_alt_text( isset( $attr['alt'] ) ? $attr['alt'] : '' );
+		if ( '' !== $alt_text ) {
+			$attr['alt']   = $alt_text;
+			$attr['title'] = $alt_text;
+			return $attr;
 		}
+		$candidates = array( isset( $attr['title'] ) ? $attr['title'] : '' );
+		if ( isset( $attr['class'] ) && is_string( $attr['class'] ) && false !== strpos( $attr['class'], 'custom-logo' ) && function_exists( 'get_bloginfo' ) ) {
+			$candidates[] = get_bloginfo( 'name' );
+		}
+		$candidates[] = isset( $attr['src'] ) && is_string( $attr['src'] ) ? self::get_image_alt_text_from_src( $attr['src'] ) : '';
+		$attr['alt']  = self::get_image_alt_text( $candidates );
 		return $attr;
+	}
+
+	/**
+	 * Returns a non-empty, plain-text alt text for an image.
+	 *
+	 * The candidate texts are tried in order (typically the custom
+	 * alt text of the attachment first, then its title and other
+	 * descriptive fields, then for a featured image the post
+	 * title); the first candidate that is non-empty after markup
+	 * and entities are stripped and whitespace is collapsed wins.
+	 * When every candidate is empty the contextual fallback is
+	 * used instead. Callers should pass an image-specific fallback
+	 * (for example a slide number, a category name or the site
+	 * name) so unrelated images do not all share the same alt
+	 * text; a generic translated default is only returned as a
+	 * last resort, guaranteeing a non-empty result.
+	 *
+	 * @param array<mixed> $candidates Candidate texts in priority order.
+	 * @param string       $fallback   Contextual default alt text.
+	 * @return string Non-empty alt text.
+	 */
+	public static function get_image_alt_text( array $candidates = array(), string $fallback = '' ): string {
+		foreach ( $candidates as $candidate ) {
+			$alt_text = self::normalize_image_alt_text( $candidate );
+			if ( '' !== $alt_text ) {
+				return $alt_text;
+			}
+		}
+		$alt_text = self::normalize_image_alt_text( $fallback );
+		if ( '' !== $alt_text ) {
+			return $alt_text;
+		}
+		return __( 'Image', 'fold' );
+	}
+
+	/**
+	 * Normalizes a possible alt text candidate to plain text.
+	 *
+	 * @param mixed $value Candidate value.
+	 * @return string Plain text, or an empty string for non-strings.
+	 */
+	private static function normalize_image_alt_text( $value ): string {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+		$text      = function_exists( 'wp_strip_all_tags' ) ? wp_strip_all_tags( $value ) : strip_tags( $value );
+		$text      = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+		$collapsed = preg_replace( '/\s+/u', ' ', $text );
+		return trim( is_string( $collapsed ) ? $collapsed : $text );
+	}
+
+	/**
+	 * Derives a short alt text from an image file name.
+	 *
+	 * Directory, extension, query string, a "-scaled" suffix and
+	 * a trailing "-<width>x<height>" size suffix are removed and
+	 * the remaining words are humanized, so different files give
+	 * different alt texts.
+	 *
+	 * @param string $src Image URL or file name.
+	 * @return string Humanized file name, or an empty string.
+	 */
+	private static function get_image_alt_text_from_src( string $src ): string {
+		$path     = function_exists( 'wp_parse_url' ) ? wp_parse_url( $src, PHP_URL_PATH ) : $src;
+		$path     = is_string( $path ) && '' !== $path ? $path : $src;
+		$filename = pathinfo( $path, PATHINFO_FILENAME );
+		$stripped = preg_replace( '/(?:-scaled|-\d+x\d+)+$/i', '', $filename );
+		$stripped = is_string( $stripped ) ? $stripped : $filename;
+		$humanized = preg_replace( '/[-_]+/', ' ', $stripped );
+		$humanized = is_string( $humanized ) ? trim( $humanized ) : '';
+		if ( '' === $humanized ) {
+			return '';
+		}
+		return ucfirst( $humanized );
 	}
 
 	/**

@@ -260,6 +260,7 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 			'get_article_structured_data',
 			'print_article_structured_data',
 			'get_document_title',
+			'get_image_alt_text',
 			'filter_wp_title',
 		);
 		foreach ( $theme_methods as $method ) {

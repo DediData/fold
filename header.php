@@ -15,6 +15,15 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="<?php echo esc_attr( \Fold\Theme_Service::get_meta_description() ); ?>">
+	<meta property="og:title" content="<?php echo esc_attr( \Fold\Theme_Service::get_open_graph_title() ); ?>">
+	<meta property="og:type" content="<?php echo esc_attr( \Fold\Theme_Service::get_open_graph_type() ); ?>">
+	<meta property="og:url" content="<?php echo esc_url( \Fold\Theme_Service::get_open_graph_url() ); ?>">
+	<meta property="og:description" content="<?php echo esc_attr( \Fold\Theme_Service::get_meta_description() ); ?>">
+	<meta property="og:image" content="<?php echo esc_url( \Fold\Theme_Service::get_open_graph_image_url() ); ?>">
+	<meta name="twitter:card" content="<?php echo esc_attr( \Fold\Theme_Service::get_twitter_card_type() ); ?>">
+	<meta name="twitter:title" content="<?php echo esc_attr( \Fold\Theme_Service::get_open_graph_title() ); ?>">
+	<meta name="twitter:description" content="<?php echo esc_attr( \Fold\Theme_Service::get_meta_description() ); ?>">
+	<meta name="twitter:image" content="<?php echo esc_url( \Fold\Theme_Service::get_open_graph_image_url() ); ?>">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php wp_head(); ?>
 </head>

@@ -51,6 +51,13 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_is_rtl']               = false;
 		$GLOBALS['fold_stub_locale']               = 'en_US';
 		$GLOBALS['fold_stub_is_singular']          = false;
+		$GLOBALS['fold_stub_is_single']            = false;
+		$GLOBALS['fold_stub_is_page']              = false;
+		$GLOBALS['fold_stub_post_thumbnail_id']    = false;
+		$GLOBALS['fold_stub_has_post_thumbnail']   = false;
+		$GLOBALS['fold_stub_featured_image_url']   = '';
+		$GLOBALS['fold_stub_header_image']         = '';
+		$GLOBALS['fold_stub_template_directory_uri'] = 'https://example.test/wp-content/themes/fold';
 		$GLOBALS['fold_stub_comments_open']        = false;
 		$GLOBALS['fold_stub_is_multi_author']      = false;
 		$GLOBALS['fold_stub_is_customize_preview'] = false;

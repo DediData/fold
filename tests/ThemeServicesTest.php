@@ -255,6 +255,11 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 			'get_bootstrap_theme_attribute',
 			'show_theme_toggle',
 			'get_meta_description',
+			'get_open_graph_title',
+			'get_open_graph_type',
+			'get_open_graph_url',
+			'get_open_graph_image_url',
+			'get_twitter_card_type',
 			'get_canonical_url',
 			'print_canonical_link',
 		);

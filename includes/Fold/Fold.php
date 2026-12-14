@@ -1351,6 +1351,249 @@ final class Fold extends \DediData\Singleton {
 	}
 
 	/**
+	 * Returns the title for the Open Graph and Twitter Card tags.
+	 *
+	 * Singular posts and pages use their own title; archives use the
+	 * archive/term title without its "Category:" style prefix; every
+	 * other view uses the site name. The result is plain text with
+	 * collapsed whitespace.
+	 *
+	 * @return string Social title, or an empty string when no title applies.
+	 */
+	public static function get_open_graph_title(): string {
+		$title = '';
+
+		$post = function_exists( 'get_queried_object' ) ? get_queried_object() : null;
+		if ( is_object( $post ) && isset( $post->post_title ) && is_string( $post->post_title ) && '' !== trim( $post->post_title ) ) {
+			$title = $post->post_title;
+		}
+		if ( '' === trim( $title ) && function_exists( 'is_singular' ) && is_singular() && function_exists( 'get_the_title' ) ) {
+			$queried_title = is_object( $post ) ? get_the_title( $post ) : get_the_title();
+			if ( is_string( $queried_title ) && '' !== trim( $queried_title ) ) {
+				$title = $queried_title;
+			}
+		}
+		if ( '' === trim( $title ) && function_exists( 'is_archive' ) && is_archive() && function_exists( 'get_the_archive_title' ) ) {
+			$archive_title = get_the_archive_title();
+			if ( is_string( $archive_title ) && '' !== trim( $archive_title ) ) {
+				$title     = self::clean_social_text( $archive_title );
+				$colon_pos = strpos( $title, ':' );
+				if ( false !== $colon_pos ) {
+					$candidate = trim( substr( $title, $colon_pos + 1 ) );
+					if ( '' !== $candidate ) {
+						$title = $candidate;
+					}
+				}
+			}
+		}
+		if ( '' === trim( $title ) && is_object( $post ) && isset( $post->name ) && is_string( $post->name ) && '' !== trim( $post->name ) ) {
+			$title = $post->name;
+		}
+		if ( '' === trim( $title ) && function_exists( 'get_bloginfo' ) ) {
+			$site_name = get_bloginfo( 'name' );
+			if ( is_string( $site_name ) && '' !== trim( $site_name ) ) {
+				$title = $site_name;
+			}
+		}
+		if ( '' === trim( $title ) && function_exists( 'get_option' ) ) {
+			$blog_name = get_option( 'blogname' );
+			if ( is_string( $blog_name ) && '' !== trim( $blog_name ) ) {
+				$title = $blog_name;
+			}
+		}
+
+		return self::clean_social_text( $title );
+	}
+
+	/**
+	 * Returns the Open Graph type for the current view.
+	 *
+	 * Blog posts (and other singular post types) are articles; pages,
+	 * products, archives and every other view are websites.
+	 *
+	 * @return string 'article' or 'website'.
+	 */
+	public static function get_open_graph_type(): string {
+		$post = function_exists( 'get_queried_object' ) ? get_queried_object() : null;
+		if ( is_object( $post ) && isset( $post->post_type ) && is_string( $post->post_type ) && '' !== trim( $post->post_type ) ) {
+			if ( 'post' === $post->post_type ) {
+				return 'article';
+			}
+			if ( 'page' === $post->post_type || 'product' === $post->post_type ) {
+				return 'website';
+			}
+			if ( function_exists( 'is_singular' ) && is_singular() ) {
+				return 'article';
+			}
+			return 'website';
+		}
+		if ( function_exists( 'is_single' ) && is_single() ) {
+			return 'article';
+		}
+		return 'website';
+	}
+
+	/**
+	 * Returns the URL for the Open Graph og:url tag.
+	 *
+	 * The canonical URL from get_canonical_url() is used when one
+	 * applies (singular posts and pages, archives and home); otherwise
+	 * the singular permalink, the current request URL or the home URL
+	 * is used, so posts and pages always carry an absolute og:url.
+	 *
+	 * @return string Absolute URL, or an empty string when none applies.
+	 */
+	public static function get_open_graph_url(): string {
+		$canonical_url = self::get_canonical_url();
+		if ( '' !== $canonical_url ) {
+			return $canonical_url;
+		}
+
+		$post             = function_exists( 'get_queried_object' ) ? get_queried_object() : null;
+		$is_singular      = function_exists( 'is_singular' ) && is_singular();
+		$has_queried_post = is_object( $post ) && isset( $post->ID ) && is_numeric( $post->ID ) && ( isset( $post->post_type ) || isset( $post->post_title ) );
+		if ( ( $is_singular || $has_queried_post ) && function_exists( 'get_permalink' ) ) {
+			$permalink = is_object( $post ) ? get_permalink( $post ) : get_permalink();
+			if ( is_string( $permalink ) && '' !== trim( $permalink ) ) {
+				return self::normalize_canonical_url( $permalink );
+			}
+		}
+
+		$instance    = new self();
+		$current_url = $instance->get_current_page_url();
+		if ( '' !== trim( $current_url ) ) {
+			return self::normalize_canonical_url( $current_url );
+		}
+
+		if ( function_exists( 'home_url' ) ) {
+			$home_url = home_url( '/' );
+			if ( is_string( $home_url ) && '' !== trim( $home_url ) ) {
+				return self::normalize_canonical_url( $home_url );
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Returns the image URL for the Open Graph og:image and
+	 * Twitter Card twitter:image tags.
+	 *
+	 * The featured image of the queried post or page is used when it
+	 * has one; otherwise the site-wide custom header image, and
+	 * finally the bundled theme default image
+	 * (assets/images/default.webp, the image registered as the
+	 * default custom header in setup()), is used. Only absolute
+	 * http(s) URLs are returned, so the result is always a valid,
+	 * accessible image URL when the featured/header/default images
+	 * exist.
+	 *
+	 * @return string Absolute image URL, or an empty string when none applies.
+	 */
+	public static function get_open_graph_image_url(): string {
+		$post              = function_exists( 'get_queried_object' ) ? get_queried_object() : null;
+		$is_singular       = function_exists( 'is_singular' ) && is_singular();
+		$has_queried_post  = is_object( $post ) && isset( $post->ID ) && is_numeric( $post->ID );
+		$post_id           = $has_queried_post ? (int) $post->ID : 0;
+		if ( 0 === $post_id && $is_singular && function_exists( 'get_the_ID' ) ) {
+			$current_id = get_the_ID();
+			$post_id    = is_numeric( $current_id ) ? (int) $current_id : 0;
+		}
+
+		if ( ( $is_singular || $has_queried_post ) && $post_id > 0 && function_exists( 'get_post_thumbnail_id' ) && function_exists( 'wp_get_attachment_image_url' ) ) {
+			$thumbnail_id = get_post_thumbnail_id( is_object( $post ) ? $post : $post_id );
+			if ( is_numeric( $thumbnail_id ) && (int) $thumbnail_id > 0 ) {
+				$featured_image = wp_get_attachment_image_url( (int) $thumbnail_id, 'full' );
+				$featured_url   = self::normalize_social_image_url( is_string( $featured_image ) ? $featured_image : '' );
+				if ( '' !== $featured_url ) {
+					return $featured_url;
+				}
+			}
+		}
+
+		if ( function_exists( 'get_header_image' ) ) {
+			$header_image = get_header_image();
+			$header_url   = self::normalize_social_image_url( is_string( $header_image ) ? $header_image : '' );
+			if ( '' !== $header_url ) {
+				return $header_url;
+			}
+		}
+
+		if ( function_exists( 'get_template_directory_uri' ) ) {
+			$template_uri = get_template_directory_uri();
+			if ( is_string( $template_uri ) && '' !== trim( $template_uri ) ) {
+				$default_url = self::normalize_social_image_url( rtrim( trim( $template_uri ), '/' ) . '/assets/images/default.webp' );
+				if ( '' !== $default_url ) {
+					$default_exists = true;
+					if ( function_exists( 'get_template_directory' ) ) {
+						$template_dir     = get_template_directory();
+						$default_exists   = is_string( $template_dir ) && '' !== $template_dir && file_exists( $template_dir . '/assets/images/default.webp' );
+					}
+					if ( $default_exists ) {
+						return $default_url;
+					}
+				}
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Returns the Twitter Card type for the current view.
+	 *
+	 * Views with a social image (see get_open_graph_image_url()) use
+	 * the large summary card; views without one use the summary card.
+	 *
+	 * @return string 'summary_large_image' or 'summary'.
+	 */
+	public static function get_twitter_card_type(): string {
+		return '' !== self::get_open_graph_image_url() ? 'summary_large_image' : 'summary';
+	}
+
+	/**
+	 * Reduces social title text to plain single-line text.
+	 *
+	 * @param string $text Text to clean.
+	 * @return string Cleaned text.
+	 */
+	private static function clean_social_text( string $text ): string {
+		$text      = function_exists( 'wp_strip_all_tags' ) ? wp_strip_all_tags( $text ) : strip_tags( $text );
+		$text      = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+		$collapsed = preg_replace( '/\s+/u', ' ', $text );
+		return trim( is_string( $collapsed ) ? $collapsed : $text );
+	}
+
+	/**
+	 * Returns an image URL unchanged when it is an absolute http(s)
+	 * URL, and an empty string otherwise.
+	 *
+	 * Protocol-relative URLs gain an explicit https scheme so social
+	 * scrapers can fetch them.
+	 *
+	 * @param string $url URL to normalize.
+	 * @return string Absolute http(s) URL, or an empty string.
+	 */
+	private static function normalize_social_image_url( string $url ): string {
+		$url = trim( $url );
+		if ( '' === $url ) {
+			return '';
+		}
+		if ( 0 === strpos( $url, '//' ) ) {
+			$url = 'https:' . $url;
+		}
+		$parsed = function_exists( 'wp_parse_url' ) ? wp_parse_url( $url ) : parse_url( $url );
+		if ( ! is_array( $parsed ) || ! isset( $parsed['host'] ) || ! is_string( $parsed['host'] ) || '' === $parsed['host'] ) {
+			return '';
+		}
+		$scheme = isset( $parsed['scheme'] ) && is_string( $parsed['scheme'] ) && '' !== $parsed['scheme'] ? strtolower( $parsed['scheme'] ) : 'https';
+		if ( ! in_array( $scheme, array( 'http', 'https' ), true ) ) {
+			return '';
+		}
+		return $url;
+	}
+
+	/**
 	 * Returns the canonical URL for the current view.
 	 *
 	 * WordPress core's wp_get_canonical_url() is used when it is

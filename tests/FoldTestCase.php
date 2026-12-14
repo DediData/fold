@@ -38,6 +38,7 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		// Hook-focused tests snapshot the list length and inspect only
 		// the hooks recorded after the snapshot (see hook_tags_since()).
 		// fold_stub_removed_actions is likewise not cleared here.
+		$GLOBALS['fold_stub_filters']              = array();
 		$GLOBALS['fold_stub_headers']              = array();
 		$GLOBALS['fold_stub_options']              = array(
 			'active_plugins'     => array(),

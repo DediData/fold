@@ -72,6 +72,7 @@ namespace {
 	// Default stub state. Tests override the $GLOBALS['fold_stub_*']
 	// values; FoldTestCase::reset_stub_state() restores these defaults.
 	$GLOBALS['fold_stub_hooks']                = array();
+	$GLOBALS['fold_stub_filters']              = array();
 	$GLOBALS['fold_stub_removed_actions']      = array();
 	$GLOBALS['fold_stub_headers']              = array();
 	$GLOBALS['fold_stub_options']              = array(
@@ -814,13 +815,25 @@ namespace {
 
 	if ( ! function_exists( 'apply_filters' ) ) {
 		/**
-		 * Stub for apply_filters(): returns the filtered value unchanged.
+		 * Stub for apply_filters().
+		 *
+		 * Callbacks registered in $GLOBALS['fold_stub_filters'] for
+		 * the hook tag are applied in order; with none registered
+		 * the filtered value is returned unchanged.
 		 *
 		 * @param string $tag   Hook name.
 		 * @param mixed  $value Value to filter.
-		 * @return mixed
+		 * @param mixed  $args  Additional arguments passed to the callbacks.
+		 * @return mixed Filtered value.
 		 */
-		function apply_filters( $tag, $value = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+		function apply_filters( $tag, $value = null, ...$args ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$filters   = fold_stub_value( 'fold_stub_filters', array() );
+			$callbacks = is_array( $filters ) && isset( $filters[ $tag ] ) && is_array( $filters[ $tag ] ) ? $filters[ $tag ] : array();
+			foreach ( $callbacks as $callback ) {
+				if ( is_callable( $callback ) ) {
+					$value = call_user_func_array( $callback, array_merge( array( $value ), $args ) );
+				}
+			}
 			return $value;
 		}
 	}

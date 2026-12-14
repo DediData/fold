@@ -25,6 +25,9 @@
 	<meta name="twitter:title" content="<?php echo esc_attr( \Fold\Theme_Service::get_open_graph_title() ); ?>">
 	<meta name="twitter:description" content="<?php echo esc_attr( \Fold\Theme_Service::get_meta_description() ); ?>">
 	<meta name="twitter:image" content="<?php echo esc_url( \Fold\Theme_Service::get_open_graph_image_url() ); ?>">
+	<?php foreach ( \Fold\Theme_Service::get_hreflang_links() as $hreflang => $href ) : ?>
+	<link rel="alternate" hreflang="<?php echo esc_attr( $hreflang ); ?>" href="<?php echo esc_url( $href ); ?>">
+	<?php endforeach; ?>
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php wp_head(); ?>
 </head>

@@ -1,0 +1,44 @@
+Commit from two days ago
+=========================
+
+Identified: 2026-12-14T07:48:42Z
+Command: git log --since='2 days ago'
+Window start: 2026-12-12T07:48:42Z (two days before identification)
+
+Recorded commit
+---------------
+d00e7082f438066b8a654876e3226e04b3e24afb
+
+This is the oldest commit in the two-day window on HEAD - the last line
+of the `git log --since='2 days ago'` output at identification time, and
+the first commit after the window start. It therefore represents the
+state of the repository at the start of the window, two days ago.
+
+Short hash: d00e708
+Date: 2026-12-12T21:46:28Z
+Subject: agent: Add composer.json with PSR-4 autoload (task #1)
+
+Context
+-------
+Parent of the recorded commit (state before the window):
+deba5454989142f966ca05b17f03bc16e41a2621
+This was the upstream origin/main tip when the repository was cloned on
+2026-12-12T20:53:45Z, and the parent of the recorded commit.
+
+HEAD at identification (newest commit in the window):
+5b018ede90a135fe629824fa7b2bd3e63000dfd5
+
+Verification
+------------
+Re-run at identification time:
+
+  git log --since='2 days ago' --format='%H %h %ad %s' --date=iso
+
+The last line of that output is the recorded commit above. As time
+passes the two-day window moves, so the identification date and window
+start recorded here anchor the hash for later use.
+
+Note: commits that exist only on other branches, such as the
+agent/docs-1 documentation branch starting at
+7f9c4d849f0f78fe4cf02bcb074e4c58f59c1be6 (2026-12-12T21:02:18Z), are
+not part of HEAD's ancestry and are not the recorded commit.

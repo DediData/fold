@@ -76,6 +76,7 @@ $fold_classes = array(
 	'Customizer'                   => 'class-customizer.php',
 	'Customizer_Library_Content' => 'class-customizer-library-content.php',
 	'PWA'                          => 'class-pwa.php',
+	'Sitemap'                      => 'class-sitemap.php',
 	'Walker_Bootstrap_Comment'   => 'class-walker-bootstrap-comment.php',
 	'Walker_Bootstrap_Nav'         => 'class-walker-bootstrap-nav.php',
 	'Walker_Bootstrap_Nav_Widget'  => 'class-walker-bootstrap-nav-widget.php',
@@ -158,6 +159,7 @@ if ( file_exists( $root_dir . '/vendor/autoload.php' ) ) {
 	$check( class_exists( 'Fold\\Customizer' ), 'Fold\\Customizer is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\Customizer_Library_Content' ), 'Fold\\Customizer_Library_Content is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\PWA' ), 'Fold\\PWA is autoloadable via vendor/autoload.php' );
+	$check( class_exists( 'Fold\\Sitemap' ), 'Fold\\Sitemap is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\Walker_Bootstrap_Comment' ), 'Fold\\Walker_Bootstrap_Comment is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\Walker_Bootstrap_Nav' ), 'Fold\\Walker_Bootstrap_Nav is autoloadable via vendor/autoload.php' );
 	$check( class_exists( 'Fold\\Walker_Bootstrap_Nav_Widget' ), 'Fold\\Walker_Bootstrap_Nav_Widget is autoloadable via vendor/autoload.php' );

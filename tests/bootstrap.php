@@ -172,6 +172,12 @@ namespace {
 	$GLOBALS['fold_stub_paginate_comments_links']  = "<ul class='page-numbers'><li><a href='https://example.test/page/1#comment-1'>1</a></li><li><span class='page-numbers current'>2</span></li></ul>";
 	$GLOBALS['fold_stub_comment_form_html']        = '<form method="post" novalidate="novalidate"><input type="text" name="author"></form>';
 	$GLOBALS['fold_stub_edit_post_link_args']      = null;
+	$GLOBALS['fold_stub_sitemap_posts']            = array();
+	$GLOBALS['fold_stub_sitemap_terms']            = array();
+	$GLOBALS['fold_stub_sitemap_posts_args']       = null;
+	$GLOBALS['fold_stub_sitemap_terms_args']       = null;
+	$GLOBALS['fold_stub_transients']               = array();
+	$GLOBALS['fold_stub_transient_expirations']    = array();
 
 	if ( ! function_exists( 'fold_stub_value' ) ) {
 		/**
@@ -1727,7 +1733,31 @@ namespace {
 		 * @param mixed $post Post reference.
 		 * @return mixed
 		 */
-		function get_permalink( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+		function get_permalink( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( is_object( $post ) ) {
+				if ( isset( $post->permalink ) && is_string( $post->permalink ) && '' !== trim( $post->permalink ) ) {
+					return $post->permalink;
+				}
+				if ( isset( $post->url ) && is_string( $post->url ) && '' !== trim( $post->url ) ) {
+					return $post->url;
+				}
+				$post = isset( $post->ID ) ? (int) $post->ID : null;
+			}
+			if ( is_numeric( $post ) && (int) $post > 0 ) {
+				$posts = fold_stub_value( 'fold_stub_sitemap_posts', array() );
+				if ( is_array( $posts ) ) {
+					foreach ( $posts as $candidate ) {
+						if ( is_object( $candidate ) && isset( $candidate->ID ) && (int) $candidate->ID === (int) $post ) {
+							if ( isset( $candidate->permalink ) && is_string( $candidate->permalink ) && '' !== trim( $candidate->permalink ) ) {
+								return $candidate->permalink;
+							}
+							if ( isset( $candidate->url ) && is_string( $candidate->url ) && '' !== trim( $candidate->url ) ) {
+								return $candidate->url;
+							}
+						}
+					}
+				}
+			}
 			return fold_stub_value( 'fold_stub_permalink', 'https://example.test/sample-post' );
 		}
 	}
@@ -1753,8 +1783,188 @@ namespace {
 		 * @param string $taxonomy Taxonomy name.
 		 * @return mixed Configured term link.
 		 */
-		function get_term_link( $term = null, $taxonomy = '' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+		function get_term_link( $term = null, $taxonomy = '' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( is_object( $term ) ) {
+				if ( isset( $term->link ) && is_string( $term->link ) && '' !== trim( $term->link ) ) {
+					return $term->link;
+				}
+				if ( isset( $term->url ) && is_string( $term->url ) && '' !== trim( $term->url ) ) {
+					return $term->url;
+				}
+				$term = isset( $term->term_id ) ? (int) $term->term_id : null;
+			}
+			if ( is_numeric( $term ) && (int) $term > 0 ) {
+				$terms = fold_stub_value( 'fold_stub_sitemap_terms', array() );
+				if ( is_array( $terms ) ) {
+					foreach ( $terms as $candidate ) {
+						if ( is_object( $candidate ) && isset( $candidate->term_id ) && (int) $candidate->term_id === (int) $term ) {
+							if ( '' !== (string) $taxonomy && isset( $candidate->taxonomy ) && (string) $candidate->taxonomy !== (string) $taxonomy ) {
+								continue;
+							}
+							if ( isset( $candidate->link ) && is_string( $candidate->link ) && '' !== trim( $candidate->link ) ) {
+								return $candidate->link;
+							}
+							if ( isset( $candidate->url ) && is_string( $candidate->url ) && '' !== trim( $candidate->url ) ) {
+								return $candidate->url;
+							}
+						}
+					}
+				}
+			}
 			return fold_stub_value( 'fold_stub_term_link', 'https://example.test/category/news/' );
+		}
+	}
+
+	if ( ! function_exists( 'get_posts' ) ) {
+		/**
+		 * Stub for get_posts().
+		 *
+		 * Posts are read from the fold_stub_sitemap_posts global and
+		 * filtered by the post_type and post_status query arguments
+		 * when the stub objects carry those properties; the query
+		 * arguments are recorded in fold_stub_sitemap_posts_args.
+		 *
+		 * @param array<string, mixed> $args Query arguments.
+		 * @return array<int, mixed>
+		 */
+		function get_posts( $args = array() ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$GLOBALS['fold_stub_sitemap_posts_args'] = $args;
+			$posts                                   = fold_stub_value( 'fold_stub_sitemap_posts', array() );
+			if ( ! is_array( $posts ) ) {
+				return array();
+			}
+			$post_types    = isset( $args['post_type'] ) ? (array) $args['post_type'] : null;
+			$post_status   = isset( $args['post_status'] ) ? $args['post_status'] : null;
+			$post_statuses = 'any' === $post_status || null === $post_status ? null : (array) $post_status;
+			$filtered     = array();
+			foreach ( $posts as $post ) {
+				if ( ! is_object( $post ) ) {
+					continue;
+				}
+				if ( null !== $post_types && isset( $post->post_type ) && ! in_array( $post->post_type, $post_types, true ) ) {
+					continue;
+				}
+				if ( null !== $post_statuses && isset( $post->post_status ) && ! in_array( $post->post_status, $post_statuses, true ) ) {
+					continue;
+				}
+				$filtered[] = $post;
+			}
+			$per_page = isset( $args['posts_per_page'] ) ? (int) $args['posts_per_page'] : 0;
+			if ( $per_page > 0 ) {
+				$filtered = array_slice( $filtered, 0, $per_page );
+			}
+			return $filtered;
+		}
+	}
+
+	if ( ! function_exists( 'get_terms' ) ) {
+		/**
+		 * Stub for get_terms().
+		 *
+		 * Terms are read from the fold_stub_sitemap_terms global and
+		 * filtered by the taxonomy and hide_empty query arguments
+		 * when the stub objects carry those properties; the query
+		 * arguments are recorded in fold_stub_sitemap_terms_args.
+		 *
+		 * @param array<string, mixed> $args Query arguments.
+		 * @return array<int, mixed>
+		 */
+		function get_terms( $args = array() ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$GLOBALS['fold_stub_sitemap_terms_args'] = $args;
+			$terms                                   = fold_stub_value( 'fold_stub_sitemap_terms', array() );
+			if ( ! is_array( $terms ) ) {
+				return array();
+			}
+			$taxonomy   = isset( $args['taxonomy'] ) ? (string) $args['taxonomy'] : '';
+			$hide_empty = ! empty( $args['hide_empty'] );
+			$filtered   = array();
+			foreach ( $terms as $term ) {
+				if ( ! is_object( $term ) ) {
+					continue;
+				}
+				if ( '' !== $taxonomy && isset( $term->taxonomy ) && (string) $term->taxonomy !== $taxonomy ) {
+					continue;
+				}
+				if ( $hide_empty && isset( $term->count ) && 0 === (int) $term->count ) {
+					continue;
+				}
+				$filtered[] = $term;
+			}
+			return $filtered;
+		}
+	}
+
+	if ( ! function_exists( 'get_transient' ) ) {
+		/**
+		 * Stub for get_transient().
+		 *
+		 * @param string $transient Transient name.
+		 * @return mixed Stored value, or false when missing.
+		 */
+		function get_transient( $transient ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$transients = fold_stub_value( 'fold_stub_transients', array() );
+			return is_array( $transients ) && array_key_exists( $transient, $transients ) ? $transients[ $transient ] : false;
+		}
+	}
+
+	if ( ! function_exists( 'set_transient' ) ) {
+		/**
+		 * Stub for set_transient().
+		 *
+		 * @param string $transient  Transient name.
+		 * @param mixed  $value      Value to store.
+		 * @param int    $expiration Lifetime in seconds.
+		 * @return bool
+		 */
+		function set_transient( $transient, $value, $expiration = 0 ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( ! isset( $GLOBALS['fold_stub_transients'] ) || ! is_array( $GLOBALS['fold_stub_transients'] ) ) {
+				$GLOBALS['fold_stub_transients'] = array();
+			}
+			$GLOBALS['fold_stub_transients'][ $transient ] = $value;
+			if ( ! isset( $GLOBALS['fold_stub_transient_expirations'] ) || ! is_array( $GLOBALS['fold_stub_transient_expirations'] ) ) {
+				$GLOBALS['fold_stub_transient_expirations'] = array();
+			}
+			$GLOBALS['fold_stub_transient_expirations'][ $transient ] = $expiration;
+			return true;
+		}
+	}
+
+	if ( ! function_exists( 'delete_transient' ) ) {
+		/**
+		 * Stub for delete_transient().
+		 *
+		 * @param string $transient Transient name.
+		 * @return bool
+		 */
+		function delete_transient( $transient ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( isset( $GLOBALS['fold_stub_transients'] ) && is_array( $GLOBALS['fold_stub_transients'] ) ) {
+				unset( $GLOBALS['fold_stub_transients'][ $transient ] );
+			}
+			if ( isset( $GLOBALS['fold_stub_transient_expirations'] ) && is_array( $GLOBALS['fold_stub_transient_expirations'] ) ) {
+				unset( $GLOBALS['fold_stub_transient_expirations'][ $transient ] );
+			}
+			return true;
+		}
+	}
+
+	if ( ! function_exists( 'status_header' ) ) {
+		/**
+		 * Stub for status_header().
+		 *
+		 * @param int    $code        HTTP status code.
+		 * @param string $description Status description (unused).
+		 * @return bool
+		 */
+		function status_header( $code = 200, $description = '' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			$messages = array(
+				200 => 'HTTP/1.1 200 OK',
+				400 => 'HTTP/1.1 400 Bad Request',
+				403 => 'HTTP/1.1 403 Forbidden',
+				404 => 'HTTP/1.1 404 Not Found',
+			);
+			$code     = (int) $code;
+			$GLOBALS['fold_stub_headers'][] = isset( $messages[ $code ] ) ? $messages[ $code ] : (string) $code;
+			return true;
 		}
 	}
 

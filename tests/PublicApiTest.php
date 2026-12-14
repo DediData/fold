@@ -110,6 +110,7 @@ final class PublicApiTest extends FoldTestCase {
 				'toast',
 				'wpa_install',
 			),
+			'Fold\\Sitemap'                => array( '__construct', 'generate', 'regenerate', 'render' ),
 			'Fold\\Walker_Bootstrap_Nav'   => array( 'display_element', 'end_el', 'end_lvl', 'fallback', 'start_el', 'start_lvl' ),
 			'Fold\\Walker_Bootstrap_Nav_Widget' => array( 'display_element', 'end_el', 'end_lvl', 'fallback', 'start_el', 'start_lvl' ),
 			'Fold\\Walker_Bootstrap_Comment'    => array(),
@@ -124,7 +125,7 @@ final class PublicApiTest extends FoldTestCase {
 		}
 		// The suite exercises every method listed here; this count is
 		// the denominator of the 80% coverage criterion.
-		$this->assertSame( 94, $total );
+		$this->assertSame( 98, $total );
 	}
 
 	/**

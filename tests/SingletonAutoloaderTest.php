@@ -28,6 +28,7 @@ final class SingletonAutoloaderTest extends FoldTestCase {
 		$this->assertSame( \Fold\Theme_Service::get_instance(), \Fold\Theme_Service::get_instance() );
 		$this->assertSame( \Fold\Customizer_Service::get_instance(), \Fold\Customizer_Service::get_instance() );
 		$this->assertSame( \Fold\PWA::get_instance(), \Fold\PWA::get_instance() );
+		$this->assertSame( \Fold\Sitemap::get_instance(), \Fold\Sitemap::get_instance() );
 		$this->assertNotSame( \Fold\Fold::get_instance(), \Fold\Theme_Service::get_instance() );
 		$this->assertNotSame( \Fold\Customizer_Service::get_instance(), \Fold\PWA::get_instance() );
 		$this->assertInstanceOf( 'Fold\\Theme_Service', \Fold\Theme_Service::get_instance() );

@@ -18,6 +18,8 @@ if ( $sidebar_condition ) {
 }
 ?>
 		<div id="primary" class="col-12<?php echo esc_attr( $extra_class ); ?>">
+			<?php // Heading hierarchy: a 404 page previously had no <h1> at all (header.php loads no carousel here); this is its single <h1>, printed before the widget areas below whose titles are <h2>. ?>
+			<h1 class="page-title text-center py-2"><?php esc_html_e( 'Page Not Found', 'fold' ); ?></h1>
 			<section class="shadow rounded mb-3 p-3" >
 				<p><?php esc_html_e( 'It looks like nothing was found at this location. Maybe try a search?', 'fold' ); ?></p>
 				<?php get_search_form(); ?>

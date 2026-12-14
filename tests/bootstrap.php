@@ -88,8 +88,12 @@ namespace {
 	$GLOBALS['fold_stub_is_singular']          = false;
 	$GLOBALS['fold_stub_is_single']            = false;
 	$GLOBALS['fold_stub_is_page']              = false;
-	$GLOBALS['fold_stub_post_thumbnail_id']    = false;
+	$GLOBALS['fold_stub_is_search']            = false;
+	$GLOBALS['fold_stub_author_display_name']  = '';
+	$GLOBALS['fold_stub_the_author']           = '';
 	$GLOBALS['fold_stub_has_post_thumbnail']   = false;
+	$GLOBALS['fold_stub_post_thumbnail_url']   = '';
+	$GLOBALS['fold_stub_post_thumbnail_id']    = 0;
 	$GLOBALS['fold_stub_featured_image_url']   = '';
 	$GLOBALS['fold_stub_header_image']         = '';
 	$GLOBALS['fold_stub_template_directory_uri'] = 'https://example.test/wp-content/themes/fold';
@@ -98,8 +102,20 @@ namespace {
 	$GLOBALS['fold_stub_is_customize_preview'] = false;
 	$GLOBALS['fold_stub_has_nav_menu']         = false;
 	$GLOBALS['fold_stub_is_archive']           = false;
+	$GLOBALS['fold_stub_is_category']          = false;
 	$GLOBALS['fold_stub_is_home']              = false;
 	$GLOBALS['fold_stub_is_front_page']        = false;
+	$GLOBALS['fold_stub_post_meta']            = array();
+	$GLOBALS['fold_stub_term_meta']            = array();
+	$GLOBALS['fold_stub_uploaded_header_images'] = array();
+	$GLOBALS['fold_stub_custom_header_url']    = '';
+	$GLOBALS['fold_stub_has_custom_header']    = false;
+	$GLOBALS['fold_stub_display_header_text']  = false;
+	$GLOBALS['fold_stub_queried_object_id']    = 0;
+	$GLOBALS['fold_stub_attachment_url_to_postid'] = 0;
+	$GLOBALS['fold_stub_attachments_by_id']    = array();
+	$GLOBALS['fold_stub_custom_header_markup'] = '';
+	$GLOBALS['fold_stub_comment_author']       = '';
 	$GLOBALS['fold_stub_canonical_url']        = false;
 	$GLOBALS['fold_stub_canonical_url_calls']  = 0;
 	$GLOBALS['fold_stub_term_link']            = 'https://example.test/category/news/';
@@ -118,6 +134,9 @@ namespace {
 	$GLOBALS['fold_stub_tag_title']            = 'News Tag';
 	$GLOBALS['fold_stub_blog_name']            = 'Fold Test Site';
 	$GLOBALS['fold_stub_blog_description']     = null;
+	$GLOBALS['fold_stub_wp_title']             = null;
+	$GLOBALS['fold_stub_wp_title_args']        = null;
+	$GLOBALS['fold_stub_wp_title_calls']       = 0;
 	$GLOBALS['fold_stub_the_excerpt']          = '';
 	$GLOBALS['fold_stub_has_excerpt']          = false;
 	$GLOBALS['fold_stub_theme_version']        = '1.2.3';
@@ -871,9 +890,10 @@ namespace {
 		/**
 		 * Stub for is_single().
 		 *
+		 * @param mixed $post Post reference.
 		 * @return bool
 		 */
-		function is_single() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+		function is_single( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
 			return fold_stub_bool( 'fold_stub_is_single', false );
 		}
 	}
@@ -882,11 +902,22 @@ namespace {
 		/**
 		 * Stub for is_page().
 		 *
-		 * @param mixed $page Page reference (unused).
+		 * @param mixed $post Post reference.
 		 * @return bool
 		 */
-		function is_page( $page = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+		function is_page( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
 			return fold_stub_bool( 'fold_stub_is_page', false );
+		}
+	}
+
+	if ( ! function_exists( 'is_search' ) ) {
+		/**
+		 * Stub for is_search().
+		 *
+		 * @return bool
+		 */
+		function is_search() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			return fold_stub_bool( 'fold_stub_is_search', false );
 		}
 	}
 
@@ -1742,6 +1773,25 @@ namespace {
 		}
 	}
 
+	if ( ! function_exists( 'the_title' ) ) {
+		/**
+		 * Stub for the_title().
+		 *
+		 * @param string $before Markup before the title.
+		 * @param string $after Markup after the title.
+		 * @param bool   $echo Whether to echo the title.
+		 * @return string|null The title, or null when echoed.
+		 */
+		function the_title( $before = '', $after = '', $echo = true ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$title = (string) $before . get_the_title() . (string) $after;
+			if ( $echo ) {
+				echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Stub markup comes from the caller, like WordPress core.
+				return null;
+			}
+			return $title;
+		}
+	}
+
 	if ( ! function_exists( 'has_excerpt' ) ) {
 		/**
 		 * Stub for has_excerpt().
@@ -1801,6 +1851,62 @@ namespace {
 		}
 	}
 
+	if ( ! function_exists( 'wp_title' ) ) {
+		/**
+		 * Stub for wp_title(), building the raw core title.
+		 *
+		 * The raw title is taken from the fold_stub_wp_title global
+		 * when one is configured; otherwise it is built from the
+		 * tag, archive or post title (or the site name plus tagline
+		 * on the home/front page) and the site name is appended on
+		 * the right or prepended on the left with the separator,
+		 * like WordPress core. The call arguments are recorded in
+		 * the fold_stub_wp_title_args global.
+		 *
+		 * @param string $sep         Separator.
+		 * @param bool   $display     Whether to display.
+		 * @param string $seplocation Separator location.
+		 * @return string Raw title.
+		 */
+		function wp_title( $sep = '|', $display = true, $seplocation = '' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$GLOBALS['fold_stub_wp_title_args']  = array( $sep, $display, $seplocation );
+			$GLOBALS['fold_stub_wp_title_calls'] = isset( $GLOBALS['fold_stub_wp_title_calls'] ) ? (int) $GLOBALS['fold_stub_wp_title_calls'] + 1 : 1;
+			$raw                                 = fold_stub_value( 'fold_stub_wp_title', null );
+			if ( null === $raw ) {
+				$site_name = (string) fold_stub_value( 'fold_stub_blog_name', 'Fold Test Site' );
+				$is_home   = ( function_exists( 'is_home' ) && is_home() ) || ( function_exists( 'is_front_page' ) && is_front_page() );
+				if ( $is_home ) {
+					$raw     = $site_name;
+					$tagline = get_bloginfo( 'description' );
+					if ( is_string( $tagline ) && '' !== trim( $tagline ) && $tagline !== $site_name ) {
+						$raw .= ' | ' . $tagline;
+					}
+				} else {
+					if ( function_exists( 'is_tag' ) && is_tag() ) {
+						$page_title = single_tag_title( '', false );
+					} elseif ( function_exists( 'is_archive' ) && is_archive() ) {
+						$page_title = get_the_archive_title();
+					} else {
+						$page_title = get_the_title();
+					}
+					$raw = is_string( $page_title ) ? $page_title : '';
+					if ( '' !== trim( $site_name ) && '' !== trim( $raw ) ) {
+						if ( 'left' === $seplocation ) {
+							$raw = $site_name . ' ' . $sep . ' ' . $raw;
+						} elseif ( 'right' === $seplocation ) {
+							$raw .= ' ' . $sep . ' ' . $site_name;
+						}
+					}
+				}
+			}
+			$raw = is_string( $raw ) ? $raw : ( $raw ? (string) $raw : '' );
+			if ( $display ) {
+				echo $raw; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Stub prints its raw title markup.
+			}
+			return $raw;
+		}
+	}
+
 	if ( ! function_exists( 'get_post_format' ) ) {
 		/**
 		 * Stub for get_post_format().
@@ -1842,6 +1948,80 @@ namespace {
 				return '2026-01-03T10:00:00+00:00';
 			}
 			return '2026-01-03';
+		}
+	}
+
+	if ( ! function_exists( 'get_the_author_meta' ) ) {
+		/**
+		 * Stub for get_the_author_meta().
+		 *
+		 * @param string $field   User meta field.
+		 * @param mixed  $user_id User ID (unused).
+		 * @return string
+		 */
+		function get_the_author_meta( $field, $user_id = false ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			if ( 'display_name' === $field ) {
+				return (string) fold_stub_value( 'fold_stub_author_display_name', '' );
+			}
+			return '';
+		}
+	}
+
+	if ( ! function_exists( 'get_the_author' ) ) {
+		/**
+		 * Stub for get_the_author().
+		 *
+		 * @return string
+		 */
+		function get_the_author() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			return (string) fold_stub_value( 'fold_stub_the_author', '' );
+		}
+	}
+
+	if ( ! function_exists( 'has_post_thumbnail' ) ) {
+		/**
+		 * Stub for has_post_thumbnail().
+		 *
+		 * @param mixed $post Post reference.
+		 * @return bool
+		 */
+		function has_post_thumbnail( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( is_object( $post ) && isset( $post->_thumbnail_id ) && is_numeric( $post->_thumbnail_id ) && (int) $post->_thumbnail_id > 0 ) {
+				return true;
+			}
+			if ( fold_stub_bool( 'fold_stub_has_post_thumbnail', false ) ) {
+				return true;
+			}
+			$thumbnail_id = fold_stub_value( 'fold_stub_post_thumbnail_id', 0 );
+			return is_numeric( $thumbnail_id ) && (int) $thumbnail_id > 0;
+		}
+	}
+
+	if ( ! function_exists( 'get_post_thumbnail_id' ) ) {
+		/**
+		 * Stub for get_post_thumbnail_id().
+		 *
+		 * @param mixed $post Post reference.
+		 * @return mixed
+		 */
+		function get_post_thumbnail_id( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( is_object( $post ) && isset( $post->_thumbnail_id ) ) {
+				return $post->_thumbnail_id;
+			}
+			return fold_stub_value( 'fold_stub_post_thumbnail_id', 0 );
+		}
+	}
+
+	if ( ! function_exists( 'get_the_post_thumbnail_url' ) ) {
+		/**
+		 * Stub for get_the_post_thumbnail_url().
+		 *
+		 * @param mixed  $post Post reference (unused).
+		 * @param string $size Image size name (unused).
+		 * @return string
+		 */
+		function get_the_post_thumbnail_url( $post = null, $size = 'post-thumbnail' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			return (string) fold_stub_value( 'fold_stub_post_thumbnail_url', '' );
 		}
 	}
 
@@ -2026,34 +2206,6 @@ namespace {
 		}
 	}
 
-	if ( ! function_exists( 'get_post_thumbnail_id' ) ) {
-		/**
-		 * Stub for get_post_thumbnail_id().
-		 *
-		 * @param mixed $post Post reference (unused).
-		 * @return mixed Configured thumbnail attachment ID, or false.
-		 */
-		function get_post_thumbnail_id( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
-			return fold_stub_value( 'fold_stub_post_thumbnail_id', false );
-		}
-	}
-
-	if ( ! function_exists( 'has_post_thumbnail' ) ) {
-		/**
-		 * Stub for has_post_thumbnail().
-		 *
-		 * @param mixed $post Post reference (unused).
-		 * @return bool
-		 */
-		function has_post_thumbnail( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
-			if ( fold_stub_bool( 'fold_stub_has_post_thumbnail', false ) ) {
-				return true;
-			}
-			$thumbnail_id = fold_stub_value( 'fold_stub_post_thumbnail_id', false );
-			return is_numeric( $thumbnail_id ) && (int) $thumbnail_id > 0;
-		}
-	}
-
 	if ( ! function_exists( 'get_header_image' ) ) {
 		/**
 		 * Stub for get_header_image().
@@ -2096,7 +2248,8 @@ namespace {
 		 */
 		function get_avatar( $id_or_email, $size = 96, $default = '', $alt = '', $args = array() ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
 			$class = isset( $args['class'] ) && is_string( $args['class'] ) ? $args['class'] : '';
-			return '<img src="https://example.test/avatar.png" width="' . (int) $size . '" height="' . (int) $size . '" class="' . $class . '" alt="avatar">';
+			$alt   = is_string( $alt ) && '' !== trim( $alt ) ? $alt : 'avatar';
+			return '<img src="https://example.test/avatar.png" width="' . (int) $size . '" height="' . (int) $size . '" class="' . $class . '" alt="' . esc_attr( $alt ) . '">';
 		}
 	}
 
@@ -2251,6 +2404,270 @@ namespace {
 		 */
 		function eng_number( $value ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for the WP Parsidate function.
 			return is_scalar( $value ) ? (string) $value : '';
+		}
+	}
+
+	if ( ! function_exists( 'is_category' ) ) {
+		/**
+		 * Stub for is_category().
+		 *
+		 * @return bool
+		 */
+		function is_category() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			return fold_stub_bool( 'fold_stub_is_category', false );
+		}
+	}
+
+	if ( ! function_exists( 'get_queried_object_id' ) ) {
+		/**
+		 * Stub for get_queried_object_id().
+		 *
+		 * @return int
+		 */
+		function get_queried_object_id() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			return (int) fold_stub_value( 'fold_stub_queried_object_id', 0 );
+		}
+	}
+
+	if ( ! function_exists( 'get_post_meta' ) ) {
+		/**
+		 * Stub for get_post_meta().
+		 *
+		 * Values are read from the fold_stub_post_meta global as a
+		 * flat "<post_id>:<key>" map or a nested per-post map.
+		 *
+		 * @param int    $post_id Post ID.
+		 * @param string $key     Meta key.
+		 * @param bool   $single  Whether to return a single value.
+		 * @return mixed
+		 */
+		function get_post_meta( $post_id, $key = '', $single = false ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$meta = fold_stub_value( 'fold_stub_post_meta', array() );
+			if ( is_array( $meta ) ) {
+				$flat_key = (string) $post_id . ':' . (string) $key;
+				if ( array_key_exists( $flat_key, $meta ) ) {
+					return $meta[ $flat_key ];
+				}
+				if ( isset( $meta[ $post_id ] ) && is_array( $meta[ $post_id ] ) && array_key_exists( $key, $meta[ $post_id ] ) ) {
+					return $meta[ $post_id ][ $key ];
+				}
+			}
+			return $single ? '' : array();
+		}
+	}
+
+	if ( ! function_exists( 'get_term_meta' ) ) {
+		/**
+		 * Stub for get_term_meta().
+		 *
+		 * Values are read from the fold_stub_term_meta global as a
+		 * flat "<term_id>:<key>" map or a nested per-term map.
+		 *
+		 * @param int    $term_id Term ID.
+		 * @param string $key     Meta key.
+		 * @param bool   $single  Whether to return a single value.
+		 * @return mixed
+		 */
+		function get_term_meta( $term_id, $key = '', $single = false ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$meta = fold_stub_value( 'fold_stub_term_meta', array() );
+			if ( is_array( $meta ) ) {
+				$flat_key = (string) $term_id . ':' . (string) $key;
+				if ( array_key_exists( $flat_key, $meta ) ) {
+					return $meta[ $flat_key ];
+				}
+				if ( isset( $meta[ $term_id ] ) && is_array( $meta[ $term_id ] ) && array_key_exists( $key, $meta[ $term_id ] ) ) {
+					return $meta[ $term_id ][ $key ];
+				}
+			}
+			return $single ? '' : array();
+		}
+	}
+
+	if ( ! function_exists( 'the_title_attribute' ) ) {
+		/**
+		 * Stub for the_title_attribute().
+		 *
+		 * @param array|string $args Title attribute arguments.
+		 * @return string
+		 */
+		function the_title_attribute( $args = array() ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$title = esc_attr( get_the_title() );
+			if ( is_array( $args ) && isset( $args['echo'] ) && false === $args['echo'] ) {
+				return $title;
+			}
+			echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Stub escapes its input.
+			return '';
+		}
+	}
+
+	if ( ! function_exists( 'wp_get_attachment_image_src' ) ) {
+		/**
+		 * Stub for wp_get_attachment_image_src().
+		 *
+		 * @param int    $id   Attachment ID.
+		 * @param string $size Image size name.
+		 * @return array<int, mixed>
+		 */
+		function wp_get_attachment_image_src( $id, $size = 'thumbnail' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			return array( 'https://example.test/uploads/image-' . (int) $id . '-' . ( is_string( $size ) ? $size : 'thumbnail' ) . '.jpg', 1000, 500, false );
+		}
+	}
+
+	if ( ! function_exists( 'wp_get_attachment_image_srcset' ) ) {
+		/**
+		 * Stub for wp_get_attachment_image_srcset().
+		 *
+		 * @param int    $id   Attachment ID.
+		 * @param string $size Image size name.
+		 * @return string
+		 */
+		function wp_get_attachment_image_srcset( $id, $size = 'thumbnail' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			return 'https://example.test/uploads/image-' . (int) $id . '-300.jpg 300w, https://example.test/uploads/image-' . (int) $id . '-' . ( is_string( $size ) ? $size : 'thumbnail' ) . '.jpg 1000w';
+		}
+	}
+
+	if ( ! function_exists( 'wp_get_attachment_image_sizes' ) ) {
+		/**
+		 * Stub for wp_get_attachment_image_sizes().
+		 *
+		 * @param int    $id   Attachment ID.
+		 * @param string $size Image size name.
+		 * @return string
+		 */
+		function wp_get_attachment_image_sizes( $id, $size = 'thumbnail' ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			return '(max-width: 1000px) 100vw, 1000px';
+		}
+	}
+
+	if ( ! function_exists( 'wp_prepare_attachment_for_js' ) ) {
+		/**
+		 * Stub for wp_prepare_attachment_for_js().
+		 *
+		 * Attachment data is read from the fold_stub_attachments_by_id
+		 * global keyed by attachment ID.
+		 *
+		 * @param int $id Attachment ID.
+		 * @return array<string, mixed>|false
+		 */
+		function wp_prepare_attachment_for_js( $id ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$attachments = fold_stub_value( 'fold_stub_attachments_by_id', array() );
+			if ( is_array( $attachments ) && isset( $attachments[ $id ] ) && is_array( $attachments[ $id ] ) ) {
+				return $attachments[ $id ];
+			}
+			return array(
+				'title'       => '',
+				'caption'     => '',
+				'description' => '',
+				'alt'         => '',
+				'url'         => 'https://example.test/uploads/image-' . (int) $id . '.jpg',
+				'link'        => 'https://example.test/image-' . (int) $id,
+			);
+		}
+	}
+
+	if ( ! function_exists( 'the_post_thumbnail' ) ) {
+		/**
+		 * Stub for the_post_thumbnail().
+		 *
+		 * Prints an image using the alt and title attributes the
+		 * caller passed, like WordPress core does.
+		 *
+		 * @param string|array $size Image size.
+		 * @param array        $attr Image attributes.
+		 * @return void
+		 */
+		function the_post_thumbnail( $size = 'post-thumbnail', $attr = array() ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			$alt   = isset( $attr['alt'] ) && is_string( $attr['alt'] ) ? $attr['alt'] : '';
+			$title = isset( $attr['title'] ) && is_string( $attr['title'] ) ? $attr['title'] : '';
+			$class = isset( $attr['class'] ) && is_string( $attr['class'] ) ? $attr['class'] : '';
+			echo '<img src="https://example.test/featured-full.jpg" alt="' . esc_attr( $alt ) . '" title="' . esc_attr( $title ) . '" class="' . esc_attr( $class ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Stub escapes its input.
+		}
+	}
+
+	if ( ! function_exists( 'attachment_url_to_postid' ) ) {
+		/**
+		 * Stub for attachment_url_to_postid().
+		 *
+		 * @param string $url Attachment URL.
+		 * @return int
+		 */
+		function attachment_url_to_postid( $url ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
+			return (int) fold_stub_value( 'fold_stub_attachment_url_to_postid', 0 );
+		}
+	}
+
+	if ( ! function_exists( 'get_uploaded_header_images' ) ) {
+		/**
+		 * Stub for get_uploaded_header_images().
+		 *
+		 * @return array<int, mixed>
+		 */
+		function get_uploaded_header_images() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$images = fold_stub_value( 'fold_stub_uploaded_header_images', array() );
+			return is_array( $images ) ? $images : array();
+		}
+	}
+
+	if ( ! function_exists( 'get_custom_header' ) ) {
+		/**
+		 * Stub for get_custom_header().
+		 *
+		 * @return \stdClass Object with a url property.
+		 */
+		function get_custom_header() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			$header         = new \stdClass();
+			$header->url    = (string) fold_stub_value( 'fold_stub_custom_header_url', '' );
+			$header->width  = 1000;
+			$header->height = 250;
+			return $header;
+		}
+	}
+
+	if ( ! function_exists( 'has_custom_header' ) ) {
+		/**
+		 * Stub for has_custom_header().
+		 *
+		 * @return bool
+		 */
+		function has_custom_header() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			return fold_stub_bool( 'fold_stub_has_custom_header', false );
+		}
+	}
+
+	if ( ! function_exists( 'display_header_text' ) ) {
+		/**
+		 * Stub for display_header_text().
+		 *
+		 * @return bool
+		 */
+		function display_header_text() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			return fold_stub_bool( 'fold_stub_display_header_text', false );
+		}
+	}
+
+	if ( ! function_exists( 'the_custom_header_markup' ) ) {
+		/**
+		 * Stub for the_custom_header_markup().
+		 *
+		 * @return void
+		 */
+		function the_custom_header_markup() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			echo fold_stub_value( 'fold_stub_custom_header_markup', '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Stub prints configured test markup.
+		}
+	}
+
+	if ( ! function_exists( 'get_comment_author' ) ) {
+		/**
+		 * Stub for get_comment_author().
+		 *
+		 * @param mixed $comment Comment object.
+		 * @return string
+		 */
+		function get_comment_author( $comment = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
+			if ( is_object( $comment ) && isset( $comment->comment_author ) && is_string( $comment->comment_author ) ) {
+				return $comment->comment_author;
+			}
+			return (string) fold_stub_value( 'fold_stub_comment_author', '' );
 		}
 	}
 }

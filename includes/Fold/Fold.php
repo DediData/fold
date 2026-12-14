@@ -10,7 +10,7 @@ namespace Fold;
 /**
  * Class Fold
  */
-final class Fold extends \DediData\Singleton {
+class Fold extends \DediData\Singleton {
 
 	/**
 	 * Primary background mode class, set by body_classes().
@@ -32,6 +32,13 @@ final class Fold extends \DediData\Singleton {
 	 * @var bool $canonical_link_printed
 	 */
 	private static $canonical_link_printed = false;
+
+	/**
+	 * Whether print_article_structured_data() has already printed the script.
+	 *
+	 * @var bool $article_structured_data_printed
+	 */
+	private static $article_structured_data_printed = false;
 
 	/**
 	 * Constructor
@@ -193,10 +200,12 @@ final class Fold extends \DediData\Singleton {
 		add_theme_support( 'automatic-feed-links' );
 
 		/*
-		 * Let WordPress manage the document title. By adding theme support, we declare that this theme does not use a
-		 * hard-coded <title> tag in the document head, and expect WordPress to provide it for us.
+		 * The theme prints its own <title> tag in header.php using
+		 * wp_title() (see get_document_title()), formatted as the unique
+		 * page title followed by the site name, separated by a dash.
+		 * Title-tag support is intentionally not declared here: doing so
+		 * would make WordPress print a second <title> tag on wp_head.
 		 */
-		add_theme_support( 'title-tag' );
 
 		/*
 		 * Enable support for Post Thumbnails on posts and pages.
@@ -299,6 +308,13 @@ final class Fold extends \DediData\Singleton {
 	/**
 	 * Register widget area.
 	 *
+	 * Heading hierarchy: every widget title is an <h2> directly below
+	 * the page <h1>, because widget areas appear above the content, in
+	 * the sidebar and in the footer on different page types; the old
+	 * mixed <h3>/<h4> titles skipped levels after entry <h2> titles.
+	 * The Bootstrap .h3/.h4 classes keep each area's previous visual
+	 * title size without changing the heading outline.
+	 *
 	 * @link https://developer.wordpress.org/themes/functionality/sidebars/#registering-a-sidebar
 	 * @return void Return
 	 */
@@ -310,8 +326,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your sidebar.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h4 class="widget-title">',
-				'after_title'   => '</h4>',
+				'before_title'  => '<h2 class="widget-title h4">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -321,8 +337,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your top of content in Frontpage.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h4 class="widget-title">',
-				'after_title'   => '</h4>',
+				'before_title'  => '<h2 class="widget-title h4">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -332,8 +348,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your bottom of content in Frontpage.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -343,8 +359,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your top of content.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h4 class="widget-title">',
-				'after_title'   => '</h4>',
+				'before_title'  => '<h2 class="widget-title h4">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -354,8 +370,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your bottom of content.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h4 class="widget-title">',
-				'after_title'   => '</h4>',
+				'before_title'  => '<h2 class="widget-title h4">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -365,8 +381,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer top.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -376,8 +392,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer bottom.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -387,8 +403,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 1.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -398,8 +414,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 2.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -409,8 +425,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 3.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -420,8 +436,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 4.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 	}
@@ -912,14 +928,105 @@ final class Fold extends \DediData\Singleton {
 	/**
 	 * Filter attributes for the current gallery image tag.
 	 *
+	 * A non-empty alt text is copied to the title attribute, as
+	 * before. An empty or missing alt text is filled from the
+	 * title attribute, from the site name for a custom logo, or
+	 * from a humanized file name derived from src, so every image
+	 * rendered through wp_get_attachment_image() has a non-empty
+	 * alt text that is specific to that image instead of a generic
+	 * duplicate shared by unrelated images.
+	 *
 	 * @param array<mixed> $attr Gallery image tag attributes.
 	 * @return array<mixed> filtered gallery image tag attributes.
 	 */
 	public function custom_image_attributes( array $attr ): array {
-		if ( isset( $attr['alt'] ) && '' !== $attr['alt'] ) {
-			$attr['title'] = $attr['alt'];
+		$alt_text = self::normalize_image_alt_text( isset( $attr['alt'] ) ? $attr['alt'] : '' );
+		if ( '' !== $alt_text ) {
+			$attr['alt']   = $alt_text;
+			$attr['title'] = $alt_text;
+			return $attr;
 		}
+		$candidates = array( isset( $attr['title'] ) ? $attr['title'] : '' );
+		if ( isset( $attr['class'] ) && is_string( $attr['class'] ) && false !== strpos( $attr['class'], 'custom-logo' ) && function_exists( 'get_bloginfo' ) ) {
+			$candidates[] = get_bloginfo( 'name' );
+		}
+		$candidates[] = isset( $attr['src'] ) && is_string( $attr['src'] ) ? self::get_image_alt_text_from_src( $attr['src'] ) : '';
+		$attr['alt']  = self::get_image_alt_text( $candidates );
 		return $attr;
+	}
+
+	/**
+	 * Returns a non-empty, plain-text alt text for an image.
+	 *
+	 * The candidate texts are tried in order (typically the custom
+	 * alt text of the attachment first, then its title and other
+	 * descriptive fields, then for a featured image the post
+	 * title); the first candidate that is non-empty after markup
+	 * and entities are stripped and whitespace is collapsed wins.
+	 * When every candidate is empty the contextual fallback is
+	 * used instead. Callers should pass an image-specific fallback
+	 * (for example a slide number, a category name or the site
+	 * name) so unrelated images do not all share the same alt
+	 * text; a generic translated default is only returned as a
+	 * last resort, guaranteeing a non-empty result.
+	 *
+	 * @param array<mixed> $candidates Candidate texts in priority order.
+	 * @param string       $fallback   Contextual default alt text.
+	 * @return string Non-empty alt text.
+	 */
+	public static function get_image_alt_text( array $candidates = array(), string $fallback = '' ): string {
+		foreach ( $candidates as $candidate ) {
+			$alt_text = self::normalize_image_alt_text( $candidate );
+			if ( '' !== $alt_text ) {
+				return $alt_text;
+			}
+		}
+		$alt_text = self::normalize_image_alt_text( $fallback );
+		if ( '' !== $alt_text ) {
+			return $alt_text;
+		}
+		return __( 'Image', 'fold' );
+	}
+
+	/**
+	 * Normalizes a possible alt text candidate to plain text.
+	 *
+	 * @param mixed $value Candidate value.
+	 * @return string Plain text, or an empty string for non-strings.
+	 */
+	private static function normalize_image_alt_text( $value ): string {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+		$text      = function_exists( 'wp_strip_all_tags' ) ? wp_strip_all_tags( $value ) : strip_tags( $value );
+		$text      = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+		$collapsed = preg_replace( '/\s+/u', ' ', $text );
+		return trim( is_string( $collapsed ) ? $collapsed : $text );
+	}
+
+	/**
+	 * Derives a short alt text from an image file name.
+	 *
+	 * Directory, extension, query string, a "-scaled" suffix and
+	 * a trailing "-<width>x<height>" size suffix are removed and
+	 * the remaining words are humanized, so different files give
+	 * different alt texts.
+	 *
+	 * @param string $src Image URL or file name.
+	 * @return string Humanized file name, or an empty string.
+	 */
+	private static function get_image_alt_text_from_src( string $src ): string {
+		$path     = function_exists( 'wp_parse_url' ) ? wp_parse_url( $src, PHP_URL_PATH ) : $src;
+		$path     = is_string( $path ) && '' !== $path ? $path : $src;
+		$filename = pathinfo( $path, PATHINFO_FILENAME );
+		$stripped = preg_replace( '/(?:-scaled|-\d+x\d+)+$/i', '', $filename );
+		$stripped = is_string( $stripped ) ? $stripped : $filename;
+		$humanized = preg_replace( '/[-_]+/', ' ', $stripped );
+		$humanized = is_string( $humanized ) ? trim( $humanized ) : '';
+		if ( '' === $humanized ) {
+			return '';
+		}
+		return ucfirst( $humanized );
 	}
 
 	/**
@@ -1594,6 +1701,186 @@ final class Fold extends \DediData\Singleton {
 	}
 
 	/**
+	 * Returns the document title for the current page, for use in
+	 * the <title> tag in header.php.
+	 *
+	 * The raw title is built by WordPress core's wp_title() with a
+	 * dash separator and the site name on the right (after the page
+	 * title), unless a raw title is passed in. The result is then
+	 * normalized by normalize_document_title(): markup and entities
+	 * are removed, whitespace is collapsed, archive prefixes such as
+	 * "Category:" are stripped, and every occurrence of the site
+	 * name is removed from the page title before the site name is
+	 * appended exactly once. The final form is therefore the unique
+	 * page title followed by the site name, separated by " - ", or
+	 * just the site name on the home/front page and in any other
+	 * view without a page title. The normalization is idempotent, so
+	 * a title already formatted by the wp_title filter (see
+	 * filter_wp_title()) is returned unchanged.
+	 *
+	 * @param string|null $raw_title Optional raw title, usually the
+	 *                               result of wp_title( '-', false, 'right' )
+	 *                               in header.php. When null or empty,
+	 *                               wp_title() is called here, falling
+	 *                               back to the archive, tag or post title.
+	 * @return string Document title, or an empty string when neither
+	 *                a page title nor a site name exists.
+	 */
+	public static function get_document_title( $raw_title = null ): string {
+		$title = '';
+		if ( is_string( $raw_title ) && '' !== trim( $raw_title ) ) {
+			$title = $raw_title;
+		}
+		if ( '' === trim( $title ) && function_exists( 'wp_title' ) ) {
+			$core_title = wp_title( '-', false, 'right' );
+			if ( is_string( $core_title ) && '' !== trim( $core_title ) ) {
+				$title = $core_title;
+			}
+		}
+		if ( '' === trim( $title ) && function_exists( 'is_archive' ) && is_archive() && function_exists( 'get_the_archive_title' ) ) {
+			$archive_title = get_the_archive_title();
+			if ( is_string( $archive_title ) && '' !== trim( $archive_title ) ) {
+				$title = $archive_title;
+			}
+		}
+		if ( '' === trim( $title ) && function_exists( 'is_tag' ) && is_tag() && function_exists( 'single_tag_title' ) ) {
+			$tag_title = single_tag_title( '', false );
+			if ( is_string( $tag_title ) && '' !== trim( $tag_title ) ) {
+				$title = $tag_title;
+			}
+		}
+		if ( '' === trim( $title ) && function_exists( 'get_the_title' ) ) {
+			$post_title = get_the_title();
+			if ( is_string( $post_title ) && '' !== trim( $post_title ) ) {
+				$title = $post_title;
+			}
+		}
+		return self::normalize_document_title( $title );
+	}
+
+	/**
+	 * Formats a title passed through the wp_title filter.
+	 *
+	 * Registered on the wp_title filter by Theme_Service so that
+	 * every wp_title() call (including the one in header.php) gets
+	 * the same formatting as get_document_title(): a unique page
+	 * title followed by the site name, separated by a dash, with
+	 * no duplicated site name and no unnecessary archive prefixes.
+	 * The separator and separator-location arguments core passes
+	 * to the filter are intentionally ignored because the final
+	 * separator is always normalized to a dash.
+	 *
+	 * @param string $title        Raw title from wp_title().
+	 * @param string $sep          Separator passed to wp_title() (unused).
+	 * @param string $seplocation  Separator location passed to wp_title() (unused).
+	 * @return string Formatted document title.
+	 */
+	public static function filter_wp_title( string $title, string $sep = '', string $seplocation = '' ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- The separator is normalized to a dash, see the method summary.
+		return self::normalize_document_title( $title );
+	}
+
+	/**
+	 * Normalizes a raw document title.
+	 *
+	 * Markup, entities and runs of whitespace are reduced to plain
+	 * single-line text. Every occurrence of the site name (and, on
+	 * the home/front page, of the site tagline) is removed from the
+	 * page title, spaced separators are normalized to a dash, and
+	 * an archive prefix such as "Category:", "Tag:" or "Author:"
+	 * is stripped. The site name is then appended exactly once, so
+	 * the result is "Page Title - Site Name", just "Site Name" when
+	 * no page title remains, or just the page title when the site
+	 * has no name.
+	 *
+	 * @param string $title Raw title to normalize.
+	 * @return string Normalized document title.
+	 */
+	private static function normalize_document_title( string $title ): string {
+		$site_name = '';
+		if ( function_exists( 'get_bloginfo' ) ) {
+			$blog_name = get_bloginfo( 'name' );
+			if ( is_string( $blog_name ) && '' !== trim( $blog_name ) ) {
+				$site_name = $blog_name;
+			}
+		}
+		if ( '' === trim( $site_name ) && function_exists( 'get_option' ) ) {
+			$option_name = get_option( 'blogname' );
+			if ( is_string( $option_name ) && '' !== trim( $option_name ) ) {
+				$site_name = $option_name;
+			}
+		}
+		$site_name = self::normalize_structured_data_text( $site_name );
+		$title     = self::normalize_structured_data_text( $title );
+		if ( '' === $title ) {
+			return $site_name;
+		}
+
+		if ( '' !== $site_name ) {
+			$title = self::remove_title_phrase( $title, $site_name );
+		}
+
+		$is_home_context = ( function_exists( 'is_front_page' ) && is_front_page() ) || ( function_exists( 'is_home' ) && is_home() );
+		if ( $is_home_context ) {
+			$tagline = '';
+			if ( function_exists( 'get_bloginfo' ) ) {
+				$blog_description = get_bloginfo( 'description' );
+				if ( is_string( $blog_description ) && '' !== trim( $blog_description ) ) {
+					$tagline = $blog_description;
+				}
+			}
+			if ( '' === trim( $tagline ) && function_exists( 'get_option' ) ) {
+				$option_description = get_option( 'blogdescription' );
+				if ( is_string( $option_description ) && '' !== trim( $option_description ) ) {
+					$tagline = $option_description;
+				}
+			}
+			$tagline = self::normalize_structured_data_text( $tagline );
+			if ( '' !== $tagline && $tagline !== $site_name ) {
+				$title = self::remove_title_phrase( $title, $tagline );
+			}
+		}
+
+		$normalized = preg_replace( '/\s+[-–—|»•·]+\s+/u', ' - ', $title );
+		$title      = is_string( $normalized ) ? $normalized : $title;
+
+		$without_prefix = preg_replace( '/^(?:Category Archives|Tag Archives|Category|Tag|Author|Archives?|Year|Month|Day|Date|دسته|برچسب|نویسنده|آرشیو)\s*:\s*/iu', '', $title );
+		$title          = is_string( $without_prefix ) ? $without_prefix : $title;
+
+		$title = self::normalize_structured_data_text( $title );
+
+		$trimmed = preg_replace( '/^[\s\-–—|»•·:]+|[\s\-–—|»•·:]+$/u', '', $title );
+		$title   = is_string( $trimmed ) ? trim( $trimmed ) : $title;
+
+		if ( '' === $title ) {
+			return $site_name;
+		}
+		if ( '' === $site_name || $title === $site_name ) {
+			return '' === $site_name ? $title : $site_name;
+		}
+		return $title . ' - ' . $site_name;
+	}
+
+	/**
+	 * Removes every occurrence of a phrase from a title.
+	 *
+	 * Occurrences glued to a letter or digit are kept, so a site
+	 * name that is only a substring of a longer word in the page
+	 * title is not damaged.
+	 *
+	 * @param string $text   Title text to remove the phrase from.
+	 * @param string $phrase Site name or tagline to remove.
+	 * @return string Title text without the phrase.
+	 */
+	private static function remove_title_phrase( string $text, string $phrase ): string {
+		if ( '' === trim( $phrase ) ) {
+			return $text;
+		}
+		$pattern  = '/(?<![\p{L}\p{N}])' . preg_quote( $phrase, '/' ) . '(?![\p{L}\p{N}])/iu';
+		$removed  = preg_replace( $pattern, ' ', $text );
+		return is_string( $removed ) ? $removed : $text;
+	}
+
+	/**
 	 * Returns the canonical URL for the current view.
 	 *
 	 * WordPress core's wp_get_canonical_url() is used when it is
@@ -1723,6 +2010,259 @@ final class Fold extends \DediData\Singleton {
 		}
 		self::$canonical_link_printed = true;
 		echo '<link rel="canonical" href="' . esc_url( $canonical_url ) . '">' . "\n";
+	}
+
+	/**
+	 * Whether the current view is a single blog post.
+	 *
+	 * @return bool True on single-post views.
+	 */
+	private static function is_single_post_view(): bool {
+		if ( function_exists( 'is_single' ) ) {
+			return (bool) is_single();
+		}
+		if ( function_exists( 'is_singular' ) ) {
+			return (bool) is_singular( 'post' );
+		}
+		return false;
+	}
+
+	/**
+	 * Reduces text to plain single-line text for structured data.
+	 *
+	 * Markup is stripped, entities are decoded and runs of whitespace
+	 * are collapsed to a single space.
+	 *
+	 * @param string $text Text to normalize.
+	 * @return string Normalized plain text.
+	 */
+	private static function normalize_structured_data_text( string $text ): string {
+		$text      = function_exists( 'wp_strip_all_tags' ) ? wp_strip_all_tags( $text ) : strip_tags( $text );
+		$text      = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+		$collapsed = preg_replace( '/\s+/u', ' ', $text );
+		return trim( is_string( $collapsed ) ? $collapsed : $text );
+	}
+
+	/**
+	 * Returns schema.org Article structured data for a single post.
+	 *
+	 * The returned array is meant to be JSON-encoded into an inline
+	 * JSON-LD script tag in the page head
+	 * (see print_article_structured_data()). It carries the post
+	 * title as `headline`, its excerpt as `description`, the author
+	 * as a Person, `datePublished` (and `dateModified` when the
+	 * modified date resolves) in ISO 8601 format, the featured
+	 * image URL as `image`, and the post URL as `url` (also repeated
+	 * as the `mainEntityOfPage` WebPage). Fields that cannot be
+	 * resolved to a non-empty value are omitted instead of being
+	 * printed empty, so the markup stays valid schema.org Article.
+	 * An empty array is returned outside single-post views.
+	 *
+	 * @return array<string, mixed> Article structured data, or an
+	 *                              empty array when none applies.
+	 */
+	public static function get_article_structured_data(): array {
+		if ( ! self::is_single_post_view() ) {
+			return array();
+		}
+
+		$post = function_exists( 'get_queried_object' ) ? get_queried_object() : null;
+		if ( is_object( $post ) && isset( $post->post_type ) && is_string( $post->post_type ) && '' !== $post->post_type && 'post' !== $post->post_type ) {
+			return array();
+		}
+		$post_arg = is_object( $post ) ? $post : null;
+
+		$headline = '';
+		if ( is_object( $post ) && isset( $post->post_title ) && is_string( $post->post_title ) && '' !== trim( $post->post_title ) ) {
+			$headline = $post->post_title;
+		}
+		if ( '' === trim( $headline ) && function_exists( 'get_the_title' ) ) {
+			$title = get_the_title( $post_arg );
+			if ( is_string( $title ) && '' !== trim( $title ) ) {
+				$headline = $title;
+			}
+		}
+		$headline = self::normalize_structured_data_text( $headline );
+
+		$description = '';
+		if ( is_object( $post ) && isset( $post->post_excerpt ) && is_string( $post->post_excerpt ) && '' !== trim( $post->post_excerpt ) ) {
+			$description = $post->post_excerpt;
+		}
+		if ( '' === trim( $description ) && function_exists( 'has_excerpt' ) && has_excerpt( $post_arg ) && function_exists( 'get_the_excerpt' ) ) {
+			$excerpt = get_the_excerpt( $post_arg );
+			if ( is_string( $excerpt ) && '' !== trim( $excerpt ) ) {
+				$description = $excerpt;
+			}
+		}
+		if ( '' === trim( $description ) && function_exists( 'get_the_excerpt' ) ) {
+			$excerpt = get_the_excerpt( $post_arg );
+			if ( is_string( $excerpt ) && '' !== trim( $excerpt ) ) {
+				$description = $excerpt;
+			}
+		}
+		$description = self::normalize_structured_data_text( $description );
+
+		$author_name = '';
+		$author_id   = 0;
+		if ( is_object( $post ) && isset( $post->post_author ) && is_numeric( $post->post_author ) ) {
+			$author_id = (int) $post->post_author;
+		}
+		if ( $author_id > 0 && function_exists( 'get_the_author_meta' ) ) {
+			$author_meta = get_the_author_meta( 'display_name', $author_id );
+			if ( is_string( $author_meta ) && '' !== trim( $author_meta ) ) {
+				$author_name = $author_meta;
+			}
+		}
+		if ( '' === trim( $author_name ) && function_exists( 'get_the_author_meta' ) ) {
+			$author_meta = get_the_author_meta( 'display_name' );
+			if ( is_string( $author_meta ) && '' !== trim( $author_meta ) ) {
+				$author_name = $author_meta;
+			}
+		}
+		if ( '' === trim( $author_name ) && function_exists( 'get_the_author' ) ) {
+			$author = get_the_author();
+			if ( is_string( $author ) && '' !== trim( $author ) ) {
+				$author_name = $author;
+			}
+		}
+		$author_name = self::normalize_structured_data_text( $author_name );
+
+		$date_published = '';
+		if ( function_exists( 'get_the_date' ) ) {
+			$published = get_the_date( \DATE_W3C, $post_arg );
+			if ( is_string( $published ) && '' !== trim( $published ) ) {
+				$date_published = trim( $published );
+			}
+		}
+		if ( '' === $date_published && is_object( $post ) ) {
+			foreach ( array( 'post_date_gmt', 'post_date' ) as $date_field ) {
+				if ( isset( $post->$date_field ) && is_string( $post->$date_field ) && '' !== trim( $post->$date_field ) ) {
+					$timestamp = strtotime( $post->$date_field );
+					if ( false !== $timestamp ) {
+						$date_published = 'post_date_gmt' === $date_field ? gmdate( \DATE_W3C, $timestamp ) : date( \DATE_W3C, $timestamp );
+						break;
+					}
+				}
+			}
+		}
+
+		$date_modified = '';
+		if ( function_exists( 'get_the_modified_date' ) ) {
+			$modified = get_the_modified_date( \DATE_W3C, $post_arg );
+			if ( is_string( $modified ) && '' !== trim( $modified ) ) {
+				$date_modified = trim( $modified );
+			}
+		}
+		if ( '' === $date_modified && is_object( $post ) ) {
+			foreach ( array( 'post_modified_gmt', 'post_modified' ) as $date_field ) {
+				if ( isset( $post->$date_field ) && is_string( $post->$date_field ) && '' !== trim( $post->$date_field ) ) {
+					$timestamp = strtotime( $post->$date_field );
+					if ( false !== $timestamp ) {
+						$date_modified = 'post_modified_gmt' === $date_field ? gmdate( \DATE_W3C, $timestamp ) : date( \DATE_W3C, $timestamp );
+						break;
+					}
+				}
+			}
+		}
+
+		$url = '';
+		if ( function_exists( 'get_permalink' ) ) {
+			$permalink = get_permalink( $post_arg );
+			if ( is_string( $permalink ) && '' !== trim( $permalink ) ) {
+				$url = trim( $permalink );
+			}
+		}
+		if ( '' === $url ) {
+			$url = self::get_canonical_url();
+		}
+
+		$image         = '';
+		$has_thumbnail = true;
+		if ( function_exists( 'has_post_thumbnail' ) ) {
+			$has_thumbnail = (bool) has_post_thumbnail( $post_arg );
+		}
+		if ( $has_thumbnail && function_exists( 'get_the_post_thumbnail_url' ) ) {
+			$thumbnail_url = get_the_post_thumbnail_url( $post_arg, 'full' );
+			if ( is_string( $thumbnail_url ) && '' !== trim( $thumbnail_url ) ) {
+				$image = trim( $thumbnail_url );
+			}
+		}
+		if ( '' === $image && function_exists( 'get_post_thumbnail_id' ) && function_exists( 'wp_get_attachment_image_url' ) ) {
+			$thumbnail_id = get_post_thumbnail_id( $post_arg );
+			if ( is_numeric( $thumbnail_id ) && (int) $thumbnail_id > 0 ) {
+				$attachment_url = wp_get_attachment_image_url( (int) $thumbnail_id, 'full' );
+				if ( is_string( $attachment_url ) && '' !== trim( $attachment_url ) ) {
+					$image = trim( $attachment_url );
+				}
+			}
+		}
+
+		$data = array(
+			'@context' => 'https://schema.org',
+			'@type'    => 'Article',
+		);
+		if ( '' !== $url ) {
+			$data['mainEntityOfPage'] = array(
+				'@type' => 'WebPage',
+				'@id'   => $url,
+			);
+		}
+		if ( '' !== $headline ) {
+			$data['headline'] = $headline;
+		}
+		if ( '' !== $description ) {
+			$data['description'] = $description;
+		}
+		if ( '' !== $author_name ) {
+			$data['author'] = array(
+				'@type' => 'Person',
+				'name'  => $author_name,
+			);
+		}
+		if ( '' !== $date_published ) {
+			$data['datePublished'] = $date_published;
+		}
+		if ( '' !== $date_modified ) {
+			$data['dateModified'] = $date_modified;
+		}
+		if ( '' !== $image ) {
+			$data['image'] = $image;
+		}
+		if ( '' !== $url ) {
+			$data['url'] = $url;
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Prints the Article JSON-LD structured data script, once.
+	 *
+	 * Hooked to wp_head by Theme_Service, so the inline JSON-LD
+	 * script tag appears in the head of single posts. Nothing is
+	 * printed outside single-post views, or
+	 * when the headline, publication date or URL cannot be resolved,
+	 * or when this method has already printed the script in the same
+	 * request.
+	 *
+	 * @return void
+	 */
+	public static function print_article_structured_data(): void {
+		if ( self::$article_structured_data_printed ) {
+			return;
+		}
+		$data = self::get_article_structured_data();
+		if ( empty( $data ) || empty( $data['headline'] ) || empty( $data['datePublished'] ) || empty( $data['url'] ) ) {
+			return;
+		}
+		$json_options = \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_HEX_TAG | \JSON_HEX_AMP;
+		$json         = function_exists( 'wp_json_encode' ) ? wp_json_encode( $data, $json_options ) : json_encode( $data, $json_options ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- Fallback when wp_json_encode() is unavailable.
+		if ( ! is_string( $json ) || '' === $json ) {
+			return;
+		}
+		self::$article_structured_data_printed = true;
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON is encoded with JSON_HEX_TAG, so values cannot break out of the script tag.
+		echo '<script type="application/ld+json">' . $json . '</script>' . "\n";
 	}
 
 	/**

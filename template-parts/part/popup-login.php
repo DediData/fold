@@ -5,6 +5,13 @@
  * @package Fold
  */
 
+/*
+ * Heading hierarchy: the modal title below is a dialog label, not a
+ * document heading. It is rendered on every page before the page H1,
+ * so an h5 here skipped levels (h1-h4). It now uses a <div> with the
+ * .h5 class, which keeps the Bootstrap modal-title appearance without
+ * entering the heading outline. Applies to all three login branches.
+ */
 $theme_mod_display_login_link  = get_theme_mod( 'display_login_link', false );
 $theme_mod_login_form_system = get_theme_mod( 'login_form_system', 'WordPress' );
 if ( isset( $theme_mod_display_login_link ) ) {
@@ -16,7 +23,7 @@ if ( isset( $theme_mod_display_login_link ) ) {
 			<div class="modal-dialog shadow" role="document" style="width: 400px;">
 				<div class="modal-content">
 					<div class="modal-header">
-						<h5 class="modal-title" id="popup-login-label"><?php echo esc_html( $login_link_text_value ); ?></h5>
+						<div class="modal-title h5" id="popup-login-label"><?php echo esc_html( $login_link_text_value ); ?></div>
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php esc_attr_e( 'Close', 'fold' ); ?>"></button>
 					</div>
 					<div class="modal-body">
@@ -66,7 +73,7 @@ if ( isset( $theme_mod_display_login_link ) ) {
 			<div class="modal-dialog shadow" role="document" style="width: 400px;">
 				<div class="modal-content">
 					<div class="modal-header">
-						<h5 class="modal-title" id="popup-login-label"><?php echo esc_html( $login_link_text_value ); ?></h5>
+						<div class="modal-title h5" id="popup-login-label"><?php echo esc_html( $login_link_text_value ); ?></div>
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php esc_attr_e( 'Close', 'fold' ); ?>"></button>
 					</div>
 					<div class="modal-body">
@@ -112,7 +119,7 @@ if ( isset( $theme_mod_display_login_link ) ) {
 			<div class="modal-dialog shadow" role="document" style="width: 400px;">
 				<div class="modal-content">
 					<div class="modal-header">
-						<h5 class="modal-title" id="popup-login-label"><?php echo esc_html( $login_link_text_value ); ?></h5>
+						<div class="modal-title h5" id="popup-login-label"><?php echo esc_html( $login_link_text_value ); ?></div>
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php esc_attr_e( 'Close', 'fold' ); ?>"></button>
 					</div>
 					<div class="modal-body">

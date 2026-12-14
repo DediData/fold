@@ -262,6 +262,11 @@ final class ThemeServicesTest extends \PHPUnit\Framework\TestCase {
 			'get_twitter_card_type',
 			'get_canonical_url',
 			'print_canonical_link',
+			'get_article_structured_data',
+			'print_article_structured_data',
+			'get_document_title',
+			'get_image_alt_text',
+			'filter_wp_title',
 		);
 		foreach ( $theme_methods as $method ) {
 			$this->assertTrue( method_exists( 'Fold\\Theme_Service', $method ), "Theme_Service has method {$method}()" );

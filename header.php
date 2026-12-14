@@ -12,6 +12,7 @@
 <html <?php language_attributes(); ?> itemscope itemtype="https://schema.org/WebPage" data-bs-theme="<?php echo esc_attr( \Fold\Theme_Service::get_bootstrap_theme_attribute() ); ?>">
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<title><?php echo esc_html( \Fold\Theme_Service::get_document_title( wp_title( '-', false, 'right' ) ) ); ?></title>
 	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="<?php echo esc_attr( \Fold\Theme_Service::get_meta_description() ); ?>">

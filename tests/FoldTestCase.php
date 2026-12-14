@@ -53,8 +53,12 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_is_singular']          = false;
 		$GLOBALS['fold_stub_is_single']            = false;
 		$GLOBALS['fold_stub_is_page']              = false;
-		$GLOBALS['fold_stub_post_thumbnail_id']    = false;
+		$GLOBALS['fold_stub_is_search']            = false;
+		$GLOBALS['fold_stub_author_display_name']  = '';
+		$GLOBALS['fold_stub_the_author']           = '';
 		$GLOBALS['fold_stub_has_post_thumbnail']   = false;
+		$GLOBALS['fold_stub_post_thumbnail_url']   = '';
+		$GLOBALS['fold_stub_post_thumbnail_id']    = 0;
 		$GLOBALS['fold_stub_featured_image_url']   = '';
 		$GLOBALS['fold_stub_header_image']         = '';
 		$GLOBALS['fold_stub_template_directory_uri'] = 'https://example.test/wp-content/themes/fold';
@@ -63,8 +67,20 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_is_customize_preview'] = false;
 		$GLOBALS['fold_stub_has_nav_menu']         = false;
 		$GLOBALS['fold_stub_is_archive']           = false;
+		$GLOBALS['fold_stub_is_category']          = false;
 		$GLOBALS['fold_stub_is_home']              = false;
 		$GLOBALS['fold_stub_is_front_page']        = false;
+		$GLOBALS['fold_stub_post_meta']            = array();
+		$GLOBALS['fold_stub_term_meta']            = array();
+		$GLOBALS['fold_stub_uploaded_header_images'] = array();
+		$GLOBALS['fold_stub_custom_header_url']    = '';
+		$GLOBALS['fold_stub_has_custom_header']    = false;
+		$GLOBALS['fold_stub_display_header_text']  = false;
+		$GLOBALS['fold_stub_queried_object_id']    = 0;
+		$GLOBALS['fold_stub_attachment_url_to_postid'] = 0;
+		$GLOBALS['fold_stub_attachments_by_id']    = array();
+		$GLOBALS['fold_stub_custom_header_markup'] = '';
+		$GLOBALS['fold_stub_comment_author']       = '';
 		$GLOBALS['fold_stub_canonical_url']        = false;
 		$GLOBALS['fold_stub_canonical_url_calls']  = 0;
 		$GLOBALS['fold_stub_term_link']            = 'https://example.test/category/news/';
@@ -83,6 +99,9 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_tag_title']            = 'News Tag';
 		$GLOBALS['fold_stub_blog_name']            = 'Fold Test Site';
 		$GLOBALS['fold_stub_blog_description']     = null;
+		$GLOBALS['fold_stub_wp_title']             = null;
+		$GLOBALS['fold_stub_wp_title_args']        = null;
+		$GLOBALS['fold_stub_wp_title_calls']       = 0;
 		$GLOBALS['fold_stub_the_excerpt']          = '';
 		$GLOBALS['fold_stub_has_excerpt']          = false;
 		$GLOBALS['fold_stub_theme_version']        = '1.2.3';
@@ -124,6 +143,9 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$canonical_printed = new \ReflectionProperty( 'Fold\\Fold', 'canonical_link_printed' );
 		$canonical_printed->setAccessible( true );
 		$canonical_printed->setValue( null, false );
+		$article_printed = new \ReflectionProperty( 'Fold\\Fold', 'article_structured_data_printed' );
+		$article_printed->setAccessible( true );
+		$article_printed->setValue( null, false );
 	}
 
 	/**

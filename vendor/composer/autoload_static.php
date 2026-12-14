@@ -16,10 +16,15 @@ class ComposerStaticInitdda2d60bb1f092f0374140eaf0adaf30
         array (
             'PhpParser\\' => 10,
         ),
+        'F' =>
+        array (
+            'Fold\\' => 5,
+        ),
         'D' =>
         array (
             'Doctrine\\Instantiator\\' => 22,
             'DeepCopy\\' => 9,
+            'DediData\\' => 9,
         ),
     );
 
@@ -28,6 +33,10 @@ class ComposerStaticInitdda2d60bb1f092f0374140eaf0adaf30
         array (
             0 => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser',
         ),
+        'Fold\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/includes/Fold',
+        ),
         'Doctrine\\Instantiator\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/instantiator/src',
@@ -35,6 +44,10 @@ class ComposerStaticInitdda2d60bb1f092f0374140eaf0adaf30
         'DeepCopy\\' =>
         array (
             0 => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy',
+        ),
+        'DediData\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/includes/DediData',
         ),
     );
 

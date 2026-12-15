@@ -308,13 +308,6 @@ final class Fold extends \DediData\Singleton {
 	/**
 	 * Register widget area.
 	 *
-	 * Heading hierarchy: every widget title is an <h2> directly below
-	 * the page <h1>, because widget areas appear above the content, in
-	 * the sidebar and in the footer on different page types; the old
-	 * mixed <h3>/<h4> titles skipped levels after entry <h2> titles.
-	 * The Bootstrap .h3/.h4 classes keep each area's previous visual
-	 * title size without changing the heading outline.
-	 *
 	 * @link https://developer.wordpress.org/themes/functionality/sidebars/#registering-a-sidebar
 	 * @return void Return
 	 */
@@ -326,8 +319,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your sidebar.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h2 class="widget-title h4">',
-				'after_title'   => '</h2>',
+				'before_title'  => '<h4 class="widget-title">',
+				'after_title'   => '</h4>',
 			)
 		);
 		register_sidebar(
@@ -337,8 +330,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your top of content in Frontpage.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h2 class="widget-title h4">',
-				'after_title'   => '</h2>',
+				'before_title'  => '<h4 class="widget-title">',
+				'after_title'   => '</h4>',
 			)
 		);
 		register_sidebar(
@@ -348,8 +341,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your bottom of content in Frontpage.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h2 class="widget-title h3">',
-				'after_title'   => '</h2>',
+				'before_title'  => '<h3 class="widget-title">',
+				'after_title'   => '</h3>',
 			)
 		);
 		register_sidebar(
@@ -359,8 +352,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your top of content.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h2 class="widget-title h4">',
-				'after_title'   => '</h2>',
+				'before_title'  => '<h4 class="widget-title">',
+				'after_title'   => '</h4>',
 			)
 		);
 		register_sidebar(
@@ -370,8 +363,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your bottom of content.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h2 class="widget-title h4">',
-				'after_title'   => '</h2>',
+				'before_title'  => '<h4 class="widget-title">',
+				'after_title'   => '</h4>',
 			)
 		);
 		register_sidebar(
@@ -381,8 +374,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer top.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h2 class="widget-title h3">',
-				'after_title'   => '</h2>',
+				'before_title'  => '<h3 class="widget-title">',
+				'after_title'   => '</h3>',
 			)
 		);
 		register_sidebar(
@@ -392,8 +385,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer bottom.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h2 class="widget-title h3">',
-				'after_title'   => '</h2>',
+				'before_title'  => '<h3 class="widget-title">',
+				'after_title'   => '</h3>',
 			)
 		);
 		register_sidebar(
@@ -403,8 +396,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 1.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h2 class="widget-title h3">',
-				'after_title'   => '</h2>',
+				'before_title'  => '<h3 class="widget-title">',
+				'after_title'   => '</h3>',
 			)
 		);
 		register_sidebar(
@@ -414,8 +407,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 2.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h2 class="widget-title h3">',
-				'after_title'   => '</h2>',
+				'before_title'  => '<h3 class="widget-title">',
+				'after_title'   => '</h3>',
 			)
 		);
 		register_sidebar(
@@ -425,8 +418,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 3.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h2 class="widget-title h3">',
-				'after_title'   => '</h2>',
+				'before_title'  => '<h3 class="widget-title">',
+				'after_title'   => '</h3>',
 			)
 		);
 		register_sidebar(
@@ -436,8 +429,8 @@ final class Fold extends \DediData\Singleton {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 4.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h2 class="widget-title h3">',
-				'after_title'   => '</h2>',
+				'before_title'  => '<h3 class="widget-title">',
+				'after_title'   => '</h3>',
 			)
 		);
 	}

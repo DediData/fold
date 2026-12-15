@@ -408,17 +408,15 @@ final class FoldThemeTest extends FoldTestCase {
 	}
 
 	/**
-	 * custom_image_attributes() copies a non-empty alt text to
-	 * title, and fills an empty or missing alt text (from the
-	 * title, or with a generic default) so it is never empty.
+	 * custom_image_attributes() copies a non-empty alt text to title.
 	 *
 	 * @return void
 	 */
 	public function test_custom_image_attributes(): void {
 		$fold = new \Fold\Fold();
 		$this->assertSame( array( 'alt' => 'Alt text', 'title' => 'Alt text' ), $fold->custom_image_attributes( array( 'alt' => 'Alt text' ) ) );
-		$this->assertSame( array( 'alt' => 'Image' ), $fold->custom_image_attributes( array( 'alt' => '' ) ) );
-		$this->assertSame( array( 'class' => 'x', 'alt' => 'Image' ), $fold->custom_image_attributes( array( 'class' => 'x' ) ) );
+		$this->assertSame( array( 'alt' => '' ), $fold->custom_image_attributes( array( 'alt' => '' ) ) );
+		$this->assertSame( array( 'class' => 'x' ), $fold->custom_image_attributes( array( 'class' => 'x' ) ) );
 	}
 
 	/**

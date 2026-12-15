@@ -23,21 +23,21 @@
 	if ( is_single() || is_archive() ) {
 		$author_meta_id = intval( get_the_author_meta( 'ID' ) );
 		// Get Categories for posts.
-		$categories_list = get_the_category_list( ', ' );
+		$categories_list = get_the_category_list( esc_html__( ', ', 'fold' ) );
 		?>
 		<div class="footer-item cat-links">
 			<i class="fas fa-list-ul fa-lg" title="<?php esc_attr_e( 'Categories', 'fold' ); ?>" aria-hidden="true"></i>
-			<?php echo wp_kses_post( $categories_list ); ?>
+				<?php echo wp_kses_post( $categories_list ); ?>
 		</div>
 		<div class="footer-item author-name">
 			<i class="fas fa-user fa-lg" title="<?php esc_attr_e( 'Author', 'fold' ); ?>" aria-hidden="true"></i>
 			<span class="author" title="<?php esc_attr_e( 'Author', 'fold' ); ?>">
-				<a class="url fn n" href="<?php echo esc_url( get_author_posts_url( $author_meta_id ) ); ?>"><?php echo esc_html( get_the_author() ); ?></a>
+				<a class="url fn n" href="<?php echo esc_url( get_author_posts_url( $author_meta_id ) ); ?>"><?php echo get_the_author(); ?></a>
 			</span>
 		</div>
 		<div class="footer-item">
-			<?php \Fold\Theme_Service::posted_on(); ?>
-			<?php \Fold\Theme_Service::modified_on(); ?>
+			<?php FOLD()::posted_on(); ?>
+			<?php FOLD()::modified_on(); ?>
 		</div>
 		<?php
 	}//end if

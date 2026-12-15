@@ -6,9 +6,12 @@
  */
 
 if ( has_nav_menu( 'header' ) || has_nav_menu( 'header-right' ) || is_customize_preview() ) {
-	$menu_mode = \Fold\Theme_Service::get_menu_mode();
+	$menu_mode = get_theme_mod( 'menu_mode', 'mega-menu' );
+	if ( false === in_array( $menu_mode, array( 'mega-menu', 'normal-menu' ), true ) ) {
+		$menu_mode = 'mega-menu';
+	}
 	?>
-	<nav id="header-menu" class="navbar navbar-expand-md shadow container rounded bg-gradient <?php echo esc_attr( \Fold\Theme_Service::get_instance()->primary_bg_mode ); ?>">
+	<nav id="header-menu" class="navbar navbar-expand-md shadow container rounded bg-gradient <?php echo esc_attr( FOLD()->primary_bg_mode ); ?>">
 		<div class="container-fluid">
 			<button class="navbar-toggler mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#header-navbar-collapse" aria-controls="header-navbar-collapse" aria-expanded="false" aria-label="<?php esc_attr_e( 'Toggle navigation', 'fold' ); ?>">
 				<span class="navbar-toggler-icon"></span>

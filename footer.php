@@ -1,8 +1,8 @@
 <?php
 /**
- * The footer for our theme
+ * The header for our theme
  *
- * This is the template that displays all of the footer section and everything after the main content.
+ * This is the template that displays all of the <head> section and everything up until <div id="content">
  *
  * @package Fold
  * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
@@ -29,13 +29,13 @@
 			?>
 			<div id="footer-bottom" class="row">
 				<div id="created-by" class="col-12 col-sm-6">
-					<a href="<?php echo esc_url( 'https://dedidata.com' ); ?>" title="<?php esc_attr_e( 'Free Theme by DediData', 'fold' ); ?>" target="_blank" rel="noopener">
-						<?php esc_html_e( 'Theme Design by DediData', 'fold' ); ?>
+					<a href="<?php echo esc_url( esc_attr__( 'https://dedidata.com', 'fold' ) ); ?>" title="<?php esc_attr_e( 'Free Theme by DediData', 'fold' ); ?>" target="_blank">
+						<?php esc_attr_e( 'Theme Design by DediData', 'fold' ); ?>
 					</a>
 				</div>
 				<div id="copyright" class="col-12 col-sm-6">
 					<?php
-					// translators: %1$s is current year and %2$s is site name.
+					// Translators: %1$s is current year and %2$s is site name
 					$format_string = esc_html__( 'Copyright &copy; %1$s %2$s. All rights reserved.', 'fold' );
 					printf(
 						esc_html( $format_string ),
@@ -49,7 +49,8 @@
 	</div>
 </footer>
 <?php
-if ( \Fold\Theme_Service::show_theme_toggle() ) {
+$mod_bs_theme = get_theme_mod( 'bootstrap_theme', 'light' );
+if ( 'light' === $mod_bs_theme || 'dark' === $mod_bs_theme ) {
 	?>
 	<button id="theme-toggle" class="theme-toggle">🌙</button>
 	<?php

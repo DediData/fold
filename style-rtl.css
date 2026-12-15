@@ -923,7 +923,8 @@ body > header a {
 
 .entry-content .wp-block-button a,
 .page-item a,
-.link-more a {
+.link-more a,
+a i {
 	text-decoration: none;
 }
 

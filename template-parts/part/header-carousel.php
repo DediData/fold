@@ -19,7 +19,7 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 			$attachments_count = count( $attachments );
 			for ( $counter = 0; $counter < $attachments_count; $counter++ ) {
 				?>
-				<button type="button" data-bs-target="#HeaderCarousel" data-bs-slide-to="<?php echo esc_attr( (string) $counter ); ?>" <?php echo 0 === $counter ? ' class="shadow-sm active"' : ' class="shadow-sm"'; ?> <?php echo 0 === $counter ? ' aria-current="true"' : ''; ?> aria-label="<?php esc_attr_e( 'Slide', 'fold' ); ?> <?php echo esc_attr( (string) $counter ); ?>"></button>
+				<button type="button" data-bs-target="#HeaderCarousel" data-bs-slide-to="<?php echo esc_attr( (string) $counter ); ?>" <?php echo 0 === $counter ? ' class="shadow-sm active"' : ' class="shadow-sm"'; ?> <?php echo 0 === $counter ? ' aria-current="true"' : ''; ?> aria-label="Slide <?php echo esc_attr( (string) $counter ); ?>"></button>
 				<?php
 			}
 			?>
@@ -92,17 +92,25 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 				?>
 				</div>
 				<?php
+				// $attachment['title']
+				// $attachment['url']
+				// $attachment['alt']
+				// $attachment['description']
+				// $attachment['caption']
+				// $attachment['sizes']['thumbnail']['url']
+				// $attachment['sizes']['thumbnail']['width']
+				// $attachment['sizes']['thumbnail']['height']
 				$counter++;
 			}//end foreach
 			?>
 		</div>
 		<button class="carousel-control-prev" type="button" data-bs-target="#HeaderCarousel" data-bs-slide="prev" role="button">
 			<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-			<span class="visually-hidden"><?php esc_html_e( 'Previous', 'fold' ); ?></span>
+			<span class="visually-hidden">Previous</span>
 		</button>
 		<button class="carousel-control-next" type="button" data-bs-target="#HeaderCarousel" data-bs-slide="next" role="button">
 			<span class="carousel-control-next-icon" aria-hidden="true"></span>
-			<span class="visually-hidden"><?php esc_html_e( 'Next', 'fold' ); ?></span>
+			<span class="visually-hidden">Next</span>
 		</button>
 	</div>
 	<?php
@@ -130,9 +138,7 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 						<h4><?php echo esc_html( get_bloginfo() ); ?></h4>
 						<h5 class="d-none d-sm-block"><?php echo esc_html( get_bloginfo( 'description' ) ); ?></h5>
 					</div>
-				<?php
-				}
-				?>
+				<?php } ?>
 			</div>
 		</div>
 	</div>
@@ -204,7 +210,7 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 					}//end if
 				}//end if
 				?>
-				<div class="carousel-caption"><?php \Fold\Theme_Service::print_title(); ?></div>
+				<div class="carousel-caption"><?php FOLD()::print_title(); ?></div>
 			</div>
 		</div>
 	</div>
@@ -221,6 +227,13 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 					has_post_thumbnail() &&
 					( ! function_exists( 'is_woocommerce' ) || ! is_woocommerce() )
 				) {
+						// check if woocommerce is not loaded
+						// $current_post         = get_post();
+						// $post_thumbnail_id    = is_object( $current_post ) ? get_post_thumbnail_id( intval( $current_post->ID ) ) : 0;
+						// $featured_image_array = wp_get_attachment_image_src( intval( $post_thumbnail_id ), 'full' );
+						// $featured_image       = $featured_image_array[0] ?? '';
+					?>
+					<?php
 					the_post_thumbnail(
 						'full',
 						array(
@@ -228,6 +241,10 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 							'alt'     => get_the_title(),
 							'title'   => get_the_title(),
 							'loading' => 'eager',
+							// 'loading' => 'lazy',
+							// 'decoding' => 'async',
+							// 'decoding' => 'sync',
+							// 'decoding' => 'auto',
 						)
 					);
 				} else {
@@ -267,7 +284,7 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 					}//end if
 				}//end if
 				?>
-				<div class="carousel-caption"><?php \Fold\Theme_Service::print_title(); ?></div>
+				<div class="carousel-caption"><?php FOLD()::print_title(); ?></div>
 			</div>
 		</div>
 	</div>

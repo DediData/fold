@@ -8,14 +8,19 @@
  * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
  */
 
+$mod_bs_theme = get_theme_mod( 'bootstrap_theme', 'light' );
+$extra_prop   = '';
+if ( 'light-only' === $mod_bs_theme || 'light' === $mod_bs_theme ) {
+	$extra_prop = 'light';
+} elseif ( 'dark-only' === $mod_bs_theme || 'dark' === $mod_bs_theme ) {
+	$extra_prop = 'dark';
+}
 ?><!DOCTYPE html>
-<html <?php language_attributes(); ?> itemscope itemtype="https://schema.org/WebPage" data-bs-theme="<?php echo esc_attr( \Fold\Theme_Service::get_bootstrap_theme_attribute() ); ?>">
+<html <?php language_attributes(); ?> itemscope itemtype="https://schema.org/WebPage" data-bs-theme="<?php echo esc_attr( $extra_prop ); ?>">
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<title><?php echo esc_html( \Fold\Theme_Service::get_document_title( wp_title( '-', false, 'right' ) ) ); ?></title>
 	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="<?php echo esc_attr( \Fold\Theme_Service::get_meta_description() ); ?>">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php wp_head(); ?>
 </head>
@@ -33,15 +38,11 @@
 		if (
 			! is_home() &&
 			! is_front_page() &&
+			( is_404() || is_archive() || 'template-no-header.php' === get_page_template_slug() ||
 			(
-				is_404() ||
-				is_archive() ||
-				'template-no-header.php' === get_page_template_slug() ||
-				(
-					function_exists( 'is_woocommerce' ) &&
-					( is_woocommerce() || is_shop() || is_cart() || is_checkout() || is_account_page() || is_product() || is_product_category() || is_product_tag() )
-				)
-			)
+			function_exists( 'is_woocommerce' ) &&
+			( is_woocommerce() || is_shop() || is_cart() || is_checkout() || is_account_page() || is_product() || is_product_category() || is_product_tag() )
+			) )
 		) {
 			get_template_part( 'template-parts/part/nav-no-header-top' );
 		} else {

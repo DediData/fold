@@ -87,8 +87,6 @@ namespace {
 	$GLOBALS['fold_stub_locale']               = 'en_US';
 	$GLOBALS['fold_stub_is_singular']          = false;
 	$GLOBALS['fold_stub_is_single']            = false;
-	$GLOBALS['fold_stub_is_page']              = false;
-	$GLOBALS['fold_stub_is_search']            = false;
 	$GLOBALS['fold_stub_author_display_name']  = '';
 	$GLOBALS['fold_stub_the_author']           = '';
 	$GLOBALS['fold_stub_has_post_thumbnail']   = false;
@@ -880,29 +878,6 @@ namespace {
 		 */
 		function is_single( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
 			return fold_stub_bool( 'fold_stub_is_single', false );
-		}
-	}
-
-	if ( ! function_exists( 'is_page' ) ) {
-		/**
-		 * Stub for is_page().
-		 *
-		 * @param mixed $post Post reference.
-		 * @return bool
-		 */
-		function is_page( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
-			return fold_stub_bool( 'fold_stub_is_page', false );
-		}
-	}
-
-	if ( ! function_exists( 'is_search' ) ) {
-		/**
-		 * Stub for is_search().
-		 *
-		 * @return bool
-		 */
-		function is_search() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
-			return fold_stub_bool( 'fold_stub_is_search', false );
 		}
 	}
 
@@ -1752,25 +1727,6 @@ namespace {
 		 */
 		function get_the_title( $post = null ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter -- Stub for WordPress core function.
 			return (string) fold_stub_value( 'fold_stub_the_title', 'Sample Post' );
-		}
-	}
-
-	if ( ! function_exists( 'the_title' ) ) {
-		/**
-		 * Stub for the_title().
-		 *
-		 * @param string $before Markup before the title.
-		 * @param string $after Markup after the title.
-		 * @param bool   $echo Whether to echo the title.
-		 * @return string|null The title, or null when echoed.
-		 */
-		function the_title( $before = '', $after = '', $echo = true ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Stub for WordPress core function.
-			$title = (string) $before . get_the_title() . (string) $after;
-			if ( $echo ) {
-				echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Stub markup comes from the caller, like WordPress core.
-				return null;
-			}
-			return $title;
 		}
 	}
 

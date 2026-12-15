@@ -1015,8 +1015,8 @@ jQuery( document ).ready(
 			const h3Size = w * 0.050;
 			// Width 40%
 			const pSize = w * 0.040;
-			wrapper.find( '.flip-back .h3' ).css( 'font-size', h3Size + 'px' );
-			wrapper.find( '.flip-back p:not(.h3)' ).css( 'font-size', pSize + 'px' );
+			wrapper.find( '.flip-back h3' ).css( 'font-size', h3Size + 'px' );
+			wrapper.find( '.flip-back p' ).css( 'font-size', pSize + 'px' );
 		}
 
 		$( '.flip-photo' ).each(
@@ -1040,7 +1040,6 @@ jQuery( document ).ready(
 						{ width: w, height: h }
 					)
 				);
-				// Heading hierarchy: the flip-back title is decorative caption text inside post content, not a document heading; the .h3 class only keeps its visual size so heading levels are not skipped or duplicated per photo.
 				const back    = $( '<div class="flip-back"></div>' ).css(
 					{
 						width: w,
@@ -1049,7 +1048,7 @@ jQuery( document ).ready(
 				).html(
 					`
 						<div>
-							<p class="h3">${title}</p>
+							<h3>${title}</h3>
 							<p>${desc}</p>
 						</div>
 					`

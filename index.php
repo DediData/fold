@@ -17,46 +17,14 @@ get_header(); ?>
 	?>
 	<div id="primary" class="col-12<?php echo esc_attr( $extra_class ); ?>">
 		<?php
-		/*
-		 * Heading hierarchy: exactly one <h1> per page, printed before
-		 * the content-top widget areas (whose titles are <h2>) so no
-		 * level is skipped. This template owns the <h1> only where no
-		 * other part prints one: the no-header page template (header.php
-		 * suppresses the header carousel there, except on the front
-		 * page whose <h1> comes from entry-header.php), search results
-		 * and the blog-posts listing. Singular views otherwise get
-		 * their <h1> from the header carousel (print_title()) and
-		 * archives from archive.php.
-		 */
-		if ( 'template-no-header.php' === get_page_template_slug() && ! is_front_page() ) {
+		get_template_part( 'template-parts/sidebars/content-top-frontend' );
+		get_template_part( 'template-parts/sidebars/content-top' );
+
+		if ( 'template-no-header.php' === get_page_template_slug() ) {
 			?>
 			<h1 class="page-title text-center py-2"><?php single_post_title(); ?></h1>
 			<?php
-		} elseif ( is_search() ) {
-			?>
-			<h1 class="page-title text-center py-2">
-				<?php
-				/* translators: %s: search query */
-				printf( esc_html__( 'Search Results for: %s', 'fold' ), esc_html( get_search_query( false ) ) );
-				?>
-			</h1>
-			<?php
-		} elseif ( is_home() && ! is_singular() ) {
-			$posts_page_title = is_front_page() ? '' : single_post_title( '', false );
-			$posts_page_title = is_string( $posts_page_title ) ? trim( $posts_page_title ) : '';
-			if ( ! is_front_page() && '' !== $posts_page_title ) {
-				?>
-				<h1 class="page-title text-center py-2"><?php echo esc_html( $posts_page_title ); ?></h1>
-				<?php
-			} else {
-				// Latest posts on the front page: the header carousel already shows the site name visually, so keep this <h1> visually hidden instead of duplicating it.
-				?>
-				<h1 class="visually-hidden"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></h1>
-				<?php
-			}
 		}
-		get_template_part( 'template-parts/sidebars/content-top-frontend' );
-		get_template_part( 'template-parts/sidebars/content-top' );
 
 		if ( have_posts() ) {
 			/* Start the Loop */

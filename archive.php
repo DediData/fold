@@ -18,9 +18,8 @@ if ( is_active_sidebar( 'sidebar-1' ) ) {
 ?>
 		<div id="primary" class="col-12<?php echo esc_attr( $extra_class ); ?>">
 			<?php
-			// Heading hierarchy: the archive <h1> must come before the content-top widget area (whose titles are <h2>) so the first heading on the page is the <h1> and no level is skipped.
-			the_archive_title( '<h1 class="page-title text-center py-2">', '</h1>' );
 			get_template_part( 'template-parts/sidebars/content-top' );
+			the_archive_title( '<h1 class="page-title text-center py-2">', '</h1>' );
 			the_archive_description( '<div id="archive-description" class="text-justify px-2">', '</div>' );
 
 			if ( have_posts() ) {

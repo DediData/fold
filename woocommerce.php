@@ -22,7 +22,6 @@ get_header(); ?>
 		?>
 		<div class="wc-content shadow rounded p-3">
 			<div class="pb-2"><?php woocommerce_breadcrumb(); ?></div>
-			<?php // Heading hierarchy: WooCommerce prints the page <h1> itself inside woocommerce_content() (shop/product titles), so the theme must not add another <h1> here. ?>
 			<?php woocommerce_content(); ?>
 		</div>
 		<?php

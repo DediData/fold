@@ -18,11 +18,7 @@ if ( 'no' === get_theme_mod( 'display_featured_in_header', 'no' ) ) {
 			$featured_image_array[0]         ??= '';
 			$post_meta_wp_attachment_image_alt = get_post_meta( $post_thumbnail_id, '_wp_attachment_image_alt', true );
 			$post_meta_wp_attachment_image_alt = is_string( $post_meta_wp_attachment_image_alt ) ? $post_meta_wp_attachment_image_alt : '';
-			$site_name                         = get_bloginfo( 'name' );
-			$site_name                         = is_string( $site_name ) ? trim( $site_name ) : '';
-			/* translators: %s: Site name. */
-			$featured_image_fallback           = '' !== $site_name ? sprintf( __( 'Featured image for %s', 'fold' ), $site_name ) : __( 'Featured image', 'fold' );
-			$alt_tag_value                     = \Fold\Theme_Service::get_image_alt_text( array( $post_meta_wp_attachment_image_alt, get_the_title() ), $featured_image_fallback );
+			$alt_tag_value                     = trim( wp_strip_all_tags( $post_meta_wp_attachment_image_alt ) );
 			if ( ! is_single() ) {
 				$permalink       = get_permalink();
 				$permalink       = is_string( $permalink ) ? $permalink : '/';

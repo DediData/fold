@@ -23,10 +23,9 @@ final class Theme_Service extends Fold {
 	 * Constructor
 	 *
 	 * Registers the theme hooks. Customizer hooks are registered by
-	 * Customizer_Service, PWA hooks by PWA and the sitemap endpoint
-	 * and its wp_insert_post regeneration by Sitemap, all booted
-	 * through their singletons here so a single Theme_Service
-	 * instance wires up every feature exactly once.
+	 * Customizer_Service and PWA hooks by PWA, both booted through
+	 * their singletons here so a single Theme_Service instance wires
+	 * up every feature exactly once.
 	 */
 	public function __construct() {
 		add_action( 'after_setup_theme', array( $this, 'setup' ), 10, 0 );
@@ -67,10 +66,8 @@ final class Theme_Service extends Fold {
 			add_filter( 'posts_clauses', array( $this, 'order_by_stock_status' ), 2000 );
 			add_filter( 'woocommerce_add_to_cart_fragments', array( $this, 'refresh_cart_count_corner' ) );
 		}
-		// Boot the Customizer, PWA and Sitemap services through
-		// their singletons.
+		// Boot the Customizer and PWA services through their singletons.
 		\Fold\Customizer_Service::get_instance();
 		\Fold\PWA::get_instance();
-		\Fold\Sitemap::get_instance();
 	}
 }

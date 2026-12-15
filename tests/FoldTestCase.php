@@ -137,12 +137,6 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['fold_stub_paginate_comments_links'] = "<ul class='page-numbers'><li><a href='https://example.test/page/1#comment-1'>1</a></li><li><span class='page-numbers current'>2</span></li></ul>";
 		$GLOBALS['fold_stub_comment_form_html']       = '<form method="post" novalidate="novalidate"><input type="text" name="author"></form>';
 		$GLOBALS['fold_stub_edit_post_link_args']     = null;
-		$GLOBALS['fold_stub_sitemap_posts']           = array();
-		$GLOBALS['fold_stub_sitemap_terms']           = array();
-		$GLOBALS['fold_stub_sitemap_posts_args']      = null;
-		$GLOBALS['fold_stub_sitemap_terms_args']      = null;
-		$GLOBALS['fold_stub_transients']              = array();
-		$GLOBALS['fold_stub_transient_expirations']   = array();
 		$GLOBALS['fold_stub_paginate_links_args']     = null;
 		unset( $GLOBALS['wp_query'], $GLOBALS['wpdb'], $GLOBALS['wpp_settings'] );
 		unset( $_SERVER['HTTP_HOST'], $_SERVER['REQUEST_URI'] );
@@ -304,20 +298,15 @@ abstract class FoldTestCase extends \PHPUnit\Framework\TestCase {
 	/**
 	 * Runs a PHP file in a subprocess.
 	 *
-	 * @param string               $file PHP file to run.
-	 * @param array<int, string>   $args Arguments to pass to the script.
+	 * @param string $file PHP file to run.
 	 * @return array<int, mixed> Array of (exit code, combined output).
 	 */
-	protected function run_php_file( string $file, array $args = array() ): array {
+	protected function run_php_file( string $file ): array {
 		if ( ! function_exists( 'exec' ) ) {
 			$this->markTestSkipped( 'exec() is not available in this PHP environment.' );
 		}
 		$command = escapeshellarg( PHP_BINARY !== '' ? PHP_BINARY : 'php' )
-			. ' ' . escapeshellarg( $file );
-		foreach ( $args as $arg ) {
-			$command .= ' ' . escapeshellarg( (string) $arg );
-		}
-		$command .= ' 2>&1';
+			. ' ' . escapeshellarg( $file ) . ' 2>&1';
 		$output = array();
 		$exit   = 0;
 		exec( $command, $output, $exit ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Running a probe script from the test suite.

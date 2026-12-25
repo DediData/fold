@@ -1,0 +1,854 @@
+# Persian (Iran) translation for Fold Pro.
+# This file is distributed under the same license as the theme.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa_IR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Persian\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-25T20:47:09+00:00\n"
+"Project-Id-Version: Fold Pro 5.17.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
+"X-Domain: fold\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+msgid "Fold Pro"
+msgstr "Fold Pro"
+
+#. Theme URI of the theme
+msgid "https://dedidata.com/fold-pro/"
+msgstr "https://dedidata.com/fold-pro/"
+
+#. Description of the theme
+msgid "Fold Pro is a lightning-fast, highly customizable WordPress theme for any website, such as a Business, Blog, Portfolio, eShop, WooCommerce store, News site, or one-page website. It features clean, optimized code, SEO-friendly structure, responsive design for mobile and tablets, and is PWA-ready, allowing users to install the site as an app on desktop or mobile. Enjoy built-in sliders and mega menus, day/night mode, custom colors, RTL support, popup login and search, and full customization for logos, backgrounds, colors, and automatic language-based fonts. Fold makes building your dream website effortless and stylish."
+msgstr "Fold Pro قالبی بسیار سریع و کاملاً قابل سفارشی‌سازی برای هر نوع سایت وردپرسی است: شرکتی، وبلاگ، نمونه‌کار، فروشگاه اینترنتی و ووکامرس، سایت خبری یا سایت تک‌صفحه‌ای. کد تمیز و بهینه، ساختار سازگار با سئو، طراحی واکنش‌گرا برای موبایل و تبلت، و آمادگی PWA برای نصب سایت به‌صورت اپلیکیشن روی دسکتاپ یا موبایل دارد. اسلایدر و مگامنوی داخلی، حالت روز و شب، رنگ‌های دلخواه، پشتیبانی از راست‌به‌چپ، ورود و جستجوی بازشو، و سفارشی‌سازی کامل لوگو، پس‌زمینه، رنگ‌ها و فونت خودکار بر اساس زبان از دیگر ویژگی‌های آن است. با Fold ساختن سایت دلخواهتان ساده و شیک است."
+
+#. Author of the theme
+msgid "DediData"
+msgstr "DediData"
+
+#. Author URI of the theme
+msgid "https://dedidata.com"
+msgstr "https://dedidata.com"
+
+msgid "Page not found"
+msgstr "صفحه پیدا نشد"
+
+msgid "It looks like nothing was found at this location. Maybe try a search?"
+msgstr "به نظر می‌رسد چیزی در این نشانی پیدا نشد. شاید جستجو کمک کند؟"
+
+msgid "Previous"
+msgstr "قبلی"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "No posts found."
+msgstr "نوشته‌ای پیدا نشد."
+
+msgid "View or download attachment"
+msgstr "مشاهده یا دانلود پیوست"
+
+#. translators: %s: post title
+#, php-format
+msgid "One Reply to “%s”"
+msgstr "یک پاسخ به «%s»"
+
+#. translators: 1: number of comments, 2: post title
+#, php-format
+msgid "%1$s Reply to “%2$s”"
+msgid_plural "%1$s Replies to “%2$s”"
+msgstr[0] "%1$s پاسخ به «%2$s»"
+msgstr[1] "%1$s پاسخ به «%2$s»"
+
+msgid "Comments are closed."
+msgstr "دیدگاه‌ها بسته شده‌اند."
+
+msgid "Free Theme by DediData"
+msgstr "قالب رایگان از DediData"
+
+msgid "Theme Design by DediData"
+msgstr "طراحی قالب: DediData"
+
+#. Translators: %1$s is current year and %2$s is site name
+#, php-format
+msgid "Copyright © %1$s %2$s. All rights reserved."
+msgstr "حق نشر © %1$s %2$s. همه حقوق محفوظ است."
+
+msgid "Toggle color theme"
+msgstr "تغییر حالت رنگ"
+
+msgid "Skip to main content"
+msgstr "رفتن به محتوای اصلی"
+
+msgid "Go to top"
+msgstr "رفتن به بالا"
+
+msgid "The Fold Pro update package could not be verified."
+msgstr "بسته به‌روزرسانی Fold Pro تأیید نشد."
+
+msgid "The Fold Pro update package must contain one theme directory."
+msgstr "بسته به‌روزرسانی Fold Pro باید فقط یک پوشه قالب داشته باشد."
+
+msgid "The Fold Pro update package directory does not match the installed theme. The existing theme was left unchanged."
+msgstr "پوشه بسته به‌روزرسانی Fold Pro با قالب نصب‌شده یکی نیست. قالب فعلی تغییری نکرد."
+
+msgid "Add widgets here to appear in automatic popup window when your site loads in first view."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید در پنجره بازشو هنگام اولین بازدید از سایت نمایش داده می‌شوند."
+
+msgid "Allows you to customize site settings."
+msgstr "تنظیمات سایت را سفارشی کنید."
+
+msgid "Always redirect to SSL?"
+msgstr "همیشه به SSL هدایت شود؟"
+
+msgid "Author"
+msgstr "نویسنده"
+
+msgid "Auto update all plugins?"
+msgstr "به‌روزرسانی خودکار همه افزونه‌ها؟"
+
+msgid "Automatically redirect all addresses to SSL (https) for better security"
+msgstr "برای امنیت بیشتر، همه نشانی‌ها خودکار به SSL (https) هدایت شوند"
+
+msgid "Automatically update all plugins when a new version is available"
+msgstr "هر وقت نسخه جدیدی آمد، همه افزونه‌ها خودکار به‌روز شوند"
+
+msgid "Category Image"
+msgstr "تصویر دسته"
+
+msgid "Category:"
+msgstr "دسته:"
+
+msgid "Close"
+msgstr "بستن"
+
+msgid "Comments Number"
+msgstr "تعداد دیدگاه‌ها"
+
+msgid "Could not make directory writable on theme cache folder"
+msgstr "امکان نوشتن در پوشه کش قالب فراهم نشد"
+
+msgid "Default Categories Display Mode"
+msgstr "حالت نمایش پیش‌فرض دسته‌ها"
+
+msgid "Default Categories Order"
+msgstr "ترتیب پیش‌فرض دسته‌ها"
+
+msgid "Default Customizer Setting"
+msgstr "تنظیم پیش‌فرض سفارشی‌سازی"
+
+msgid "Delete Image"
+msgstr "حذف تصویر"
+
+msgid "Display Mode"
+msgstr "حالت نمایش"
+
+msgid "Display Mode:"
+msgstr "حالت نمایش:"
+
+msgid "Display Options"
+msgstr "گزینه‌های نمایش"
+
+msgid "Display Posts"
+msgstr "نمایش نوشته‌ها"
+
+msgid "Display posts from a taxonomy"
+msgstr "نمایش نوشته‌های یک طبقه‌بندی"
+
+msgid "Error"
+msgstr "خطا"
+
+msgid "Filter"
+msgstr "فیلتر"
+
+msgid "General Settings"
+msgstr "تنظیمات عمومی"
+
+msgid "Horizontal Big"
+msgstr "افقی بزرگ"
+
+msgid "Horizontal Bigger"
+msgstr "افقی بزرگ‌تر"
+
+msgid "Horizontal Excerpt Big"
+msgstr "افقی با خلاصه، بزرگ"
+
+msgid "Horizontal Excerpt"
+msgstr "افقی با خلاصه"
+
+msgid "Horizontal"
+msgstr "افقی"
+
+msgid "Items Per Page"
+msgstr "تعداد در هر صفحه"
+
+msgid "List"
+msgstr "فهرست"
+
+msgid "Most Comments"
+msgstr "بیشترین دیدگاه"
+
+msgid "Most Visits"
+msgstr "بیشترین بازدید"
+
+msgid "New Items"
+msgstr "جدیدترین‌ها"
+
+msgid "New Modifications"
+msgstr "تازه‌ویرایش‌شده‌ها"
+
+msgid "No Category!"
+msgstr "بدون دسته!"
+
+msgid "No Category"
+msgstr "بدون دسته"
+
+msgid "No Taxonomy!"
+msgstr "بدون طبقه‌بندی!"
+
+msgid "No Taxonomy"
+msgstr "بدون طبقه‌بندی"
+
+msgid "No"
+msgstr "خیر"
+
+msgid "Number of posts:"
+msgstr "تعداد نوشته‌ها:"
+
+msgid "Old Items"
+msgstr "قدیمی‌ترین‌ها"
+
+msgid "Open popup window for admin"
+msgstr "باز کردن پنجره بازشو برای مدیر"
+
+msgid "Order By"
+msgstr "مرتب‌سازی بر اساس"
+
+msgid "Order By: "
+msgstr "مرتب‌سازی بر اساس: "
+
+msgid "Please select how you want to display this category posts. You can select default setting in Theme Customizer"
+msgstr "نحوه نمایش نوشته‌های این دسته را انتخاب کنید. تنظیم پیش‌فرض را می‌توانید در سفارشی‌سازی قالب انتخاب کنید"
+
+msgid "Please select the order you want to display this category posts. You can select default setting in Theme Customizer"
+msgstr "ترتیب نمایش نوشته‌های این دسته را انتخاب کنید. تنظیم پیش‌فرض را می‌توانید در سفارشی‌سازی قالب انتخاب کنید"
+
+msgid "Popup Window"
+msgstr "پنجره بازشو"
+
+msgid "Post type:"
+msgstr "نوع نوشته:"
+
+msgid "Posts Brief"
+msgstr "خلاصه نوشته‌ها"
+
+msgid "Posts List"
+msgstr "فهرست نوشته‌ها"
+
+msgid "Posts Thumbnail"
+msgstr "تصاویر نوشته‌ها"
+
+msgid "Posts as Blog"
+msgstr "نوشته‌ها به سبک وبلاگ"
+
+msgid "Search..."
+msgstr "جستجو..."
+
+msgid "Select Category Image"
+msgstr "انتخاب تصویر دسته"
+
+msgid "Select Image"
+msgstr "انتخاب تصویر"
+
+msgid "Select how you want to display categories as default for whole site, You can change this settings for each category in category settings"
+msgstr "نحوه نمایش پیش‌فرض دسته‌ها در کل سایت را انتخاب کنید. برای هر دسته می‌توانید در تنظیمات همان دسته تغییرش دهید"
+
+msgid "Select how you want to order categories as default for whole site, You can change this settings for each category in category settings"
+msgstr "ترتیب پیش‌فرض دسته‌ها در کل سایت را انتخاب کنید. برای هر دسته می‌توانید در تنظیمات همان دسته تغییرش دهید"
+
+msgid "Site Settings"
+msgstr "تنظیمات سایت"
+
+msgid "Taxonomy:"
+msgstr "طبقه‌بندی:"
+
+msgid "Temporary Open popup window for admin, This is suitable when you are designing something in popup window. Note: You should have a widget in the popup window widget area to appear it in popup window."
+msgstr "پنجره بازشو موقتاً برای مدیر باز شود؛ برای وقتی که دارید محتوای پنجره بازشو را طراحی می‌کنید. توجه: باید در ناحیه ابزارک پنجره بازشو ابزارکی باشد تا نمایش داده شود."
+
+msgid "Title"
+msgstr "عنوان"
+
+msgid "Title:"
+msgstr "عنوان:"
+
+msgid "Total Hits"
+msgstr "کل بازدیدها"
+
+msgid "Unable to create theme cache directory"
+msgstr "ساخت پوشه کش قالب ممکن نشد"
+
+msgid "Use first image of the content rather than post image"
+msgstr "به‌جای تصویر شاخص، از اولین تصویر محتوا استفاده شود"
+
+msgid "Use first image"
+msgstr "استفاده از اولین تصویر"
+
+msgid "Use this image"
+msgstr "استفاده از این تصویر"
+
+msgid "Vertical"
+msgstr "عمودی"
+
+msgid "Yes"
+msgstr "بله"
+
+msgid "Primary Theme Color for Light Mode"
+msgstr "رنگ اصلی قالب در حالت روشن"
+
+msgid "Primary Theme Color for Dark Mode"
+msgstr "رنگ اصلی قالب در حالت تیره"
+
+msgid "Select Theme"
+msgstr "انتخاب حالت رنگ"
+
+msgid "Using this option you can change the theme colors"
+msgstr "با این گزینه رنگ‌های قالب را تغییر دهید"
+
+msgid "Default Light - User Switchable"
+msgstr "پیش‌فرض روشن، قابل تغییر توسط کاربر"
+
+msgid "Default Dark - User Switchable"
+msgstr "پیش‌فرض تیره، قابل تغییر توسط کاربر"
+
+msgid "Light Only"
+msgstr "فقط روشن"
+
+msgid "Dark Only"
+msgstr "فقط تیره"
+
+msgid "Theme Options"
+msgstr "گزینه‌های قالب"
+
+msgid "Allows you to customize settings for Theme."
+msgstr "تنظیمات قالب را سفارشی کنید."
+
+msgid "Select Menu Mode"
+msgstr "انتخاب حالت منو"
+
+msgid "Using this option you can change the menu mode"
+msgstr "با این گزینه حالت منو را تغییر دهید"
+
+msgid "Mega Menu"
+msgstr "مگامنو"
+
+msgid "Normal Menu"
+msgstr "منوی معمولی"
+
+msgid "Display visits?"
+msgstr "نمایش بازدیدها؟"
+
+msgid "Display number of visits in pages and posts"
+msgstr "نمایش تعداد بازدید در برگه‌ها و نوشته‌ها"
+
+msgid "Popup Login Form"
+msgstr "فرم ورود بازشو"
+
+msgid "Allows you to customize login link and login form."
+msgstr "پیوند و فرم ورود را سفارشی کنید."
+
+msgid "Display login link?"
+msgstr "نمایش پیوند ورود؟"
+
+msgid "Display a link on top menu for login user"
+msgstr "نمایش پیوند ورود کاربر در منوی بالا"
+
+msgid "Login link text"
+msgstr "متن پیوند ورود"
+
+msgid "Please select the login link text"
+msgstr "متن پیوند ورود را انتخاب کنید"
+
+msgid "Login form system"
+msgstr "سیستم فرم ورود"
+
+msgid "Please select the login form system"
+msgstr "سیستم فرم ورود را انتخاب کنید"
+
+msgid "WHMCS URL"
+msgstr "نشانی WHMCS"
+
+msgid "If you selected WHMCS, provide its base URL using HTTPS. The login form is disabled for non-HTTPS URLs."
+msgstr "اگر WHMCS را انتخاب کرده‌اید، نشانی پایه آن را با HTTPS وارد کنید. برای نشانی‌های بدون HTTPS فرم ورود غیرفعال است."
+
+msgid "Display search icon"
+msgstr "نمایش آیکن جستجو"
+
+msgid "Display search icon on top menu bar"
+msgstr "نمایش آیکن جستجو در نوار منوی بالا"
+
+msgid "Display cart icon"
+msgstr "نمایش آیکن سبد خرید"
+
+msgid "Display WooCommerce Cart icon on top menu bar"
+msgstr "نمایش آیکن سبد خرید ووکامرس در نوار منوی بالا"
+
+msgid "How to modify frontpage header texts?"
+msgstr "متن‌های سربرگ صفحه اصلی را چطور ویرایش کنم؟"
+
+msgid "After adding header images here, edit the title, subtitle, text and link of each slide in the Header Slides section."
+msgstr "بعد از افزودن تصاویر سربرگ در اینجا، عنوان، زیرعنوان، متن و پیوند هر اسلاید را در بخش «اسلایدهای سربرگ» ویرایش کنید."
+
+msgid "Display featured image in header"
+msgstr "نمایش تصویر شاخص در سربرگ"
+
+msgid "To display the featured image of the post/page in header area, Select this option to Yes! So your selected image will be display in header area as background for that post/page"
+msgstr "برای نمایش تصویر شاخص نوشته یا برگه در سربرگ، این گزینه را «بله» کنید تا تصویر به‌عنوان پس‌زمینه سربرگ همان نوشته یا برگه نمایش داده شود"
+
+msgid "Default header background image"
+msgstr "تصویر پیش‌فرض پس‌زمینه سربرگ"
+
+msgid "if you like to change default header background image for all pages, you can select an image here."
+msgstr "برای تغییر تصویر پیش‌فرض پس‌زمینه سربرگ همه صفحه‌ها، اینجا تصویری انتخاب کنید."
+
+msgid "Enable PWA (Install APP)"
+msgstr "فعال‌سازی PWA (نصب اپلیکیشن)"
+
+msgid "Enable PWA (Progressive Web Application) installation. Uses the Site Icon when available, with a theme icon fallback."
+msgstr "امکان نصب سایت به‌صورت اپلیکیشن (PWA). از نماد سایت استفاده می‌شود و اگر نباشد، آیکن قالب."
+
+msgid "Load Font Awesome"
+msgstr "بارگذاری Font Awesome"
+
+msgid "Keep this on if your posts, pages, menus or widgets use Font Awesome icons. When off, the theme draws its own icons without Font Awesome and pages download about 190 KB less."
+msgstr "اگر در نوشته‌ها، برگه‌ها، منوها یا ابزارک‌ها از آیکن‌های Font Awesome استفاده می‌کنید، روشن بماند. با خاموش کردن، قالب آیکن‌های خودش را بدون Font Awesome نمایش می‌دهد و حجم صفحه‌ها حدود ۱۹۰ کیلوبایت کمتر می‌شود."
+
+msgid "Slide title link"
+msgstr "پیوند عنوان اسلاید"
+
+msgid "Address the slide title opens. Leave empty for no link."
+msgstr "نشانی‌ای که با کلیک روی عنوان باز می‌شود. برای بدون پیوند خالی بگذارید."
+
+msgid "Open link in new tab"
+msgstr "باز شدن پیوند در زبانه جدید"
+
+msgid "Slide text alignment"
+msgstr "تراز متن اسلاید"
+
+msgid "Start"
+msgstr "ابتدا"
+
+msgid "Center"
+msgstr "وسط"
+
+msgid "End"
+msgstr "انتها"
+
+msgid "Header Slides"
+msgstr "اسلایدهای سربرگ"
+
+msgid "Text, link and layout of each header slide. Slides are the images added in Header Media; the slider shows on the home page when there are two or more images. After adding a new image, publish and reopen the Customizer to edit it here."
+msgstr "متن، پیوند و چیدمان هر اسلاید سربرگ. اسلایدها همان تصاویری‌اند که در «رسانه سربرگ» اضافه شده‌اند؛ وقتی دو تصویر یا بیشتر باشد، اسلایدر در صفحه اصلی نمایش داده می‌شود. بعد از افزودن تصویر جدید، انتشار دهید و سفارشی‌سازی را دوباره باز کنید تا اینجا قابل ویرایش شود."
+
+#. translators: 1: slide number, 2: slide title
+#, php-format
+msgid "Slide %1$d: %2$s"
+msgstr "اسلاید %1$d: %2$s"
+
+msgid "Subtitle"
+msgstr "زیرعنوان"
+
+msgid "Text"
+msgstr "متن"
+
+msgid "Offline"
+msgstr "آفلاین"
+
+msgid "Please check your internet connection."
+msgstr "لطفاً اتصال اینترنت خود را بررسی کنید."
+
+msgid "You are offline"
+msgstr "شما آفلاین هستید"
+
+msgid "Please check your internet connection"
+msgstr "لطفاً اتصال اینترنت خود را بررسی کنید"
+
+msgid "Install App"
+msgstr "نصب اپلیکیشن"
+
+msgid "For faster access, install the app."
+msgstr "برای دسترسی سریع‌تر، اپلیکیشن را نصب کنید."
+
+msgid "Install"
+msgstr "نصب"
+
+msgid "Later"
+msgstr "بعداً"
+
+msgid "Add to Home Screen"
+msgstr "افزودن به صفحه اصلی"
+
+#. translators: 1: iOS share icon, 2: "Add to Home Screen" label
+#, php-format
+msgid "In Safari, tap %1$s and choose %2$s."
+msgstr "در سافاری، روی %1$s بزنید و %2$s را انتخاب کنید."
+
+msgid "OK"
+msgstr "باشه"
+
+msgid "Sidebar"
+msgstr "ستون کناری"
+
+msgid "Add widgets here to appear in your sidebar."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید در ستون کناری نمایش داده می‌شوند."
+
+msgid "Frontend Content Top"
+msgstr "بالای محتوای صفحه اصلی"
+
+msgid "Add widgets here to appear in your top of content in Frontpage."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید بالای محتوای صفحه اصلی نمایش داده می‌شوند."
+
+msgid "Frontend Content Bottom"
+msgstr "پایین محتوای صفحه اصلی"
+
+msgid "Add widgets here to appear in your bottom of content in Frontpage."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید پایین محتوای صفحه اصلی نمایش داده می‌شوند."
+
+msgid "Content Top"
+msgstr "بالای محتوا"
+
+msgid "Add widgets here to appear in your top of content."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید بالای محتوا نمایش داده می‌شوند."
+
+msgid "Content Bottom"
+msgstr "پایین محتوا"
+
+msgid "Add widgets here to appear in your bottom of content."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید پایین محتوا نمایش داده می‌شوند."
+
+msgid "Footer - Top"
+msgstr "پاورقی - بالا"
+
+msgid "Add widgets here to appear in your footer top."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید بالای پاورقی نمایش داده می‌شوند."
+
+msgid "Footer - Bottom"
+msgstr "پاورقی - پایین"
+
+msgid "Add widgets here to appear in your footer bottom."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید پایین پاورقی نمایش داده می‌شوند."
+
+msgid "Footer Column 1"
+msgstr "ستون ۱ پاورقی"
+
+msgid "Add widgets here to appear in your footer column 1."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید در ستون ۱ پاورقی نمایش داده می‌شوند."
+
+msgid "Footer Column 2"
+msgstr "ستون ۲ پاورقی"
+
+msgid "Add widgets here to appear in your footer column 2."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید در ستون ۲ پاورقی نمایش داده می‌شوند."
+
+msgid "Footer Column 3"
+msgstr "ستون ۳ پاورقی"
+
+msgid "Add widgets here to appear in your footer column 3."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید در ستون ۳ پاورقی نمایش داده می‌شوند."
+
+msgid "Footer Column 4"
+msgstr "ستون ۴ پاورقی"
+
+msgid "Add widgets here to appear in your footer column 4."
+msgstr "ابزارک‌هایی که اینجا اضافه کنید در ستون ۴ پاورقی نمایش داده می‌شوند."
+
+msgid "Sticky post"
+msgstr "نوشته سنجاق‌شده"
+
+msgid "Login"
+msgstr "ورود"
+
+msgid "Customer Panel"
+msgstr "پنل مشتری"
+
+msgid "Customer Login"
+msgstr "ورود مشتری"
+
+msgid "Management"
+msgstr "مدیریت"
+
+msgid "Administration"
+msgstr "پیشخوان"
+
+msgid "Edit "
+msgstr "ویرایش "
+
+msgid "Posted on"
+msgstr "منتشر شده در"
+
+msgid "Updated on"
+msgstr "به‌روز شده در"
+
+msgid "Image viewer"
+msgstr "نمایشگر تصویر"
+
+msgid "Previous image"
+msgstr "تصویر قبلی"
+
+msgid "Next image"
+msgstr "تصویر بعدی"
+
+msgid "Close image viewer"
+msgstr "بستن نمایشگر تصویر"
+
+msgid "Cancel loading image"
+msgstr "لغو بارگذاری تصویر"
+
+#. translators: Keep %1 (current image number) and %2 (total images) unchanged.
+msgid "Image %1 of %2"
+msgstr "تصویر %1 از %2"
+
+#. translators: %s: Name of current post
+msgid "Continue reading"
+msgstr "ادامه مطلب"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Please enter your name!"
+msgstr "لطفاً نام خود را وارد کنید!"
+
+msgid "Email"
+msgstr "ایمیل"
+
+msgid "Please enter your email address!"
+msgstr "لطفاً نشانی ایمیل خود را وارد کنید!"
+
+msgid "Website"
+msgstr "وب‌سایت"
+
+msgid "Please enter a valid website starting with http:// on nothing!"
+msgstr "لطفاً نشانی وب‌سایت معتبری که با http:// شروع می‌شود وارد کنید، یا خالی بگذارید!"
+
+msgid "Comment"
+msgstr "دیدگاه"
+
+msgid "Please enter your comment!"
+msgstr "لطفاً دیدگاه خود را وارد کنید!"
+
+#, php-format
+msgid "%s item in cart"
+msgid_plural "%s items in cart"
+msgstr[0] "%s کالا در سبد خرید"
+msgstr[1] "%s کالا در سبد خرید"
+
+msgid "Your cart is empty"
+msgstr "سبد خرید شما خالی است"
+
+msgid "Top Menu"
+msgstr "منوی بالا"
+
+msgid "Bottom of Site"
+msgstr "پایین سایت"
+
+msgid "Bottom of Header"
+msgstr "پایین سربرگ"
+
+msgid "Bottom of Header - Right"
+msgstr "پایین سربرگ - راست"
+
+msgid "Top Menu - Side"
+msgstr "منوی بالا - کنار"
+
+msgid "Bottom of Header - Side"
+msgstr "پایین سربرگ - کنار"
+
+msgid "Your comment is awaiting moderation."
+msgstr "دیدگاه شما در انتظار بررسی است."
+
+msgid "Your comment is awaiting moderation. This is a preview; your comment will be visible after it has been approved."
+msgstr "دیدگاه شما در انتظار بررسی است. این یک پیش‌نمایش است؛ دیدگاه شما پس از تأیید نمایش داده می‌شود."
+
+#. translators: 1: comment date, 2: comment time
+#, php-format
+msgid "%1$s at %2$s"
+msgstr "%1$s ساعت %2$s"
+
+msgid "Edit"
+msgstr "ویرایش"
+
+msgid "Add a menu"
+msgstr "افزودن منو"
+
+msgid "Image"
+msgstr "تصویر"
+
+msgid "Fold Pro license is inactive or expired. Pro features are disabled in the administration area. The public website remains available."
+msgstr "لایسنس Fold Pro غیرفعال یا منقضی شده است. امکانات Pro در پیشخوان غیرفعال‌اند. سایت برای بازدیدکنندگان در دسترس می‌ماند."
+
+msgid "Fold Pro license could not be verified. Pro features are unavailable in the administration area until the license can be verified. The public website remains available."
+msgstr "لایسنس Fold Pro تأیید نشد. تا تأیید لایسنس، امکانات Pro در پیشخوان در دسترس نیستند. سایت برای بازدیدکنندگان در دسترس می‌ماند."
+
+msgid "Slide button text"
+msgstr "متن دکمه اسلاید"
+
+msgid "Shows a button that opens the slide title link. Leave empty for no button."
+msgstr "دکمه‌ای نمایش می‌دهد که پیوند عنوان اسلاید را باز می‌کند. برای بدون دکمه خالی بگذارید."
+
+msgid "Slide text position"
+msgstr "جایگاه متن اسلاید"
+
+msgid "Top"
+msgstr "بالا"
+
+msgid "Middle"
+msgstr "وسط"
+
+msgid "Bottom"
+msgstr "پایین"
+
+msgid "Hide slide subtitle (caption)"
+msgstr "پنهان کردن زیرعنوان اسلاید"
+
+msgid "Hide slide text (description)"
+msgstr "پنهان کردن متن اسلاید"
+
+msgid "Slide text color"
+msgstr "رنگ متن اسلاید"
+
+msgid "Hex color such as #ffffff. Leave empty for the header text color."
+msgstr "رنگ هگز مثل #ffffff. برای رنگ متن سربرگ خالی بگذارید."
+
+msgid "Slide overlay darkness (%)"
+msgstr "تیرگی لایه روی اسلاید (٪)"
+
+msgid "0 to 90. Leave empty for the default."
+msgstr "از ۰ تا ۹۰. برای مقدار پیش‌فرض خالی بگذارید."
+
+msgid "Slide duration (seconds)"
+msgstr "مدت نمایش اسلاید (ثانیه)"
+
+msgid "2 to 30. Leave empty for the default."
+msgstr "از ۲ تا ۳۰. برای مقدار پیش‌فرض خالی بگذارید."
+
+msgid "Toggle General Settings"
+msgstr "باز و بسته کردن تنظیمات عمومی"
+
+msgid "Toggle Display Options"
+msgstr "باز و بسته کردن گزینه‌های نمایش"
+
+msgid "Loading..."
+msgstr "در حال بارگذاری..."
+
+msgid "Unable to load options. Please try again."
+msgstr "بارگذاری گزینه‌ها ممکن نشد. لطفاً دوباره تلاش کنید."
+
+#. translators: %s: search query
+#, php-format
+msgid "Search Results for: %s"
+msgstr "نتایج جستجو برای: %s"
+
+#, php-format
+msgid "No results found for \"%s\". Try another search."
+msgstr "نتیجه‌ای برای «%s» پیدا نشد. جستجوی دیگری امتحان کنید."
+
+#. Template Name of the theme
+msgid "Full width"
+msgstr "تمام‌عرض"
+
+#. Template Name of the theme
+msgid "No Header"
+msgstr "بدون سربرگ"
+
+#. Template Name of the theme
+msgid "No Sidebar"
+msgstr "بدون ستون کناری"
+
+msgid "Breadcrumb"
+msgstr "مسیر راهنما"
+
+msgid "Tags"
+msgstr "برچسب‌ها"
+
+msgid ", "
+msgstr "، "
+
+msgid "Categories"
+msgstr "دسته‌ها"
+
+msgid "Pagination"
+msgstr "صفحه‌بندی"
+
+#. translators: %d: Slide number
+#, php-format
+msgid "Go to slide %d"
+msgstr "رفتن به اسلاید %d"
+
+#. translators: %s: Slide Number
+#, php-format
+msgid "Slide %s"
+msgstr "اسلاید %s"
+
+msgid "Pause slideshow"
+msgstr "توقف نمایش اسلایدها"
+
+msgid "Resume slideshow"
+msgstr "ادامه نمایش اسلایدها"
+
+msgid "Footer navigation"
+msgstr "ناوبری پاورقی"
+
+msgid "Toggle navigation"
+msgstr "باز و بسته کردن منو"
+
+msgid "Header navigation"
+msgstr "ناوبری سربرگ"
+
+msgid "Primary navigation"
+msgstr "ناوبری اصلی"
+
+msgid "View Cart"
+msgstr "مشاهده سبد خرید"
+
+msgid "Search"
+msgstr "جستجو"
+
+msgid "Username or Email Address"
+msgstr "نام کاربری یا نشانی ایمیل"
+
+msgid "Please enter your username or email address!"
+msgstr "لطفاً نام کاربری یا نشانی ایمیل خود را وارد کنید!"
+
+msgid "Password"
+msgstr "رمز عبور"
+
+msgid "Please enter your password!"
+msgstr "لطفاً رمز عبور خود را وارد کنید!"
+
+msgid "Register!"
+msgstr "ثبت‌نام!"
+
+msgid "Forgot Password?"
+msgstr "رمز عبور را فراموش کرده‌اید؟"
+
+msgid "Username or email address"
+msgstr "نام کاربری یا نشانی ایمیل"
+
+msgid "Email Address"
+msgstr "نشانی ایمیل"
+
+msgid "Please enter your valid email address!"
+msgstr "لطفاً نشانی ایمیل معتبر وارد کنید!"
+
+#, php-format
+msgid "Read more about %s"
+msgstr "بیشتر درباره %s"
+
+msgid "Popup Widget"
+
+msgstr "ابزارک پنجره بازشو"

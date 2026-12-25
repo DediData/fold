@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.18.0 =
+* Persian (fa_IR) translation for all theme strings; the Header Media hint now points to the Header Slides section
+
 = 5.17.0 =
 * Header slides are edited in Customizer → Header Slides (title, subtitle, text, link and options per slide, with live preview); the Media Library fields were removed
 

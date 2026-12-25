@@ -1,0 +1,851 @@
+# Copyright (C) 2026 DediData
+# This file is distributed under the Commercial.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-25T20:47:09+00:00\n"
+"Project-Id-Version: Fold Pro 5.17.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
+"X-Domain: fold\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+msgid "Fold Pro"
+msgstr ""
+
+#. Theme URI of the theme
+msgid "https://dedidata.com/fold-pro/"
+msgstr ""
+
+#. Description of the theme
+msgid "Fold Pro is a lightning-fast, highly customizable WordPress theme for any website, such as a Business, Blog, Portfolio, eShop, WooCommerce store, News site, or one-page website. It features clean, optimized code, SEO-friendly structure, responsive design for mobile and tablets, and is PWA-ready, allowing users to install the site as an app on desktop or mobile. Enjoy built-in sliders and mega menus, day/night mode, custom colors, RTL support, popup login and search, and full customization for logos, backgrounds, colors, and automatic language-based fonts. Fold makes building your dream website effortless and stylish."
+msgstr ""
+
+#. Author of the theme
+msgid "DediData"
+msgstr ""
+
+#. Author URI of the theme
+msgid "https://dedidata.com"
+msgstr ""
+
+msgid "Page not found"
+msgstr ""
+
+msgid "It looks like nothing was found at this location. Maybe try a search?"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "No posts found."
+msgstr ""
+
+msgid "View or download attachment"
+msgstr ""
+
+#. translators: %s: post title
+#, php-format
+msgid "One Reply to “%s”"
+msgstr ""
+
+#. translators: 1: number of comments, 2: post title
+#, php-format
+msgid "%1$s Reply to “%2$s”"
+msgid_plural "%1$s Replies to “%2$s”"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Comments are closed."
+msgstr ""
+
+msgid "Free Theme by DediData"
+msgstr ""
+
+msgid "Theme Design by DediData"
+msgstr ""
+
+#. Translators: %1$s is current year and %2$s is site name
+#, php-format
+msgid "Copyright © %1$s %2$s. All rights reserved."
+msgstr ""
+
+msgid "Toggle color theme"
+msgstr ""
+
+msgid "Skip to main content"
+msgstr ""
+
+msgid "Go to top"
+msgstr ""
+
+msgid "The Fold Pro update package could not be verified."
+msgstr ""
+
+msgid "The Fold Pro update package must contain one theme directory."
+msgstr ""
+
+msgid "The Fold Pro update package directory does not match the installed theme. The existing theme was left unchanged."
+msgstr ""
+
+msgid "Add widgets here to appear in automatic popup window when your site loads in first view."
+msgstr ""
+
+msgid "Allows you to customize site settings."
+msgstr ""
+
+msgid "Always redirect to SSL?"
+msgstr ""
+
+msgid "Author"
+msgstr ""
+
+msgid "Auto update all plugins?"
+msgstr ""
+
+msgid "Automatically redirect all addresses to SSL (https) for better security"
+msgstr ""
+
+msgid "Automatically update all plugins when a new version is available"
+msgstr ""
+
+msgid "Category Image"
+msgstr ""
+
+msgid "Category:"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Comments Number"
+msgstr ""
+
+msgid "Could not make directory writable on theme cache folder"
+msgstr ""
+
+msgid "Default Categories Display Mode"
+msgstr ""
+
+msgid "Default Categories Order"
+msgstr ""
+
+msgid "Default Customizer Setting"
+msgstr ""
+
+msgid "Delete Image"
+msgstr ""
+
+msgid "Display Mode"
+msgstr ""
+
+msgid "Display Mode:"
+msgstr ""
+
+msgid "Display Options"
+msgstr ""
+
+msgid "Display Posts"
+msgstr ""
+
+msgid "Display posts from a taxonomy"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "General Settings"
+msgstr ""
+
+msgid "Horizontal Big"
+msgstr ""
+
+msgid "Horizontal Bigger"
+msgstr ""
+
+msgid "Horizontal Excerpt Big"
+msgstr ""
+
+msgid "Horizontal Excerpt"
+msgstr ""
+
+msgid "Horizontal"
+msgstr ""
+
+msgid "Items Per Page"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Most Comments"
+msgstr ""
+
+msgid "Most Visits"
+msgstr ""
+
+msgid "New Items"
+msgstr ""
+
+msgid "New Modifications"
+msgstr ""
+
+msgid "No Category!"
+msgstr ""
+
+msgid "No Category"
+msgstr ""
+
+msgid "No Taxonomy!"
+msgstr ""
+
+msgid "No Taxonomy"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "Number of posts:"
+msgstr ""
+
+msgid "Old Items"
+msgstr ""
+
+msgid "Open popup window for admin"
+msgstr ""
+
+msgid "Order By"
+msgstr ""
+
+msgid "Order By: "
+msgstr ""
+
+msgid "Please select how you want to display this category posts. You can select default setting in Theme Customizer"
+msgstr ""
+
+msgid "Please select the order you want to display this category posts. You can select default setting in Theme Customizer"
+msgstr ""
+
+msgid "Popup Window"
+msgstr ""
+
+msgid "Post type:"
+msgstr ""
+
+msgid "Posts Brief"
+msgstr ""
+
+msgid "Posts List"
+msgstr ""
+
+msgid "Posts Thumbnail"
+msgstr ""
+
+msgid "Posts as Blog"
+msgstr ""
+
+msgid "Search..."
+msgstr ""
+
+msgid "Select Category Image"
+msgstr ""
+
+msgid "Select Image"
+msgstr ""
+
+msgid "Select how you want to display categories as default for whole site, You can change this settings for each category in category settings"
+msgstr ""
+
+msgid "Select how you want to order categories as default for whole site, You can change this settings for each category in category settings"
+msgstr ""
+
+msgid "Site Settings"
+msgstr ""
+
+msgid "Taxonomy:"
+msgstr ""
+
+msgid "Temporary Open popup window for admin, This is suitable when you are designing something in popup window. Note: You should have a widget in the popup window widget area to appear it in popup window."
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Title:"
+msgstr ""
+
+msgid "Total Hits"
+msgstr ""
+
+msgid "Unable to create theme cache directory"
+msgstr ""
+
+msgid "Use first image of the content rather than post image"
+msgstr ""
+
+msgid "Use first image"
+msgstr ""
+
+msgid "Use this image"
+msgstr ""
+
+msgid "Vertical"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "Primary Theme Color for Light Mode"
+msgstr ""
+
+msgid "Primary Theme Color for Dark Mode"
+msgstr ""
+
+msgid "Select Theme"
+msgstr ""
+
+msgid "Using this option you can change the theme colors"
+msgstr ""
+
+msgid "Default Light - User Switchable"
+msgstr ""
+
+msgid "Default Dark - User Switchable"
+msgstr ""
+
+msgid "Light Only"
+msgstr ""
+
+msgid "Dark Only"
+msgstr ""
+
+msgid "Theme Options"
+msgstr ""
+
+msgid "Allows you to customize settings for Theme."
+msgstr ""
+
+msgid "Select Menu Mode"
+msgstr ""
+
+msgid "Using this option you can change the menu mode"
+msgstr ""
+
+msgid "Mega Menu"
+msgstr ""
+
+msgid "Normal Menu"
+msgstr ""
+
+msgid "Display visits?"
+msgstr ""
+
+msgid "Display number of visits in pages and posts"
+msgstr ""
+
+msgid "Popup Login Form"
+msgstr ""
+
+msgid "Allows you to customize login link and login form."
+msgstr ""
+
+msgid "Display login link?"
+msgstr ""
+
+msgid "Display a link on top menu for login user"
+msgstr ""
+
+msgid "Login link text"
+msgstr ""
+
+msgid "Please select the login link text"
+msgstr ""
+
+msgid "Login form system"
+msgstr ""
+
+msgid "Please select the login form system"
+msgstr ""
+
+msgid "WHMCS URL"
+msgstr ""
+
+msgid "If you selected WHMCS, provide its base URL using HTTPS. The login form is disabled for non-HTTPS URLs."
+msgstr ""
+
+msgid "Display search icon"
+msgstr ""
+
+msgid "Display search icon on top menu bar"
+msgstr ""
+
+msgid "Display cart icon"
+msgstr ""
+
+msgid "Display WooCommerce Cart icon on top menu bar"
+msgstr ""
+
+msgid "How to modify frontpage header texts?"
+msgstr ""
+
+msgid "After adding header images here, edit the title, subtitle, text and link of each slide in the Header Slides section."
+msgstr ""
+
+msgid "Display featured image in header"
+msgstr ""
+
+msgid "To display the featured image of the post/page in header area, Select this option to Yes! So your selected image will be display in header area as background for that post/page"
+msgstr ""
+
+msgid "Default header background image"
+msgstr ""
+
+msgid "if you like to change default header background image for all pages, you can select an image here."
+msgstr ""
+
+msgid "Enable PWA (Install APP)"
+msgstr ""
+
+msgid "Enable PWA (Progressive Web Application) installation. Uses the Site Icon when available, with a theme icon fallback."
+msgstr ""
+
+msgid "Load Font Awesome"
+msgstr ""
+
+msgid "Keep this on if your posts, pages, menus or widgets use Font Awesome icons. When off, the theme draws its own icons without Font Awesome and pages download about 190 KB less."
+msgstr ""
+
+msgid "Slide title link"
+msgstr ""
+
+msgid "Address the slide title opens. Leave empty for no link."
+msgstr ""
+
+msgid "Open link in new tab"
+msgstr ""
+
+msgid "Slide text alignment"
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Center"
+msgstr ""
+
+msgid "End"
+msgstr ""
+
+msgid "Header Slides"
+msgstr ""
+
+msgid "Text, link and layout of each header slide. Slides are the images added in Header Media; the slider shows on the home page when there are two or more images. After adding a new image, publish and reopen the Customizer to edit it here."
+msgstr ""
+
+#. translators: 1: slide number, 2: slide title
+#, php-format
+msgid "Slide %1$d: %2$s"
+msgstr ""
+
+msgid "Subtitle"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Offline"
+msgstr ""
+
+msgid "Please check your internet connection."
+msgstr ""
+
+msgid "You are offline"
+msgstr ""
+
+msgid "Please check your internet connection"
+msgstr ""
+
+msgid "Install App"
+msgstr ""
+
+msgid "For faster access, install the app."
+msgstr ""
+
+msgid "Install"
+msgstr ""
+
+msgid "Later"
+msgstr ""
+
+msgid "Add to Home Screen"
+msgstr ""
+
+#. translators: 1: iOS share icon, 2: "Add to Home Screen" label
+#, php-format
+msgid "In Safari, tap %1$s and choose %2$s."
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Sidebar"
+msgstr ""
+
+msgid "Add widgets here to appear in your sidebar."
+msgstr ""
+
+msgid "Frontend Content Top"
+msgstr ""
+
+msgid "Add widgets here to appear in your top of content in Frontpage."
+msgstr ""
+
+msgid "Frontend Content Bottom"
+msgstr ""
+
+msgid "Add widgets here to appear in your bottom of content in Frontpage."
+msgstr ""
+
+msgid "Content Top"
+msgstr ""
+
+msgid "Add widgets here to appear in your top of content."
+msgstr ""
+
+msgid "Content Bottom"
+msgstr ""
+
+msgid "Add widgets here to appear in your bottom of content."
+msgstr ""
+
+msgid "Footer - Top"
+msgstr ""
+
+msgid "Add widgets here to appear in your footer top."
+msgstr ""
+
+msgid "Footer - Bottom"
+msgstr ""
+
+msgid "Add widgets here to appear in your footer bottom."
+msgstr ""
+
+msgid "Footer Column 1"
+msgstr ""
+
+msgid "Add widgets here to appear in your footer column 1."
+msgstr ""
+
+msgid "Footer Column 2"
+msgstr ""
+
+msgid "Add widgets here to appear in your footer column 2."
+msgstr ""
+
+msgid "Footer Column 3"
+msgstr ""
+
+msgid "Add widgets here to appear in your footer column 3."
+msgstr ""
+
+msgid "Footer Column 4"
+msgstr ""
+
+msgid "Add widgets here to appear in your footer column 4."
+msgstr ""
+
+msgid "Sticky post"
+msgstr ""
+
+msgid "Login"
+msgstr ""
+
+msgid "Customer Panel"
+msgstr ""
+
+msgid "Customer Login"
+msgstr ""
+
+msgid "Management"
+msgstr ""
+
+msgid "Administration"
+msgstr ""
+
+msgid "Edit "
+msgstr ""
+
+msgid "Posted on"
+msgstr ""
+
+msgid "Updated on"
+msgstr ""
+
+msgid "Image viewer"
+msgstr ""
+
+msgid "Previous image"
+msgstr ""
+
+msgid "Next image"
+msgstr ""
+
+msgid "Close image viewer"
+msgstr ""
+
+msgid "Cancel loading image"
+msgstr ""
+
+#. translators: Keep %1 (current image number) and %2 (total images) unchanged.
+msgid "Image %1 of %2"
+msgstr ""
+
+#. translators: %s: Name of current post
+msgid "Continue reading"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Please enter your name!"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Please enter your email address!"
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "Please enter a valid website starting with http:// on nothing!"
+msgstr ""
+
+msgid "Comment"
+msgstr ""
+
+msgid "Please enter your comment!"
+msgstr ""
+
+#, php-format
+msgid "%s item in cart"
+msgid_plural "%s items in cart"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Your cart is empty"
+msgstr ""
+
+msgid "Top Menu"
+msgstr ""
+
+msgid "Bottom of Site"
+msgstr ""
+
+msgid "Bottom of Header"
+msgstr ""
+
+msgid "Bottom of Header - Right"
+msgstr ""
+
+msgid "Top Menu - Side"
+msgstr ""
+
+msgid "Bottom of Header - Side"
+msgstr ""
+
+msgid "Your comment is awaiting moderation."
+msgstr ""
+
+msgid "Your comment is awaiting moderation. This is a preview; your comment will be visible after it has been approved."
+msgstr ""
+
+#. translators: 1: comment date, 2: comment time
+#, php-format
+msgid "%1$s at %2$s"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Add a menu"
+msgstr ""
+
+msgid "Image"
+msgstr ""
+
+msgid "Fold Pro license is inactive or expired. Pro features are disabled in the administration area. The public website remains available."
+msgstr ""
+
+msgid "Fold Pro license could not be verified. Pro features are unavailable in the administration area until the license can be verified. The public website remains available."
+msgstr ""
+
+msgid "Slide button text"
+msgstr ""
+
+msgid "Shows a button that opens the slide title link. Leave empty for no button."
+msgstr ""
+
+msgid "Slide text position"
+msgstr ""
+
+msgid "Top"
+msgstr ""
+
+msgid "Middle"
+msgstr ""
+
+msgid "Bottom"
+msgstr ""
+
+msgid "Hide slide subtitle (caption)"
+msgstr ""
+
+msgid "Hide slide text (description)"
+msgstr ""
+
+msgid "Slide text color"
+msgstr ""
+
+msgid "Hex color such as #ffffff. Leave empty for the header text color."
+msgstr ""
+
+msgid "Slide overlay darkness (%)"
+msgstr ""
+
+msgid "0 to 90. Leave empty for the default."
+msgstr ""
+
+msgid "Slide duration (seconds)"
+msgstr ""
+
+msgid "2 to 30. Leave empty for the default."
+msgstr ""
+
+msgid "Toggle General Settings"
+msgstr ""
+
+msgid "Toggle Display Options"
+msgstr ""
+
+msgid "Loading..."
+msgstr ""
+
+msgid "Unable to load options. Please try again."
+msgstr ""
+
+#. translators: %s: search query
+#, php-format
+msgid "Search Results for: %s"
+msgstr ""
+
+#, php-format
+msgid "No results found for \"%s\". Try another search."
+msgstr ""
+
+#. Template Name of the theme
+msgid "Full width"
+msgstr ""
+
+#. Template Name of the theme
+msgid "No Header"
+msgstr ""
+
+#. Template Name of the theme
+msgid "No Sidebar"
+msgstr ""
+
+msgid "Breadcrumb"
+msgstr ""
+
+msgid "Tags"
+msgstr ""
+
+msgid ", "
+msgstr ""
+
+msgid "Categories"
+msgstr ""
+
+msgid "Pagination"
+msgstr ""
+
+#. translators: %d: Slide number
+#, php-format
+msgid "Go to slide %d"
+msgstr ""
+
+#. translators: %s: Slide Number
+#, php-format
+msgid "Slide %s"
+msgstr ""
+
+msgid "Pause slideshow"
+msgstr ""
+
+msgid "Resume slideshow"
+msgstr ""
+
+msgid "Footer navigation"
+msgstr ""
+
+msgid "Toggle navigation"
+msgstr ""
+
+msgid "Header navigation"
+msgstr ""
+
+msgid "Primary navigation"
+msgstr ""
+
+msgid "View Cart"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Username or Email Address"
+msgstr ""
+
+msgid "Please enter your username or email address!"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Please enter your password!"
+msgstr ""
+
+msgid "Register!"
+msgstr ""
+
+msgid "Forgot Password?"
+msgstr ""
+
+msgid "Username or email address"
+msgstr ""
+
+msgid "Email Address"
+msgstr ""
+
+msgid "Please enter your valid email address!"
+msgstr ""
+
+#, php-format
+msgid "Read more about %s"
+msgstr ""
+
+msgid "Popup Widget"
+msgstr ""

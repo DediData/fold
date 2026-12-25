@@ -668,24 +668,7 @@ final class Customizer {
 						'<span style="color: red">%s</span>',
 						esc_html__( 'How to modify frontpage header texts?', 'fold' )
 					),
-					'description' => '<p style="text-align: justify">'
-						. esc_html__( 'You can modify texts of header images when you are uploading them by modifying Title, Description and Alt fields. ', 'fold' )
-						. sprintf(
-							/* translators: %1$s: Replaces with link tag, %2$s: Replaces with link tag */
-							esc_html__( 'You can also modify them via %1$sMedia Manager%2$s. ', 'fold' ),
-							sprintf(
-								'<a href="%s">',
-								esc_url( get_admin_url( null, 'upload.php?mode=grid' ) )
-							),
-							'</a>'
-						)
-						. sprintf(
-							/* translators: %1$s: Replaces with link tag, %2$s: Replaces with link tag */
-							esc_html__( 'If you cropped your image while uploading the file, So you need to use %1$sMedia Manager/List Mode%2$s to find those cropped images.', 'fold' ),
-							sprintf( '<a href="%s">', esc_url( get_admin_url( null, 'upload.php?mode=list' ) ) ),
-							'</a>'
-						)
-						. '</p>',
+					'description' => '<p>' . esc_html__( 'After adding header images here, edit the title, subtitle, text and link of each slide in the Header Slides section.', 'fold' ) . '</p>',
 					// Control type. Core controls include 'text', 'checkbox', 'textarea', 'radio', 'select', and 'dropdown-pages'.
 					'type'        => 'content',
 				)

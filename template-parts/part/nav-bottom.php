@@ -6,7 +6,7 @@
  */
 
 if ( has_nav_menu( 'bottom' ) || is_customize_preview() ) { ?>
-	<nav id="bottom-menu" class="navbar navbar-expand-md shadow container rounded transition bg-gradient">
+	<nav aria-label="<?php esc_attr_e( 'Footer navigation', 'fold' ); ?>" id="bottom-menu" class="navbar navbar-expand-md shadow container rounded transition bg-gradient">
 		<div class="container-fluid">
 			<button class="navbar-toggler mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#bottom-navbar-collapse" aria-controls="bottom-navbar-collapse" aria-expanded="false" aria-label="<?php esc_attr_e( 'Toggle navigation', 'fold' ); ?>">
 				<span class="navbar-toggler-icon"></span>

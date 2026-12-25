@@ -20,9 +20,20 @@ get_header(); ?>
 		get_template_part( 'template-parts/sidebars/content-top-frontend' );
 		get_template_part( 'template-parts/sidebars/content-top' );
 
-		if ( 'template-no-header.php' === get_page_template_slug() ) {
+		if ( is_home() || is_search() ) {
+			if ( is_search() ) {
+				$archive_heading = sprintf(
+					/* translators: %s: search query */
+					esc_html__( 'Search Results for: %s', 'fold' ),
+					get_search_query( false )
+				);
+			} else {
+				$posts_page_id = (int) get_option( 'page_for_posts' );
+				$archive_heading = $posts_page_id > 0 ? get_the_title( $posts_page_id ) : get_bloginfo( 'name' );
+			}
+			$archive_heading = is_string( $archive_heading ) ? $archive_heading : get_bloginfo( 'name' );
 			?>
-			<h1 class="page-title text-center py-2"><?php single_post_title(); ?></h1>
+			<h1 class="page-title text-center py-2"><?php echo esc_html( $archive_heading ); ?></h1>
 			<?php
 		}
 
@@ -47,6 +58,24 @@ get_header(); ?>
 					'mid_size'  => 3,
 				)
 			);
+		} else {
+			if ( is_search() ) {
+				?>
+				<p class="text-center" role="status">
+					<?php
+					printf(
+						esc_html__( 'No results found for "%s". Try another search.', 'fold' ),
+						esc_html( get_search_query( false ) )
+					);
+					?>
+				</p>
+				<?php get_search_form(); ?>
+				<?php
+			} elseif ( is_home() ) {
+				?>
+				<p class="text-center" role="status"><?php esc_html_e( 'No posts found.', 'fold' ); ?></p>
+				<?php
+			}
 		}//end if
 		get_template_part( 'template-parts/sidebars/content-bottom-frontend' );
 		get_template_part( 'template-parts/sidebars/content-bottom' );

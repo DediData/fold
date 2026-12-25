@@ -7,7 +7,7 @@
  */
 
 $post_class = '';
-if ( ! str_contains( get_page_template(), 'template-fullwidth.php' ) ) {
+if ( false === strpos( get_page_template(), 'template-fullwidth.php' ) ) {
 	$post_class = 'shadow rounded mb-3 p-3';
 }
 ?>

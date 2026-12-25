@@ -1,0 +1,364 @@
+<?php
+/**
+ * Template Tags Class
+ *
+ * @package Fold
+ */
+
+namespace Fold;
+
+/**
+ * Class Template_Tags
+ */
+final class Template_Tags {
+
+	/**
+	 * Prints title
+	 *
+	 * @return void Return
+	 */
+	public static function print_title(): void {
+		if ( is_archive() ) {
+			$archive_title = get_the_archive_title();
+			$strpos_colon = strpos( $archive_title, ':' );
+			if ( false !== $strpos_colon ) {
+				$archive_title = substr( $archive_title, $strpos_colon + 1 );
+			}
+			$archive_title = wp_strip_all_tags( $archive_title );
+			?>
+			<h1 class="page-title"><?php echo esc_html( $archive_title ); ?></h1>
+			<?php
+		} elseif ( is_tag() ) {
+			$tag_title = single_tag_title( '', false );
+			$tag_title = is_string( $tag_title ) ? $tag_title : '';
+			?>
+			<h1 class="page-title"><?php echo esc_html( $tag_title ); ?></h1>
+			<?php
+		} elseif ( ! is_archive() && ! is_tag() ) {
+			?>
+			<div class="page-title"><?php echo esc_html( trim( get_the_title() ) ); ?></div>
+			<?php
+		}
+	}
+
+	/**
+	 * Get the post icon
+	 *
+	 * @return string Return
+	 */
+	public static function get_post_icon(): string {
+		$sticky         = is_sticky() ? '<i class="sticky-icon me-1 fas fa-thumb-tack" aria-hidden="true"></i><span class="visually-hidden">' . esc_html__( 'Sticky post', 'fold' ) . '</span>' : '';
+		$post_type_icon = '';
+		if ( 'image' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-image fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'gallery' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-images fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'video' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-video fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'audio' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-file-audio fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'chat' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-comment fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'status' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-info-circle fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'link' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-link fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'quote' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-quote-right fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'aside' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-sticky-note fa-fw me-1" aria-hidden="true"></i>';
+		}
+		return $sticky . $post_type_icon;
+	}
+
+	/**
+	 * Sanitizes embedded media while preserving allowlisted iframe embeds.
+	 *
+	 * @param string $html Embedded media HTML.
+	 * @return string Sanitized media HTML.
+	 */
+	public static function sanitize_media_embed_html( string $html ): string {
+		$allowed_html           = wp_kses_allowed_html( 'post' );
+		$allowed_html['iframe'] = array_merge(
+			isset( $allowed_html['iframe'] ) && is_array( $allowed_html['iframe'] ) ? $allowed_html['iframe'] : array(),
+			array(
+				'src'             => true,
+				'width'           => true,
+				'height'          => true,
+				'frameborder'     => true,
+				'allow'           => true,
+				'allowfullscreen' => true,
+				'title'           => true,
+				'loading'         => true,
+				'referrerpolicy'  => true,
+			)
+		);
+
+		return wp_kses( $html, $allowed_html );
+	}
+
+	/**
+	 * Returns an array of login link texts with corresponding translations.
+	 *
+	 * @return array<mixed> An array of login link texts with corresponding translations.
+	 */
+	public static function login_link_texts(): array {
+		return array(
+			'Login'          => esc_html__( 'Login', 'fold' ),
+			'Customer Panel' => esc_html__( 'Customer Panel', 'fold' ),
+			'Customer Login' => esc_html__( 'Customer Login', 'fold' ),
+			'Management'     => esc_html__( 'Management', 'fold' ),
+			'Administration' => esc_html__( 'Administration', 'fold' ),
+		);
+	}
+
+	/**
+	 * Modifies the comment form output to include data validation attributes.
+	 *
+	 * @return void Return
+	 */
+	public static function validate_comment_form(): void {
+		ob_start();
+		comment_form();
+		$comment_form = ob_get_clean();
+
+		if ( ! is_string( $comment_form ) || '' === $comment_form ) {
+			return;
+		}
+
+		// Remove novalidate without leaving an invalid attribute fragment.
+		$comment_form = preg_replace( "/\\snovalidate(?:\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s>]+))?(?=\\s|>)/i", '', $comment_form, 1 );
+
+		// Add the validator hook to the form tag unless it already exists.
+		$comment_form = preg_replace( '/<form\b(?![^>]*\bdata-toggle\s*=)/i', '<form data-toggle="validator"', $comment_form, 1 );
+
+		echo is_string( $comment_form ) ? $comment_form : '';
+	}
+
+	/**
+	 * Applies Bootstrap pagination classes while preserving the current-page semantics.
+	 *
+	 * @param string $navigation WordPress pagination markup.
+	 * @return string Bootstrap pagination markup.
+	 */
+	private static function bootstrap_pagination_markup( string $navigation ): string {
+		if ( 1 !== preg_match( '/<li(?:\\s|>)/i', $navigation ) ) {
+			$navigation = preg_replace_callback(
+				'/\\bclass=(["\\x27])(.*?)\\1/i',
+				static function ( $matches ): string {
+					$classes = preg_split( '/\\s+/', trim( $matches[2] ) );
+					$classes = array_map(
+						static function ( $class ): string {
+							if ( 'page-numbers' === $class ) {
+								return 'page-link';
+							}
+
+							return 'current' === $class ? 'active' : $class;
+						},
+						$classes
+					);
+
+					return 'class=' . $matches[1] . esc_attr( implode( ' ', $classes ) ) . $matches[1];
+				},
+				$navigation
+			);
+
+			return is_string( $navigation ) ? $navigation : '';
+		}
+
+		$navigation = str_replace( "ul class='page-numbers", "ul class='pagination justify-content-center", $navigation );
+		$navigation = preg_replace_callback(
+			'/<li>(.*?)<\\/li>/s',
+			static function ( $matches ): string {
+				$is_current = false;
+				$item       = preg_replace_callback(
+					'/\\bclass=(["\\x27])(.*?)\\1/i',
+					static function ( $class_matches ) use ( &$is_current ): string {
+						$classes = preg_split( '/\\s+/', trim( $class_matches[2] ) );
+						$is_current = $is_current || in_array( 'current', $classes, true );
+						$classes = array_values(
+							array_filter(
+								array_map(
+									static function ( $class ): string {
+										return 'page-numbers' === $class ? 'page-link' : $class;
+									},
+									$classes
+								),
+								static function ( $class ): bool {
+									return 'current' !== $class;
+								}
+							)
+						);
+
+						return 'class=' . $class_matches[1] . esc_attr( implode( ' ', $classes ) ) . $class_matches[1];
+					},
+					$matches[1]
+				);
+
+				return '<li class="page-item' . ( $is_current ? ' active' : '' ) . '">' . ( is_string( $item ) ? $item : '' ) . '</li>';
+			},
+			$navigation
+		);
+
+		return is_string( $navigation ) ? $navigation : '';
+	}
+
+	/**
+	 * Generates paginated navigation links for comments.
+	 *
+	 * @param array<mixed> $args Is used to display pagination links for comments in WordPress.
+	 * @return void Return
+	 */
+	public static function comments_pagination( $args = array() ): void {
+		$navigation   = '';
+		$args['echo'] = false;
+
+		// This helper prints markup, so normalize array output to a string.
+		if ( isset( $args['type'] ) && 'array' === $args['type'] ) {
+			$args['type'] = 'plain';
+		}
+
+		$links = paginate_comments_links( $args );
+		if ( isset( $links ) && is_string( $links ) ) {
+			$navigation = _navigation_markup( $links, 'comments-pagination', '' );
+		}
+
+		$navigation = self::bootstrap_pagination_markup( $navigation );
+		echo wp_kses_post( $navigation );
+	}
+
+	/**
+	 * Generates pagination links for WordPress posts with custom styling adjustments.
+	 *
+	 * @param array<mixed> $args Used to customize the pagination output.
+	 * @return void Return
+	 */
+	public static function posts_pagination( $args = array() ): void {
+		$navigation = '';
+
+		// Don't print empty markup if there's only one page.
+		if ( ! isset( $GLOBALS['wp_query'] ) || ! is_object( $GLOBALS['wp_query'] ) ) {
+			return;
+		}
+		$wp_query = $GLOBALS['wp_query'];
+		if ( $wp_query->max_num_pages > 1 ) {
+			$args = wp_parse_args(
+				$args,
+				array(
+					'mid_size'  => 1,
+					'prev_text' => esc_html__( 'Previous', 'fold' ),
+					'next_text' => esc_html__( 'Next', 'fold' ),
+				)
+			);
+
+			// Make sure we get a string back. Plain is the next best thing.
+			if ( isset( $args['type'] ) && 'array' === $args['type'] ) {
+				$args['type'] = 'plain';
+			}
+
+			// Set up paginated links.
+			$links = paginate_links( $args );
+
+			if ( is_string( $links ) ) {
+				$navigation = _navigation_markup( $links, 'posts-pagination', '' );
+			}
+		}//end if
+
+		$navigation = self::bootstrap_pagination_markup( $navigation );
+		echo wp_kses_post( $navigation );
+	}
+
+	/**
+	 * Returns an accessibility-friendly link to edit a post or page.
+	 *
+	 * This also gives us a little context about what exactly we're editing
+	 * (post or page?) so that users understand a bit more where they are in terms
+	 * of the template hierarchy and their content. Helpful when/if the single-page
+	 * layout with multiple posts/pages shown gets confusing.
+	 *
+	 * @return boolean Return
+	 */
+	public static function edit_link(): bool {
+		edit_post_link(
+			sprintf(
+				/* translators: %s: Name of current post */
+				'<i class="fas fa-pencil fa-lg" title="%s" aria-hidden="true"></i>',
+				esc_attr( __( 'Edit ', 'fold' ) . get_the_title() )
+			),
+			'<span class="edit-link">',
+			'</span>'
+		);
+		return false;
+	}
+
+	/**
+	 * Prints HTML with meta information for the current post-date/time and author.
+	 *
+	 * @return void Return
+	 */
+	public static function posted_on(): void {
+		$time_string    = '<time class="entry-date published" title="' . esc_attr__( 'Posted on', 'fold' ) . '" datetime="%1$s">%2$s</time>';
+		$active_plugins         = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
+		$network_active_plugins = is_multisite() ? (array) get_site_option( 'active_sitewide_plugins', array() ) : array();
+		$parsidate_is_active    = (
+			is_array( $active_plugins ) && in_array( 'wp-parsidate/wp-parsidate.php', $active_plugins, true )
+		) || isset( $network_active_plugins['wp-parsidate/wp-parsidate.php'] );
+		$date_w3c       = get_the_date( \DATE_W3C );
+		$date_w3c       = false !== $date_w3c ? $date_w3c : '';
+		$the_date       = get_the_date();
+		$the_date       = false !== $the_date ? $the_date : '';
+		$wpp_settings = $GLOBALS['wpp_settings'] ?? array();
+		if (
+			$parsidate_is_active &&
+			is_array( $wpp_settings ) &&
+			isset( $wpp_settings['persian_date'] ) &&
+			'enable' === $wpp_settings['persian_date']
+		) {
+			$date_w3c = \gregdate( \DATE_W3C, \eng_number( $date_w3c ) );
+		}
+
+		$time_string = sprintf(
+			$time_string,
+			$date_w3c,
+			$the_date
+		);
+
+		$permalink = get_permalink();
+		$permalink = is_string( $permalink ) ? $permalink : '';
+		// Finally, let's write all of this to the page.
+		?>
+		<span class="posted-on">
+			<i class="fas fa-calendar" aria-hidden="true" title="<?php esc_attr_e( 'Posted on', 'fold' ); ?>"></i>
+			<a href="<?php echo esc_url( $permalink ); ?>" rel="bookmark"><?php echo wp_kses_post( $time_string ); ?></a>
+		</span>
+		<?php
+	}
+
+	/**
+	 * Prints HTML with meta information for the current post-date/time and author modification.
+	 *
+	 * @return void Return
+	 */
+	public static function modified_on(): void {
+		$modified_date_w3c = get_the_modified_date( \DATE_W3C );
+		$modified_date_w3c = false !== $modified_date_w3c ? $modified_date_w3c : '';
+		$modified_date     = get_the_modified_date();
+		$modified_date     = false !== $modified_date ? $modified_date : '';
+		$time_string       = '<time class="entry-date updated" title="' . esc_attr__( 'Updated on', 'fold' ) . '" datetime="%1$s">%2$s</time>';
+		$time_string       = sprintf(
+			$time_string,
+			$modified_date_w3c,
+			$modified_date
+		);
+
+		$permalink = get_permalink();
+		$permalink = is_string( $permalink ) ? $permalink : '';
+		// Finally, let's write all of this to the page.
+		?>
+		<span class="modified-on">
+			<i class="fas fa-pencil fa-lg" aria-hidden="true" title="<?php esc_attr_e( 'Updated on', 'fold' ); ?>"></i>
+			<a href="<?php echo esc_url( $permalink ); ?>" rel="bookmark"><?php echo wp_kses_post( $time_string ); ?></a>
+		</span>
+		<?php
+	}
+}

@@ -19,7 +19,8 @@ new \DediData\Theme_Autoloader( array( 'DediData', 'Fold' ) );
  *
  * @return \Fold\Fold as an instance of \Fold\Fold
  */
-function FOLD() { // phpcs:ignore Squiz.Functions.GlobalFunction.Found, WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
-	return \Fold\Fold::get_instance( __FILE__ );
+function FOLD() {
+	return \Fold\Fold::get_instance();
 }
 FOLD();
+

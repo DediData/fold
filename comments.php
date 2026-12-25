@@ -25,17 +25,17 @@ if ( post_password_required() ) {
 		?>
 		<h2>
 			<?php
-			$comments_number = get_comments_number();
+			$comments_number = (string) get_comments_number();
 			if ( '1' === $comments_number ) {
 				/* translators: %s: post title */
-				printf( esc_html__( 'One Reply to &ldquo;%s&rdquo;', 'fold' ), esc_html( get_the_title() ) );
+				printf( esc_html__( 'One Reply to “%s”', 'fold' ), esc_html( get_the_title() ) );
 			} else {
 				printf(
 					esc_html(
 						/* translators: 1: number of comments, 2: post title */
 						_n(
-							'%1$s Reply to &ldquo;%2$s&rdquo;',
-							'%1$s Replies to &ldquo;%2$s&rdquo;',
+							'%1$s Reply to “%2$s”',
+							'%1$s Replies to “%2$s”',
 							intval( $comments_number ),
 							'fold'
 						)

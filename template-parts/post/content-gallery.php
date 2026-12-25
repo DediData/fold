@@ -12,16 +12,6 @@
 	<div class="entry-content">
 		<?php get_template_part( 'template-parts/part/entry-featured' ); ?>
 		<?php
-		$post_gallery = get_post_gallery();
-		$post_gallery = is_string( $post_gallery ) ? $post_gallery : '';
-		if ( ! is_single() ) {
-			// If not a single post, highlight the gallery.
-			if ( '' !== $post_gallery ) {
-				echo '<div class="entry-gallery">';
-					echo wp_kses_post( $post_gallery );
-				echo '</div>';
-			}
-		}
 		/* translators: %s: Name of current post */
 		the_content( '<span class="fas fa-eye btn btn-default"></span> ' . esc_html__( 'Continue reading', 'fold' ) );
 		get_template_part( 'template-parts/part/entry-pagination' );

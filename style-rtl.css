@@ -49,6 +49,12 @@ section {
 	overflow: hidden;
 }
 
+/* Preserve Gutenberg wide/full blocks inside theme content wrappers. */
+article:has(.alignwide, .alignfull),
+section:has(.alignwide, .alignfull) {
+	overflow: visible;
+}
+
 /* Global */
 h1,
 .h1 {
@@ -380,6 +386,7 @@ body > header a {
 
 	#top-menu.in-top ul.navbar-nav>li>a,
 	#top-menu.in-top #second-header-bar > a,
+	#top-menu.in-top #second-header-bar > button,
 	#top-menu.in-top.opened .navbar-brand {
 		color: rgba(var(--bs-link-color-rgb), var(--bs-link-opacity, 1)) !important;
 	}
@@ -498,9 +505,15 @@ body > header a {
 		z-index: 99;
 	}
 
-	#top-menu .dropdown:hover > .dropdown-menu,
-	#no-header-top-menu .dropdown:hover > .dropdown-menu,
-	#header-menu .dropdown:hover > .dropdown-menu {
+	#top-menu .dropdown:hover:not(.escape-dismissed) > .dropdown-menu,
+	#top-menu .dropdown:focus-within:not(.escape-dismissed) > .dropdown-menu,
+	#no-header-top-menu .dropdown:hover:not(.escape-dismissed) > .dropdown-menu,
+	#no-header-top-menu .dropdown:focus-within:not(.escape-dismissed) > .dropdown-menu,
+	#header-menu .dropdown:hover:not(.escape-dismissed) > .dropdown-menu,
+	#header-menu .dropdown:focus-within:not(.escape-dismissed) > .dropdown-menu,
+	#top-menu .dropdown.show:not(.escape-dismissed) > .dropdown-menu,
+	#no-header-top-menu .dropdown.show:not(.escape-dismissed) > .dropdown-menu,
+	#header-menu .dropdown.show:not(.escape-dismissed) > .dropdown-menu {
 		opacity: 1;
 		visibility: visible;
 		pointer-events: unset;
@@ -531,7 +544,9 @@ body > header a {
 
 	.navbar .navbar-brand,
 	#top-menu #second-header-bar > li > a,
-	#no-header-top-menu #second-header-bar > li > a {
+	#no-header-top-menu #second-header-bar > li > a,
+	#top-menu #second-header-bar > button,
+	#no-header-top-menu #second-header-bar > button {
 		color: rgba(var(--bs-link-color-rgb),var(--bs-link-opacity,1));
 	}
 
@@ -541,7 +556,7 @@ body > header a {
 @media screen and ( max-width: 767px ) {
 
 	.dropdown-menu > li {
-		flex: 1 0 50% 0; /* Columns take 50% of width on smaller screens */
+		flex: 1 0 50%; /* Columns take 50% of width on smaller screens */
 	}
 
 	.dropdown-menu {
@@ -574,6 +589,12 @@ body > header a {
 		display: block;
 	}
 
+	/* Allow Escape to dismiss default-open mobile dropdowns. */
+	.navbar .open.escape-dismissed > .dropdown-menu,
+	.widget_nav_menu .open.escape-dismissed > .dropdown-menu {
+		display: none;
+	}
+
 	.navbar .dropdown-menu li {
 		display: block;
 	}
@@ -589,7 +610,7 @@ body > header a {
 @media (max-width: 480px) {
 
 	.dropdown-menu > li {
-		flex: 1 0 100% 0; /* Stacks columns vertically on very small screens */
+		flex: 1 0 100%; /* Stacks columns vertically on very small screens */
 	}
 
 	.widget_nav_menu .dropdown-menu {
@@ -608,10 +629,6 @@ body > header a {
 }
 
 /* Menu Widget */
-.widget_nav_menu .nav {
-	display: block;
-}
-
 .widget .dropdown-menu {
 	min-width: 100%;
 }
@@ -662,8 +679,10 @@ body > header a {
 		border-radius: 10px;
 	}
 
-	.widget_nav_menu .dropdown:hover > .dropdown-menu,
-	.widget_nav_menu .open > .dropdown-menu {
+	.widget_nav_menu .dropdown:hover:not(.escape-dismissed) > .dropdown-menu,
+	.widget_nav_menu .dropdown:focus-within:not(.escape-dismissed) > .dropdown-menu,
+	.widget_nav_menu .dropdown.show:not(.escape-dismissed) > .dropdown-menu,
+	.widget_nav_menu .open:not(.escape-dismissed) > .dropdown-menu {
 		opacity: 1;
 		visibility: visible;
 		pointer-events: unset;
@@ -740,8 +759,10 @@ body > header a {
 	text-shadow: -1px -1px 2px rgba(0, 0, 0, 0.25), 1px 1px 2px rgba(0, 0, 0, 0.25), 0px 0px 20px rgba(255, 255, 255, 1);
 }
 
+#HeaderCarousel .carousel-caption .page-title,
 #HeaderCarousel .carousel-caption h1,
-#HeaderCarousel .carousel-caption h4 {
+#HeaderCarousel .carousel-caption h4,
+#HeaderCarousel .carousel-caption .carousel-caption-title {
 	font-size: 2.5vw;
 	opacity: 0;
 	-webkit-transition: 1s all ease-in-out .1s;
@@ -751,7 +772,8 @@ body > header a {
 	transition: 1s all ease-in-out .1s;
 }
 
-#HeaderCarousel .carousel-caption h5 {
+#HeaderCarousel .carousel-caption h5,
+#HeaderCarousel .carousel-caption .carousel-caption-subtitle {
 	font-size: 2vw;
 	opacity: 0;
 	-webkit-transition: 1s all ease-in-out .1s;
@@ -763,6 +785,11 @@ body > header a {
 	-moz-transition-delay: 1s; /* Safari */
 	-o-transition-delay: 1s; /* Safari */
 	transition-delay: 1s;
+}
+
+#HeaderCarousel .carousel-caption .carousel-caption-title,
+#HeaderCarousel .carousel-caption .carousel-caption-subtitle {
+	margin-inline: auto;
 }
 
 #HeaderCarousel .carousel-caption p {
@@ -782,8 +809,10 @@ body > header a {
 	transition-delay: 2s;
 }
 
+#HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption .page-title,
 #HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h1,
-#HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h4 {
+#HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h4,
+#HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption .carousel-caption-title {
 	opacity: 1;
 	-webkit-transition: 1s all ease-in-out .1s;
 	-moz-transition: 1s all ease-in-out .1s;
@@ -792,7 +821,8 @@ body > header a {
 	transition: 1s all ease-in-out .1s;
 }
 
-#HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h5 {
+#HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h5,
+#HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption .carousel-caption-subtitle {
 	opacity: 1;
 	-webkit-transition: 1s all ease-in-out .1s;
 	-moz-transition: 1s all ease-in-out .1s;
@@ -859,8 +889,10 @@ body > header a {
 
 @media screen and (max-width: 576px) {
 
-	#HeaderCarousel .carousel-caption h1,
-	#HeaderCarousel .carousel-caption h4 {
+	#HeaderCarousel .carousel-caption .page-title,
+#HeaderCarousel .carousel-caption h1,
+	#HeaderCarousel .carousel-caption h4,
+	#HeaderCarousel .carousel-caption .carousel-caption-title {
 		font-size: 5vw;
 	}
 
@@ -878,7 +910,7 @@ body > header a {
 }
 
 #primary .thumbnails-mode .entry-header:hover {
-	background-color: var(--bs-secondary-bg);
+	box-shadow: inset 0 0 1px 2px rgba(99, 102, 241, 0.15) !important;
 }
 
 #primary .thumbnails-mode .entry-title {
@@ -951,6 +983,11 @@ a i {
 	max-width: 100%;
 	margin: 0 auto;
 	margin-bottom: 10px;
+}
+
+/* Keep fixed-size Display Posts thumbnails proportional when WordPress does not crop them. */
+.category-post-image .entry-header-image {
+	object-fit: cover;
 }
 
 .thumbnails-mode .entry-header-image {
@@ -1046,20 +1083,20 @@ a i {
 	margin-right: 50px;
 }
 
-#comment-author {
+.comment-author {
 	float: right;
 	margin-left: 20px;
 }
 
-#comment-content {
+.comment-content {
 	display: flow-root;
 }
 
-#comment-content p {
+.comment-content p {
 	clear: both;
 }
 
-.children #comment-author .avatar {
+.children .comment-author .avatar {
 	height: 70px;
 	width: 70px;
 }
@@ -1105,7 +1142,7 @@ a i {
 
 @media (max-width: 767px) {
 
-	#comment-author {
+	.comment-author {
 		display: none;
 	}
 
@@ -1125,7 +1162,7 @@ a i {
 
 }
 
-.input-group-addon {
+.input-group-addon:not(.input-group-text) {
 	margin: auto;
 	padding: 5px;
 }
@@ -1180,6 +1217,11 @@ a i {
 #footer-cover {
 	padding-top: 30px;
 	background-color: rgba(var(--bs-primary-rgb), 0.8) !important;;
+}
+
+/* Dark mode: a light shade over the footer so its light text reaches WCAG AA (4.5:1) on the default primary color. */
+[data-bs-theme=dark] #footer-cover {
+	background-image: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15));
 }
 
 #page-footer .widget {
@@ -1266,6 +1308,21 @@ a i {
 	--bs-box-shadow-sm: 0 0.125rem 0.25rem rgba(255, 255, 255, 0.06) !important;
 	--bs-box-shadow-lg: 0 1rem 3rem rgba(255, 255, 255, 0.1) !important;
 	--bs-box-shadow-inset: inset 0 1px 2px rgba(255, 255, 255, 0.06) !important;
+}
+
+:root[data-bs-theme="dark"] .wp-caption {
+	background-color: var(--bs-secondary-bg);
+	border-color: var(--bs-border-color);
+	color: var(--bs-secondary-color);
+}
+
+:root[data-bs-theme="dark"] .wp-caption:hover,
+:root[data-bs-theme="dark"] .gallery-caption:hover,
+:root[data-bs-theme="dark"] .wp-caption a:focus img,
+:root[data-bs-theme="dark"] .wp-caption a:active img,
+:root[data-bs-theme="dark"] .wp-caption a:hover img {
+	background-color: var(--bs-tertiary-bg);
+	border-color: var(--bs-border-color);
 }
 
 /* For WordPress Theme Standard */
@@ -1512,6 +1569,21 @@ span a .fa {
 	transform: scale(0.6);
 }
 
+.flip-wrapper:focus-visible {
+	outline: 2px solid #000;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px #fff;
+}
+
+/* Keep keyboard focus visible even when the customizable primary color has low contrast. */
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible {
+	outline: 2px solid #000 !important;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px #fff !important;
+}
+
 .flip-wrapper {
 	position: relative;
 	display: inline-block;
@@ -1529,7 +1601,8 @@ span a .fa {
 	border-radius: 12px;
 }
 
-.flip-wrapper:hover .flip-inner {
+.flip-wrapper:hover .flip-inner,
+.flip-wrapper:focus-within .flip-inner {
 	transform: rotatey(180deg);
 }
 
@@ -1554,7 +1627,8 @@ span a .fa {
 	transition: transform 0.7s cubic-bezier(0.4,0.2,0.2,1);
 }
 
-.flip-wrapper:hover .flip-front img {
+.flip-wrapper:hover .flip-front img,
+.flip-wrapper:focus-within .flip-front img {
 	transform: scale(1.08) rotatez(1deg);
 }
 
@@ -1574,7 +1648,7 @@ span a .fa {
 }
 
 .flip-back h3,
-.flip-back p {
+.flip-back figcaption {
 	opacity: 0;
 	transform: translatey(18px);
 	filter: blur(6px);
@@ -1582,7 +1656,9 @@ span a .fa {
 }
 
 .flip-wrapper:hover .flip-back h3,
-.flip-wrapper:hover .flip-back p {
+.flip-wrapper:hover .flip-back figcaption,
+.flip-wrapper:focus-within .flip-back h3,
+.flip-wrapper:focus-within .flip-back figcaption {
 	opacity: 1;
 	transform: translatey(0);
 }
@@ -1591,21 +1667,138 @@ span a .fa {
 	margin: 0 0 12px;
 }
 
-.flip-back p {
-	margin: 0;
-}
-
-.flip-wrapper:hover .flip-back h3 {
+.flip-wrapper:hover .flip-back h3,
+.flip-wrapper:focus-within .flip-back h3 {
 	opacity: 1;
 	transform: translatey(0);
 	filter: blur(0);
 	transition-delay: .15s;
 }
 
-.flip-wrapper:hover .flip-back p {
+
+.flip-wrapper:hover .flip-back figcaption,
+.flip-wrapper:focus-within .flip-back figcaption {
 	opacity: 1;
 	transform: translatey(0);
 	filter: blur(0);
 	transition-delay: .32s;
 }
 
+/* Pro */
+.dedidata-display-posts {
+	text-align: center;
+}
+
+.dedidata-display-posts article {
+	padding: 3px !important;
+}
+
+.dedidata-display-posts header:hover,
+.dedidata-display-posts .nav.flex-column li:hover,
+.dedidata-display-posts div a:hover{
+	box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.2) !important;
+}
+
+.dedidata-display-posts article p {
+	line-height: 21px;
+}
+
+.dedidata-display-posts div div.box {
+	padding: 10px;
+	margin-bottom: 5px;
+}
+
+.dedidata-display-posts .nav.flex-column li a {
+	text-align: right;
+	text-indent: 5px;
+}
+
+.dedidata-display-posts div div.box a {
+	display: block;
+}
+
+#secondary .dedidata-display-posts {
+	text-align: initial;
+}
+
+/* Respect visitors who request reduced motion for theme-specific effects. */
+@media (prefers-reduced-motion: reduce) {
+	html,
+	body {
+		scroll-behavior: auto !important;
+	}
+	.effect-fade,
+	.effect-slide-up,
+	.effect-slide-down,
+	.effect-slide-left,
+	.effect-slide-right,
+	.effect-scale,
+	.effect-zoom,
+	.effect-pop {
+		opacity: 1 !important;
+		transform: none !important;
+		transition: none !important;
+		will-change: auto;
+	}
+
+	a img,
+	a:has(img, svg),
+	a:hover:has(img, svg) {
+		transition: none !important;
+		transform: none !important;
+	}
+
+	.flip-inner,
+	.flip-front img,
+	.flip-back,
+	.flip-back h3,
+	.flip-back p,
+	.flip-back figcaption {
+		transition: none !important;
+		transition-delay: 0s !important;
+	}
+}
+
+/* Keep widget dropdowns visible on mobile widths above the compact layout. */
+@media (min-width: 481px) and (max-width: 767px) {
+	.widget_nav_menu .open > .dropdown-menu {
+		display: block;
+	}
+}
+
+/* Avoid carousel transitions for users who request reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+	#HeaderCarousel .carousel-item,
+	#HeaderCarousel .carousel-caption * {
+		transition: none !important;
+		transition-delay: 0s !important;
+	}
+}
+
+/* Empty dir="auto" fields fall back to LTR in browsers; keep placeholders right-to-left. */
+input[dir="auto"]:placeholder-shown,
+textarea[dir="auto"]:placeholder-shown {
+	direction: rtl;
+}
+
+/* Header slider pause/play button: bottom-left in both directions. */
+#HeaderCarousel .carousel-rotation-control {
+	left: 0;
+	right: auto;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border-radius: 50%;
+	opacity: 0.75;
+}
+
+#HeaderCarousel .carousel-rotation-control:hover,
+#HeaderCarousel .carousel-rotation-control:focus-visible {
+	opacity: 1;
+}
+
+/* Dark mode: Bootstrap's secondary outline text (#6c757d) is 3.3:1 on the dark body; use the
+   light secondary tone so button text meets WCAG AA 4.5:1 (R16). Border and hover are unchanged. */
+[data-bs-theme=dark] .btn-outline-secondary {
+	--bs-btn-color: #adb5bd;
+}

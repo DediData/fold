@@ -29,16 +29,16 @@
 			?>
 			<div id="footer-bottom" class="row">
 				<div id="created-by" class="col-12 col-sm-6">
-					<a href="<?php echo esc_url( esc_attr__( 'https://dedidata.com', 'fold' ) ); ?>" title="<?php esc_attr_e( 'Free Theme by DediData', 'fold' ); ?>" target="_blank">
+					<a href="<?php echo esc_url( esc_attr__( 'https://dedidata.com', 'fold' ) ); ?>" title="<?php esc_attr_e( 'Free Theme by DediData', 'fold' ); ?>" target="_blank" rel="noopener">
 						<?php esc_attr_e( 'Theme Design by DediData', 'fold' ); ?>
 					</a>
 				</div>
 				<div id="copyright" class="col-12 col-sm-6">
 					<?php
 					// Translators: %1$s is current year and %2$s is site name
-					$format_string = esc_html__( 'Copyright &copy; %1$s %2$s. All rights reserved.', 'fold' );
+					$format_string = esc_html__( 'Copyright © %1$s %2$s. All rights reserved.', 'fold' );
 					printf(
-						esc_html( $format_string ),
+						$format_string,
 						esc_html( gmdate( 'Y' ) ),
 						esc_html( get_bloginfo( 'name' ) )
 					);
@@ -52,9 +52,10 @@
 $mod_bs_theme = get_theme_mod( 'bootstrap_theme', 'light' );
 if ( 'light' === $mod_bs_theme || 'dark' === $mod_bs_theme ) {
 	?>
-	<button id="theme-toggle" class="theme-toggle">🌙</button>
+	<button type="button" id="theme-toggle" class="theme-toggle" aria-label="<?php esc_attr_e( 'Toggle color theme', 'fold' ); ?>" aria-pressed="false">🌙</button>
 	<?php
 }
+get_template_part( 'template-parts/sidebars/popup-modal' );
 wp_footer();
 ?>
 </body>

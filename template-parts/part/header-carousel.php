@@ -7,19 +7,39 @@
 
 $attachments      = get_uploaded_header_images();
 $header_image     = get_custom_header();
-$header_image_url = is_string( $header_image->url ) ? $header_image->url : '';
+$header_image_url = is_object( $header_image ) && isset( $header_image->url ) && is_string( $header_image->url ) ? $header_image->url : '';
+$default_header_image_path = get_theme_file_path( '/assets/images/header-bg.webp' );
+$default_header_image_data = is_readable( $default_header_image_path ) ? getimagesize( $default_header_image_path ) : false;
+$default_header_dimension_attributes = '';
+if (
+	is_array( $default_header_image_data ) &&
+	isset( $default_header_image_data[0], $default_header_image_data[1] ) &&
+	0 < (int) $default_header_image_data[0] &&
+	0 < (int) $default_header_image_data[1]
+) {
+	$default_header_dimension_attributes = sprintf(
+		' width="%d" height="%d"',
+		absint( $default_header_image_data[0] ),
+		absint( $default_header_image_data[1] )
+	);
+}
 ?>
 <section class="main-slider">
 <?php
-if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
+if (
+	( is_home() || is_front_page() ) &&
+	count( $attachments ) > 1 &&
+	! is_random_header_image( 'uploaded' ) &&
+	!( is_header_video_active() && has_header_video() )
+) {
 	?>
-	<div id="HeaderCarousel" class="carousel rounded-bottom-3 slide shadow carousel-fade" data-bs-ride="carousel" data-bs-interval="8000">
+	<div id="HeaderCarousel" class="carousel rounded-bottom-3 slide shadow carousel-fade" data-bs-interval="8000">
 		<div class="carousel-indicators d-none d-sm-flex">
 			<?php
 			$attachments_count = count( $attachments );
 			for ( $counter = 0; $counter < $attachments_count; $counter++ ) {
 				?>
-				<button type="button" data-bs-target="#HeaderCarousel" data-bs-slide-to="<?php echo esc_attr( (string) $counter ); ?>" <?php echo 0 === $counter ? ' class="shadow-sm active"' : ' class="shadow-sm"'; ?> <?php echo 0 === $counter ? ' aria-current="true"' : ''; ?> aria-label="Slide <?php echo esc_attr( (string) $counter ); ?>"></button>
+				<button type="button" data-bs-target="#HeaderCarousel" data-bs-slide-to="<?php echo esc_attr( (string) $counter ); ?>" <?php echo 0 === $counter ? ' class="shadow-sm active"' : ' class="shadow-sm"'; ?> <?php echo 0 === $counter ? ' aria-current="true"' : ''; ?> aria-label="<?php /* translators: %d: Slide number */ printf( esc_attr__( 'Go to slide %d', 'fold' ), esc_attr( (string) ( $counter + 1 ) ) ); ?>"></button>
 				<?php
 			}
 			?>
@@ -47,21 +67,39 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 				$sizes      = wp_get_attachment_image_sizes( $attachment_attachment_id, 'full' );
 				$sizes      = is_string( $sizes ) ? $sizes : '';
 				$attachment = wp_prepare_attachment_for_js( $attachment_attachment_id );
+				$attachment_alt   = is_array( $attachment ) && isset( $attachment['alt'] ) && is_string( $attachment['alt'] ) ? trim( $attachment['alt'] ) : '';
+				$attachment_title = is_array( $attachment ) && isset( $attachment['title'] ) && is_string( $attachment['title'] ) ? $attachment['title'] : '';
+				// Backward compatibility (ADR-0016): sites put the slide title link in the image alt field.
+				// When alt is an http(s) URL it is the title link and the image alt falls back to the title.
+				$attachment_url = '';
+				if ( '' !== $attachment_alt && preg_match( '#\Ahttps?://\S+\z#i', $attachment_alt ) && '' !== esc_url_raw( $attachment_alt, array( 'http', 'https' ) ) ) {
+					$attachment_url = $attachment_alt;
+					$attachment_alt = $attachment_title;
+				}
 
-				$image_data = wp_get_attachment_image_src( $attachment_attachment_id, 'full' );
-				$width      = '100%';
-				$height     = 'auto';
-				if ( is_array( $image_data ) ) {
-					$width  = strval( $image_data[1] );
-					$height = strval( $image_data[2] );
+				$image_data          = wp_get_attachment_image_src( $attachment_attachment_id, 'full' );
+				$dimension_attributes = '';
+				if (
+					is_array( $image_data ) &&
+					isset( $image_data[1], $image_data[2] ) &&
+					is_numeric( $image_data[1] ) &&
+					is_numeric( $image_data[2] ) &&
+					0 < (int) $image_data[1] &&
+					0 < (int) $image_data[2]
+				) {
+					$dimension_attributes = sprintf(
+						' width="%d" height="%d"',
+						absint( $image_data[1] ),
+						absint( $image_data[2] )
+					);
 				}
 				?>
 				<div class="carousel-item<?php echo 1 === $counter ? ' active' : ''; ?>" role="group" aria-roledescription="slide" aria-label="<?php /* translators: %s: Slide Number */ printf( esc_html__( 'Slide %s', 'fold' ), esc_attr( strval( $counter ) ) ); ?>">
 				<?php
-				if ( is_array( $attachment ) ) {
+				if ( is_array( $attachment ) && '' !== $img_src ) {
 					?>
 					<div class="rounded-bottom-3 overlay"></div>
-					<img <?php echo 1 === $counter ? 'fetchpriority="high"' : 'loading="lazy"'; ?> class="rounded-bottom-3 w-100 slide-<?php echo esc_attr( strval( $counter ) ); ?>" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" width="<?php echo esc_attr( $width ); ?>" height="<?php echo esc_attr( $height ); ?>" title="<?php echo esc_attr( $attachment['title'] ); ?>" alt="<?php echo esc_attr( $attachment['title'] ); ?>" />
+					<img <?php echo 1 === $counter ? 'fetchpriority="high"' : 'loading="lazy"'; ?> class="rounded-bottom-3 w-100 slide-<?php echo esc_attr( strval( $counter ) ); ?>" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php echo $dimension_attributes; ?> title="<?php echo esc_attr( $attachment['title'] ); ?>" alt="<?php echo esc_attr( $attachment_alt ); ?>" />
 					<?php
 				}
 				if ( display_header_text() ) {
@@ -70,14 +108,18 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 					<?php
 					if ( isset( $attachment['title'] ) ) {
 						?>
-						<h4>
-							<a href="<?php echo esc_url( $attachment['alt'] ); ?>" title="<?php echo esc_attr( $attachment['title'] ); ?>"><?php echo esc_html( $attachment['title'] ); ?></a>
-						</h4>
+						<p class="h4 carousel-caption-title">
+							<?php if ( '' !== $attachment_url ) { ?>
+								<a href="<?php echo esc_url( $attachment_url ); ?>" title="<?php echo esc_attr( $attachment['title'] ); ?>"><?php echo esc_html( $attachment['title'] ); ?></a>
+							<?php } else { ?>
+								<?php echo esc_html( $attachment['title'] ); ?>
+							<?php } ?>
+						</p>
 						<?php
 					}
 					if ( isset( $attachment['caption'] ) ) {
 						?>
-						<h5 class="d-none d-sm-block"><?php echo esc_html( $attachment['caption'] ); ?></h5>
+						<p class="h5 carousel-caption-subtitle d-none d-sm-block"><?php echo esc_html( $attachment['caption'] ); ?></p>
 						<?php
 					}
 					if ( isset( $attachment['description'] ) ) {
@@ -104,19 +146,23 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 			}//end foreach
 			?>
 		</div>
+		<button class="carousel-rotation-control btn btn-sm btn-dark position-absolute bottom-0 m-2 z-3" type="button" hidden aria-controls="HeaderCarousel" data-fold-pause-label="<?php esc_attr_e( 'Pause slideshow', 'fold' ); ?>" data-fold-resume-label="<?php esc_attr_e( 'Resume slideshow', 'fold' ); ?>" aria-label="<?php esc_attr_e( 'Pause slideshow', 'fold' ); ?>" title="<?php esc_attr_e( 'Pause slideshow', 'fold' ); ?>"><i class="fas fa-pause" aria-hidden="true"></i></button>
 		<button class="carousel-control-prev" type="button" data-bs-target="#HeaderCarousel" data-bs-slide="prev" role="button">
 			<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-			<span class="visually-hidden">Previous</span>
+			<span class="visually-hidden"><?php esc_html_e( 'Previous', 'fold' ); ?></span>
 		</button>
 		<button class="carousel-control-next" type="button" data-bs-target="#HeaderCarousel" data-bs-slide="next" role="button">
 			<span class="carousel-control-next-icon" aria-hidden="true"></span>
-			<span class="visually-hidden">Next</span>
+			<span class="visually-hidden"><?php esc_html_e( 'Next', 'fold' ); ?></span>
 		</button>
 	</div>
 	<?php
-} elseif ( ( is_home() || is_front_page() ) && '' !== $header_image_url ) {
+} elseif (
+	( is_home() || is_front_page() ) &&
+	( '' !== $header_image_url || ( is_header_video_active() && has_header_video() ) )
+) {
 	?>
-	<div id="HeaderCarousel" class="carousel rounded-bottom-3 slide shadow carousel-fade" data-bs-ride="carousel" data-bs-interval="8000">
+	<div id="HeaderCarousel" class="carousel rounded-bottom-3 slide shadow carousel-fade" data-bs-interval="8000">
 		<div class="carousel-inner rounded-bottom-3">
 			<div class="carousel-item active rounded-bottom-3">
 				<div class="overlay"></div>
@@ -124,19 +170,19 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 				if ( has_custom_header() ) {
 					the_custom_header_markup();
 				} else {
-					$theme_mod_default_header_background = get_stylesheet_directory_uri() . '/assets/images/header-bg.webp';
-					$theme_mod_default_header_300        = get_stylesheet_directory_uri() . '/assets/images/header-bg-300.webp';
-					$theme_mod_default_header_600        = get_stylesheet_directory_uri() . '/assets/images/header-bg-600.webp';
-					$theme_mod_default_header_768        = get_stylesheet_directory_uri() . '/assets/images/header-bg-768.webp';
+					$theme_mod_default_header_background = get_theme_file_uri( '/assets/images/header-bg.webp' );
+					$theme_mod_default_header_300        = get_theme_file_uri( '/assets/images/header-bg-300.webp' );
+					$theme_mod_default_header_600        = get_theme_file_uri( '/assets/images/header-bg-600.webp' );
+					$theme_mod_default_header_768        = get_theme_file_uri( '/assets/images/header-bg-768.webp' );
 					?>
-					<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" width="1000" height="auto" src="<?php echo esc_url( $theme_mod_default_header_background ); ?>" srcset="<?php echo esc_url( $theme_mod_default_header_background ); ?> 1000w, <?php echo esc_url( $theme_mod_default_header_600 ); ?> 600w, <?php echo esc_url( $theme_mod_default_header_300 ); ?> 300w, <?php echo esc_url( $theme_mod_default_header_768 ); ?> 768w" sizes="(max-width: 1000px) 100vw, 1000px" title="<?php the_title_attribute(); ?>" alt="<?php the_title_attribute(); ?>" />
+					<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1"<?php echo $default_header_dimension_attributes; ?> src="<?php echo esc_url( $theme_mod_default_header_background ); ?>" srcset="<?php echo esc_url( $theme_mod_default_header_background ); ?> 1000w, <?php echo esc_url( $theme_mod_default_header_600 ); ?> 600w, <?php echo esc_url( $theme_mod_default_header_300 ); ?> 300w, <?php echo esc_url( $theme_mod_default_header_768 ); ?> 768w" sizes="(max-width: 1000px) 100vw, 1000px" alt="" />
 					<?php
 				}
 				if ( display_header_text() ) {
 					?>
 					<div class="carousel-caption">
-						<h4><?php echo esc_html( get_bloginfo() ); ?></h4>
-						<h5 class="d-none d-sm-block"><?php echo esc_html( get_bloginfo( 'description' ) ); ?></h5>
+						<p class="h4 carousel-caption-title"><?php echo esc_html( get_bloginfo() ); ?></p>
+						<p class="h5 carousel-caption-subtitle d-none d-sm-block"><?php echo esc_html( get_bloginfo( 'description' ) ); ?></p>
 					</div>
 				<?php } ?>
 			</div>
@@ -147,16 +193,20 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 	$category_image_id = get_term_meta( get_queried_object_id(), 'category-image', true );
 	$category_image_id = is_numeric( $category_image_id ) ? intval( $category_image_id ) : 0;
 	?>
-	<div id="HeaderCarousel" class="carousel rounded-bottom-3 slide shadow carousel-fade" data-bs-ride="carousel" data-bs-interval="8000">
+	<div id="HeaderCarousel" class="carousel rounded-bottom-3 slide shadow carousel-fade" data-bs-interval="8000">
 		<div class="carousel-inner rounded-bottom-3">
 			<div class="carousel-item active">
 				<div class="rounded-bottom-3 overlay"></div>
 				<?php
 				if (
 					'yes' === get_theme_mod( 'display_featured_in_header', 'no' ) &&
+					0 < $category_image_id &&
+					wp_attachment_is_image( $category_image_id ) &&
 					( ! function_exists( 'is_woocommerce' ) || ! is_woocommerce() )
 				) {
 					// wp_get_attachment_image($image_id, 'full', false, array('class' => 'category-header'));
+					$category_image_alt = get_post_meta( $category_image_id, '_wp_attachment_image_alt', true );
+					$category_image_alt = is_string( $category_image_alt ) ? $category_image_alt : '';
 					$img_src    = wp_get_attachment_image_url( $category_image_id, 'full' );
 					$img_src    = is_string( $img_src ) ? $img_src : '';
 					$img_srcset = wp_get_attachment_image_srcset( $category_image_id, 'full' );
@@ -166,21 +216,30 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 						$sizes = wp_get_attachment_image_sizes( $category_image_id, 'full' );
 					}
 					$sizes      = '' !== $img_srcset && is_string( $sizes ) ? $sizes : '';
-					$image_data = wp_get_attachment_image_src( $category_image_id, 'full' );
-					$width      = '100%';
-					$height     = 'auto';
-					if ( is_array( $image_data ) ) {
-						$width  = strval( $image_data[1] );
-						$height = strval( $image_data[2] );
+					$image_data           = wp_get_attachment_image_src( $category_image_id, 'full' );
+					$dimension_attributes = '';
+					if (
+						is_array( $image_data ) &&
+						isset( $image_data[1], $image_data[2] ) &&
+						is_numeric( $image_data[1] ) &&
+						is_numeric( $image_data[2] ) &&
+						0 < (int) $image_data[1] &&
+						0 < (int) $image_data[2]
+					) {
+						$dimension_attributes = sprintf(
+							' width="%d" height="%d"',
+							absint( $image_data[1] ),
+							absint( $image_data[2] )
+						);
 					}
 					?>
-					<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" width="<?php echo esc_attr( $width ); ?>" height="<?php echo esc_attr( $height ); ?>" title="<?php the_title_attribute(); ?>" alt="<?php the_title_attribute(); ?>" />
+					<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php echo $dimension_attributes; ?> alt="<?php echo esc_attr( $category_image_alt ); ?>" />
 					<?php
 				} else {
-					$theme_mod_default_header_background = get_theme_mod( 'default_header_background', get_stylesheet_directory_uri() . '/assets/images/header-bg.webp' );
-					$theme_mod_default_header_background = is_string( $theme_mod_default_header_background ) ? $theme_mod_default_header_background : get_stylesheet_directory_uri() . '/assets/images/header-bg.webp';
+					$theme_mod_default_header_background = get_theme_mod( 'default_header_background', get_theme_file_uri( '/assets/images/header-bg.webp' ) );
+					$theme_mod_default_header_background = is_string( $theme_mod_default_header_background ) ? $theme_mod_default_header_background : get_theme_file_uri( '/assets/images/header-bg.webp' );
 					if ( '' === $theme_mod_default_header_background ) {
-						$theme_mod_default_header_background = get_stylesheet_directory_uri() . '/assets/images/header-bg.webp';
+						$theme_mod_default_header_background = get_theme_file_uri( '/assets/images/header-bg.webp' );
 					}
 					$attachment_id = attachment_url_to_postid( $theme_mod_default_header_background );
 					if ( 0 !== $attachment_id ) {
@@ -190,22 +249,43 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 						$img_srcset = is_string( $img_srcset ) ? $img_srcset : '';
 						$sizes      = wp_get_attachment_image_sizes( $attachment_id, 'full' );
 						$sizes      = is_string( $sizes ) ? $sizes : '';
-						$image_data = wp_get_attachment_image_src( $attachment_id, 'full' );
-						$width      = '100%';
-						$height     = 'auto';
-						if ( is_array( $image_data ) ) {
-							$width  = strval( $image_data[1] );
-							$height = strval( $image_data[2] );
+						$image_data           = wp_get_attachment_image_src( $attachment_id, 'full' );
+						$dimension_attributes = '';
+						if (
+							is_array( $image_data ) &&
+							isset( $image_data[1], $image_data[2] ) &&
+							is_numeric( $image_data[1] ) &&
+							is_numeric( $image_data[2] ) &&
+							0 < (int) $image_data[1] &&
+							0 < (int) $image_data[2]
+						) {
+							$dimension_attributes = sprintf(
+								' width="%d" height="%d"',
+								absint( $image_data[1] ),
+								absint( $image_data[2] )
+							);
 						}
 						?>
-						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" width="<?php echo esc_attr( $width ); ?>" height="<?php echo esc_attr( $height ); ?>" title="<?php the_title_attribute(); ?>" alt="<?php the_title_attribute(); ?>" />
+						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php echo $dimension_attributes; ?> alt="" />
 						<?php
 					} else {
-						$theme_mod_default_header_300 = get_stylesheet_directory_uri() . '/assets/images/header-bg-300.webp';
-						$theme_mod_default_header_600 = get_stylesheet_directory_uri() . '/assets/images/header-bg-600.webp';
-						$theme_mod_default_header_768 = get_stylesheet_directory_uri() . '/assets/images/header-bg-768.webp';
+						$theme_mod_default_header_300 = get_theme_file_uri( '/assets/images/header-bg-300.webp' );
+						$theme_mod_default_header_600 = get_theme_file_uri( '/assets/images/header-bg-600.webp' );
+						$theme_mod_default_header_768 = get_theme_file_uri( '/assets/images/header-bg-768.webp' );
+						$is_default_header_background = $theme_mod_default_header_background === get_theme_file_uri( '/assets/images/header-bg.webp' );
+						$dimension_attributes         = $is_default_header_background ? $default_header_dimension_attributes : '';
+						$responsive_attributes        = '';
+						if ( $is_default_header_background ) {
+							$responsive_attributes = sprintf(
+								' srcset="%1$s 1000w, %2$s 600w, %3$s 300w, %4$s 768w" sizes="(max-width: 1000px) 100vw, 1000px"',
+								esc_url( $theme_mod_default_header_background ),
+								esc_url( $theme_mod_default_header_600 ),
+								esc_url( $theme_mod_default_header_300 ),
+								esc_url( $theme_mod_default_header_768 )
+							);
+						}
 						?>
-						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" width="1000" height="auto" src="<?php echo esc_url( $theme_mod_default_header_background ); ?>" srcset="<?php echo esc_url( $theme_mod_default_header_background ); ?> 1000w, <?php echo esc_url( $theme_mod_default_header_600 ); ?> 600w, <?php echo esc_url( $theme_mod_default_header_300 ); ?> 300w, <?php echo esc_url( $theme_mod_default_header_768 ); ?> 768w" sizes="(max-width: 1000px) 100vw, 1000px" title="<?php the_title_attribute(); ?>" alt="<?php the_title_attribute(); ?>" />
+						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1"<?php echo $dimension_attributes; ?> src="<?php echo esc_url( $theme_mod_default_header_background ); ?>"<?php echo $responsive_attributes; ?> alt="" />
 						<?php
 					}//end if
 				}//end if
@@ -217,30 +297,39 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 	<?php
 } else {
 	?>
-	<div id="HeaderCarousel" class="carousel rounded-bottom-3 slide shadow carousel-fade" data-bs-ride="carousel" data-bs-interval="8000">
+	<div id="HeaderCarousel" class="carousel rounded-bottom-3 slide shadow carousel-fade" data-bs-interval="8000">
 		<div class="carousel-inner rounded-bottom-3">
 			<div class="carousel-item active">
 				<div class="rounded-bottom-3 overlay"></div>
 				<?php
+				$suitable_for_header = false;
+				if ( has_post_thumbnail() ) {
+					$current_post         = get_post();
+					$post_thumbnail_id    = is_object( $current_post ) ? get_post_thumbnail_id( intval( $current_post->ID ) ) : 0;
+					$featured_image_array = wp_get_attachment_image_src( intval( $post_thumbnail_id ), 'full' );
+					$featured_width       = $featured_image_array[1] ?? 0;
+					$featured_height      = $featured_image_array[2] ?? 0;
+					// $featured_image       = $featured_image_array[0] ?? '';
+					if ( $featured_width >= 1000 && 55 >= ( $featured_height * 100 / $featured_width ) ) {
+						$suitable_for_header = true;
+					}
+				}
+
 				if (
 					'yes' === get_theme_mod( 'display_featured_in_header', 'no' ) &&
-					has_post_thumbnail() &&
+					$suitable_for_header &&
+					// check if woocommerce is not loaded
 					( ! function_exists( 'is_woocommerce' ) || ! is_woocommerce() )
 				) {
-						// check if woocommerce is not loaded
-						// $current_post         = get_post();
-						// $post_thumbnail_id    = is_object( $current_post ) ? get_post_thumbnail_id( intval( $current_post->ID ) ) : 0;
-						// $featured_image_array = wp_get_attachment_image_src( intval( $post_thumbnail_id ), 'full' );
-						// $featured_image       = $featured_image_array[0] ?? '';
-					?>
-					<?php
 					the_post_thumbnail(
 						'full',
 						array(
 							'class'   => 'rounded-bottom-3 w-100 slide-1 featured-media',
 							'alt'     => get_the_title(),
 							'title'   => get_the_title(),
-							'loading' => 'eager',
+							'loading'       => 'eager',
+							'decoding'      => 'async',
+							'fetchpriority' => 'high',
 							// 'loading' => 'lazy',
 							// 'decoding' => 'async',
 							// 'decoding' => 'sync',
@@ -248,10 +337,10 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 						)
 					);
 				} else {
-					$theme_mod_default_header_background = get_theme_mod( 'default_header_background', get_stylesheet_directory_uri() . '/assets/images/header-bg.webp' );
-					$theme_mod_default_header_background = is_string( $theme_mod_default_header_background ) ? $theme_mod_default_header_background : get_stylesheet_directory_uri() . '/assets/images/header-bg.webp';
+					$theme_mod_default_header_background = get_theme_mod( 'default_header_background', get_theme_file_uri( '/assets/images/header-bg.webp' ) );
+					$theme_mod_default_header_background = is_string( $theme_mod_default_header_background ) ? $theme_mod_default_header_background : get_theme_file_uri( '/assets/images/header-bg.webp' );
 					if ( '' === $theme_mod_default_header_background ) {
-						$theme_mod_default_header_background = get_stylesheet_directory_uri() . '/assets/images/header-bg.webp';
+						$theme_mod_default_header_background = get_theme_file_uri( '/assets/images/header-bg.webp' );
 					}
 					$attachment_id = attachment_url_to_postid( $theme_mod_default_header_background );
 					if ( 0 !== $attachment_id ) {
@@ -264,22 +353,43 @@ if ( ( is_home() || is_front_page() ) && count( $attachments ) > 1 ) {
 							$sizes = wp_get_attachment_image_sizes( $attachment_id, 'full' );
 						}
 						$sizes      = '' !== $img_srcset && is_string( $sizes ) ? $sizes : '';
-						$image_data = wp_get_attachment_image_src( $attachment_id, 'full' );
-						$width      = '100%';
-						$height     = 'auto';
-						if ( is_array( $image_data ) ) {
-							$width  = strval( $image_data[1] );
-							$height = strval( $image_data[2] );
+						$image_data           = wp_get_attachment_image_src( $attachment_id, 'full' );
+						$dimension_attributes = '';
+						if (
+							is_array( $image_data ) &&
+							isset( $image_data[1], $image_data[2] ) &&
+							is_numeric( $image_data[1] ) &&
+							is_numeric( $image_data[2] ) &&
+							0 < (int) $image_data[1] &&
+							0 < (int) $image_data[2]
+						) {
+							$dimension_attributes = sprintf(
+								' width="%d" height="%d"',
+								absint( $image_data[1] ),
+								absint( $image_data[2] )
+							);
 						}
 						?>
-						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" width="<?php echo esc_attr( $width ); ?>" height="<?php echo esc_attr( $height ); ?>" title="<?php the_title_attribute(); ?>" alt="<?php the_title_attribute(); ?>" />
+						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php echo $dimension_attributes; ?> alt="" />
 						<?php
 					} else {
-						$theme_mod_default_header_300 = get_stylesheet_directory_uri() . '/assets/images/header-bg-300.webp';
-						$theme_mod_default_header_600 = get_stylesheet_directory_uri() . '/assets/images/header-bg-600.webp';
-						$theme_mod_default_header_768 = get_stylesheet_directory_uri() . '/assets/images/header-bg-768.webp';
+						$theme_mod_default_header_300 = get_theme_file_uri( '/assets/images/header-bg-300.webp' );
+						$theme_mod_default_header_600 = get_theme_file_uri( '/assets/images/header-bg-600.webp' );
+						$theme_mod_default_header_768 = get_theme_file_uri( '/assets/images/header-bg-768.webp' );
+						$is_default_header_background = $theme_mod_default_header_background === get_theme_file_uri( '/assets/images/header-bg.webp' );
+						$dimension_attributes         = $is_default_header_background ? $default_header_dimension_attributes : '';
+						$responsive_attributes        = '';
+						if ( $is_default_header_background ) {
+							$responsive_attributes = sprintf(
+								' srcset="%1$s 1000w, %2$s 600w, %3$s 300w, %4$s 768w" sizes="(max-width: 1000px) 100vw, 1000px"',
+								esc_url( $theme_mod_default_header_background ),
+								esc_url( $theme_mod_default_header_600 ),
+								esc_url( $theme_mod_default_header_300 ),
+								esc_url( $theme_mod_default_header_768 )
+							);
+						}
 						?>
-						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" width="1000" height="auto" src="<?php echo esc_url( $theme_mod_default_header_background ); ?>" srcset="<?php echo esc_url( $theme_mod_default_header_background ); ?> 1000w, <?php echo esc_url( $theme_mod_default_header_600 ); ?> 600w, <?php echo esc_url( $theme_mod_default_header_300 ); ?> 300w, <?php echo esc_url( $theme_mod_default_header_768 ); ?> 768w" sizes="(max-width: 1000px) 100vw, 1000px" title="<?php the_title_attribute(); ?>" alt="<?php the_title_attribute(); ?>" />
+						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1"<?php echo $dimension_attributes; ?> src="<?php echo esc_url( $theme_mod_default_header_background ); ?>"<?php echo $responsive_attributes; ?> alt="" />
 						<?php
 					}//end if
 				}//end if

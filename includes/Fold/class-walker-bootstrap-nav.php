@@ -20,16 +20,31 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 	 * @param integer   $depth  Depth of menu item. Used for padding.
 	 * @param \stdClass $args   An object of wp_nav_menu() arguments.
 	 * @return void
-	 * @SuppressWarnings(PHPMD.ElseExpression)
 	 */
 	public function start_lvl( &$output, $depth = 0, $args = null ) {
-		if ( 0 === $depth ) {
-			// main sub menus
-			$output .= '<ul role="menu" class="dropdown-menu shadow p-2">';
-		} else {
-			// sub menu columns
-			$output .= '<ul role="menu" class="inner-menu">';
+		$classes = 0 === $depth
+			? array( 'dropdown-menu', 'shadow', 'p-2' )
+			: array( 'inner-menu' );
+
+		/**
+		 * Filters the CSS classes applied to a menu's submenu list element.
+		 *
+		 * @param string[] $classes The CSS classes applied to the submenu `<ul>` element.
+		 * @param \stdClass $args   An object of wp_nav_menu() arguments.
+		 * @param int      $depth   Depth of menu item.
+		 */
+		$class_names = implode( ' ', apply_filters( 'nav_menu_submenu_css_class', $classes, $args, $depth ) );
+		$submenu_atts = apply_filters( 'nav_menu_submenu_attributes', array( 'class' => $class_names ), $args, $depth );
+
+		$submenu_attributes = '';
+		foreach ( $submenu_atts as $attr => $value ) {
+			if ( false === $value || '' === $value || ! is_scalar( $value ) ) {
+				continue;
+			}
+			$submenu_attributes .= ' ' . esc_attr( (string) $attr ) . '="' . esc_attr( (string) $value ) . '"';
 		}
+
+		$output .= '<ul' . $submenu_attributes . '>';
 	}
 
 	/**
@@ -40,7 +55,6 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 	 * @param integer   $depth  Depth of menu item. Used for padding.
 	 * @param \stdClass $args   An object of wp_nav_menu() arguments.
 	 * @return void
-	 * @SuppressWarnings(PHPMD.ElseExpression)
 	 */
 	public function end_lvl( &$output, $depth = 0, $args = null ) {
 		$output .= '</ul>';
@@ -56,7 +70,6 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 	 * @param \stdClass $args              An object of wp_nav_menu() arguments.
 	 * @param integer   $current_object_id Current item ID.
 	 * @return void
-	 * @SuppressWarnings(PHPMD.ElseExpression)
 	 */
 	public function start_el( &$output, $data_object, $depth = 0, $args = array(), $current_object_id = 0 ) {
 		$classes   = isset( $data_object->classes ) && is_array( $data_object->classes ) ? $data_object->classes : array();
@@ -103,7 +116,6 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		if ( false !== $found_glyph_key ) {
 			unset( $classes[ $found_glyph_key ] );
 			foreach ( $classes as $key => $value ) {
-				// phpcs:ignore SlevomatCodingStandard.ControlStructures.EarlyExit.EarlyExitNotUsed
 				if ( is_string( $value ) && 0 === strpos( $value, 'glyphicons-' ) ) {
 					unset( $classes[ $key ] );
 				}
@@ -112,8 +124,7 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 
 		/* Check for FontAwesome classes and remove them */
 		foreach ( $classes as $key => $class ) {
-			// phpcs:ignore SlevomatCodingStandard.ControlStructures.EarlyExit.EarlyExitNotUsed
-			if ( is_string( $class ) && 0 === strpos( $class, 'fa' ) ) {
+			if ( is_string( $class ) && preg_match( '/\\Afa(?:s|r|b|l|d|t)?(?:-|$)/', $class ) ) {
 				unset( $classes[ $key ] );
 			}
 		}
@@ -122,8 +133,6 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		if ( in_array( 'current-menu-item', $classes, true ) ) {
 			$class_names .= ' active';
 		}
-		$class_names = $class_names ? ' class="' . esc_attr( $class_names ) . '"' : '';
-
 		/**
 		 * Filters the ID applied to a menu item's list item element.
 		 *
@@ -132,9 +141,34 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		 * @param \stdClass $args        An object of wp_nav_menu() arguments.
 		 * @param int       $depth       Depth of menu item. Used for padding.
 		 */
-		$current_object_id = apply_filters( 'nav_menu_item_id', 'menu-item-' . (string) $data_object->ID, $data_object, $args, $depth );
+		$menu_location = isset( $args->theme_location ) && is_string( $args->theme_location )
+			? sanitize_html_class( $args->theme_location )
+			: '';
+		$default_item_id = 'menu-item-' . (string) $data_object->ID;
+		if ( '' !== $menu_location ) {
+			$default_item_id .= '-' . $menu_location;
+		}
+		$current_object_id = apply_filters( 'nav_menu_item_id', $default_item_id, $data_object, $args, $depth );
 		$current_object_id = is_string( $current_object_id ) ? $current_object_id : '';
-		$current_object_id = $current_object_id ? ' id="' . esc_attr( $current_object_id ) . '"' : '';
+
+		$item_atts = apply_filters(
+			'nav_menu_item_attributes',
+			array(
+				'id'    => $current_object_id,
+				'class' => trim( $class_names ),
+			),
+			$data_object,
+			$args,
+			$depth
+		);
+
+		$item_attributes = '';
+		foreach ( $item_atts as $attr => $value ) {
+			if ( false === $value || '' === $value || ! is_scalar( $value ) ) {
+				continue;
+			}
+			$item_attributes .= ' ' . esc_attr( (string) $attr ) . '="' . esc_attr( (string) $value ) . '"';
+		}
 
 		/**
 		* Dividers, Headers or Disabled
@@ -144,16 +178,27 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		* comparison that is not case sensitive. The strcasecmp() function returns
 		* a 0 if the strings are equal.
 		*/
+		$is_dropdown_header = 0 === strcasecmp( (string) $data_object->attr_title, 'dropdown-header' ) && 1 === $depth;
+		$is_disabled        = 0 === strcasecmp( (string) $data_object->attr_title, 'disabled' );
+
+		// Special items still need the standard title filters used by regular menu links.
+		$special_title = '';
+		if ( $is_dropdown_header || $is_disabled ) {
+			$special_title = apply_filters( 'the_title', (string) $data_object->title, $data_object->ID );
+			$special_title = apply_filters( 'nav_menu_item_title', $special_title, $data_object, $args, $depth );
+			$special_title = wp_kses_post( $special_title );
+		}
+
 		if ( 0 === strcasecmp( (string) $data_object->attr_title, 'divider' ) && 1 < $depth ) {
 			$output .= '<li role="presentation" class="divider">';
 		} elseif ( 0 === strcasecmp( (string) $data_object->title, 'divider' ) && 1 < $depth ) {
 			$output .= '<li role="presentation" class="divider">';
-		} elseif ( 0 === strcasecmp( (string) $data_object->attr_title, 'dropdown-header' ) && 1 === $depth ) {
-			$output .= '<li role="presentation" class="dropdown-header">' . esc_html( (string) $data_object->title );
-		} elseif ( 0 === strcasecmp( (string) $data_object->attr_title, 'disabled' ) ) {
-			$output .= '<li role="presentation" class="disabled"><a href="#" class="navbar-link">' . esc_html( (string) $data_object->title ) . '</a>';
+		} elseif ( $is_dropdown_header ) {
+			$output .= '<li role="presentation" class="dropdown-header">' . $special_title;
+		} elseif ( $is_disabled ) {
+			$output .= '<li class="disabled"><span class="navbar-link" aria-disabled="true">' . $special_title . '</span>';
 		} else {
-			$output .= '<li itemscope="itemscope" itemtype="https://www.schema.org/SiteNavigationElement"' . $current_object_id . $class_names . '>';
+			$output .= '<li' . $item_attributes . '>';
 
 			$atts           = array();
 			$atts['title']  = (string) $data_object->attr_title;
@@ -165,10 +210,8 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 				// $atts['href']          = '#';
 				$atts['href']          = (string) $data_object->url;
 				$atts['class']        .= ' dropDownT';
-				$atts['data-toggle']   = 'dropdown';
-				$atts['aria-haspopup'] = 'true';
+				$atts['data-bs-toggle'] = 'dropdown';
 				$atts['aria-expanded'] = 'false';
-				$atts['role']          = 'button';
 			} else {
 				$atts['href']  = (string) $data_object->url;
 				$atts['class'] = '';
@@ -182,6 +225,11 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 					$atts['class'] .= ' submenu-child-link shadow-sm rounded px-1 py-2 my-1';
 				}
 			}//end if
+
+			// Identify the current page to assistive technology, matching the core nav walker.
+			if ( in_array( 'current-menu-item', $classes, true ) ) {
+				$atts['aria-current'] = 'page';
+			}
 
 			/**
 			 * Filters the HTML attributes applied to a menu item's anchor element.
@@ -204,6 +252,7 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 				if ( ! is_string( $value ) || '' === $value ) {
 					continue;
 				}
+				$attr        = esc_attr( (string) $attr );
 				$value       = 'href' === $attr ? esc_url( $value ) : esc_attr( $value );
 				$attributes .= ' ' . $attr . '="' . $value . '"';
 			}
@@ -220,6 +269,7 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 			 * @param int       $depth       Depth of menu item. Used for padding.
 			 */
 			$title = apply_filters( 'nav_menu_item_title', $title, $data_object, $args, $depth );
+			$title = wp_kses_post( $title );
 
 			$item_output = $args->before;
 
@@ -261,7 +311,7 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 				$item_output .= '<a' . $attributes . '>';
 			}//end if
 
-			$description_span = (string) $data_object->description && 0 < $depth ? '<span class="menu-item-description"><small>' . (string) $data_object->description . '</small></span>' : '';
+			$description_span = (string) $data_object->description && 0 < $depth ? '<span class="menu-item-description"><small>' . esc_html( (string) $data_object->description ) . '</small></span>' : '';
 			$arrow_icon       = '';
 			if ( 1 === $depth && $args->has_children ) {
 				$arrow_icon = ' <i class="fas fa-2xs fa-angle-double-down" aria-hidden="true"></i>';
@@ -328,8 +378,8 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		if ( is_object( $args[0] ) ) {
 			$args[0]->has_children = isset( $children_elements[ $element->$id_field ] );
 		}
-		$element->is_dropdown = ( ( isset( $children_elements[ $element->ID ] ) && 0 === $depth ) );
-		if ( $element->is_dropdown ) {
+		$is_dropdown = isset( $children_elements[ $element->ID ] ) && 0 === $depth;
+		if ( $is_dropdown ) {
 			$element->classes[] = 'dropdown';
 		}
 
@@ -383,7 +433,6 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		echo '>';
 		echo '<li><a href="' . esc_url( admin_url( 'nav-menus.php' ) ) . '" title="">' . esc_html__( 'Add a menu', 'fold' ) . '</a></li>';
 		echo '</ul>';
-		// phpcs:ignore SlevomatCodingStandard.ControlStructures.EarlyExit.EarlyExitNotUsed
 		if ( $container ) {
 			echo '</' . esc_attr( $container ) . '>';
 		}

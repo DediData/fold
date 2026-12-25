@@ -106,7 +106,7 @@ final class Customizer {
 				'type'              => 'theme_mod',
 				// Optional. Special permissions for accessing this setting.
 				'capability'        => 'edit_theme_options',
-				'sanitize_callback' => '\Fold\Customizer::sanitize_text',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_bootstrap_theme',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
 				// 'transport'      => 'postMessage',
 			)
@@ -167,7 +167,7 @@ final class Customizer {
 				'type'              => 'theme_mod',
 				// Optional. Special permissions for accessing this setting.
 				'capability'        => 'edit_theme_options',
-				'sanitize_callback' => '\Fold\Customizer::sanitize_text',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_menu_mode',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
 				// 'transport'      => 'postMessage',
 			)
@@ -208,7 +208,7 @@ final class Customizer {
 				'display_visits',
 				array(
 					// Default setting/value to save
-					'default'           => 'true',
+					'default'           => true,
 					// Is this an 'option' or a 'theme_mod'?
 					'type'              => 'theme_mod',
 					// Optional. Special permissions for accessing this setting.
@@ -265,6 +265,51 @@ final class Customizer {
 				)
 			);
 		}//end if
+
+		$wp_customize->add_setting(
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			'popup_window',
+			array(
+				// Default setting/value to save
+				'default'           => 'no',
+				// Is this an 'option' or a 'theme_mod'?
+				'type'              => 'theme_mod',
+				// Optional. Special permissions for accessing this setting.
+				'capability'        => 'edit_theme_options',
+				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
+				// 'transport'      => 'postMessage',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_popup_window',
+			)
+		);
+
+		/*
+		Supports basic input types `text`, `checkbox`, `textarea`, `radio`, `select` and `dropdown-pages`.
+		Additional input types such as `email`, `url`, `number`, `hidden` and `date` are supported implicitly.
+		*/
+		$wp_customize->add_control(
+			new \WP_Customize_Control(
+				// Pass the $wp_customize object (required)
+				$wp_customize,
+				// Set a unique ID for the control
+				'popup_window',
+				array(
+					// Admin visible name of the control
+					'label'       => esc_html__( 'Open popup window for admin', 'fold' ),
+					'description' => esc_html__( 'Temporary Open popup window for admin, This is suitable when you are designing something in popup window. Note: You should have a widget in the popup window widget area to appear it in popup window.', 'fold' ),
+					// Which setting to load and manipulate (serialized is okay)
+					'setting'     => 'popup_window',
+					// Determines the order this control appears in for the specified section
+					'priority'    => 11,
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					'section'     => 'fold-options',
+					'type'        => 'select',
+					'choices'     => array(
+						'no'  => esc_html__( 'No', 'fold' ),
+						'yes' => esc_html__( 'Yes', 'fold' ),
+					),
+				)
+			)
+		);
 
 		$wp_customize->add_section(
 			'fold-login-form-options',
@@ -455,7 +500,7 @@ final class Customizer {
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
 				'transport'         => 'refresh',
 				// 'validate_callback' => '',
-				'sanitize_callback' => '\Fold\Customizer::sanitize_text',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_whmcs_url',
 				'dirty'             => false,
 			)
 		);
@@ -477,9 +522,9 @@ final class Customizer {
 					'section'        => 'fold-login-form-options',
 					// Admin-visible name of the control
 					'label'          => esc_html__( 'WHMCS URL', 'fold' ),
-					'description'    => esc_html__( 'If you selected WHMCS, Please provide the url of your WHMCS', 'fold' ),
+					'description'    => esc_html__( 'If you selected WHMCS, provide its base URL using HTTPS. The login form is disabled for non-HTTPS URLs.', 'fold' ),
 					// List of custom input attributes for control output, where attribute names are the keys and values are the values.
-					'input_attrs'    => array( 'style' => 'direction:ltr;' ),
+					'input_attrs'    => array( 'dir' => 'ltr' ),
 					// Not used for 'checkbox', 'radio', 'select', 'textarea', or 'dropdown-pages' control types. Default empty array.
 					// (bool) Show UI for adding new content, currently only used for the dropdown-pages control. Default false.
 					'allow_addition' => false,
@@ -505,7 +550,7 @@ final class Customizer {
 				'capability'        => 'edit_theme_options',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
 				// 'transport'      => 'postMessage',
-				'sanitize_callback' => '\Fold\Customizer::sanitize_text',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_yes_no',
 			)
 		);
 
@@ -551,7 +596,7 @@ final class Customizer {
 					'capability'        => 'edit_theme_options',
 					// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
 					// 'transport'      => 'postMessage',
-					'sanitize_callback' => '\Fold\Customizer::sanitize_text',
+					'sanitize_callback' => '\Fold\Customizer::sanitize_yes_no',
 				)
 			);
 
@@ -659,7 +704,7 @@ final class Customizer {
 				'capability'        => 'edit_theme_options',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
 				// 'transport'      => 'postMessage',
-				'sanitize_callback' => '\Fold\Customizer::sanitize_text',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_yes_no',
 			)
 		);
 
@@ -697,7 +742,7 @@ final class Customizer {
 			'default_header_background',
 			array(
 				// Default setting/value to save
-				'default'           => get_stylesheet_directory_uri() . '/assets/images/header-bg.webp',
+				'default'           => get_theme_file_uri( '/assets/images/header-bg.webp' ),
 				// Is this an 'option' or a 'theme_mod'?
 				'type'              => 'theme_mod',
 				// Optional. Special permissions for accessing this setting.
@@ -752,9 +797,10 @@ final class Customizer {
 				// Theme features required to support the panel. Default is none.
 				'theme_supports'    => array(),
 				// Default value for the setting. Default is empty string.
-				'default'           => 'true',
+				'default'           => true,
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
-				'transport'         => 'postMessage',
+				// Enabling PWA changes server-side hooks and needs a full preview refresh.
+				'transport'         => 'refresh',
 				// 'validate_callback' => '',
 				'sanitize_callback' => '\Fold\Customizer::sanitize_checkbox',
 				'dirty'             => false,
@@ -778,7 +824,7 @@ final class Customizer {
 					'section'        => 'fold-site-settings',
 					// Admin-visible name of the control
 					'label'          => esc_html__( 'Enable PWA (Install APP)', 'fold' ),
-					'description'    => esc_html__( 'Enable PWA (Progressive Web Application) Installation (Requires Site Logo!)', 'fold' ),
+					'description'    => esc_html__( 'Enable PWA (Progressive Web Application) installation. Uses the Site Icon when available, with a theme icon fallback.', 'fold' ),
 					// List of custom input attributes for control output, where attribute names are the keys and values are the values.
 					'input_attrs'    => array(),
 					// Not used for 'checkbox', 'radio', 'select', 'textarea', or 'dropdown-pages' control types. Default empty array.
@@ -800,6 +846,34 @@ final class Customizer {
 			)
 		);
 
+		// Font Awesome is optional; the theme's own icons fall back to built-in SVG (ADR-0013).
+		$wp_customize->add_setting(
+			'load_font_awesome',
+			array(
+				'type'              => 'theme_mod',
+				'capability'        => 'edit_theme_options',
+				// On by default so existing sites that use Font Awesome icons in their content keep them.
+				'default'           => true,
+				'transport'         => 'refresh',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_checkbox',
+			)
+		);
+
+		$wp_customize->add_control(
+			new \WP_Customize_Control(
+				$wp_customize,
+				'load_font_awesome',
+				array(
+					'setting'     => 'load_font_awesome',
+					'capability'  => 'edit_theme_options',
+					'priority'    => 12,
+					'section'     => 'fold-site-settings',
+					'label'       => esc_html__( 'Load Font Awesome', 'fold' ),
+					'description' => esc_html__( 'Keep this on if your posts, pages, menus or widgets use Font Awesome icons. When off, the theme draws its own icons without Font Awesome and pages download about 190 KB less.', 'fold' ),
+					'type'        => 'checkbox',
+				)
+			)
+		);
 
 		$setting_blog_name = $wp_customize->get_setting( 'blogname' );
 		if ( null !== $setting_blog_name ) {
@@ -822,22 +896,30 @@ final class Customizer {
 	}
 
 	/**
-	 * Takes an input and checks if it is set and evaluates to true.
+	 * Normalizes checkbox values received from Customizer controls.
 	 *
-	 * @param boolean $input Input value.
-	 * @return boolean Return
+	 * Customizer values may arrive as booleans, numeric strings, or the strings
+	 * "true"/"false". Avoid a bool parameter type here because PHP treats the
+	 * non-empty string "false" as true before the sanitizer can inspect it.
+	 *
+	 * @param mixed $input Checkbox value.
+	 * @return bool Sanitized boolean value.
 	 */
-	static public function sanitize_checkbox( bool $input ): bool {
-		return $input;
+	static public function sanitize_checkbox( $input ): bool {
+		return rest_sanitize_boolean( $input );
 	}
 
 	/**
 	 * Sanitizes login link texts.
 	 *
-	 * @param string $input Input value.
+	 * @param mixed $input Input value.
 	 * @return string Return
 	 */
-	static public function sanitize_login_link_texts( string $input ): string {
+	static public function sanitize_login_link_texts( $input ): string {
+		if ( ! is_string( $input ) ) {
+			return 'Login';
+		}
+
 		return array_key_exists( $input, FOLD()::login_link_texts() ) ? $input : 'Login';
 	}
 
@@ -846,11 +928,118 @@ final class Customizer {
 	 *
 	 * This function uses the `sanitize_text_field` function to clean up the text input.
 	 *
-	 * @param string $input The text input to be sanitized.
+	 * @param mixed $input The text input to be sanitized.
 	 * @return string The sanitized text.
 	 */
-	static public function sanitize_text( string $input ): string {
-		return sanitize_text_field( $input );
+	static public function sanitize_text( $input ): string {
+		if ( ! is_scalar( $input ) ) {
+			return '';
+		}
+
+		return sanitize_text_field( (string) $input );
+	}
+
+	/**
+	 * Sanitizes the WHMCS endpoint to prevent login credentials being sent over HTTP.
+	 *
+	 * @param mixed $input WHMCS base URL.
+	 * @return string HTTPS URL or an empty string when invalid.
+	 */
+	static public function sanitize_whmcs_url( $input ): string {
+		if ( ! is_string( $input ) ) {
+			return '';
+		}
+
+		$url = esc_url_raw( trim( $input ), array( 'https' ) );
+		if ( '' === $url ) {
+			return '';
+		}
+
+		$parts = wp_parse_url( $url );
+		if (
+			! is_array( $parts ) ||
+			! isset( $parts['scheme'], $parts['host'] ) ||
+			'https' !== strtolower( $parts['scheme'] ) ||
+			'' === $parts['host'] ||
+			isset( $parts['user'] ) ||
+			isset( $parts['pass'] ) ||
+			isset( $parts['query'] ) ||
+			isset( $parts['fragment'] )
+		) {
+			return '';
+		}
+
+		return untrailingslashit( $url );
+	}
+
+	/**
+	 * Sanitizes the menu layout setting.
+	 *
+	 * @param mixed $input Input value.
+	 * @return string
+	 */
+	static public function sanitize_menu_mode( $input ): string {
+		return is_string( $input ) && in_array( $input, array( 'mega-menu', 'normal-menu' ), true ) ? $input : 'mega-menu';
+	}
+
+	/**
+	 * Sanitizes a yes/no select setting.
+	 *
+	 * @param mixed $input Input value.
+	 * @return string
+	 */
+	static public function sanitize_yes_no( $input ): string {
+		return is_string( $input ) && in_array( $input, array( 'yes', 'no' ), true ) ? $input : 'no';
+	}
+
+	/**
+	 * Sanitizes the Bootstrap color-mode setting.
+	 *
+	 * @param mixed $input Input value.
+	 * @return string
+	 */
+	static public function sanitize_bootstrap_theme( $input ): string {
+		$allowed_modes = array( 'light', 'dark', 'light-only', 'dark-only' );
+
+		return is_string( $input ) && in_array( $input, $allowed_modes, true ) ? $input : 'light';
+	}
+
+	/**
+	 * Sanitizes the popup window setting.
+	 *
+	 * @param mixed $input Input value.
+	 * @return string
+	 */
+	static public function sanitize_popup_window( $input ): string {
+		return is_string( $input ) && in_array( $input, array( 'yes', 'no' ), true ) ? $input : 'no';
+	}
+
+	/**
+	 * Sanitizes the default category display mode.
+	 *
+	 * @param mixed $input Input value.
+	 * @return string
+	 */
+	static public function sanitize_category_display_mode( $input ): string {
+		$allowed_modes = array( 'list', 'brief', 'thumbnails', 'blog' );
+
+		return is_string( $input ) && in_array( $input, $allowed_modes, true ) ? $input : 'thumbnails';
+	}
+
+	/**
+	 * Sanitizes the default category ordering.
+	 *
+	 * @param mixed $input Input value.
+	 * @return string
+	 */
+	static public function sanitize_category_orderby( $input ): string {
+		$allowed_ordering = array( 'date-desc', 'date-asc', 'comment-count', 'title', 'author', 'modified' );
+
+		if ( function_exists( 'wp_statistics_pages' ) ) {
+			$allowed_ordering[] = 'visit';
+		}
+
+		return is_string( $input ) && in_array( $input, $allowed_ordering, true ) ? $input : 'date-desc';
 	}
 
 	/**
@@ -860,10 +1049,14 @@ final class Customizer {
 	 * login form systems. If the input is valid, it returns the input.
 	 * Otherwise, it returns 'WordPress' as the default value.
 	 *
-	 * @param string $input The login form system to be sanitized.
+	 * @param mixed $input The login form system to be sanitized.
 	 * @return string The sanitized login form system.
 	 */
-	static public function sanitize_login_form_systems( string $input ): string {
+	static public function sanitize_login_form_systems( $input ): string {
+		if ( ! is_string( $input ) ) {
+			return 'WordPress';
+		}
+
 		return in_array( $input, self::$login_form_systems, true ) ? $input : 'WordPress';
 	}
 
@@ -877,10 +1070,14 @@ final class Customizer {
 	 * - Control: text, WP_Customize_Image_Control
 	 *
 	 * @see wp_check_filetype() https://developer.wordpress.org/reference/functions/wp_check_filetype/
-	 * @param string $image Image filename.
+	 * @param mixed $image Image filename.
 	 * @return string The image filename if the extension is allowed; otherwise, the setting default.
 	 */
-	static public function sanitize_image( string $image ): string {
+	static public function sanitize_image( $image ): string {
+		if ( ! is_string( $image ) ) {
+			return '';
+		}
+
 		$image = esc_url_raw( $image );
 		if ( '' === $image ) {
 			return '';
@@ -916,12 +1113,12 @@ final class Customizer {
 	 * @return void Return
 	 */
 	public static function live_preview(): void {
-		$theme_version = wp_get_theme()->get( 'Version' );
+		$theme_version = wp_get_theme( get_template() )->get( 'Version' );
 		wp_enqueue_script(
 			// Give the script a unique ID
 			'fold-theme-customizer',
 			// Define the path to the JS file
-			get_template_directory_uri() . '/assets/js/theme-customizer.js',
+			Asset_Path::template_uri( '/assets/js/theme-customizer.js' ),
 			// Define dependencies
 			array( 'jquery', 'customize-preview' ),
 			// Define a version (optional)

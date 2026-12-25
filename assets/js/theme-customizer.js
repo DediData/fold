@@ -23,7 +23,7 @@
 		function ( value ) {
 			value.bind(
 				function ( newVal ) {
-					$( '.site-title a' ).html( newVal );
+					$( '.site-title a' ).text( newVal );
 				}
 			);
 		}
@@ -35,7 +35,7 @@
 		function ( value ) {
 			value.bind(
 				function ( newVal ) {
-					$( '.site-description' ).html( newVal );
+					$( '.site-description' ).text( newVal );
 				}
 			);
 		}
@@ -48,12 +48,12 @@
 			value.bind(
 				function ( newVal ) {
 					$( '#HeaderCarousel .carousel-caption h1' ).css( 'color', newVal );
-					$( '#HeaderCarousel .carousel-caption h4' ).css( 'color', newVal );
-					$( '#HeaderCarousel .carousel-caption h4 a' ).css( 'color', newVal );
-					$( '#HeaderCarousel .carousel-caption h5' ).css( 'color', newVal );
+					$( '#HeaderCarousel .carousel-caption h4, #HeaderCarousel .carousel-caption .carousel-caption-title' ).css( 'color', newVal );
+					$( '#HeaderCarousel .carousel-caption h4 a, #HeaderCarousel .carousel-caption .carousel-caption-title a' ).css( 'color', newVal );
+					$( '#HeaderCarousel .carousel-caption h5, #HeaderCarousel .carousel-caption .carousel-caption-subtitle' ).css( 'color', newVal );
 					$( '#HeaderCarousel .carousel-caption p' ).css( 'color', newVal );
-					$( '#top-menu.in-top #menu-main-menu>li>a' ).css( 'color', newVal );
-					$( '#top-menu.in-top #second-header-bar>li>a' ).css( 'color', newVal );
+					$( '#top-menu.in-top ul.navbar-nav>li>a' ).css( 'color', newVal );
+					$( '#top-menu.in-top #second-header-bar>li>a, #top-menu.in-top #second-header-bar > a, #top-menu.in-top #second-header-bar > button' ).css( 'color', newVal );
 					$( '#top-menu.in-top .navbar-toggler-icon' ).css( 'background-color', newVal );
 					$( '#top-menu.in-top .navbar-nav > li::after' ).css( 'border-color', newVal );
 					$( '#top-menu.in-top .navbar-nav > a::after' ).css( 'border-color', newVal );

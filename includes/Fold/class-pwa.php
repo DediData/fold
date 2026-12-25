@@ -13,18 +13,14 @@ namespace Fold;
 final class PWA extends \DediData\Singleton {
 
 	/**
-	 * Prefix identifying all caches created by Fold Pro.
-	 */
-	public const FOLD_CACHE_PREFIX = 'fold-pro-cache-';
-
-	/**
 	 * Constructor
 	 */
 	public function __construct() {
 		if ( is_admin() ) {
 			return;
 		}
-		if ( true !== get_theme_mod( 'enable_pwa', 'true' ) ) {
+		if ( true !== get_theme_mod( 'enable_pwa', true ) ) {
+			add_action( 'wp_footer', array( $this, 'unregister_service_worker' ), 10, 0 );
 			return;
 		}
 		add_action( 'wp_loaded', array( $this, 'manifest' ), 10, 0 );
@@ -35,50 +31,102 @@ final class PWA extends \DediData\Singleton {
 		add_action( 'wp_enqueue_scripts', array( $this, 'wpa_install' ), 10, 0 );
 		add_action(
 			'wp_head',
-			static function () {
-				echo '<link rel="manifest" href="' . esc_url( home_url( '/manifest.json' ) ) . '">';
+			function () {
+				echo '<link rel="manifest" href="' . esc_url( $this->get_pwa_endpoint_url( 'manifest.json' ) ) . '">';
 			}
 		);
+	}
+
+	/**
+	 * Builds a PWA endpoint URL that also works without server-side pretty-permalink rewrites.
+	 *
+	 * @param string $endpoint PWA endpoint filename.
+	 * @return string Endpoint URL.
+	 */
+	private function get_pwa_endpoint_url( string $endpoint ): string {
+		global $wp_rewrite;
+
+		if (
+			empty( get_option( 'permalink_structure' ) ) ||
+			( isset( $wp_rewrite ) && method_exists( $wp_rewrite, 'using_index_permalinks' ) && $wp_rewrite->using_index_permalinks() )
+		) {
+			return add_query_arg( 'fold_pwa', $endpoint, home_url( '/' ) );
+		}
+
+		return home_url( '/' . ltrim( $endpoint, '/' ) );
+	}
+
+	/**
+	 * Checks whether the current request matches a PWA endpoint at the site's home path.
+	 *
+	 * @param string $request_uri Current request URI.
+	 * @param string $endpoint    PWA endpoint filename.
+	 * @return bool Whether the request targets the endpoint.
+	 */
+	private function is_pwa_endpoint( string $request_uri, string $endpoint ): bool {
+		$request_path   = wp_parse_url( $request_uri, \PHP_URL_PATH );
+		$request_query  = wp_parse_url( $request_uri, \PHP_URL_QUERY );
+		$endpoint_url   = $this->get_pwa_endpoint_url( $endpoint );
+		$endpoint_path  = wp_parse_url( $endpoint_url, \PHP_URL_PATH );
+		$endpoint_query = wp_parse_url( $endpoint_url, \PHP_URL_QUERY );
+
+		if ( ! is_string( $request_path ) || ! is_string( $endpoint_path ) || $request_path !== $endpoint_path ) {
+			return false;
+		}
+
+		// Query-based endpoints share the site's home path; require the exact endpoint parameter.
+		if ( is_string( $endpoint_query ) ) {
+			if ( ! is_string( $request_query ) ) {
+				return false;
+			}
+
+			parse_str( $request_query, $query_args );
+
+			return isset( $query_args['fold_pwa'] ) &&
+				is_string( $query_args['fold_pwa'] ) &&
+				hash_equals( $endpoint, $query_args['fold_pwa'] );
+		}
+
+		return true;
 	}
 
 	/**
 	 * Generates a JSON manifest file for a web application with site information, icons, screenshots, protocol handlers, and display settings.
 	 *
 	 * @return void Generating a JSON manifest file for a web application. The function first checks if the requested URI is for `manifest.json`. If not, it returns early.
-	 * @SuppressWarnings(PHPMD.ExitExpression)
 	 */
 	public function manifest() {
-		$server_request_uri = filter_input( \INPUT_SERVER, 'REQUEST_URI', \FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+		$server_request_uri = filter_input( \INPUT_SERVER, 'REQUEST_URI', \FILTER_UNSAFE_RAW );
 		if ( ! isset( $server_request_uri ) ) {
 			return;
 		}
 
-		$path = wp_parse_url( $server_request_uri, \PHP_URL_PATH );
-		// only handle /manifest.json
-		if ( 'manifest.json' !== basename( (string) $path ) ) {
+		if ( ! $this->is_pwa_endpoint( (string) $server_request_uri, 'manifest.json' ) ) {
 			return;
 		}
 
+		nocache_headers();
 		header( 'Content-Type: application/manifest+json; charset=utf-8' );
 
 		// Site info
 		$site_name        = get_bloginfo( 'name' );
-		$short_name       = mb_substr( $site_name, 0, 12 );
+		$short_name       = wp_html_excerpt( $site_name, 12, '' );
 		$theme_color      = '#0a84ff';
 		$background_color = '#ffffff';
 
 		// site icon from customizer
-		$site_icon_id = get_option( 'site_icon' );
+		$site_icon_id = absint( get_option( 'site_icon' ) );
 		$icons        = array();
 
-		$allowed_exts  = array( 'png', 'svg', 'webp' );
+		$allowed_exts  = array( 'png', 'jpg', 'jpeg', 'svg', 'webp' );
 		$allowed_mimes = array(
 			'image/png',
+			'image/jpeg',
 			'image/svg+xml',
 			'image/webp',
 		);
 
-		if ( is_string( $site_icon_id ) ) {
+		if ( $site_icon_id > 0 ) {
 			// get attachment metadata
 			$meta = wp_get_attachment_metadata( intval( $site_icon_id ) );
 			// get mime type
@@ -87,7 +135,12 @@ final class PWA extends \DediData\Singleton {
 			if ( $meta ) {
 				// full size
 				$full_url = wp_get_attachment_url( (int) $site_icon_id );
-				if ( is_string( $full_url ) && intval( $meta['width'] ) > 144 && intval( $meta['height'] > 144 ) ) {
+				if (
+					is_string( $full_url ) &&
+					isset( $meta['width'], $meta['height'] ) &&
+					intval( $meta['width'] ) > 144 &&
+					intval( $meta['height'] ) > 144
+				) {
 					$ext = strtolower( pathinfo( $full_url, \PATHINFO_EXTENSION ) );
 					if ( in_array( $ext, $allowed_exts, true ) ) {
 						$icons[] = array(
@@ -99,7 +152,7 @@ final class PWA extends \DediData\Singleton {
 				}
 
 				// other sizes
-				if ( count( $meta['sizes'] ) > 0 ) {
+				if ( ! empty( $meta['sizes'] ) && is_array( $meta['sizes'] ) ) {
 					foreach ( $meta['sizes'] as $size_name => $size_data ) {
 						$src = wp_get_attachment_image_url( (int) $site_icon_id, (string) $size_name );
 						if ( ! is_string( $src ) ) {
@@ -156,14 +209,6 @@ final class PWA extends \DediData\Singleton {
 			),
 		);
 
-		// Optional protocol handler (You can remove it if you don't use)
-		$protocol_handlers = array(
-			array(
-				'protocol' => 'web+myapp',
-				'url'      => site_url( '/?handler=%s' ),
-			),
-		);
-
 		$display_override = array(
 			'fullscreen',
 			// 'minimal-ui',
@@ -174,16 +219,16 @@ final class PWA extends \DediData\Singleton {
 		// OUTPUT JSON
 		echo wp_json_encode(
 			array(
-				'id'                => site_url( '/' ),
+				'id'                => home_url( '/' ),
 				'name'              => $site_name,
 				'short_name'        => $short_name,
-				'start_url'         => '/',
+				'start_url'         => home_url( '/' ),
+				'scope'             => home_url( '/' ),
 				'display'           => 'standalone',
 				'background_color'  => $background_color,
 				'theme_color'       => $theme_color,
 				'icons'             => $icons,
 				'screenshots'       => $screenshots,
-				'protocol_handlers' => $protocol_handlers,
 				'display_override'  => $display_override,
 			),
 			\JSON_UNESCAPED_UNICODE | \JSON_UNESCAPED_SLASHES
@@ -197,12 +242,10 @@ final class PWA extends \DediData\Singleton {
 	 * @return void Returning a JavaScript code block that defines a service worker for a WordPress theme's Progressive Web App (PWA) functionality.
 	 * The service worker handles caching of core assets, offline functionality, installation, activation, and fetching of resources.
 	 * It also includes logic to serve offline content when the user is offline and to cache static assets for faster loading.
-	 * @SuppressWarnings(PHPMD.ExitExpression)
 	 */
 	public function service_worker() {
-		$server_request_uri = filter_input( \INPUT_SERVER, 'REQUEST_URI', \FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-		$path               = wp_parse_url( (string) $server_request_uri, \PHP_URL_PATH );
-		if ( 'sw.js' !== basename( (string) $path ) ) {
+		$server_request_uri = filter_input( \INPUT_SERVER, 'REQUEST_URI', \FILTER_UNSAFE_RAW );
+		if ( ! $this->is_pwa_endpoint( (string) $server_request_uri, 'sw.js' ) ) {
 			return;
 		}
 
@@ -210,12 +253,21 @@ final class PWA extends \DediData\Singleton {
 		header( 'Content-Type: application/javascript; charset=utf-8' );
 		$theme   = wp_get_theme();
 		$version = $theme->get( 'Version' );
+		if ( is_child_theme() ) {
+			$parent_theme   = wp_get_theme( get_template() );
+			$parent_version = $parent_theme->get( 'Version' );
+			$version        = $parent_version . '-' . $version;
+		}
+		$cache_scope = substr( md5( home_url( '/' ) ), 0, 12 );
 		?>
 		/** === WordPress Theme PWA Service Worker === **/
-		const FOLD_CACHE_PREFIX = '<?php echo esc_js( self::FOLD_CACHE_PREFIX ); ?>';
-		const CACHE_VERSION = 'fold-<?php echo esc_js( $version ); ?>';
-		const STATIC_CACHE  = `${FOLD_CACHE_PREFIX}static-${CACHE_VERSION}`;
-		const OFFLINE_URL   = '/offline.html';
+		const CACHE_PREFIX  = 'pwa-static-fold-<?php echo esc_js( $cache_scope ); ?>-';
+		const CACHE_VERSION = 'fold-<?php echo esc_js( $version ); ?>-cache-policy-4';
+		const STATIC_CACHE  = `${CACHE_PREFIX}${CACHE_VERSION}`;
+		const OFFLINE_URL   = <?php echo wp_json_encode( $this->get_pwa_endpoint_url( 'offline.html' ) ); ?>;
+		const OFFLINE_LANG  = <?php echo wp_json_encode( get_bloginfo( 'language' ) ); ?>;
+		const OFFLINE_TITLE = <?php echo wp_json_encode( __( 'Offline', 'fold' ) ); ?>;
+		const OFFLINE_MESSAGE = <?php echo wp_json_encode( __( 'Please check your internet connection.', 'fold' ) ); ?>;
 
 		/* Files that MUST be available offline */
 		const CORE_ASSETS = [
@@ -231,9 +283,10 @@ final class PWA extends \DediData\Singleton {
 			'install',
 			event => {
 				event.waitUntil(
-					caches.open( STATIC_CACHE ).then( cache => cache.addAll( CORE_ASSETS ) )
+					caches.open( STATIC_CACHE )
+						.then( cache => cache.addAll( CORE_ASSETS ).catch( () => undefined ) )
+						.then( () => self.skipWaiting() )
 				);
-				self.skipWaiting();
 			}
 		);
 
@@ -245,12 +298,71 @@ final class PWA extends \DediData\Singleton {
 					caches.keys().then(
 						keys => Promise.all(
 							keys
-							.filter( key => key.startsWith( FOLD_CACHE_PREFIX ) && key !== STATIC_CACHE )
+							.filter( key => key.startsWith( CACHE_PREFIX ) && key !== STATIC_CACHE )
 							.map( key => caches.delete( key ) )
 						)
-					)
+					).then( () => self.clients.claim() )
 				);
-				self.clients.claim();
+			}
+		);
+
+		const hasCacheDirective = ( response, directive ) => {
+			const cacheControl = response.headers.get( 'Cache-Control' ) || '';
+			return new RegExp( '(?:^|,)\\s*' + directive + '\\b', 'i' ).test( cacheControl );
+		};
+
+		const canServeStaleResponse = response => {
+			return ! [ 'no-cache', 'no-store', 'private', 'must-revalidate', 'proxy-revalidate' ].some(
+				directive => hasCacheDirective( response, directive )
+			);
+		};
+
+		const isCacheResponseFresh = response => {
+			if ( hasCacheDirective( response, 'no-cache' ) || hasCacheDirective( response, 'no-store' ) ) {
+				return false;
+			}
+
+			const dateHeader = Date.parse( response.headers.get( 'Date' ) || '' );
+			if ( ! Number.isFinite( dateHeader ) ) {
+				return false;
+			}
+
+			const ageHeader = response.headers.get( 'Age' );
+			const responseAge = null === ageHeader
+				? 0
+				: ( /^\s*\d+\s*$/.test( ageHeader ) ? Number( ageHeader ) * 1000 : NaN );
+			if ( ! Number.isFinite( responseAge ) ) {
+				return false;
+			}
+
+			const currentAge = Math.max( 0, Date.now() - dateHeader, responseAge );
+			const cacheControl = response.headers.get( 'Cache-Control' ) || '';
+			const maxAgeMatch = cacheControl.match( /(?:^|,)\s*max-age\s*=\s*"?(\d+)"?/i );
+			if ( maxAgeMatch ) {
+				const maxAge = Number( maxAgeMatch[1] ) * 1000;
+				return maxAge > 0 && currentAge < maxAge;
+			}
+
+			const expiresHeader = Date.parse( response.headers.get( 'Expires' ) || '' );
+			if ( Number.isFinite( expiresHeader ) ) {
+				const freshnessLifetime = expiresHeader - dateHeader;
+				return freshnessLifetime > 0 && currentAge < freshnessLifetime;
+			}
+
+			return false;
+		};
+
+		const escapeHtml = value => String( value ).replace(
+			/[&<>"']/g,
+			character => {
+				const entities = {
+					'&': '&amp;',
+					'<': '&lt;',
+					'>': '&gt;',
+					'"': '&quot;',
+					"'": '&#039;'
+				};
+				return entities[character];
 			}
 		);
 
@@ -263,7 +375,20 @@ final class PWA extends \DediData\Singleton {
 				/* ---- 1. HTML navigation (SEO SAFE) ---- */
 				if (req.mode === 'navigate') {
 					event.respondWith(
-						fetch( req ).catch( () => caches.match( OFFLINE_URL ) )
+						fetch( req ).catch(
+							() => caches.open( STATIC_CACHE )
+								.then( cache => cache.match( OFFLINE_URL ) )
+								.catch( () => undefined )
+								.then(
+									offline_response => offline_response || new Response(
+									`<!doctype html><html lang="${escapeHtml( OFFLINE_LANG )}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml( OFFLINE_TITLE )}</title><h1>${escapeHtml( OFFLINE_TITLE )}</h1><p>${escapeHtml( OFFLINE_MESSAGE )}</p></html>`,
+									{
+										headers: { 'Content-Type': 'text/html; charset=utf-8' },
+										status: 503
+									}
+								)
+							)
+						)
 					);
 					return;
 				}
@@ -275,31 +400,79 @@ final class PWA extends \DediData\Singleton {
 					req.destination === 'image' ||
 					req.destination === 'font'
 				) {
-
 					/* only same-origin */
 					if (new URL( req.url ).origin !== self.location.origin) {
 						return;
 					}
+
+					/* Respect explicit cache bypass modes and authenticated asset requests. */
+					if (
+						'no-store' === req.cache ||
+						'reload' === req.cache ||
+						'no-cache' === req.cache ||
+						req.headers.has( 'Authorization' )
+					) {
+						return;
+					}
 					event.respondWith(
-						caches.open( STATIC_CACHE ).then(
-							cache => cache.match( req ).then(
-								cached => {
-									if (cached) return cached;
+						caches.open( STATIC_CACHE )
+							.then( cache => cache.match( req ).then( cached => ( { cache, cached } ) ) )
+							.catch( () => ( { cache: null, cached: null } ) )
+							.then(
+								( { cache, cached } ) => {
+									if ( cached && isCacheResponseFresh( cached ) ) {
+										return cached;
+									}
+
 									return fetch( req ).then(
 										response => {
-											if (response && response.status === 200) {
-												cache.put( req, response.clone() );
+											// Serve stale content only when the cached response permits it.
+											if (
+												cached &&
+												response &&
+												response.status >= 500 &&
+												response.status < 600 &&
+												canServeStaleResponse( cached )
+											) {
+												return cached;
 											}
+
+											if ( cache && response && 200 === response.status ) {
+												const cacheControl = response.headers.get( 'Cache-Control' ) || '';
+												const vary = response.headers.get( 'Vary' ) || '';
+												const hasSensitiveCachePolicy = /(?:^|,)\s*(?:private|no-store|no-cache)\b/i.test( cacheControl );
+												const variesByCookie = /(?:^|,)\s*cookie\s*(?:,|$)/i.test( vary );
+												const variesByUnsupportedHeader = '*' === vary.trim();
+
+												if ( hasSensitiveCachePolicy || variesByCookie || variesByUnsupportedHeader ) {
+													if ( cached ) {
+														event.waitUntil( cache.delete( req ).catch( () => false ) );
+													}
+												} else if (
+													! req.headers.has( 'Authorization' ) &&
+													isCacheResponseFresh( response )
+												) {
+													event.waitUntil( cache.put( req, response.clone() ).catch( () => undefined ) );
+												}
+											}
+
 											return response;
+										}
+									).catch(
+										error => {
+											if ( cached && canServeStaleResponse( cached ) ) {
+												return cached;
+											}
+											throw error;
 										}
 									);
 								}
 							)
-						)
 					);
 				}//end if
 			}
 		);
+
 		<?php
 		exit;
 	}
@@ -308,15 +481,14 @@ final class PWA extends \DediData\Singleton {
 	 * Generates an HTML page to display a message when the user accesses a specific URL while offline.
 	 *
 	 * @return void HTML content for an offline page will be returned.
-	 * @SuppressWarnings(PHPMD.ExitExpression)
 	 */
 	public function offline_page() {
-		$server_request_uri = filter_input( \INPUT_SERVER, 'REQUEST_URI', \FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-		$path               = wp_parse_url( (string) $server_request_uri, \PHP_URL_PATH );
-		if ( 'offline.html' !== basename( (string) $path ) ) {
+		$server_request_uri = filter_input( \INPUT_SERVER, 'REQUEST_URI', \FILTER_UNSAFE_RAW );
+		if ( ! $this->is_pwa_endpoint( (string) $server_request_uri, 'offline.html' ) ) {
 			return;
 		}
 
+		nocache_headers();
 		header( 'Content-Type: text/html; charset=utf-8' );
 		$lang = get_locale();
 		?>
@@ -325,7 +497,6 @@ final class PWA extends \DediData\Singleton {
 		<head>
 		<meta charset="UTF-8">
 		<meta name="robots" content="noindex, nofollow">
-		<link rel="canonical" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 		<title><?php echo esc_html__( 'Offline', 'fold' ); ?></title>
 		<style>
 			body { font-family: sans-serif; text-align: center; padding: 2rem; }
@@ -341,6 +512,56 @@ final class PWA extends \DediData\Singleton {
 	}
 
 	/**
+	 * Unregisters this site's service worker and removes its PWA caches when PWA is disabled.
+	 *
+	 * @return void
+	 */
+	public function unregister_service_worker() {
+		$service_worker_scope = home_url( '/' );
+		$service_worker_urls  = array(
+			$this->get_pwa_endpoint_url( 'sw.js' ),
+			home_url( '/sw.js' ),
+		);
+		$cache_prefix         = 'pwa-static-fold-' . substr( md5( home_url( '/' ) ), 0, 12 ) . '-';
+		?>
+		<script>
+			if ( 'serviceWorker' in navigator ) {
+				navigator.serviceWorker.getRegistrations().then( function ( registrations ) {
+					return Promise.all(
+						registrations
+							.filter( function ( registration ) {
+								return registration.scope === <?php echo wp_json_encode( $service_worker_scope ); ?> &&
+									[ registration.active, registration.waiting, registration.installing ].some( function ( worker ) {
+										return worker && <?php echo wp_json_encode( $service_worker_urls ); ?>.indexOf( worker.scriptURL ) !== -1;
+									} );
+							} )
+							.map( function ( registration ) {
+								return registration.unregister();
+							} )
+					);
+				} ).then( function () {
+					if ( 'caches' in window ) {
+						return caches.keys().then( function ( keys ) {
+							return Promise.all(
+								keys
+									.filter( function ( key ) {
+										return key.indexOf( <?php echo wp_json_encode( $cache_prefix ); ?> ) === 0;
+									} )
+									.map( function ( key ) {
+										return caches.delete( key );
+									} )
+							);
+						} );
+					}
+				} ).catch( function ( error ) {
+					console.warn( 'Fold PWA: service worker deactivation failed.', error );
+				} );
+			}
+		</script>
+		<?php
+	}
+
+	/**
 	 * Registers a service worker in PHP to enable offline capabilities.
 	 *
 	 * @return void
@@ -349,7 +570,9 @@ final class PWA extends \DediData\Singleton {
 		?>
 		<script>
 			if ('serviceWorker' in navigator) {
-				navigator.serviceWorker.register('/sw.js');
+				navigator.serviceWorker.register(<?php echo wp_json_encode( $this->get_pwa_endpoint_url( 'sw.js' ) ); ?>).catch( function ( error ) {
+					console.warn( 'Fold PWA: service worker registration failed.', error );
+				} );
 			}
 		</script>
 		<?php
@@ -364,7 +587,7 @@ final class PWA extends \DediData\Singleton {
 		?>
 		<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:1060;">
 			<!-- Toast Android / Desktop -->
-			<div id="pwa-install-toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+			<div id="pwa-install-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
 				<div class="toast-header">
 				<strong class="me-auto">
 					<?php echo esc_html__( 'Install App', 'fold' ); ?>
@@ -387,7 +610,7 @@ final class PWA extends \DediData\Singleton {
 			</div>
 
 			<!-- Toast iOS -->
-			<div id="pwa-ios-toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+			<div id="pwa-ios-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
 				<div class="toast-header">
 				<strong class="me-auto">
 					<?php echo esc_html__( 'Add to Home Screen', 'fold' ); ?>
@@ -432,13 +655,12 @@ final class PWA extends \DediData\Singleton {
 	 * @return void
 	 */
 	public function wpa_install() {
-		$theme_version = wp_get_theme()->get( 'Version' );
-		/** @psalm-suppress RedundantConditionGivenDocblockType, DocblockTypeContradiction */
-		$theme_version = ! is_array( $theme_version ) ? $theme_version : '';
+		$theme_version = wp_get_theme( get_template() )->get( 'Version' );
+		$theme_version = is_string( $theme_version ) ? $theme_version : '';
 		wp_enqueue_script(
 			'pwa-install',
-			get_stylesheet_directory_uri() . '/assets/js/pwa-install.js',
-			array(),
+			Asset_Path::template_uri( '/assets/js/pwa-install.js' ),
+			array( 'fold-ui' ),
 			$theme_version,
 			array(
 				'strategy'  => 'defer',

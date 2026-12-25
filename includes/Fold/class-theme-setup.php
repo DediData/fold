@@ -1,0 +1,713 @@
+<?php
+/**
+ * Theme Setup Class
+ *
+ * @package Fold
+ */
+
+namespace Fold;
+
+/**
+ * Class Theme_Setup
+ */
+final class Theme_Setup {
+
+	/**
+	 * Sets up theme defaults and registers support for various WordPress features.
+	 *
+	 * Note that this function is hooked into the after_setup_theme hook, which
+	 * runs before the init hook. The init hook is too late for some features, such
+	 * as indicating support for post thumbnails.
+	 *
+	 * @return void return nothing
+	 */
+	public function setup(): void {
+		// Make theme available for translation.
+		load_theme_textdomain( 'fold', get_template_directory() . '/languages' );
+
+		// Define and register starter content to showcase the theme on new sites.
+		$starter_content = array(
+			'widgets'   => array(
+				'sidebar-1'               => array(
+					'categories',
+					'meta',
+				),
+				'frontend-content-top'    => array( 'text_about' ),
+				'frontend-content-bottom' => array( 'text_business_info' ),
+				'footer-column-1'         => array( 'calendar' ),
+				'footer-column-2'         => array( 'archives' ),
+				'footer-column-3'         => array( 'recent-posts' ),
+				'footer-column-4'         => array( 'recent-comments' ),
+			),
+
+			// Specify the core-defined pages to create and add custom thumbnails to some of them.
+			'posts'     => array(
+				'home',
+				'blog',
+				'news',
+				'about',
+				'contact',
+				'homepage-section',
+
+				/*
+				'homepage-section' => array(
+					'thumbnail' => '{{image-espresso}}',
+				),
+				*/
+			),
+
+			// Default to a static front page and assign the front and posts pages.
+			'options'   => array(
+				'show_on_front'  => 'page',
+				'page_on_front'  => '{{home}}',
+				'page_for_posts' => '{{blog}}',
+			),
+
+			// Set up nav menus for each of the two areas registered in the theme.
+			'nav_menus' => array(
+				// Assign a menu to the "top" location.
+				'primary'      => array(
+					'name'  => __( 'Top Menu', 'fold' ),
+					'items' => array(
+						// Note that the core "home" page is actually a link in case a static front page is not used.
+						'link_home',
+						'page_about',
+						'page_blog',
+						'page_news',
+						'page_contact',
+					),
+				),
+
+				'bottom'       => array(
+					'name'  => __( 'Bottom of Site', 'fold' ),
+					'items' => array(
+						// Note that the core "home" page is actually a link in case a static front page is not used.
+						'link_home',
+						'page_about',
+						'page_blog',
+						'page_news',
+						'page_contact',
+					),
+				),
+
+				// Assign a menu to the "header" location.
+				'header'       => array(
+					'name'  => __( 'Bottom of Header', 'fold' ),
+					'items' => array(
+						'link_instagram',
+						'link_facebook',
+						'link_twitter',
+						'link_email',
+					),
+				),
+
+				// Assign a menu to the "header-right" location.
+				'header-right' => array(
+					'name'  => __( 'Bottom of Header - Right', 'fold' ),
+					'items' => array(
+						'link_youtube',
+						'link_github',
+						'link_linkedin',
+						'link_pinterest',
+					),
+				),
+			),
+		);
+
+		add_theme_support( 'starter-content', $starter_content );
+
+		$background_defaults = array(
+			'default-color'          => 'ffffff',
+			'default-image'          => '',
+			'default-repeat'         => '',
+			'default-position-x'     => '',
+			'default-attachment'     => '',
+			'wp-head-callback'       => array( $this, 'change_custom_background_cb' ),
+			'admin-head-callback'    => '',
+			'admin-preview-callback' => '',
+		);
+		add_theme_support( 'custom-background', $background_defaults );
+
+		$header_defaults = array(
+			'default-image'          => '%s/assets/images/default.webp',
+			'width'                  => 1000,
+			'height'                 => 400,
+			'random-default'         => false,
+			'flex-width'             => true,
+			'flex-height'            => true,
+			'default-text-color'     => 'ffffff',
+			'header-text'            => true,
+			'uploads'                => true,
+			'wp-head-callback'       => '',
+			'admin-head-callback'    => '',
+			'admin-preview-callback' => '',
+			'video'                  => true,
+			'video-active-callback'  => 'is_front_page',
+		);
+		add_theme_support( 'custom-header', $header_defaults );
+
+		register_default_headers(
+			array(
+				'default-header' => array(
+					'url'           => '%s/assets/images/default.webp',
+					'thumbnail_url' => '%s/assets/images/default.webp',
+					'description'   => get_bloginfo(),
+				),
+			)
+		);
+
+		// Add default posts and comments RSS feed links to head.
+		add_theme_support( 'automatic-feed-links' );
+
+		/*
+		 * Let WordPress manage the document title. By adding theme support, we declare that this theme does not use a
+		 * hard-coded <title> tag in the document head, and expect WordPress to provide it for us.
+		 */
+		add_theme_support( 'title-tag' );
+
+		/*
+		 * Enable support for Post Thumbnails on posts and pages.
+		 *
+		 * @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
+		 */
+		add_theme_support( 'post-thumbnails' );
+		add_theme_support( 'customize-selective-refresh-widgets' );
+		add_theme_support( 'woocommerce' );
+		add_theme_support( 'wc-product-gallery-lightbox' );
+		add_theme_support( 'wc-product-gallery-slider' );
+		add_theme_support( 'wc-product-gallery-zoom' );
+
+		// Switch default core markup for search form, comment form, and comments to output valid HTML5.
+		add_theme_support(
+			'html5',
+			array(
+				'search-form',
+				'comment-form',
+				'comment-list',
+				'gallery',
+				'caption',
+			)
+		);
+
+		/*
+		 * Enable support for Post Formats.
+		 * See: https://codex.wordpress.org/Post_Formats
+		 */
+		add_theme_support(
+			'post-formats',
+			array(
+				'aside',
+				'image',
+				'video',
+				'quote',
+				'link',
+				'gallery',
+				'audio',
+				'status',
+				'chat',
+			)
+		);
+
+		// Add theme support for Custom Logo.
+		// https://make.wordpress.org/core/2016/03/10/custom-logo/
+		// https://codex.wordpress.org/Theme_Logo
+		add_theme_support(
+			'custom-logo',
+			array(
+				'width'       => 80,
+				'height'      => 80,
+				'flex-width'  => true,
+				'flex-height' => false,
+				// Classes(s) of elements to hide.
+				// It can pass an array of class names here for all elements constituting header text that could be replaced by a logo.
+				// 'header-text' => array( 'site-title', 'site-description' ),
+			)
+		);
+
+		// Add support for Block Styles.
+		add_theme_support( 'wp-block-styles' );
+
+		// Add support for responsive embedded content.
+		add_theme_support( 'responsive-embeds' );
+
+		// Add support for full and wide align images.
+		add_theme_support( 'align-wide' );
+
+		// This theme uses wp_nav_menu() in two locations.
+		register_nav_menus(
+			array(
+				'primary'       => esc_html__( 'Top Menu', 'fold' ),
+				'top-menu-side' => esc_html__( 'Top Menu - Side', 'fold' ),
+				'header'        => esc_html__( 'Bottom of Header', 'fold' ),
+				'header-right'  => esc_html__( 'Bottom of Header - Side', 'fold' ),
+				'bottom'        => esc_html__( 'Bottom of Site', 'fold' ),
+			)
+		);
+
+		add_image_size( 'fold-featured-image', 2000, 1200, true );
+		add_image_size( 'fold-thumbnail-avatar', 90, 90, true );
+
+		add_theme_support( 'editor-styles' );
+		// This theme styles the visual editor to resemble the theme style, specifically font, colors, and column width.
+		$current_locale = get_locale();
+		if ( 'fa_IR' === $current_locale || 'fa_AF' === $current_locale ) {
+			add_editor_style( Asset_Path::template_uri( '/assets/fonts/persian-fonts.css' ) );
+		}
+		if ( is_rtl() ) {
+			add_editor_style( Asset_Path::template_uri( '/assets/css/editor-style-rtl.css' ) );
+		} elseif ( ! is_rtl() ) {
+			add_editor_style( Asset_Path::template_uri( '/assets/css/editor-style.css' ) );
+		}
+
+		add_theme_support( 'rank-math-breadcrumbs' );
+		add_theme_support( 'yoast-seo-breadcrumbs' );
+	}
+
+	/**
+	 * Generates custom background styles and header text colors.
+	 *
+	 * @return void
+	 */
+	public function change_custom_background_cb() {
+		$background     = esc_url_raw( get_background_image() );
+		$color          = '#' . get_background_color();
+		$head_txt_color = get_header_textcolor();
+		if ( 'blank' === $head_txt_color || ! is_string( $head_txt_color ) || ! preg_match( '/\\A[0-9a-fA-F]{6}\\z/', $head_txt_color ) ) {
+			$head_txt_color = 'ffffff';
+		}
+		$light_primary_hex = get_theme_mod( 'light_primary_color', '#0d6efd' );
+		$light_primary_hex = is_string( $light_primary_hex ) ? sanitize_hex_color( $light_primary_hex ) : null;
+		$light_primary_hex = $light_primary_hex ? $light_primary_hex : '#0d6efd';
+		if ( 4 === strlen( $light_primary_hex ) ) {
+			$light_primary_hex = '#' . $light_primary_hex[1] . $light_primary_hex[1] . $light_primary_hex[2] . $light_primary_hex[2] . $light_primary_hex[3] . $light_primary_hex[3];
+		}
+		list( $light_primary_r, $light_primary_g, $light_primary_b ) = sscanf( $light_primary_hex, '#%02x%02x%02x' );
+
+		$dark_primary_hex = get_theme_mod( 'dark_primary_color', '#3090ff' );
+		$dark_primary_hex = is_string( $dark_primary_hex ) ? sanitize_hex_color( $dark_primary_hex ) : null;
+		$dark_primary_hex = $dark_primary_hex ? $dark_primary_hex : '#3090ff';
+		if ( 4 === strlen( $dark_primary_hex ) ) {
+			$dark_primary_hex = '#' . $dark_primary_hex[1] . $dark_primary_hex[1] . $dark_primary_hex[2] . $dark_primary_hex[2] . $dark_primary_hex[3] . $dark_primary_hex[3];
+		}
+		list( $dark_primary_r, $dark_primary_g, $dark_primary_b ) = sscanf( $dark_primary_hex, '#%02x%02x%02x' );
+
+		// $style = isset( $color ) ? "background-color: #$color !important;" : '';
+		$style = '';
+
+		if ( '' !== $background ) {
+			$image  = 'background-image: url(' . wp_json_encode( $background ) . ') !important;';
+			$repeat = get_theme_mod( 'background_repeat', 'repeat' );
+			if ( ! in_array( $repeat, array( 'no-repeat', 'repeat-x', 'repeat-y', 'repeat' ), true ) ) {
+				$repeat = 'repeat';
+			}
+			$repeat   = "background-repeat: $repeat !important;";
+			$position = get_theme_mod( 'background_position_x', 'left' );
+			if ( ! in_array( $position, array( 'center', 'right', 'left' ), true ) ) {
+				$position = 'left';
+			}
+			$position   = "background-position: top $position !important;";
+			$attachment = get_theme_mod( 'background_attachment', 'scroll' );
+			if ( ! in_array( $attachment, array( 'fixed', 'scroll' ), true ) ) {
+				$attachment = 'scroll';
+			}
+			$attachment = "background-attachment: $attachment !important;";
+			$style     .= $image . $repeat . $position . $attachment;
+		}//end if
+		?>
+		<style type="text/css" id="custom-background-css">
+			/*
+			--bs-secondary-rgb: 108, 117, 125;
+			--bs-heading-color
+			--bs-body-color
+			--bs-light
+			--bs-dark
+			--bs-dark-rgb
+			--bs-light-rgb
+			--bs-dropdown-bg
+			*/
+			:root {
+				--fold-light-primary-hex: <?php echo esc_html( trim( $light_primary_hex ) ); ?>;
+				--fold-light-primary-rgb: <?php echo esc_html( strval( $light_primary_r ) ); ?>, <?php echo esc_html( strval( $light_primary_g ) ); ?>, <?php echo esc_html( strval( $light_primary_b ) ); ?>;
+				--fold-dark-primary-hex: <?php echo esc_html( trim( $dark_primary_hex ) ); ?>;
+				--fold-dark-primary-rgb: <?php echo esc_html( strval( $dark_primary_r ) ); ?>, <?php echo esc_html( strval( $dark_primary_g ) ); ?>, <?php echo esc_html( strval( $dark_primary_b ) ); ?>;
+			}
+			:root, [data-bs-theme=light],[data-bs-theme=dark] {
+				<?php
+				if ( '#ffffff' !== $color ) {
+					// Body Background Color
+					?>
+				--bs-body-bg: <?php echo esc_html( $color ); ?> !important;
+					<?php
+				}
+				?>
+			}
+
+			[data-bs-theme=light] {
+				--bs-primary: var(--fold-light-primary-hex) !important;
+				--bs-link-color:var(--fold-light-primary-hex) !important;
+				--bs-link-hover-color: var(--fold-light-primary-hex) !important;
+				--bs-nav-link-hover-color: var(--fold-light-primary-hex) !important;
+				--bs-pagination-active-bg: var(--fold-light-primary-hex) !important;
+
+				--bs-primary-rgb: var(--fold-light-primary-rgb) !important;
+				--bs-link-color-rgb: var(--fold-light-primary-rgb) !important;
+				--bs-link-hover-color-rgb: var(--fold-light-primary-rgb) !important;
+			}
+			[data-bs-theme=dark] {
+				--bs-primary: var(--fold-dark-primary-hex) !important;
+				--bs-link-color: var(--fold-dark-primary-hex) !important;
+				--bs-link-hover-color: var(--fold-dark-primary-hex) !important;
+				--bs-nav-link-hover-color: var(--fold-dark-primary-hex) !important;
+				--bs-pagination-active-bg: var(--fold-dark-primary-hex) !important;
+
+				--bs-primary-rgb: var(--fold-dark-primary-rgb) !important;
+				--bs-link-color-rgb: var(--fold-dark-primary-rgb) !important;
+				--bs-link-hover-color-rgb: var(--fold-dark-primary-rgb) !important;
+			}
+			[data-bs-theme=light] .btn-outline-primary {
+				--bs-btn-border-color: var(--fold-light-primary-hex) !important;
+				--bs-btn-color: var(--fold-light-primary-hex) !important;
+				--bs-btn-hover-bg: var(--fold-light-primary-hex) !important;
+				--bs-btn-hover-border-color: var(--fold-light-primary-hex) !important;
+				--bs-btn-active-border-color: var(--fold-light-primary-hex) !important;
+				--bs-btn-disabled-color: var(--fold-light-primary-hex) !important;
+				--bs-btn-disabled-border-color: var(--fold-light-primary-hex) !important;
+			}
+			[data-bs-theme=dark] .btn-outline-primary {
+				--bs-btn-border-color: var(--fold-dark-primary-hex) !important;
+				--bs-btn-color: var(--fold-dark-primary-hex) !important;
+				--bs-btn-hover-bg: var(--fold-dark-primary-hex) !important;
+				--bs-btn-hover-border-color: var(--fold-dark-primary-hex) !important;
+				--bs-btn-active-border-color: var(--fold-dark-primary-hex) !important;
+				--bs-btn-disabled-color: var(--fold-dark-primary-hex) !important;
+				--bs-btn-disabled-border-color: var(--fold-dark-primary-hex) !important;
+			}
+			[data-bs-theme=light] .pagination {
+				--bs-pagination-active-border-color: var(--fold-light-primary-hex) !important;
+				--bs-pagination-active-bg: var(--fold-light-primary-hex) !important;
+			}
+			[data-bs-theme=dark] .pagination {
+				--bs-pagination-active-border-color: var(--fold-dark-primary-hex) !important;
+				--bs-pagination-active-bg: var(--fold-dark-primary-hex) !important;
+			}
+			[data-bs-theme=light] .form-control:focus {
+				border-color: var(--fold-light-primary-hex) !important;
+			}
+			[data-bs-theme=dark] .form-control:focus {
+				border-color: var(--fold-dark-primary-hex) !important;
+			}
+
+			body.custom-background {
+				<?php echo trim( $style ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS values are allowlisted and the background URL is sanitized and JSON-encoded. ?>
+				-webkit-background-size: cover !important;
+				-moz-background-size: cover !important;
+				-o-background-size: cover !important;
+				background-size: cover !important;
+			}
+			#HeaderCarousel .carousel-caption h1,
+			#HeaderCarousel .carousel-caption .page-title,
+			#HeaderCarousel .carousel-caption h4,
+			#HeaderCarousel .carousel-caption h4 a,
+			#HeaderCarousel .carousel-caption h5,
+			#HeaderCarousel .carousel-caption .carousel-caption-title,
+			#HeaderCarousel .carousel-caption .carousel-caption-title a,
+			#HeaderCarousel .carousel-caption .carousel-caption-subtitle,
+			#HeaderCarousel .carousel-caption p,
+			#top-menu.in-top ul.navbar-nav>li>a,
+			#top-menu.in-top #second-header-bar>li>a,
+			#top-menu.in-top .navbar-brand,
+			#top-menu.in-top .navbar-toggler,
+			#top-menu.in-top #second-header-bar > a,
+			#top-menu.in-top #second-header-bar > button {
+				color: #<?php echo esc_html( $head_txt_color ); ?>;
+			}
+			#top-menu.in-top .navbar-nav > li::after,
+			#top-menu.in-top .navbar-nav > a::after {
+				border-color: #<?php echo esc_html( $head_txt_color ); ?>;
+			}
+			#top-menu ul.navbar-nav>.current-menu-item>a::before,
+			#top-menu ul.navbar-nav>.current-menu-ancestor>a::before,
+			#bottom-menu ul.navbar-nav>.current-menu-ancestor>a::before,
+			#top-menu.in-top .icon-bar,
+			#top-menu .icon-bar,
+			.light-theme #top-menu .navbar-toggler {
+				background-color: #<?php echo esc_html( $head_txt_color ); ?>;
+			}
+		</style>
+		<?php
+	}
+
+	/**
+	 * Modifies the class attribute of a comment reply link.
+	 *
+	 * @param string $comment_reply_link Represents the HTML code for a comment reply link in a web page.
+	 * @return string Returning a modified version of the input
+	 */
+	public function comment_reply_link( string $comment_reply_link ): string {
+		$comment_reply_link = str_replace( 'class="', 'class="btn btn-outline-primary ', $comment_reply_link );
+		return $comment_reply_link;
+	}
+
+	/**
+	 * Modifies the HTML link for editing a comment by adding a CSS class to the anchor tag.
+	 *
+	 * @param string $link Represents the HTML link tag generated for editing a comment. This link typically includes the URL and other attributes necessary for editing the comment.
+	 * @return string The modified link is then returned.
+	 */
+	public function edit_comment_link( string $link ): string {
+		$link = str_replace( 'class="', 'class="btn btn-outline-primary ', $link );
+		return $link;
+	}
+
+	/**
+	 * Returns false to disable the public walker.
+	 *
+	 * @return boolean Return
+	 */
+	public function jc_disable_public_walker(): bool {
+		return false;
+	}
+
+	/**
+	 * Prints title
+	 *
+	 * @return void Return
+	 */
+	public static function print_title(): void {
+		if ( is_archive() ) {
+			$archive_title = get_the_archive_title();
+			$strpos_colon  = strpos( $archive_title, ':' );
+			$strpos_colon  = false !== $strpos_colon ? $strpos_colon : 0;
+			$archive_title = wp_strip_all_tags( str_replace( substr( $archive_title, 0, $strpos_colon + 1 ), '', $archive_title ) );
+			?>
+			<h1 class="page-title"><?php echo esc_html( $archive_title ); ?></h1>
+			<?php
+		} elseif ( is_tag() ) {
+			?>
+			<h1 class="page-title"><?php single_tag_title(); ?></h1>
+			<?php
+		} elseif ( ! is_archive() && ! is_tag() ) {
+			?>
+			<h1 class="page-title"><?php echo esc_html( trim( get_the_title() ) ); ?></h1>
+			<?php
+		}
+	}
+
+	/**
+	 * Get the post icon
+	 *
+	 * @return string Return
+	 */
+	public static function get_post_icon(): string {
+		$sticky         = is_sticky() ? '<i class="sticky-icon me-1 fas fa-thumb-tack"></i>' : '';
+		$post_type_icon = '';
+		if ( 'image' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-image fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'gallery' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-images fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'video' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-video fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'audio' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-file-audio fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'chat' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-comment fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'status' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-info-circle fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'link' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-link fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'quote' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-quote-right fa-fw me-1" aria-hidden="true"></i>';
+		} elseif ( 'aside' === get_post_format() ) {
+			$post_type_icon = '<i class="fas fa-sticky-note fa-fw me-1" aria-hidden="true"></i>';
+		}
+		return $sticky . $post_type_icon;
+	}
+
+	/**
+	 * Returns an array of login link texts with corresponding translations.
+	 *
+	 * @return array<mixed> An array of login link texts with corresponding translations.
+	 */
+	public static function login_link_texts(): array {
+		return array(
+			'Login'          => esc_html__( 'Login', 'fold' ),
+			'Customer Panel' => esc_html__( 'Customer Panel', 'fold' ),
+			'Customer Login' => esc_html__( 'Customer Login', 'fold' ),
+			'Management'     => esc_html__( 'Management', 'fold' ),
+			'Administration' => esc_html__( 'Administration', 'fold' ),
+		);
+	}
+
+	/**
+	 * Modifies the comment form output to include data validation attributes.
+	 *
+	 * @return void Return
+	 */
+	public static function validate_comment_form(): void {
+		ob_start();
+		comment_form();
+		echo str_replace( 'novalidate', 'data-toggle="validator" ', ob_get_clean() );
+	}
+
+	/**
+	 * Generates paginated navigation links for comments.
+	 *
+	 * @param array<mixed> $args Is used to display pagination links for comments in WordPress.
+	 * @return void Return
+	 */
+	public static function comments_pagination( $args = array() ): void {
+		$navigation   = '';
+		$args['echo'] = false;
+		$links = paginate_comments_links( $args );
+		if ( isset( $links ) && is_string( $links ) ) {
+			$navigation = _navigation_markup( $links, 'comments-pagination', '' );
+		}
+
+		$navigation = str_replace( "ul class='page-numbers", "ul class='pagination justify-content-center", $navigation );
+		$navigation = str_replace( '<li>', '<li class="page-item">', $navigation );
+		$navigation = str_replace( 'page-numbers', 'page-link', $navigation );
+		$navigation = str_replace( ' current', ' active', $navigation );
+		// var_dump($navigation); die();
+		echo wp_kses_post( $navigation );
+	}
+
+	/**
+	 * Generates pagination links for WordPress posts with custom styling adjustments.
+	 *
+	 * @param array<mixed> $args Used to customize the pagination output.
+	 * @return void Return
+	 */
+	public static function posts_pagination( $args = array() ): void {
+		$navigation = '';
+
+		// Don't print empty markup if there's only one page.
+		if ( ! isset( $GLOBALS['wp_query'] ) || ! is_object( $GLOBALS['wp_query'] ) ) {
+			return;
+		}
+		$wp_query = $GLOBALS['wp_query'];
+		if ( $wp_query->max_num_pages > 1 ) {
+			$args = wp_parse_args(
+				$args,
+				array(
+					'mid_size'  => 1,
+					'prev_text' => esc_html__( 'Previous', 'fold' ),
+					'next_text' => esc_html__( 'Next', 'fold' ),
+				)
+			);
+
+			// Make sure we get a string back. Plain is the next best thing.
+			if ( isset( $args['type'] ) && 'array' === $args['type'] ) {
+				$args['type'] = 'plain';
+			}
+
+			// Set up paginated links.
+			$links = paginate_links( $args );
+
+			if ( is_string( $links ) ) {
+				$navigation = _navigation_markup( $links, 'posts-pagination', '' );
+			}
+		}//end if
+
+		$navigation = str_replace( "ul class='page-numbers", "ul class='pagination justify-content-center", $navigation );
+		$navigation = str_replace( '<li>', '<li class="page-item">', $navigation );
+		$navigation = str_replace( 'page-numbers', 'page-link', $navigation );
+		$navigation = str_replace( ' current', ' active', $navigation );
+
+		echo wp_kses_post( $navigation );
+	}
+
+	/**
+	 * Returns an accessibility-friendly link to edit a post or page.
+	 *
+	 * This also gives us a little context about what exactly we're editing
+	 * (post or page?) so that users understand a bit more where they are in terms
+	 * of the template hierarchy and their content. Helpful when/if the single-page
+	 * layout with multiple posts/pages shown gets confusing.
+	 *
+	 * @return boolean Return
+	 */
+	public static function edit_link(): bool {
+		edit_post_link(
+			sprintf(
+				/* translators: %s: Name of current post */
+				'<i class="fas fa-pencil fa-lg" title="%s" aria-hidden="true"></i>',
+				esc_attr( __( 'Edit ', 'fold' ) . get_the_title() )
+			),
+			'<span class="edit-link">',
+			'</span>'
+		);
+		return false;
+	}
+
+	/**
+	 * Prints HTML with meta information for the current post-date/time and author.
+	 *
+	 * @return void Return
+	 */
+	public static function posted_on(): void {
+		$time_string    = '<time class="entry-date published" title="' . esc_attr__( 'Posted on', 'fold' ) . '" datetime="%1$s">%2$s</time>';
+		$active_plugins = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
+		$date_w3c       = get_the_date( \DATE_W3C );
+		$date_w3c       = false !== $date_w3c ? $date_w3c : '';
+		$the_date       = get_the_date();
+		$the_date       = false !== $the_date ? $the_date : '';
+		$time_string    = sprintf(
+			$time_string,
+			$date_w3c,
+			$the_date
+		);
+		$wpp_settings = $GLOBALS['wpp_settings'] ?? array();
+		if (
+			is_array( $active_plugins ) &&
+			in_array( 'wp-parsidate/wp-parsidate.php', $active_plugins, true ) &&
+			is_array( $wpp_settings ) &&
+			isset( $wpp_settings['persian_date'] ) &&
+			'enable' === $wpp_settings['persian_date']
+		) {
+			$gregdate    = \gregdate( \DATE_W3C, \eng_number( $date_w3c ) );
+			$time_string = sprintf(
+				$time_string,
+				$gregdate,
+				$the_date
+			);
+		}
+
+		$permalink = get_permalink();
+		$permalink = is_string( $permalink ) ? $permalink : '';
+		// Finally, let's write all of this to the page.
+		?>
+		<span class="posted-on">
+			<i class="fas fa-calendar" aria-hidden="true" title="<?php esc_attr_e( 'Posted on', 'fold' ); ?>"></i>
+			<a href="<?php echo esc_url( $permalink ); ?>" rel="bookmark"><?php echo wp_kses_post( $time_string ); ?></a>
+		</span>
+		<?php
+	}
+
+	/**
+	 * Prints HTML with meta information for the current post-date/time and author modification.
+	 *
+	 * @return void Return
+	 */
+	public static function modified_on(): void {
+		$modified_date_w3c = get_the_modified_date( \DATE_W3C );
+		$modified_date_w3c = false !== $modified_date_w3c ? $modified_date_w3c : '';
+		$modified_date     = get_the_modified_date();
+		$modified_date     = false !== $modified_date ? $modified_date : '';
+		$time_string       = '<time class="entry-date updated" title="' . esc_attr__( 'Updated on', 'fold' ) . '" datetime="%1$s">%2$s</time>';
+		$time_string       = sprintf(
+			$time_string,
+			$modified_date_w3c,
+			$modified_date
+		);
+
+		$permalink = get_permalink();
+		$permalink = is_string( $permalink ) ? $permalink : '';
+		// Finally, let's write all of this to the page.
+		?>
+		<span class="modified-on">
+			<i class="fas fa-pencil fa-lg" aria-hidden="true" title="<?php esc_attr_e( 'Updated on', 'fold' ); ?>"></i>
+			<a href="<?php echo esc_url( $permalink ); ?>" rel="bookmark"><?php echo wp_kses_post( $time_string ); ?></a>
+		</span>
+		<?php
+	}
+}

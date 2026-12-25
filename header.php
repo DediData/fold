@@ -8,27 +8,50 @@
  * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
  */
 
-$mod_bs_theme = get_theme_mod( 'bootstrap_theme', 'light' );
-$extra_prop   = '';
+$mod_bs_theme      = get_theme_mod( 'bootstrap_theme', 'light' );
+$site_storage_prefix = 'fold-site:' . untrailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ) . ':';
+$theme_storage_key = $site_storage_prefix . 'theme';
+$popup_storage_key = $site_storage_prefix . 'popup-seen';
+$extra_prop        = '';
 if ( 'light-only' === $mod_bs_theme || 'light' === $mod_bs_theme ) {
 	$extra_prop = 'light';
 } elseif ( 'dark-only' === $mod_bs_theme || 'dark' === $mod_bs_theme ) {
 	$extra_prop = 'dark';
 }
 ?><!DOCTYPE html>
-<html <?php language_attributes(); ?> itemscope itemtype="https://schema.org/WebPage" data-bs-theme="<?php echo esc_attr( $extra_prop ); ?>">
+<html <?php language_attributes(); ?> data-bs-theme="<?php echo esc_attr( $extra_prop ); ?>" data-fold-default-theme="<?php echo esc_attr( $extra_prop ); ?>" data-fold-theme-storage-key="<?php echo esc_attr( $theme_storage_key ); ?>" data-fold-popup-storage-key="<?php echo esc_attr( $popup_storage_key ); ?>">
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<?php if ( 'light' === $mod_bs_theme || 'dark' === $mod_bs_theme ) : ?>
+	<script>
+		(function () {
+			var root = document.documentElement;
+			var theme = root.getAttribute( 'data-fold-default-theme' );
+			var themeStorageKey = root.getAttribute( 'data-fold-theme-storage-key' ) || 'theme';
+			try {
+				var storedTheme = window.localStorage.getItem( themeStorageKey );
+				if ( storedTheme === 'light' || storedTheme === 'dark' ) {
+					theme = storedTheme;
+				}
+			} catch ( error ) {
+				// Use the server-rendered theme when browser storage is unavailable.
+			}
+			if ( theme === 'light' || theme === 'dark' ) {
+				root.setAttribute( 'data-bs-theme', theme );
+			}
+		}());
+	</script>
+	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="visually-hidden-focusable rounded shadow d-flex justify-content-center p-1 m-1" href="#primary"><?php esc_html_e( 'Skip to main content', 'fold' ); ?></a>
-<a id="back-to-top" href="#" class="btn back-to-top" type="button" role="button" title="<?php esc_attr_e( 'Go to top', 'fold' ); ?>">
-	<span class="fas fa-chevron-up"></span>
+<a class="visually-hidden-focusable rounded shadow d-flex justify-content-center p-1 m-1" href="#main"><?php esc_html_e( 'Skip to main content', 'fold' ); ?></a>
+<a id="back-to-top" href="#main" class="btn back-to-top" aria-label="<?php esc_attr_e( 'Go to top', 'fold' ); ?>">
+	<span class="fas fa-chevron-up" aria-hidden="true"></span>
 </a>
 <div id="wrapper" class="shadow-lg">
 	<header>
@@ -52,4 +75,5 @@ if ( 'light-only' === $mod_bs_theme || 'light' === $mod_bs_theme ) {
 		}
 		?>
 	</header>
-	<main id="main" class="mt-3">
+	<main id="main" class="mt-3" tabindex="-1">
+		<?php get_template_part( 'template-parts/part/breadcrumbs' ); ?>

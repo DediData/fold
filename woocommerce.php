@@ -21,7 +21,6 @@ get_header(); ?>
 		get_template_part( 'template-parts/sidebars/content-top' );
 		?>
 		<div class="wc-content shadow rounded p-3">
-			<div class="pb-2"><?php woocommerce_breadcrumb(); ?></div>
 			<?php woocommerce_content(); ?>
 		</div>
 		<?php

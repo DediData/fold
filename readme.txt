@@ -1,10 +1,10 @@
 === Fold ===
 Contributors: DediData (Farhad Sakhaei)
-Requires at least: WordPress 5.2.0
-Tested up to: WordPress 6.8.2
+Requires at least: WordPress 5.5.0
+Tested up to: WordPress 7.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
-Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, style-variations, translation-ready, theme-options, threaded-comments
+Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
 
 == Description ==
 
@@ -36,23 +36,110 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
 
-Images and image assets shown within screenshot.png are taken by me (Farhad Sakhaei) and are under CC0 licence.
+Images and image assets shown in the theme screenshots are taken by me (Farhad Sakhaei) and are under CC0 licence.
 
 Fold bundles the following third-party resources:
 
-Bootstrap, Copyright (c) 2011-2025 Twitter, Inc.
+Fold UI styles (assets/css/fold-ui*.css) are derived from Bootstrap v5.3.3,
+Copyright (c) 2011-2024 The Bootstrap Authors
 MIT License
 https://getbootstrap.com/
 
-LightBox2
-MIT License
-https://github.com/lokesh/lightbox2/blob/dev/LICENSE
-
-Font Awesome
-CC BY 4.0 License
+Font Awesome Free:
+- Icons: CC BY 4.0 License
+- Web fonts: SIL OFL 1.1 License
+- Code: MIT License
+See the bundled assets/font-awesome/LICENSE.txt for the complete license terms.
 https://github.com/FortAwesome/Font-Awesome
 
+Vazirmatn
+SIL Open Font License 1.1
+Copyright 2015 The Vazirmatn Project Authors.
+See assets/fonts/OFL.txt for the complete license terms.
+https://github.com/rastikerdar/vazirmatn
+
 == Changelog ==
+
+= 5.14.8 =
+* The free Fold theme is built from the same code and published with every release
+
+= 5.14.7 =
+* Popup Window widget area and its Customizer option are part of the core theme (also in the free Fold)
+
+= 5.14.5 =
+* Header slide titles link to the URL in the image alt again (never to the image file); alt that is not a URL is used as alt text
+
+= 5.14.3 =
+* Header title on single posts and pages uses the header text color again (it was black in dark mode)
+
+= 5.14.2 =
+* Archive pages no longer show a post's video, audio or gallery twice (thanks @farhadsakhaei, #530)
+
+= 5.14.1 =
+* Accessibility follow-ups: dark-mode footer contrast, one Close button in the login popup, comment date clock icon shows again
+
+= 5.14.0 =
+* Customizer option to turn off Font Awesome; the theme then draws its own icons as built-in SVG (about 170 KB lighter pages)
+
+= 5.13.3 =
+* Accessibility: dark-mode secondary button text meets AA contrast; no empty author link
+
+= 5.13.2 =
+* Faster Persian font loading (preload) and less layout work in the scroll-effect setup
+
+= 5.13.1 =
+* Docs: statuses reference PR numbers; speed and accessibility reviews planned
+
+= 5.13.0 =
+* Front-end script without jQuery: the theme no longer loads jQuery on the front end (ADR-0012); modal focus return and mobile menu collapse colors work again
+
+= 5.12.3 =
+* Header slider: pause/play icon button at the bottom-left instead of the text button at the top
+
+= 5.12.2 =
+* Input direction: dir="ltr" for Latin-only fields and dir="auto" for fields that may be Persian or English
+
+= 5.12.1 =
+* Display Posts widget: build taxonomy and category options from JSON instead of inserting server HTML
+
+= 5.12.0 =
+* Replace Bootstrap CSS with first-party Fold UI styles (same appearance, 65 KB instead of 233 KB); Bootstrap is no longer bundled
+
+= 5.11.0 =
+* Replace the Bootstrap JavaScript bundle with first-party Fold UI (same behavior, about 20 KB instead of 80 KB)
+
+= 5.10.0 =
+* Replace Lightbox2 with the first-party Fold Lightbox, loaded on demand (WordPress core lightboxes untouched)
+
+= 5.9.0 =
+* Serve minified first-party CSS/JS with source maps (SCRIPT_DEBUG serves sources)
+
+= 5.8.13 =
+* Record open PR review results in project docs
+
+= 5.8.12 =
+* Exclude descendant categories on category archives without redundant taxonomy JOINs (#618)
+
+= 5.8.10 =
+* Accessible inline feedback for native form validation (#611)
+
+= 5.8.9 =
+* Preserve category display settings and image when WordPress splits shared terms (#617)
+
+= 5.8.8 =
+* Refresh header cart badge after WooCommerce Blocks add-to-cart (#597)
+
+= 5.8.7 =
+* Keep network-wide theme updates when one Multisite site has an invalid license (#572)
+
+= 5.8.6 =
+* Validate update package directory before replacing the installed theme (#623)
+
+= 5.8.5 =
+* Remove GitHub Actions workflow; validation runs locally
+
+= 5.8.4 =
+* Add project governance documents and ADRs
 
 = 5.0.0 =
 * Totally Rewritten Theme Codes

@@ -83,6 +83,23 @@ if (
 				 * @param int                  $attachment_id  Attachment ID.
 				 */
 				$caption_class = (string) apply_filters( 'fold_header_slide_caption_class', $caption_class, $slide_settings, $attachment_attachment_id );
+				/**
+				 * Filters extra HTML attributes of a header slide item (for example data-bs-interval, class, style).
+				 *
+				 * @param array<string,string> $item_attributes Attribute name => value.
+				 * @param array<string,string> $slide_settings  Slide settings.
+				 * @param int                  $attachment_id   Attachment ID.
+				 */
+				$item_attributes = apply_filters( 'fold_header_slide_item_attributes', array(), $slide_settings, $attachment_attachment_id );
+				$item_attributes = is_array( $item_attributes ) ? $item_attributes : array();
+				$item_class      = isset( $item_attributes['class'] ) && is_string( $item_attributes['class'] ) ? ' ' . $item_attributes['class'] : '';
+				unset( $item_attributes['class'] );
+				$item_extra_attributes = '';
+				foreach ( $item_attributes as $item_attribute_name => $item_attribute_value ) {
+					if ( is_string( $item_attribute_name ) && 1 === preg_match( '/\A[a-z][a-z0-9-]*\z/', $item_attribute_name ) && is_scalar( $item_attribute_value ) ) {
+						$item_extra_attributes .= ' ' . $item_attribute_name . '="' . esc_attr( (string) $item_attribute_value ) . '"';
+					}
+				}
 
 				$image_data          = wp_get_attachment_image_src( $attachment_attachment_id, 'full' );
 				$dimension_attributes = '';
@@ -101,7 +118,7 @@ if (
 					);
 				}
 				?>
-				<div class="carousel-item<?php echo 1 === $counter ? ' active' : ''; ?>" role="group" aria-roledescription="slide" aria-label="<?php /* translators: %s: Slide Number */ printf( esc_html__( 'Slide %s', 'fold' ), esc_attr( strval( $counter ) ) ); ?>">
+				<div class="carousel-item<?php echo 1 === $counter ? ' active' : ''; ?><?php echo esc_attr( $item_class ); ?>"<?php echo $item_extra_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- names are validated and values escaped above. ?> role="group" aria-roledescription="slide" aria-label="<?php /* translators: %s: Slide Number */ printf( esc_html__( 'Slide %s', 'fold' ), esc_attr( strval( $counter ) ) ); ?>">
 				<?php
 				if ( is_array( $attachment ) && '' !== $img_src ) {
 					?>
@@ -131,9 +148,16 @@ if (
 					}
 					if ( isset( $attachment['description'] ) ) {
 						?>
-						<p class="d-none d-md-inline-block"><?php echo esc_html( $attachment['description'] ); ?></p>
+						<p class="carousel-caption-text d-none d-md-inline-block"><?php echo esc_html( $attachment['description'] ); ?></p>
 						<?php
 					}
+					/**
+					 * Fires at the end of a header slide caption.
+					 *
+					 * @param array<string,string> $slide_settings Slide settings.
+					 * @param int                  $attachment_id  Attachment ID.
+					 */
+					do_action( 'fold_header_slide_caption_end', $slide_settings, $attachment_attachment_id );
 					?>
 					</div>
 					<?php

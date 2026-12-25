@@ -820,6 +820,41 @@ body > header a {
 	margin-inline: auto 0;
 }
 
+/* Fold slide options (ADR-0016) */
+#HeaderCarousel .carousel-caption.fold-slide-top {
+	top: 22%;
+	bottom: auto;
+}
+
+#HeaderCarousel .carousel-caption.fold-slide-bottom {
+	top: auto;
+	bottom: 16%;
+}
+
+#HeaderCarousel .fold-slide-hide-subtitle .carousel-caption-subtitle,
+#HeaderCarousel .fold-slide-hide-text .carousel-caption-text {
+	display: none !important;
+}
+
+#HeaderCarousel .fold-slide-color .carousel-caption,
+#HeaderCarousel .fold-slide-color .carousel-caption p,
+#HeaderCarousel .fold-slide-color .carousel-caption .carousel-caption-title a {
+	color: var(--fold-slide-color) !important;
+}
+
+#HeaderCarousel .fold-slide-overlay .overlay {
+	opacity: var(--fold-slide-overlay);
+}
+
+#HeaderCarousel .carousel-caption .fold-slide-button {
+	font-size: inherit;
+	max-width: none;
+}
+
+#HeaderCarousel .carousel-caption .fold-slide-button .btn {
+	text-shadow: none;
+}
+
 #HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption .page-title,
 #HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h1,
 #HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h4,

@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.15.0
+Version: 5.16.0
 */
 
 /*
@@ -820,6 +820,41 @@ body > header a {
 #HeaderCarousel .carousel-caption.text-end p {
 	text-align: end;
 	margin-inline: auto 0;
+}
+
+/* Fold slide options (ADR-0016) */
+#HeaderCarousel .carousel-caption.fold-slide-top {
+	top: 22%;
+	bottom: auto;
+}
+
+#HeaderCarousel .carousel-caption.fold-slide-bottom {
+	top: auto;
+	bottom: 16%;
+}
+
+#HeaderCarousel .fold-slide-hide-subtitle .carousel-caption-subtitle,
+#HeaderCarousel .fold-slide-hide-text .carousel-caption-text {
+	display: none !important;
+}
+
+#HeaderCarousel .fold-slide-color .carousel-caption,
+#HeaderCarousel .fold-slide-color .carousel-caption p,
+#HeaderCarousel .fold-slide-color .carousel-caption .carousel-caption-title a {
+	color: var(--fold-slide-color) !important;
+}
+
+#HeaderCarousel .fold-slide-overlay .overlay {
+	opacity: var(--fold-slide-overlay);
+}
+
+#HeaderCarousel .carousel-caption .fold-slide-button {
+	font-size: inherit;
+	max-width: none;
+}
+
+#HeaderCarousel .carousel-caption .fold-slide-button .btn {
+	text-shadow: none;
 }
 
 #HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption .page-title,

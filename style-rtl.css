@@ -809,6 +809,17 @@ body > header a {
 	transition-delay: 2s;
 }
 
+/* Per-slide text alignment (ADR-0016) */
+#HeaderCarousel .carousel-caption.text-start p {
+	text-align: start;
+	margin-inline: 0 auto;
+}
+
+#HeaderCarousel .carousel-caption.text-end p {
+	text-align: end;
+	margin-inline: auto 0;
+}
+
 #HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption .page-title,
 #HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h1,
 #HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption h4,

@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.14.8
+Version: 5.15.0
 */
 
 /*
@@ -809,6 +809,17 @@ body > header a {
 	-moz-transition-delay: 2s;
 	-o-transition-delay: 2s;
 	transition-delay: 2s;
+}
+
+/* Per-slide text alignment (ADR-0016) */
+#HeaderCarousel .carousel-caption.text-start p {
+	text-align: start;
+	margin-inline: 0 auto;
+}
+
+#HeaderCarousel .carousel-caption.text-end p {
+	text-align: end;
+	margin-inline: auto 0;
 }
 
 #HeaderCarousel .carousel-inner .carousel-item.active .carousel-caption .page-title,

@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.15.0 =
+* Header slides: link, open in new tab and text alignment per slide (Media Library → header image); links in the alt field keep working
+
 = 5.14.8 =
 * The free Fold theme is built from the same code and published with every release
 

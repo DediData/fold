@@ -23,6 +23,7 @@ final class Fold extends \DediData\Singleton {
 		$theme_hooks = new Theme_Hooks( $this, $this->theme_filters );
 		$theme_hooks->register();
 		\Fold\PWA::get_instance();
+		( new Header_Slides() )->register_hooks();
 	}
 
 	/**

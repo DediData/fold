@@ -67,15 +67,22 @@ if (
 				$sizes      = wp_get_attachment_image_sizes( $attachment_attachment_id, 'full' );
 				$sizes      = is_string( $sizes ) ? $sizes : '';
 				$attachment = wp_prepare_attachment_for_js( $attachment_attachment_id );
-				$attachment_alt   = is_array( $attachment ) && isset( $attachment['alt'] ) && is_string( $attachment['alt'] ) ? trim( $attachment['alt'] ) : '';
-				$attachment_title = is_array( $attachment ) && isset( $attachment['title'] ) && is_string( $attachment['title'] ) ? $attachment['title'] : '';
-				// Backward compatibility (ADR-0016): sites put the slide title link in the image alt field.
-				// When alt is an http(s) URL it is the title link and the image alt falls back to the title.
-				$attachment_url = '';
-				if ( '' !== $attachment_alt && preg_match( '#\Ahttps?://\S+\z#i', $attachment_alt ) && '' !== esc_url_raw( $attachment_alt, array( 'http', 'https' ) ) ) {
-					$attachment_url = $attachment_alt;
-					$attachment_alt = $attachment_title;
+				// Slide settings (ADR-0016): title link, new tab, alignment; legacy link in alt is handled there.
+				$slide_settings = \Fold\Header_Slides::get_settings( $attachment_attachment_id );
+				$attachment_url = $slide_settings['link'];
+				$attachment_alt = $slide_settings['alt'];
+				$caption_class  = 'carousel-caption';
+				if ( 'start' === $slide_settings['align'] || 'end' === $slide_settings['align'] ) {
+					$caption_class .= ' text-' . $slide_settings['align'];
 				}
+				/**
+				 * Filters the classes of a header slide caption.
+				 *
+				 * @param string               $caption_class  Classes.
+				 * @param array<string,string> $slide_settings Slide settings.
+				 * @param int                  $attachment_id  Attachment ID.
+				 */
+				$caption_class = (string) apply_filters( 'fold_header_slide_caption_class', $caption_class, $slide_settings, $attachment_attachment_id );
 
 				$image_data          = wp_get_attachment_image_src( $attachment_attachment_id, 'full' );
 				$dimension_attributes = '';
@@ -104,13 +111,13 @@ if (
 				}
 				if ( display_header_text() ) {
 					?>
-					<div class="carousel-caption">
+					<div class="<?php echo esc_attr( $caption_class ); ?>">
 					<?php
 					if ( isset( $attachment['title'] ) ) {
 						?>
 						<p class="h4 carousel-caption-title">
 							<?php if ( '' !== $attachment_url ) { ?>
-								<a href="<?php echo esc_url( $attachment_url ); ?>" title="<?php echo esc_attr( $attachment['title'] ); ?>"><?php echo esc_html( $attachment['title'] ); ?></a>
+								<a href="<?php echo esc_url( $attachment_url ); ?>" title="<?php echo esc_attr( $attachment['title'] ); ?>"<?php echo '1' === $slide_settings['new_tab'] ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $attachment['title'] ); ?></a>
 							<?php } else { ?>
 								<?php echo esc_html( $attachment['title'] ); ?>
 							<?php } ?>

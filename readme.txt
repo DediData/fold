@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.17.0 =
+* Header slides are edited in Customizer → Header Slides (title, subtitle, text, link and options per slide, with live preview); the Media Library fields were removed
+
 = 5.15.0 =
 * Header slides: link, open in new tab and text alignment per slide (Media Library → header image); links in the alt field keep working
 

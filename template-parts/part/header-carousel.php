@@ -123,32 +123,32 @@ if (
 				if ( is_array( $attachment ) && '' !== $img_src ) {
 					?>
 					<div class="rounded-bottom-3 overlay"></div>
-					<img <?php echo 1 === $counter ? 'fetchpriority="high"' : 'loading="lazy"'; ?> class="rounded-bottom-3 w-100 slide-<?php echo esc_attr( strval( $counter ) ); ?>" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php echo $dimension_attributes; ?> title="<?php echo esc_attr( $attachment['title'] ); ?>" alt="<?php echo esc_attr( $attachment_alt ); ?>" />
+					<img <?php echo 1 === $counter ? 'fetchpriority="high"' : 'loading="lazy"'; ?> class="rounded-bottom-3 w-100 slide-<?php echo esc_attr( strval( $counter ) ); ?>" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php echo $dimension_attributes; ?> title="<?php echo esc_attr( $slide_settings['title'] ); ?>" alt="<?php echo esc_attr( $attachment_alt ); ?>" />
 					<?php
 				}
 				if ( display_header_text() ) {
 					?>
 					<div class="<?php echo esc_attr( $caption_class ); ?>">
 					<?php
-					if ( isset( $attachment['title'] ) ) {
+					if ( '' !== $slide_settings['title'] ) {
 						?>
 						<p class="h4 carousel-caption-title">
 							<?php if ( '' !== $attachment_url ) { ?>
-								<a href="<?php echo esc_url( $attachment_url ); ?>" title="<?php echo esc_attr( $attachment['title'] ); ?>"<?php echo '1' === $slide_settings['new_tab'] ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $attachment['title'] ); ?></a>
+								<a href="<?php echo esc_url( $attachment_url ); ?>" title="<?php echo esc_attr( $slide_settings['title'] ); ?>"<?php echo '1' === $slide_settings['new_tab'] ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $slide_settings['title'] ); ?></a>
 							<?php } else { ?>
-								<?php echo esc_html( $attachment['title'] ); ?>
+								<?php echo esc_html( $slide_settings['title'] ); ?>
 							<?php } ?>
 						</p>
 						<?php
 					}
-					if ( isset( $attachment['caption'] ) ) {
+					if ( '' !== $slide_settings['subtitle'] ) {
 						?>
-						<p class="h5 carousel-caption-subtitle d-none d-sm-block"><?php echo esc_html( $attachment['caption'] ); ?></p>
+						<p class="h5 carousel-caption-subtitle d-none d-sm-block"><?php echo esc_html( $slide_settings['subtitle'] ); ?></p>
 						<?php
 					}
-					if ( isset( $attachment['description'] ) ) {
+					if ( '' !== $slide_settings['text'] ) {
 						?>
-						<p class="carousel-caption-text d-none d-md-inline-block"><?php echo esc_html( $attachment['description'] ); ?></p>
+						<p class="carousel-caption-text d-none d-md-inline-block"><?php echo esc_html( $slide_settings['text'] ); ?></p>
 						<?php
 					}
 					/**
@@ -165,14 +165,6 @@ if (
 				?>
 				</div>
 				<?php
-				// $attachment['title']
-				// $attachment['url']
-				// $attachment['alt']
-				// $attachment['description']
-				// $attachment['caption']
-				// $attachment['sizes']['thumbnail']['url']
-				// $attachment['sizes']['thumbnail']['width']
-				// $attachment['sizes']['thumbnail']['height']
 				$counter++;
 			}//end foreach
 			?>

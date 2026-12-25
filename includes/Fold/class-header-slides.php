@@ -10,8 +10,9 @@ namespace Fold;
 /**
  * Class Header_Slides
  *
- * Adds slide fields to header images in the media modal and returns each slide's settings.
- * Pro adds more fields through the `fold_header_slide_fields` filter.
+ * Customizer → Header Slides: one section per header image with its title, subtitle, text and
+ * slide fields (ADR-0018). Values live on the attachment. Pro adds fields through the
+ * `fold_header_slide_fields` filter.
  */
 final class Header_Slides {
 
@@ -21,13 +22,32 @@ final class Header_Slides {
 	const META_PREFIX = '_fold_slide_';
 
 	/**
-	 * Registers the media modal hooks.
+	 * Values changed in the Customizer preview: attachment ID => key => value.
+	 *
+	 * @var array<int, array<string, string>>
+	 */
+	private static $preview_values = array();
+
+	/**
+	 * Registers the Customizer hooks.
 	 *
 	 * @return void
 	 */
 	public function register_hooks(): void {
-		add_filter( 'attachment_fields_to_edit', array( $this, 'add_fields' ), 10, 2 );
-		add_filter( 'attachment_fields_to_save', array( $this, 'save_fields' ), 10, 2 );
+		add_action( 'customize_register', array( $this, 'register_customizer' ), 20, 1 );
+	}
+
+	/**
+	 * Content fields stored in the attachment post: key => post field.
+	 *
+	 * @return array<string, string>
+	 */
+	private static function get_content_fields(): array {
+		return array(
+			'title'    => 'post_title',
+			'subtitle' => 'post_excerpt',
+			'text'     => 'post_content',
+		);
 	}
 
 	/**
@@ -81,98 +101,194 @@ final class Header_Slides {
 	}
 
 	/**
-	 * Adds slide fields to header images in the media modal.
+	 * Adds the Header Slides panel: one section per uploaded header image.
 	 *
-	 * @param array<string, mixed> $form_fields Form fields.
-	 * @param \WP_Post             $post        Attachment.
-	 * @return array<string, mixed>
+	 * @param \WP_Customize_Manager $wp_customize Customizer.
+	 * @return void
 	 */
-	public function add_fields( $form_fields, $post ) {
-		if ( ! is_array( $form_fields ) || ! $post instanceof \WP_Post || ! self::is_header_image( $post->ID ) ) {
-			return $form_fields;
+	public function register_customizer( $wp_customize ): void {
+		if ( ! $wp_customize instanceof \WP_Customize_Manager ) {
+			return;
 		}
-		$settings = self::get_settings( $post->ID );
-		foreach ( self::get_fields() as $key => $field ) {
-			$name  = 'attachments[' . $post->ID . '][fold_slide_' . $key . ']';
-			$id    = 'attachments-' . $post->ID . '-fold_slide_' . $key;
-			$value = isset( $settings[ $key ] ) ? (string) $settings[ $key ] : '';
-			$type  = isset( $field['type'] ) ? (string) $field['type'] : 'text';
-			$label = isset( $field['label'] ) ? (string) $field['label'] : $key;
-			$help  = isset( $field['help'] ) ? (string) $field['help'] : '';
-			switch ( $type ) {
-				case 'checkbox':
-					$html = sprintf(
-						'<input type="hidden" name="%1$s" value="" /><input type="checkbox" id="%2$s" name="%1$s" value="1"%3$s />',
-						esc_attr( $name ),
-						esc_attr( $id ),
-						checked( '1', $value, false )
-					);
-					break;
-				case 'select':
-					$options = '';
-					$choices = isset( $field['choices'] ) && is_array( $field['choices'] ) ? $field['choices'] : array();
-					foreach ( $choices as $choice => $choice_label ) {
-						$options .= sprintf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( (string) $choice ), selected( (string) $choice, $value, false ), esc_html( (string) $choice_label ) );
-					}
-					$html = sprintf( '<select id="%1$s" name="%2$s">%3$s</select>', esc_attr( $id ), esc_attr( $name ), $options );
-					break;
-				case 'number':
-					$html = sprintf(
-						'<input type="number" dir="ltr" class="small-text" id="%1$s" name="%2$s" value="%3$s" min="%4$s" max="%5$s" step="1" />',
-						esc_attr( $id ),
-						esc_attr( $name ),
-						esc_attr( $value ),
-						esc_attr( isset( $field['min'] ) ? (string) $field['min'] : '0' ),
-						esc_attr( isset( $field['max'] ) ? (string) $field['max'] : '100' )
-					);
-					break;
-				case 'url':
-					$html = sprintf( '<input type="url" dir="ltr" class="widefat" id="%1$s" name="%2$s" value="%3$s" />', esc_attr( $id ), esc_attr( $name ), esc_attr( $value ) );
-					break;
-				case 'color':
-					$html = sprintf( '<input type="text" dir="ltr" class="small-text" id="%1$s" name="%2$s" value="%3$s" placeholder="#ffffff" pattern="#[0-9a-fA-F]{6}" />', esc_attr( $id ), esc_attr( $name ), esc_attr( $value ) );
-					break;
-				default:
-					$html = sprintf( '<input type="text" dir="auto" class="widefat" id="%1$s" name="%2$s" value="%3$s" />', esc_attr( $id ), esc_attr( $name ), esc_attr( $value ) );
+		$wp_customize->add_panel(
+			'fold-header-slides',
+			array(
+				'title'       => esc_html__( 'Header Slides', 'fold' ),
+				'description' => esc_html__( 'Text, link and layout of each header slide. Slides are the images added in Header Media; the slider shows on the home page when there are two or more images. After adding a new image, publish and reopen the Customizer to edit it here.', 'fold' ),
+				'priority'    => 61,
+			)
+		);
+		$counter = 0;
+		foreach ( get_uploaded_header_images() as $header_image ) {
+			if ( ! is_array( $header_image ) || empty( $header_image['attachment_id'] ) ) {
+				continue;
 			}
-			$form_fields[ 'fold_slide_' . $key ] = array(
-				'label' => $label,
-				'input' => 'html',
-				'html'  => $html,
-				'helps' => $help,
+			$attachment_id = (int) $header_image['attachment_id'];
+			if ( ! get_post( $attachment_id ) ) {
+				continue;
+			}
+			++$counter;
+			$section   = 'fold-header-slide-' . $attachment_id;
+			$thumbnail = wp_get_attachment_image_url( $attachment_id, 'medium' );
+			$wp_customize->add_section(
+				$section,
+				array(
+					/* translators: 1: slide number, 2: slide title */
+					'title'              => sprintf( esc_html__( 'Slide %1$d: %2$s', 'fold' ), $counter, wp_strip_all_tags( get_the_title( $attachment_id ) ) ),
+					'panel'              => 'fold-header-slides',
+					'priority'           => $counter,
+					'description'        => is_string( $thumbnail ) ? '<img src="' . esc_url( $thumbnail ) . '" alt="" style="max-width:100%;height:auto;border-radius:4px" />' : '',
+					'description_hidden' => false,
+				)
 			);
+			$fields = array(
+				'title'    => array(
+					'type'  => 'text',
+					'label' => __( 'Title', 'fold' ),
+				),
+				'subtitle' => array(
+					'type'  => 'text',
+					'label' => __( 'Subtitle', 'fold' ),
+				),
+				'text'     => array(
+					'type'  => 'textarea',
+					'label' => __( 'Text', 'fold' ),
+				),
+			) + self::get_fields();
+			$priority = 0;
+			foreach ( $fields as $key => $field ) {
+				$setting_id = 'fold_slide[' . $attachment_id . '][' . $key . ']';
+				$type       = isset( $field['type'] ) ? (string) $field['type'] : 'text';
+				$wp_customize->add_setting(
+					new Customize_Slide_Setting(
+						$wp_customize,
+						$setting_id,
+						array(
+							'attachment_id'     => $attachment_id,
+							'field_key'         => $key,
+							'capability'        => 'edit_theme_options',
+							'transport'         => 'refresh',
+							'default'           => isset( $field['default'] ) ? (string) $field['default'] : '',
+							'sanitize_callback' => static function ( $value ) use ( $field, $key ) {
+								return Header_Slides::sanitize_field( $key, $field, $value );
+							},
+						)
+					)
+				);
+				$control_args = array(
+					'label'       => isset( $field['label'] ) ? (string) $field['label'] : $key,
+					'description' => isset( $field['help'] ) ? (string) $field['help'] : '',
+					'section'     => $section,
+					'settings'    => $setting_id,
+					'priority'    => ++$priority,
+				);
+				if ( 'color' === $type ) {
+					$wp_customize->add_control( new \WP_Customize_Color_Control( $wp_customize, $setting_id, $control_args ) );
+					continue;
+				}
+				$control_args['type'] = in_array( $type, array( 'text', 'textarea', 'url', 'checkbox', 'select', 'number' ), true ) ? $type : 'text';
+				if ( 'select' === $type && isset( $field['choices'] ) && is_array( $field['choices'] ) ) {
+					$control_args['choices'] = $field['choices'];
+				}
+				if ( 'number' === $type ) {
+					$control_args['input_attrs'] = array(
+						'min'  => isset( $field['min'] ) ? (int) $field['min'] : 0,
+						'max'  => isset( $field['max'] ) ? (int) $field['max'] : 100,
+						'step' => 1,
+						'dir'  => 'ltr',
+					);
+				}
+				if ( 'url' === $type ) {
+					$control_args['input_attrs'] = array( 'dir' => 'ltr' );
+				}
+				$wp_customize->add_control( $setting_id, $control_args );
+			}//end foreach
 		}//end foreach
-		return $form_fields;
 	}
 
 	/**
-	 * Saves slide fields of header images.
+	 * Stored value of one field, as the Customizer shows it.
 	 *
-	 * @param array<string, mixed> $post       Attachment post data.
-	 * @param array<string, mixed> $attachment Submitted attachment fields.
-	 * @return array<string, mixed>
+	 * @param int    $attachment_id Attachment ID.
+	 * @param string $key           Field key.
+	 * @return string
 	 */
-	public function save_fields( $post, $attachment ) {
-		if ( ! is_array( $post ) || ! is_array( $attachment ) || empty( $post['ID'] ) ) {
-			return $post;
+	public static function get_raw_value( int $attachment_id, string $key ): string {
+		$content_fields = self::get_content_fields();
+		if ( isset( $content_fields[ $key ] ) ) {
+			$post = get_post( $attachment_id );
+			return $post instanceof \WP_Post ? (string) $post->{$content_fields[ $key ]} : '';
 		}
-		$attachment_id = (int) $post['ID'];
+		$settings = self::get_settings( $attachment_id, false );
+		return isset( $settings[ $key ] ) ? (string) $settings[ $key ] : '';
+	}
+
+	/**
+	 * Records a value changed in the Customizer preview.
+	 *
+	 * @param int    $attachment_id Attachment ID.
+	 * @param string $key           Field key.
+	 * @param string $value         Value.
+	 * @return void
+	 */
+	public static function set_preview_value( int $attachment_id, string $key, string $value ): void {
+		self::$preview_values[ $attachment_id ][ $key ] = $value;
+	}
+
+	/**
+	 * Saves one field on the attachment.
+	 *
+	 * @param int    $attachment_id Attachment ID.
+	 * @param string $key           Field key.
+	 * @param string $value         Sanitized value.
+	 * @return bool
+	 */
+	public static function save_value( int $attachment_id, string $key, string $value ): bool {
 		if ( ! self::is_header_image( $attachment_id ) ) {
-			return $post;
+			return false;
 		}
-		foreach ( self::get_fields() as $key => $field ) {
-			if ( ! array_key_exists( 'fold_slide_' . $key, $attachment ) ) {
-				continue;
-			}
-			$value = self::sanitize( $field, $attachment[ 'fold_slide_' . $key ] );
-			$default = isset( $field['default'] ) ? (string) $field['default'] : '';
-			if ( '' === $value || $value === $default ) {
-				delete_post_meta( $attachment_id, self::META_PREFIX . $key );
-			} else {
-				update_post_meta( $attachment_id, self::META_PREFIX . $key, $value );
-			}
+		$content_fields = self::get_content_fields();
+		if ( isset( $content_fields[ $key ] ) ) {
+			$result = wp_update_post(
+				array(
+					'ID'                     => $attachment_id,
+					$content_fields[ $key ] => $value,
+				),
+				true
+			);
+			return ! is_wp_error( $result );
 		}
-		return $post;
+		$fields = self::get_fields();
+		if ( ! isset( $fields[ $key ] ) ) {
+			return false;
+		}
+		$default = isset( $fields[ $key ]['default'] ) ? (string) $fields[ $key ]['default'] : '';
+		if ( '' === $value || $value === $default ) {
+			delete_post_meta( $attachment_id, self::META_PREFIX . $key );
+		} else {
+			update_post_meta( $attachment_id, self::META_PREFIX . $key, $value );
+		}
+		return true;
+	}
+
+	/**
+	 * Sanitizes one field value for the Customizer.
+	 *
+	 * @param string               $key   Field key.
+	 * @param array<string, mixed> $field Field definition.
+	 * @param mixed                $value Value.
+	 * @return string
+	 */
+	public static function sanitize_field( string $key, array $field, $value ): string {
+		$type = isset( $field['type'] ) ? (string) $field['type'] : 'text';
+		if ( 'checkbox' === $type ) {
+			return ( true === $value || '1' === $value || 1 === $value ) ? '1' : '';
+		}
+		if ( 'textarea' === $type ) {
+			return is_scalar( $value ) ? sanitize_textarea_field( (string) $value ) : '';
+		}
+		unset( $key );
+		return self::sanitize( $field, is_scalar( $value ) ? (string) $value : '' );
 	}
 
 	/**
@@ -183,7 +299,7 @@ final class Header_Slides {
 	 * @return string
 	 */
 	private static function sanitize( array $field, $value ): string {
-		$value = is_scalar( $value ) ? trim( (string) wp_unslash( (string) $value ) ) : '';
+		$value = is_scalar( $value ) ? trim( (string) $value ) : '';
 		$type  = isset( $field['type'] ) ? (string) $field['type'] : 'text';
 		switch ( $type ) {
 			case 'url':
@@ -209,28 +325,37 @@ final class Header_Slides {
 	}
 
 	/**
-	 * Settings of a slide, with defaults and the legacy alt link (ADR-0016).
+	 * Settings of a slide, with defaults, Customizer preview values and the legacy alt link (ADR-0016).
 	 *
-	 * @param int $attachment_id Attachment ID.
-	 * @return array<string, string> Settings plus `alt` (the image alt text to print).
+	 * @param int  $attachment_id Attachment ID.
+	 * @param bool $resolve       Add `title`, `subtitle`, `text` and `alt`, and apply the legacy alt link.
+	 * @return array<string, string>
 	 */
-	public static function get_settings( int $attachment_id ): array {
+	public static function get_settings( int $attachment_id, bool $resolve = true ): array {
+		$preview  = isset( self::$preview_values[ $attachment_id ] ) ? self::$preview_values[ $attachment_id ] : array();
 		$settings = array();
 		foreach ( self::get_fields() as $key => $field ) {
+			if ( array_key_exists( $key, $preview ) ) {
+				$settings[ $key ] = '' !== $preview[ $key ] ? $preview[ $key ] : ( isset( $field['default'] ) ? (string) $field['default'] : '' );
+				continue;
+			}
 			$stored           = get_post_meta( $attachment_id, self::META_PREFIX . $key, true );
 			$settings[ $key ] = is_string( $stored ) && '' !== $stored ? $stored : ( isset( $field['default'] ) ? (string) $field['default'] : '' );
 		}
-		$alt   = trim( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) );
-		$title = get_the_title( $attachment_id );
-		// Sites put the slide title link in the image alt field before these fields existed.
+		$alt        = trim( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) );
 		$alt_is_url = '' !== $alt && 1 === preg_match( '#\Ahttps?://\S+\z#i', $alt ) && '' !== esc_url_raw( $alt, array( 'http', 'https' ) );
-		if ( $alt_is_url ) {
-			if ( '' === $settings['link'] ) {
-				$settings['link'] = $alt;
-			}
-			$alt = $title;
+		// Sites put the slide title link in the image alt field before these fields existed.
+		if ( $alt_is_url && '' === $settings['link'] && ! array_key_exists( 'link', $preview ) ) {
+			$settings['link'] = $alt;
 		}
-		$settings['alt'] = $alt;
+		if ( ! $resolve ) {
+			return $settings;
+		}
+		$post = get_post( $attachment_id );
+		foreach ( self::get_content_fields() as $key => $post_field ) {
+			$settings[ $key ] = array_key_exists( $key, $preview ) ? $preview[ $key ] : ( $post instanceof \WP_Post ? (string) $post->{$post_field} : '' );
+		}
+		$settings['alt'] = $alt_is_url ? $settings['title'] : $alt;
 		return $settings;
 	}
 }

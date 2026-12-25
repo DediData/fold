@@ -1,0 +1,78 @@
+/* Customizer → Header Slides (ADR-0020). */
+.fold-slides-list {
+	margin: 8px 0 12px;
+}
+
+.fold-slides-item {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0 0 6px;
+	padding: 4px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.fold-slides-open {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	text-align: start;
+	text-decoration: none;
+}
+
+.fold-slides-open img {
+	flex: 0 0 auto;
+	width: 64px;
+	height: 40px;
+	border-radius: 3px;
+	object-fit: cover;
+}
+
+.fold-slides-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fold-slides-tools {
+	display: flex;
+	flex: 0 0 auto;
+}
+
+.fold-slides-icon {
+	width: 28px;
+	height: 28px;
+	color: #50575e;
+	cursor: pointer;
+}
+
+.fold-slides-icon:hover,
+.fold-slides-icon:focus {
+	color: #2271b1;
+}
+
+.fold-slides-icon:disabled {
+	color: #c3c4c7;
+	cursor: default;
+}
+
+.fold-slides-icon.dashicons-no-alt:hover,
+.fold-slides-icon.dashicons-no-alt:focus {
+	color: #d63638;
+}
+
+.fold-slides-empty {
+	color: #646970;
+	font-style: italic;
+}
+
+.fold-slide-thumb img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 4px;
+}

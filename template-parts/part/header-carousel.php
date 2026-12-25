@@ -5,7 +5,13 @@
  * @package Fold
  */
 
-$attachments      = get_uploaded_header_images();
+// Slides in order (ADR-0020); Header Media images until the slide list is edited.
+$attachments      = array_map(
+	static function ( $attachment_id ) {
+		return array( 'attachment_id' => $attachment_id );
+	},
+	\Fold\Header_Slides::get_slide_ids()
+);
 $header_image     = get_custom_header();
 $header_image_url = is_object( $header_image ) && isset( $header_image->url ) && is_string( $header_image->url ) ? $header_image->url : '';
 $default_header_image_path = get_theme_file_path( '/assets/images/header-bg.webp' );

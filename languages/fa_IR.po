@@ -449,22 +449,55 @@ msgstr "وسط"
 msgid "End"
 msgstr "انتها"
 
-msgid "Header Slides"
-msgstr "اسلایدهای سربرگ"
+msgid "Subtitle"
+msgstr "زیرعنوان"
 
-msgid "Text, link and layout of each header slide. Slides are the images added in Header Media; the slider shows on the home page when there are two or more images. After adding a new image, publish and reopen the Customizer to edit it here."
-msgstr "متن، پیوند و چیدمان هر اسلاید سربرگ. اسلایدها همان تصاویری‌اند که در «رسانه سربرگ» اضافه شده‌اند؛ وقتی دو تصویر یا بیشتر باشد، اسلایدر در صفحه اصلی نمایش داده می‌شود. بعد از افزودن تصویر جدید، انتشار دهید و سفارشی‌سازی را دوباره باز کنید تا اینجا قابل ویرایش شود."
+msgid "Text"
+msgstr "متن"
 
 #. translators: 1: slide number, 2: slide title
 #, php-format
 msgid "Slide %1$d: %2$s"
 msgstr "اسلاید %1$d: %2$s"
 
-msgid "Subtitle"
-msgstr "زیرعنوان"
+msgid "Add slides"
+msgstr "افزودن اسلاید"
 
-msgid "Text"
-msgstr "متن"
+msgid "Choose slide images"
+msgstr "انتخاب تصاویر اسلاید"
+
+msgid "Move up"
+msgstr "انتقال به بالا"
+
+msgid "Move down"
+msgstr "انتقال به پایین"
+
+msgid "Remove from slider"
+msgstr "حذف از اسلایدر"
+
+msgid "Edit slide"
+msgstr "ویرایش اسلاید"
+
+msgid "No slides yet."
+msgstr "هنوز اسلایدی نیست."
+
+msgid "(no title)"
+msgstr "(بدون عنوان)"
+
+msgid "Header Slides"
+msgstr "اسلایدهای سربرگ"
+
+msgid "Add, remove and order the header slides, and edit the text, link and layout of each one. The slider shows on the home page when there are two or more slides."
+msgstr "اسلایدهای سربرگ را اضافه، حذف و مرتب کنید و متن، پیوند و چیدمان هر کدام را ویرایش کنید. وقتی دو اسلاید یا بیشتر باشد، اسلایدر در صفحه اصلی نمایش داده می‌شود."
+
+msgid "Manage slides"
+msgstr "مدیریت اسلایدها"
+
+msgid "Slides"
+msgstr "اسلایدها"
+
+msgid "Removing a slide does not delete the image from the Media Library."
+msgstr "حذف اسلاید، تصویر را از کتابخانه رسانه پاک نمی‌کند."
 
 msgid "Offline"
 msgstr "آفلاین"

@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.19.0 =
+* Header Slides: add, remove and reorder slides in the Customizer, and edit new slides right away
+
 = 5.18.0 =
 * Persian (fa_IR) translation for all theme strings; the Header Media hint now points to the Header Slides section
 

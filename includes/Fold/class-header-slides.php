@@ -35,6 +35,73 @@ final class Header_Slides {
 	 */
 	public function register_hooks(): void {
 		add_action( 'customize_register', array( $this, 'register_customizer' ), 20, 1 );
+		add_filter( 'customize_dynamic_setting_args', array( $this, 'dynamic_setting_args' ), 10, 2 );
+		add_filter( 'customize_dynamic_setting_class', array( $this, 'dynamic_setting_class' ), 10, 2 );
+		add_action( 'customize_controls_enqueue_scripts', array( $this, 'enqueue_controls' ) );
+	}
+
+	/**
+	 * Theme mod with the slide list: attachment IDs, comma separated, in slide order (ADR-0020).
+	 */
+	const THEME_MOD = 'fold_header_slides';
+
+	/**
+	 * Header images uploaded in Header Media, used as slides until the slide list is edited.
+	 *
+	 * @return array<int, int>
+	 */
+	public static function get_legacy_ids(): array {
+		$ids = array();
+		foreach ( get_uploaded_header_images() as $header_image ) {
+			if ( is_array( $header_image ) && ! empty( $header_image['attachment_id'] ) ) {
+				$ids[] = (int) $header_image['attachment_id'];
+			}
+		}
+		return array_values( array_filter( $ids, array( __CLASS__, 'is_slide_image' ) ) );
+	}
+
+	/**
+	 * Slide attachment IDs in order.
+	 *
+	 * @return array<int, int>
+	 */
+	public static function get_slide_ids(): array {
+		$list = get_theme_mod( self::THEME_MOD, null );
+		if ( ! is_string( $list ) ) {
+			return self::get_legacy_ids();
+		}
+		return self::parse_ids( $list );
+	}
+
+	/**
+	 * Parses and validates a comma separated ID list.
+	 *
+	 * @param string $list IDs.
+	 * @return array<int, int>
+	 */
+	private static function parse_ids( string $list ): array {
+		$ids = array_unique( array_map( 'absint', explode( ',', $list ) ) );
+		return array_values( array_filter( $ids, array( __CLASS__, 'is_slide_image' ) ) );
+	}
+
+	/**
+	 * Sanitizes the slide list.
+	 *
+	 * @param mixed $value Value.
+	 * @return string
+	 */
+	public static function sanitize_slide_list( $value ): string {
+		return is_string( $value ) ? implode( ',', self::parse_ids( $value ) ) : '';
+	}
+
+	/**
+	 * Whether an attachment can be a slide (an existing image).
+	 *
+	 * @param int $attachment_id Attachment ID.
+	 * @return bool
+	 */
+	public static function is_slide_image( int $attachment_id ): bool {
+		return 0 < $attachment_id && wp_attachment_is_image( $attachment_id );
 	}
 
 	/**
@@ -91,17 +158,152 @@ final class Header_Slides {
 	}
 
 	/**
-	 * Whether an attachment is a header image (uploaded in Customizer → Header Media).
+	 * Fields of a slide in the Customizer: content fields, then slide fields.
 	 *
-	 * @param int $attachment_id Attachment ID.
-	 * @return bool
+	 * @return array<string, array<string, mixed>>
 	 */
-	public static function is_header_image( int $attachment_id ): bool {
-		return '' !== (string) get_post_meta( $attachment_id, '_wp_attachment_is_custom_header', true );
+	public static function get_customizer_fields(): array {
+		return array(
+			'title'    => array(
+				'type'  => 'text',
+				'label' => __( 'Title', 'fold' ),
+			),
+			'subtitle' => array(
+				'type'  => 'text',
+				'label' => __( 'Subtitle', 'fold' ),
+			),
+			'text'     => array(
+				'type'  => 'textarea',
+				'label' => __( 'Text', 'fold' ),
+			),
+		) + self::get_fields();
 	}
 
 	/**
-	 * Adds the Header Slides panel: one section per uploaded header image.
+	 * Arguments of a slide field setting.
+	 *
+	 * @param int    $attachment_id Attachment ID.
+	 * @param string $key           Field key.
+	 * @return array<string, mixed>
+	 */
+	private static function setting_args( int $attachment_id, string $key ): array {
+		$fields = self::get_customizer_fields();
+		$field  = $fields[ $key ];
+		return array(
+			'attachment_id'     => $attachment_id,
+			'field_key'         => $key,
+			'type'              => 'fold_slide',
+			'capability'        => 'edit_theme_options',
+			'transport'         => 'refresh',
+			'default'           => isset( $field['default'] ) ? (string) $field['default'] : '',
+			'sanitize_callback' => static function ( $value ) use ( $field, $key ) {
+				return Header_Slides::sanitize_field( $key, $field, $value );
+			},
+		);
+	}
+
+	/**
+	 * Parses a slide setting ID: fold_slide[<ID>][<key>].
+	 *
+	 * @param string $setting_id Setting ID.
+	 * @return array{0: int, 1: string}|null
+	 */
+	private static function parse_setting_id( string $setting_id ): ?array {
+		if ( 1 !== preg_match( '/\Afold_slide\[(\d+)\]\[([a-z_]+)\]\z/', $setting_id, $matches ) ) {
+			return null;
+		}
+		$fields = self::get_customizer_fields();
+		if ( ! isset( $fields[ $matches[2] ] ) || ! self::is_slide_image( (int) $matches[1] ) ) {
+			return null;
+		}
+		return array( (int) $matches[1], $matches[2] );
+	}
+
+	/**
+	 * Recognizes settings of slides added in this Customizer session.
+	 *
+	 * @param false|array<string, mixed> $args       Setting args.
+	 * @param string                     $setting_id Setting ID.
+	 * @return false|array<string, mixed>
+	 */
+	public function dynamic_setting_args( $args, $setting_id ) {
+		$parsed = is_string( $setting_id ) ? self::parse_setting_id( $setting_id ) : null;
+		return null === $parsed ? $args : self::setting_args( $parsed[0], $parsed[1] );
+	}
+
+	/**
+	 * Setting class of slide settings added in this Customizer session.
+	 *
+	 * @param string $setting_class Setting class.
+	 * @param string $setting_id    Setting ID.
+	 * @return string
+	 */
+	public function dynamic_setting_class( $setting_class, $setting_id ) {
+		return is_string( $setting_id ) && null !== self::parse_setting_id( $setting_id ) ? Customize_Slide_Setting::class : $setting_class;
+	}
+
+	/**
+	 * Data of one slide for the Customizer script.
+	 *
+	 * @param int $attachment_id Attachment ID.
+	 * @return array<string, mixed>
+	 */
+	private static function slide_data( int $attachment_id ): array {
+		$thumbnail = wp_get_attachment_image_url( $attachment_id, 'medium' );
+		$values    = array();
+		foreach ( array_keys( self::get_customizer_fields() ) as $key ) {
+			$values[ $key ] = self::get_raw_value( $attachment_id, $key );
+		}
+		return array(
+			'id'     => $attachment_id,
+			'thumb'  => is_string( $thumbnail ) ? $thumbnail : '',
+			'values' => $values,
+		);
+	}
+
+	/**
+	 * Loads the slide list script in the Customizer.
+	 *
+	 * @return void
+	 */
+	public function enqueue_controls(): void {
+		$version = wp_get_theme( get_template() )->get( 'Version' );
+		wp_enqueue_media();
+		wp_enqueue_script( 'fold-customize-header-slides', Asset_Path::template_uri( '/assets/js/customize-header-slides.js' ), array( 'customize-controls', 'media-views' ), is_string( $version ) ? $version : null, true );
+		wp_enqueue_style( 'fold-customize-header-slides', Asset_Path::template_uri( '/assets/css/customize-header-slides.css' ), array(), is_string( $version ) ? $version : null );
+		$slides = array();
+		$ids    = self::get_slide_ids();
+		foreach ( array_unique( array_merge( $ids, self::get_legacy_ids() ) ) as $attachment_id ) {
+			$slides[ (string) $attachment_id ] = self::slide_data( $attachment_id );
+		}
+		$fields = array();
+		foreach ( self::get_customizer_fields() as $key => $field ) {
+			$field['key'] = $key;
+			$fields[]     = $field;
+		}
+		$data = array(
+			'panel'           => 'fold-header-slides',
+			'setting'         => self::THEME_MOD,
+			'slides'          => $slides,
+			'fields'          => $fields,
+			'l10n'            => array(
+				/* translators: 1: slide number, 2: slide title */
+				'slideTitle' => __( 'Slide %1$d: %2$s', 'fold' ),
+				'add'        => __( 'Add slides', 'fold' ),
+				'choose'     => __( 'Choose slide images', 'fold' ),
+				'moveUp'     => __( 'Move up', 'fold' ),
+				'moveDown'   => __( 'Move down', 'fold' ),
+				'remove'     => __( 'Remove from slider', 'fold' ),
+				'edit'       => __( 'Edit slide', 'fold' ),
+				'empty'      => __( 'No slides yet.', 'fold' ),
+				'untitled'   => __( '(no title)', 'fold' ),
+			),
+		);
+		wp_add_inline_script( 'fold-customize-header-slides', 'window.foldHeaderSlides = ' . wp_json_encode( $data ) . ';', 'before' );
+	}
+
+	/**
+	 * Adds the Header Slides panel: the slide list, then one section per slide.
 	 *
 	 * @param \WP_Customize_Manager $wp_customize Customizer.
 	 * @return void
@@ -114,67 +316,61 @@ final class Header_Slides {
 			'fold-header-slides',
 			array(
 				'title'       => esc_html__( 'Header Slides', 'fold' ),
-				'description' => esc_html__( 'Text, link and layout of each header slide. Slides are the images added in Header Media; the slider shows on the home page when there are two or more images. After adding a new image, publish and reopen the Customizer to edit it here.', 'fold' ),
+				'description' => esc_html__( 'Add, remove and order the header slides, and edit the text, link and layout of each one. The slider shows on the home page when there are two or more slides.', 'fold' ),
 				'priority'    => 61,
 			)
 		);
-		$counter = 0;
-		foreach ( get_uploaded_header_images() as $header_image ) {
-			if ( ! is_array( $header_image ) || empty( $header_image['attachment_id'] ) ) {
-				continue;
-			}
-			$attachment_id = (int) $header_image['attachment_id'];
-			if ( ! get_post( $attachment_id ) ) {
-				continue;
-			}
+		$wp_customize->add_section(
+			'fold-header-slides-list',
+			array(
+				'title'    => esc_html__( 'Manage slides', 'fold' ),
+				'panel'    => 'fold-header-slides',
+				'priority' => 0,
+			)
+		);
+		$wp_customize->add_setting(
+			self::THEME_MOD,
+			array(
+				'type'              => 'theme_mod',
+				'capability'        => 'edit_theme_options',
+				'transport'         => 'refresh',
+				'default'           => implode( ',', self::get_legacy_ids() ),
+				'sanitize_callback' => array( __CLASS__, 'sanitize_slide_list' ),
+			)
+		);
+		$wp_customize->add_control(
+			self::THEME_MOD,
+			array(
+				'label'       => esc_html__( 'Slides', 'fold' ),
+				'description' => esc_html__( 'Removing a slide does not delete the image from the Media Library.', 'fold' ),
+				'section'     => 'fold-header-slides-list',
+				'settings'    => self::THEME_MOD,
+				'type'        => 'hidden',
+			)
+		);
+		$slide_ids = self::get_slide_ids();
+		$counter   = 0;
+		foreach ( $slide_ids as $attachment_id ) {
 			++$counter;
-			$section   = 'fold-header-slide-' . $attachment_id;
-			$thumbnail = wp_get_attachment_image_url( $attachment_id, 'medium' );
+			$section = 'fold-header-slide-' . $attachment_id;
 			$wp_customize->add_section(
 				$section,
 				array(
 					/* translators: 1: slide number, 2: slide title */
-					'title'              => sprintf( esc_html__( 'Slide %1$d: %2$s', 'fold' ), $counter, wp_strip_all_tags( get_the_title( $attachment_id ) ) ),
-					'panel'              => 'fold-header-slides',
-					'priority'           => $counter,
-					'description'        => is_string( $thumbnail ) ? '<img src="' . esc_url( $thumbnail ) . '" alt="" style="max-width:100%;height:auto;border-radius:4px" />' : '',
-					'description_hidden' => false,
+					'title'    => sprintf( esc_html__( 'Slide %1$d: %2$s', 'fold' ), $counter, wp_strip_all_tags( get_the_title( $attachment_id ) ) ),
+					'panel'           => 'fold-header-slides',
+					'priority'        => $counter,
+					// Hidden in the preview once the slide is removed from the list.
+					'active_callback' => static function () use ( $attachment_id ) {
+						return in_array( $attachment_id, Header_Slides::get_slide_ids(), true );
+					},
 				)
 			);
-			$fields = array(
-				'title'    => array(
-					'type'  => 'text',
-					'label' => __( 'Title', 'fold' ),
-				),
-				'subtitle' => array(
-					'type'  => 'text',
-					'label' => __( 'Subtitle', 'fold' ),
-				),
-				'text'     => array(
-					'type'  => 'textarea',
-					'label' => __( 'Text', 'fold' ),
-				),
-			) + self::get_fields();
 			$priority = 0;
-			foreach ( $fields as $key => $field ) {
+			foreach ( self::get_customizer_fields() as $key => $field ) {
 				$setting_id = 'fold_slide[' . $attachment_id . '][' . $key . ']';
 				$type       = isset( $field['type'] ) ? (string) $field['type'] : 'text';
-				$wp_customize->add_setting(
-					new Customize_Slide_Setting(
-						$wp_customize,
-						$setting_id,
-						array(
-							'attachment_id'     => $attachment_id,
-							'field_key'         => $key,
-							'capability'        => 'edit_theme_options',
-							'transport'         => 'refresh',
-							'default'           => isset( $field['default'] ) ? (string) $field['default'] : '',
-							'sanitize_callback' => static function ( $value ) use ( $field, $key ) {
-								return Header_Slides::sanitize_field( $key, $field, $value );
-							},
-						)
-					)
-				);
+				$wp_customize->add_setting( new Customize_Slide_Setting( $wp_customize, $setting_id, self::setting_args( $attachment_id, $key ) ) );
 				$control_args = array(
 					'label'       => isset( $field['label'] ) ? (string) $field['label'] : $key,
 					'description' => isset( $field['help'] ) ? (string) $field['help'] : '',
@@ -244,7 +440,7 @@ final class Header_Slides {
 	 * @return bool
 	 */
 	public static function save_value( int $attachment_id, string $key, string $value ): bool {
-		if ( ! self::is_header_image( $attachment_id ) ) {
+		if ( ! self::is_slide_image( $attachment_id ) ) {
 			return false;
 		}
 		$content_fields = self::get_content_fields();

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T20:47:09+00:00\n"
-"Project-Id-Version: Fold Pro 5.17.0\n"
+"POT-Creation-Date: 2026-12-25T23:09:53+00:00\n"
+"Project-Id-Version: Fold Pro 5.18.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -447,10 +447,10 @@ msgstr ""
 msgid "End"
 msgstr ""
 
-msgid "Header Slides"
+msgid "Subtitle"
 msgstr ""
 
-msgid "Text, link and layout of each header slide. Slides are the images added in Header Media; the slider shows on the home page when there are two or more images. After adding a new image, publish and reopen the Customizer to edit it here."
+msgid "Text"
 msgstr ""
 
 #. translators: 1: slide number, 2: slide title
@@ -458,10 +458,43 @@ msgstr ""
 msgid "Slide %1$d: %2$s"
 msgstr ""
 
-msgid "Subtitle"
+msgid "Add slides"
 msgstr ""
 
-msgid "Text"
+msgid "Choose slide images"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Remove from slider"
+msgstr ""
+
+msgid "Edit slide"
+msgstr ""
+
+msgid "No slides yet."
+msgstr ""
+
+msgid "(no title)"
+msgstr ""
+
+msgid "Header Slides"
+msgstr ""
+
+msgid "Add, remove and order the header slides, and edit the text, link and layout of each one. The slider shows on the home page when there are two or more slides."
+msgstr ""
+
+msgid "Manage slides"
+msgstr ""
+
+msgid "Slides"
+msgstr ""
+
+msgid "Removing a slide does not delete the image from the Media Library."
 msgstr ""
 
 msgid "Offline"

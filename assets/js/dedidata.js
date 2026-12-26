@@ -928,24 +928,6 @@
 				return 'rtl' === getComputedStyle( body ).direction;
 			};
 
-			function megaMenuWidth( count, isWide ) {
-				if ( isWide ) {
-					if ( count > 3 ) {
-						return '1000px';
-					} else if ( count === 3 ) {
-						return '750px';
-					}
-				} else if ( count > 2 ) {
-					return '750px';
-				}
-				if ( count === 2 ) {
-					return '500px';
-				} else if ( count === 1 ) {
-					return '250px';
-				}
-				return null;
-			}
-
 			function SetTopMegaMenu() {
 				const width     = viewportWidth();
 				const Window5   = Math.round( width * 0.05 );
@@ -960,15 +942,10 @@
 						function ( dropdown ) {
 							const parent              = dropdown.parentElement;
 							const ParentListItemRight = Math.round( offset( parent ).left + outerWidth( parent ) );
-							const ListsItemsLength    = childrenMatching( dropdown, 'li' ).length;
 							if ( width >= 768 ) {
 								const isWide    = width >= 1024;
 								const leftLimit = isWide ? Window10 : Window5;
 								const rightLimit = isWide ? Window90 : Window95;
-								const menuWidth = megaMenuWidth( ListsItemsLength, isWide );
-								if ( menuWidth ) {
-									setStyle( dropdown, 'width', menuWidth );
-								}
 								if (ParentListItemRight > Window50) {
 									// Parent is in the right side
 									setStyle( dropdown, 'right', '0' );
@@ -985,10 +962,6 @@
 										setStyle( dropdown, 'right', Math.round( ( ParentListItemRight - Window100 ) + ( ( Window100 - outerWidth( dropdown ) ) / 2 ) ) + 'px' );
 									}
 								}
-							} else {
-								setStyle( dropdown, 'right', '0' );
-								setStyle( dropdown, 'left', 'auto' );
-								setStyle( dropdown, 'width', '100%' );
 							}//end if
 						}
 					);
@@ -997,15 +970,10 @@
 					all( ".top-menu .mega-menu .dropdown-menu" ).forEach(
 						function ( dropdown ) {
 							const ParentListItemLeft = Math.round( offset( dropdown.parentElement ).left );
-							const ListsItemsLength   = childrenMatching( dropdown, 'li' ).length;
 							if ( width >= 768 ) {
 								const isWide    = width >= 1024;
 								const leftLimit = isWide ? Window10 : Window5;
 								const rightLimit = isWide ? Window90 : Window95;
-								const menuWidth = megaMenuWidth( ListsItemsLength, isWide );
-								if ( menuWidth ) {
-									setStyle( dropdown, 'width', menuWidth );
-								}
 								if (ParentListItemLeft < Window50) {
 									// Parent is in the left side
 									setStyle( dropdown, 'left', '0' );
@@ -1022,17 +990,12 @@
 										setStyle( dropdown, 'left', Math.round( ( ParentListItemLeft * -1 ) + ( ( Window100 - outerWidth( dropdown ) ) / 2 ) ) + 'px' );
 									}
 								}
-							} else {
-								setStyle( dropdown, 'right', '0' );
-								setStyle( dropdown, 'left', 'auto' );
-								setStyle( dropdown, 'width', '100%' );
 							}//end if
 						}
 					);
 				}//end if
 			}
 
-			SetTopMegaMenu();
 
 			function SetHeaderMegaMenu() {
 				const width    = viewportWidth();
@@ -1042,22 +1005,14 @@
 				const rtl      = isRtl();
 				all( rtl ? ".rtl #header-menu .mega-menu .dropdown-menu" : "#header-menu .mega-menu .dropdown-menu" ).forEach(
 					function ( dropdown ) {
-						const items = childrenMatching( dropdown, 'li' );
-						// Clear mobile-only inline widths before applying the current breakpoint.
-						setStyleAll( items, 'width', '' );
 						const parent              = dropdown.parentElement;
 						const ParentContainer     = parent && parent.parentElement && parent.parentElement.parentElement ? parent.parentElement.parentElement.parentElement : null;
 						const ParentListItemRight = Math.round( offset( parent ).left + outerWidth( parent ) );
 						const ParentListItemLeft  = Math.round( offset( parent ).left );
-						const ListsItemsLength    = items.length;
 						const centered = function () {
 							return Math.round( ( outerWidth( ParentContainer ) - outerWidth( dropdown ) ) / 2 ) + 'px';
 						};
 						if ( width >= 768 ) {
-							const menuWidth = megaMenuWidth( ListsItemsLength, width >= 1024 );
-							if ( menuWidth ) {
-								setStyle( dropdown, 'width', menuWidth );
-							}
 							if ( rtl ) {
 								setStyle( dropdown, 'right', 'auto' );
 								if (ParentListItemRight > Window50) {
@@ -1089,17 +1044,11 @@
 									}
 								}
 							}
-						} else {
-							setStyle( dropdown, 'right', 'auto' );
-							setStyle( dropdown, 'left', 'auto' );
-							setStyle( dropdown, 'width', '100%' );
-							setStyleAll( items, 'width', '100%' );
 						}//end if
 					}
 				);
 			}
 
-			SetHeaderMegaMenu();
 
 			function SetNormalMenu() {
 				const width    = viewportWidth();
@@ -1110,13 +1059,11 @@
 				// Top and widget normal menus: fixed width, aligned to the parent's side.
 				all( rtl ? ".rtl .normal-menu .dropdown-menu" : ".normal-menu .dropdown-menu" ).forEach(
 					function ( dropdown ) {
-						setStyleAll( childrenMatching( dropdown, 'li' ), 'width', '100%' );
 						const parent = dropdown.parentElement;
 						const parentOnRight = rtl
 							? offset( parent ).left + outerWidth( parent ) > Window50
 							: ! ( offset( parent ).left < Window50 );
 						if ( width >= 768 ) {
-							setStyle( dropdown, "width", "270px" );
 							if ( parentOnRight ) {
 								// Parent is in the right side
 								setStyle( dropdown, 'right', '0' );
@@ -1125,8 +1072,6 @@
 								setStyle( dropdown, 'right', 'auto' );
 								setStyle( dropdown, 'left', '0' );
 							}
-						} else {
-							setStyle( dropdown, "width", "100%" );
 						}//end if
 					}
 				);
@@ -1140,10 +1085,11 @@
 						const centered = function () {
 							return Math.round( ( outerWidth( ParentContainer ) - outerWidth( dropdown ) ) / 2 ) + 'px';
 						};
+						if ( width < 768 ) {
+							return;
+						}
 						setStyle( dropdown, rtl ? "right" : "left", "auto" );
-						setStyleAll( childrenMatching( dropdown, 'li' ), 'width', '100%' );
 						if ( width >= 768 ) {
-							setStyle( dropdown, "width", "270px" );
 							if ( width < 1024 && ParentListItemRight < 270 ) {
 								setStyle( dropdown, 'left', 'auto' );
 							}
@@ -1173,14 +1119,50 @@
 									setStyle( dropdown, 'right', centered() );
 								}
 							}
-						} else {
-							setStyle( dropdown, "width", "100%" );
 						}//end if
 					}
 				);
 			}
 
-			SetNormalMenu();
+
+			// Column widths and the mobile layout come from CSS (ADR-0024). Only the side a
+			// dropdown opens to needs measuring; it is done when a menu is about to open, and
+			// again after the window was resized, instead of on every resize.
+			const menuDropdowns = '.top-menu .mega-menu .dropdown-menu, #header-menu .dropdown-menu, .normal-menu .dropdown-menu';
+			let menusPositioned = false;
+			const positionMenus = function () {
+				if ( menusPositioned ) {
+					return;
+				}
+				menusPositioned = true;
+				SetTopMegaMenu();
+				SetHeaderMegaMenu();
+				SetNormalMenu();
+			};
+			const onMenuOpening = function ( event ) {
+				if ( ! menusPositioned && event.target.closest && event.target.closest( '.dropdown' ) ) {
+					positionMenus();
+				}
+			};
+			document.addEventListener( 'pointerover', onMenuOpening, { passive: true } );
+			document.addEventListener( 'focusin', onMenuOpening );
+			document.addEventListener( 'touchstart', onMenuOpening, { passive: true } );
+			if ( window.matchMedia ) {
+				const desktopMenus = window.matchMedia( '(min-width: 768px)' );
+				const onBreakpoint = function () {
+					// Offsets set for the desktop layout do not apply to the stacked mobile menus.
+					all( menuDropdowns ).forEach( function ( dropdown ) {
+						setStyle( dropdown, 'left', '' );
+						setStyle( dropdown, 'right', '' );
+					} );
+					menusPositioned = false;
+				};
+				if ( desktopMenus.addEventListener ) {
+					desktopMenus.addEventListener( 'change', onBreakpoint );
+				} else if ( desktopMenus.addListener ) {
+					desktopMenus.addListener( onBreakpoint );
+				}
+			}
 
 			let resizeTimer;
 			window.addEventListener(
@@ -1190,10 +1172,11 @@
 					clearTimeout( resizeTimer );
 					resizeTimer = setTimeout(
 						function () {
-							// Reposition menus one second after resizing stops.
-							SetTopMegaMenu();
-							SetHeaderMegaMenu();
-							SetNormalMenu();
+							// Menus are positioned again when one is next opened, or now if one is open.
+							menusPositioned = false;
+							if ( document.querySelector( '.dropdown:hover, .dropdown:focus-within, .dropdown.show' ) ) {
+								positionMenus();
+							}
 							if ( topMenu ) {
 								setTopMenuBGColor();
 							}

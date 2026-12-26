@@ -13,6 +13,13 @@ namespace Fold;
 final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 
 	/**
+	 * Number of items in the first-level submenu being written.
+	 *
+	 * @var int
+	 */
+	private $submenu_columns = 0;
+
+	/**
 	 * Starts the list before the elements are added.
 	 *
 	 * @see Walker::start_lvl()
@@ -25,6 +32,10 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		$classes = 0 === $depth
 			? array( 'dropdown-menu', 'shadow', 'p-2' )
 			: array( 'inner-menu' );
+		if ( 0 === $depth && $this->submenu_columns > 0 ) {
+			// Mega menu width in CSS: one column per item, four or more share fold-cols-4 (ADR-0024).
+			$classes[] = 'fold-cols-' . (string) min( 4, $this->submenu_columns );
+		}
 
 		/**
 		 * Filters the CSS classes applied to a menu's submenu list element.
@@ -381,6 +392,7 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		$is_dropdown = isset( $children_elements[ $element->ID ] ) && 0 === $depth;
 		if ( $is_dropdown ) {
 			$element->classes[] = 'dropdown';
+			$this->submenu_columns = count( $children_elements[ $element->ID ] );
 		}
 
 		if ( $element && ( 1 === $depth ) ) {

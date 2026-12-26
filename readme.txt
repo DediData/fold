@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.21.0 =
+* Menu dropdown widths and the mobile menu layout come from CSS; dropdowns are positioned when they open instead of on every resize (same look)
+
 = 5.20.2 =
 * Fix: menu links on the light menu bars meet WCAG AA contrast (4.5:1) with the default color
 

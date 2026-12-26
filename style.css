@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.20.2
+Version: 5.21.0
 */
 
 /*
@@ -626,6 +626,75 @@ body > header a {
 	.dropdown-menu .inner-menu {
 		padding-right: 15px;
 		padding-left: 15px;
+	}
+
+}
+
+/* Menu dropdown widths (ADR-0024): one 250px column per mega menu item up to 1000px (750px below 1024px); normal menus 270px. */
+.normal-menu .dropdown-menu > li,
+#top-menu .normal-menu .dropdown-menu > li,
+#no-header-top-menu .normal-menu .dropdown-menu > li {
+	width: 100%;
+}
+
+@media screen and (min-width: 768px) {
+
+	.top-menu .mega-menu .dropdown-menu.fold-cols-1,
+	#header-menu .mega-menu .dropdown-menu.fold-cols-1 {
+		width: 250px;
+	}
+
+	.top-menu .mega-menu .dropdown-menu.fold-cols-2,
+	#header-menu .mega-menu .dropdown-menu.fold-cols-2 {
+		width: 500px;
+	}
+
+	.top-menu .mega-menu .dropdown-menu.fold-cols-3,
+	#header-menu .mega-menu .dropdown-menu.fold-cols-3,
+	.top-menu .mega-menu .dropdown-menu.fold-cols-4,
+	#header-menu .mega-menu .dropdown-menu.fold-cols-4 {
+		width: 750px;
+	}
+
+	.normal-menu .dropdown-menu {
+		width: 270px;
+	}
+
+}
+
+@media screen and (min-width: 1024px) {
+
+	.top-menu .mega-menu .dropdown-menu.fold-cols-4,
+	#header-menu .mega-menu .dropdown-menu.fold-cols-4 {
+		width: 1000px;
+	}
+
+}
+
+@media screen and (max-width: 767px) {
+
+	.top-menu .mega-menu .dropdown-menu {
+		right: 0;
+		left: auto;
+		width: 100%;
+	}
+
+	#header-menu .mega-menu .dropdown-menu {
+		right: auto;
+		left: auto;
+		width: 100%;
+	}
+
+	#header-menu .mega-menu .dropdown-menu > li {
+		width: 100%;
+	}
+
+	.normal-menu .dropdown-menu {
+		width: 100%;
+	}
+
+	#header-menu .normal-menu .dropdown-menu {
+		left: auto;
 	}
 
 }

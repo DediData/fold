@@ -738,11 +738,11 @@ msgstr "زبانه‌های ستون کناری"
 msgid "Image"
 msgstr "تصویر"
 
-msgid "Fold Pro license is inactive or expired. Pro features are disabled in the administration area. The public website remains available."
-msgstr "لایسنس Fold Pro غیرفعال یا منقضی شده است. امکانات Pro در پیشخوان غیرفعال‌اند. سایت برای بازدیدکنندگان در دسترس می‌ماند."
+msgid "Fold Pro license is inactive or expired. Pro features (header behaviour, table of contents, reading progress, related posts, WooCommerce cart and quick view, presets and mega menu options) are turned off in the administration area and on the website until the license is active. The website stays online with the free theme features."
+msgstr "مجوز فولد پرو غیرفعال است یا منقضی شده است. امکانات پرو (رفتار سربرگ، فهرست مطالب، نوار پیشرفت مطالعه، نوشته‌های مرتبط، سبد خرید کناری و نمایش سریع ووکامرس، پیش‌تنظیم‌ها و گزینه‌های مگامنو) تا فعال شدن مجوز در پیشخوان و در وب‌سایت خاموش هستند. وب‌سایت با امکانات پوستهٔ رایگان در دسترس می‌ماند."
 
-msgid "Fold Pro license could not be verified. Pro features are unavailable in the administration area until the license can be verified. The public website remains available."
-msgstr "لایسنس Fold Pro تأیید نشد. تا تأیید لایسنس، امکانات Pro در پیشخوان در دسترس نیستند. سایت برای بازدیدکنندگان در دسترس می‌ماند."
+msgid "Fold Pro license could not be verified. Pro features (header behaviour, table of contents, reading progress, related posts, WooCommerce cart and quick view, presets and mega menu options) stay off in the administration area and on the website until the license is verified. The website stays online with the free theme features."
+msgstr "مجوز فولد پرو تأیید نشد. امکانات پرو (رفتار سربرگ، فهرست مطالب، نوار پیشرفت مطالعه، نوشته‌های مرتبط، سبد خرید کناری و نمایش سریع ووکامرس، پیش‌تنظیم‌ها و گزینه‌های مگامنو) تا تأیید مجوز در پیشخوان و در وب‌سایت خاموش می‌مانند. وب‌سایت با امکانات پوستهٔ رایگان در دسترس می‌ماند."
 
 msgid "Posts"
 msgstr "نوشته‌ها"

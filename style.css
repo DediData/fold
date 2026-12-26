@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.32.0
+Version: 5.33.0
 */
 
 /*
@@ -826,17 +826,34 @@ body > header a {
 /* Collapsed: the chevron points to the inline end (right in LTR, left in RTL); open: down. */
 .widget_nav_menu .fold-submenu-toggle i {
 	font-size: 0.75rem;
+	transition: transform var(--fold-submenu-duration, 400ms) ease-in-out;
 	transform: rotate(-90deg);
-	transition: transform 0.2s ease;
 }
 
 .widget_nav_menu .fold-submenu-toggle[aria-expanded="true"] i {
 	transform: none;
 }
 
+/* Animation speed per widget (ADR-0041): the same durations are in fold-widget-menu.js. */
+.widget_nav_menu .fold-widget-menu {
+	--fold-submenu-duration: 400ms;
+}
+
+.widget_nav_menu .fold-widget-menu.fold-submenus-fast {
+	--fold-submenu-duration: 200ms;
+}
+
+.widget_nav_menu .fold-widget-menu.fold-submenus-slow {
+	--fold-submenu-duration: 650ms;
+}
+
 .widget_nav_menu .fold-widget-submenu.fold-submenu-animating {
 	overflow: hidden;
-	transition: height 0.25s ease;
+	transition: height var(--fold-submenu-duration, 400ms) ease-in-out, opacity var(--fold-submenu-duration, 400ms) ease-in-out;
+}
+
+.widget_nav_menu .fold-widget-submenu.fold-submenu-animating.fold-submenu-faded {
+	opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

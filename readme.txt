@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.33.0 =
+* Navigation Menu widget: Animation speed option (Fast / Normal / Slow, default Normal 400 ms, ease-in-out) for opening and closing submenus, 120 ms hover intent, no animation with reduced motion (ADR-0041)
+
 = 5.32.0 =
 * Navigation Menu widget: submenus collapsed or open by default and opened by mouse hover or click, with a toggle button per parent item (keyboard, touch, RTL); defaults collapsed + hover (ADR-0040)
 

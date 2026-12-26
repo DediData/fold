@@ -3,13 +3,18 @@
  * toggle button hidden, so without JavaScript the menu is a plain nested list. This script shows the
  * toggles, collapses the submenus when the widget starts collapsed (the current page's branch stays
  * open) and opens them on click, or on mouse hover for widgets set to hover. Submenus expand inline
- * (accordion) with a height transition that is skipped for reduced motion.
+ * (accordion) with a height and opacity transition (ease-in-out) whose duration is the widget's
+ * Animation speed (ADR-0041: fast 200 ms, normal 400 ms, slow 650 ms), skipped for reduced motion.
+ * In hover mode the mouse must rest on an item for HOVER_DELAY before its submenu opens, so passing
+ * over the menu does not flash submenus.
  * Keyboard: the toggle is a real button (Enter/Space); Escape closes the submenu that has focus.
  */
 ( function () {
 	'use strict';
 
 	const CLOSE_DELAY = 300;
+	const HOVER_DELAY = 120;
+	const SPEEDS = { fast: 200, normal: 400, slow: 650 };
 	const reducedMotion = window.matchMedia ? window.matchMedia( '(prefers-reduced-motion: reduce)' ) : null;
 	const canHover = window.matchMedia ? window.matchMedia( '(hover: hover)' ) : null;
 
@@ -23,8 +28,21 @@
 		return item.querySelector( ':scope > .fold-submenu-toggle' );
 	}
 
+	function durationOf( submenu ) {
+		const menu = submenu.closest ? submenu.closest( '.fold-widget-menu' ) : null;
+		let ms = SPEEDS.normal;
+		if ( menu ) {
+			Object.keys( SPEEDS ).forEach( function ( speed ) {
+				if ( menu.classList.contains( 'fold-submenus-' + speed ) ) {
+					ms = SPEEDS[ speed ];
+				}
+			} );
+		}
+		return ms;
+	}
+
 	function finish( submenu, open ) {
-		submenu.classList.remove( 'fold-submenu-animating' );
+		submenu.classList.remove( 'fold-submenu-animating', 'fold-submenu-faded' );
 		submenu.style.height = '';
 		if ( ! open ) {
 			submenu.hidden = true;
@@ -57,13 +75,16 @@
 		// Animate from the current height to the target one, then drop the inline height.
 		const start = submenu.hidden ? 0 : submenu.getBoundingClientRect().height;
 		submenu.hidden = false;
-		submenu.classList.remove( 'fold-submenu-animating' );
+		submenu.classList.remove( 'fold-submenu-animating', 'fold-submenu-faded' );
 		submenu.style.height = 'auto';
 		const end = open ? submenu.scrollHeight : 0;
 		submenu.style.height = start + 'px';
+		// Opening fades in from transparent; closing fades out.
+		submenu.classList.toggle( 'fold-submenu-faded', open && 0 === start );
 		submenu.classList.add( 'fold-submenu-animating' );
-		void submenu.offsetHeight; // Apply the start height before the transition.
+		void submenu.offsetHeight; // Apply the start height and opacity before the transition.
 		submenu.style.height = end + 'px';
+		submenu.classList.toggle( 'fold-submenu-faded', ! open );
 		let timer = 0;
 		const onEnd = function ( event ) {
 			if ( event.target === submenu && 'height' === event.propertyName ) {
@@ -82,7 +103,7 @@
 		submenu.foldStop = stop;
 		submenu.addEventListener( 'transitionend', onEnd );
 		// Fallback when no transition runs (same height, transitions disabled).
-		timer = window.setTimeout( done, 450 );
+		timer = window.setTimeout( done, durationOf( submenu ) + 150 );
 	}
 
 	function init( menu ) {
@@ -114,6 +135,10 @@
 			if ( item.foldCloseTimer ) {
 				window.clearTimeout( item.foldCloseTimer );
 				item.foldCloseTimer = 0;
+			}
+			if ( item.foldOpenTimer ) {
+				window.clearTimeout( item.foldOpenTimer );
+				item.foldOpenTimer = 0;
 			}
 			// A click makes the state stick: hover neither closes nor reopens it until the pointer leaves.
 			// A submenu the mouse just opened is kept open by the click (the visitor wanted it open).
@@ -165,9 +190,17 @@
 					item.foldCloseTimer = 0;
 				}
 				const toggle = toggleOf( item );
-				if ( toggle && ! item.foldNoHover && 'true' !== toggle.getAttribute( 'aria-expanded' ) ) {
-					item.foldHoverOpened = true;
-					setOpen( toggle, true, true );
+				if ( toggle && ! item.foldNoHover && ! item.foldOpenTimer && 'true' !== toggle.getAttribute( 'aria-expanded' ) ) {
+					// Hover intent: open only when the mouse rests on the item.
+					const current = item;
+					current.foldOpenTimer = window.setTimeout( function () {
+						current.foldOpenTimer = 0;
+						const currentToggle = toggleOf( current );
+						if ( currentToggle && ! current.foldNoHover && current.matches( ':hover' ) && 'true' !== currentToggle.getAttribute( 'aria-expanded' ) ) {
+							current.foldHoverOpened = true;
+							setOpen( currentToggle, true, true );
+						}
+					}, HOVER_DELAY );
 				}
 				item = item.parentNode && item.parentNode.closest ? item.parentNode.closest( '.menu-item-has-children' ) : null;
 			}
@@ -181,6 +214,10 @@
 			while ( item && menu.contains( item ) ) {
 				if ( ! ( related && item.contains( related ) ) ) {
 					item.foldNoHover = false;
+					if ( item.foldOpenTimer ) {
+						window.clearTimeout( item.foldOpenTimer );
+						item.foldOpenTimer = 0;
+					}
 				}
 				if ( item.foldHoverOpened && ! ( related && item.contains( related ) ) && ! item.foldCloseTimer ) {
 					const current = item;

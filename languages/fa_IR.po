@@ -738,6 +738,18 @@ msgstr "کلیک"
 msgid "Mouse hover"
 msgstr "نگه‌داشتن نشانگر ماوس"
 
+msgid "Animation speed:"
+msgstr "سرعت پویانمایی:"
+
+msgid "Fast"
+msgstr "سریع"
+
+msgid "Normal"
+msgstr "معمولی"
+
+msgid "Slow"
+msgstr "آهسته"
+
 msgid "Each parent item gets a button that opens and closes its submenu; the item itself still links to its page."
 msgstr "کنار هر مورد والد دکمه‌ای برای باز و بسته کردن زیرمنوی آن نمایش داده می‌شود؛ خود مورد همچنان به صفحه‌اش پیوند دارد."
 

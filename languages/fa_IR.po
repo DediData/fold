@@ -761,8 +761,8 @@ msgstr "سربرگ"
 msgid "Top menu behaviour"
 msgstr "رفتار منوی بالا"
 
-msgid "Theme default"
-msgstr "پیش‌فرض قالب"
+msgid "Classic (fixed over the header image only)"
+msgstr "کلاسیک (ثابت فقط روی تصویر سربرگ)"
 
 msgid "Always fixed at the top"
 msgstr "همیشه ثابت در بالا"
@@ -773,8 +773,8 @@ msgstr "پنهان با پیمایش به پایین، نمایش با پیما�
 msgid "Scrolls with the page"
 msgstr "همراه صفحه پیمایش شود"
 
-msgid "Theme default keeps the top menu fixed on pages with a header image and in place on other pages."
-msgstr "در حالت پیش‌فرض قالب، منوی بالا در صفحه‌های دارای تصویر سربرگ ثابت است و در صفحه‌های دیگر سر جای خود می‌ماند."
+msgid "Classic keeps the top menu fixed on pages with a header image and in place on other pages."
+msgstr "در حالت کلاسیک، منوی بالا در صفحه‌های دارای تصویر سربرگ ثابت است و در صفحه‌های دیگر سر جای خود می‌ماند."
 
 msgid "Top menu at the top of the page"
 msgstr "منوی بالا در ابتدای صفحه"
@@ -935,6 +935,9 @@ msgstr "پیش‌تنظیم رنگ"
 
 msgid "Replaces the light and dark primary colors while selected."
 msgstr "تا وقتی انتخاب شده باشد، رنگ اصلی حالت روشن و تیره را جایگزین می‌کند."
+
+msgid "Theme default"
+msgstr "پیش‌فرض قالب"
 
 msgid "Font preset"
 msgstr "پیش‌تنظیم فونت"

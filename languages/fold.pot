@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T17:27:13+00:00\n"
-"Project-Id-Version: Fold Pro 5.27.0\n"
+"POT-Creation-Date: 2026-12-26T18:11:10+00:00\n"
+"Project-Id-Version: Fold Pro 5.28.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -759,7 +759,7 @@ msgstr ""
 msgid "Top menu behaviour"
 msgstr ""
 
-msgid "Theme default"
+msgid "Classic (fixed over the header image only)"
 msgstr ""
 
 msgid "Always fixed at the top"
@@ -771,7 +771,7 @@ msgstr ""
 msgid "Scrolls with the page"
 msgstr ""
 
-msgid "Theme default keeps the top menu fixed on pages with a header image and in place on other pages."
+msgid "Classic keeps the top menu fixed on pages with a header image and in place on other pages."
 msgstr ""
 
 msgid "Top menu at the top of the page"
@@ -932,6 +932,9 @@ msgid "Color preset"
 msgstr ""
 
 msgid "Replaces the light and dark primary colors while selected."
+msgstr ""
+
+msgid "Theme default"
 msgstr ""
 
 msgid "Font preset"

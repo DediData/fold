@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.25.0
+Version: 5.25.1
 */
 
 /*
@@ -365,6 +365,11 @@ body > header a {
 }
 
 .in-top #header-logo,
+/* Closed (hidden) submenu panels of the in-flow menu must not widen the page (fixed #top-menu never does). */
+#no-header-top-menu {
+	overflow-x: clip;
+}
+
 #no-header-top-menu #header-logo {
 	min-height: 80px;
 }

@@ -363,6 +363,11 @@ body > header a {
 }
 
 .in-top #header-logo,
+/* Closed (hidden) submenu panels of the in-flow menu must not widen the page (fixed #top-menu never does). */
+#no-header-top-menu {
+	overflow-x: clip;
+}
+
 #no-header-top-menu #header-logo {
 	min-height: 80px;
 }

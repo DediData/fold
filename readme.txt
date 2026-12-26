@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.25.1 =
+* Fix: pages without a header image no longer scroll sideways because of closed menu panels.
+
 = 5.21.0 =
 * Menu dropdown widths and the mobile menu layout come from CSS; dropdowns are positioned when they open instead of on every resize (same look)
 

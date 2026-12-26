@@ -13,6 +13,35 @@ namespace Fold;
 final class Walker_Bootstrap_Nav_Widget extends \Walker_Nav_Menu {
 
 	/**
+	 * Number of walker instances, so submenu IDs stay unique when one menu is shown in several widgets.
+	 *
+	 * @var int
+	 */
+	private static $instances = 0;
+
+	/**
+	 * This instance's number.
+	 *
+	 * @var int
+	 */
+	private $instance;
+
+	/**
+	 * ID for the next submenu list, set by the parent item that owns its toggle button.
+	 *
+	 * @var string
+	 */
+	private $next_submenu_id = '';
+
+	/**
+	 * Constructor.
+	 */
+	public function __construct() {
+		++self::$instances;
+		$this->instance = self::$instances;
+	}
+
+	/**
 	 * Starts the list before the elements are added.
 	 *
 	 * @see Walker::start_lvl()
@@ -43,7 +72,13 @@ final class Walker_Bootstrap_Nav_Widget extends \Walker_Nav_Menu {
 			$submenu_attributes .= ' ' . esc_attr( (string) $attr ) . '="' . esc_attr( (string) $value ) . '"';
 		}
 
-		$output .= '<ul' . $submenu_attributes . '>';
+		$id_attribute = '';
+		if ( '' !== $this->next_submenu_id ) {
+			$id_attribute          = ' id="' . esc_attr( $this->next_submenu_id ) . '"';
+			$this->next_submenu_id = '';
+		}
+
+		$output .= '<ul' . $id_attribute . $submenu_attributes . '>';
 	}
 
 	/**
@@ -288,6 +323,16 @@ final class Walker_Bootstrap_Nav_Widget extends \Walker_Nav_Menu {
 			$description_span = (string) $data_object->description && 0 < $depth ? '<span class="menu-item-description"><small>' . esc_html( (string) $data_object->description ) . '</small></span>' : '';
 
 			$item_output .= $args->link_before . $title . $description_span . $args->link_after . '</a>';
+
+			// Parent items get a submenu toggle next to their link (ADR-0040). It stays hidden until
+			// fold-widget-menu.js runs, so without JavaScript every submenu is simply visible.
+			$this->next_submenu_id = '';
+			if ( ! empty( $args->has_children ) ) {
+				$this->next_submenu_id = 'fold-widget-submenu-' . (string) $this->instance . '-' . (string) $data_object->ID;
+				/* translators: %s: menu item title. */
+				$label        = sprintf( __( 'Open or close the %s submenu', 'fold' ), trim( wp_strip_all_tags( $title ) ) );
+				$item_output .= '<button type="button" class="fold-submenu-toggle" aria-expanded="true" aria-controls="' . esc_attr( $this->next_submenu_id ) . '" aria-label="' . esc_attr( $label ) . '" hidden><i class="fas fa-chevron-down" aria-hidden="true"></i></button>';
+			}
 			$item_output .= $args->after;
 
 			/**

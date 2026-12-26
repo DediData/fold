@@ -718,8 +718,28 @@ msgstr "%1$s ساعت %2$s"
 msgid "Edit"
 msgstr "ویرایش"
 
+#. translators: %s: menu item title.
+#, php-format
+msgid "Open or close the %s submenu"
+msgstr "باز و بسته کردن زیرمنوی %s"
+
 msgid "Add a menu"
 msgstr "افزودن منو"
+
+msgid "Submenus open by default"
+msgstr "زیرمنوها به‌طور پیش‌فرض باز باشند"
+
+msgid "Open submenus on:"
+msgstr "باز شدن زیرمنوها با:"
+
+msgid "Click"
+msgstr "کلیک"
+
+msgid "Mouse hover"
+msgstr "نگه‌داشتن نشانگر ماوس"
+
+msgid "Each parent item gets a button that opens and closes its submenu; the item itself still links to its page."
+msgstr "کنار هر مورد والد دکمه‌ای برای باز و بسته کردن زیرمنوی آن نمایش داده می‌شود؛ خود مورد همچنان به صفحه‌اش پیوند دارد."
 
 msgid "Sidebar Tabs"
 msgstr "زبانه‌های ابزارک کناری"

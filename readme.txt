@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.32.0 =
+* Navigation Menu widget: submenus collapsed or open by default and opened by mouse hover or click, with a toggle button per parent item (keyboard, touch, RTL); defaults collapsed + hover (ADR-0040)
+
 = 5.30.1 =
 * Display Posts: titles and excerpts cut at whole lines with an ellipsis; aligned cards in every layout; cards follow the widget width (ADR-0036)
 

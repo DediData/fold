@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T19:11:06+00:00\n"
-"Project-Id-Version: Fold Pro 5.30.3\n"
+"POT-Creation-Date: 2026-12-26T21:29:56+00:00\n"
+"Project-Id-Version: Fold Pro 5.31.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -716,7 +716,27 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
+#. translators: %s: menu item title.
+#, php-format
+msgid "Open or close the %s submenu"
+msgstr ""
+
 msgid "Add a menu"
+msgstr ""
+
+msgid "Submenus open by default"
+msgstr ""
+
+msgid "Open submenus on:"
+msgstr ""
+
+msgid "Click"
+msgstr ""
+
+msgid "Mouse hover"
+msgstr ""
+
+msgid "Each parent item gets a button that opens and closes its submenu; the item itself still links to its page."
 msgstr ""
 
 msgid "Sidebar Tabs"

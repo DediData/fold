@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.31.0
+Version: 5.32.0
 */
 
 /*
@@ -752,6 +752,100 @@ body > header a {
 	padding-block: 0.3rem;
 	padding-inline: 0.75rem;
 	white-space: normal;
+}
+
+/* Navigation Menu widget submenu toggles (ADR-0040). The toggle stays hidden and every submenu visible
+   until fold-widget-menu.js adds .fold-submenu-js, so the menu works without JavaScript. */
+.widget_nav_menu .fold-submenu-toggle[hidden],
+.widget_nav_menu .fold-widget-submenu[hidden] {
+	display: none;
+}
+
+.widget_nav_menu .fold-submenu-js .menu-item-has-children {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+}
+
+/* The link keeps its full width; the toggle sits over its inline end. */
+.widget_nav_menu .fold-submenu-js .menu-item-has-children > a {
+	grid-row: 1;
+	grid-column: 1 / -1;
+	min-width: 0;
+	padding-inline-end: 2.5rem;
+}
+
+.widget_nav_menu .fold-submenu-js .menu-item-has-children > .fold-submenu-toggle {
+	position: relative;
+	z-index: 1;
+	grid-row: 1;
+	grid-column: 2;
+	margin-inline-end: 0.25rem;
+}
+
+.widget_nav_menu .fold-submenu-js .menu-item-has-children > .fold-widget-submenu {
+	grid-row: 2;
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+.widget_nav_menu .fold-widget-submenu .fold-submenu-toggle {
+	margin-bottom: 0;
+}
+
+.widget_nav_menu .fold-submenu-toggle {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	margin-bottom: 0.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--bs-border-radius);
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+@media (hover: hover) {
+
+	.widget_nav_menu .fold-submenu-toggle:hover {
+		background-color: var(--bs-tertiary-bg);
+		color: rgba(var(--bs-link-color-rgb), var(--bs-link-opacity, 1));
+	}
+
+}
+
+.widget_nav_menu .fold-submenu-toggle:focus-visible {
+	outline: 2px solid rgba(var(--bs-link-color-rgb), var(--bs-link-opacity, 1));
+	outline-offset: 1px;
+}
+
+/* Collapsed: the chevron points to the inline end (right in LTR, left in RTL); open: down. */
+.widget_nav_menu .fold-submenu-toggle i {
+	font-size: 0.75rem;
+	transform: rotate(-90deg);
+	transition: transform 0.2s ease;
+}
+
+.widget_nav_menu .fold-submenu-toggle[aria-expanded="true"] i {
+	transform: none;
+}
+
+.widget_nav_menu .fold-widget-submenu.fold-submenu-animating {
+	overflow: hidden;
+	transition: height 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.widget_nav_menu .fold-submenu-toggle i,
+	.widget_nav_menu .fold-widget-submenu.fold-submenu-animating {
+		transition: none;
+	}
+
 }
 
 @media screen and (min-width: 768px) {

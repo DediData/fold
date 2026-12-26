@@ -174,6 +174,57 @@
 		setIds( ids );
 	}
 
+	// Drag and drop reordering; the move buttons stay for keyboard users.
+	let dragId = '';
+	function clearDropMarks( list ) {
+		list.querySelectorAll( '.is-drop-before, .is-drop-after' ).forEach( function ( node ) {
+			node.classList.remove( 'is-drop-before', 'is-drop-after' );
+		} );
+	}
+
+	function dropAfter( item, event ) {
+		const box = item.getBoundingClientRect();
+		return event.clientY > box.top + ( box.height / 2 );
+	}
+
+	function makeDraggable( item, id, list ) {
+		item.draggable = true;
+		item.addEventListener( 'dragstart', function ( event ) {
+			dragId = id;
+			item.classList.add( 'is-dragging' );
+			if ( event.dataTransfer ) {
+				event.dataTransfer.effectAllowed = 'move';
+				event.dataTransfer.setData( 'text/plain', id );
+			}
+		} );
+		item.addEventListener( 'dragend', function () {
+			dragId = '';
+			item.classList.remove( 'is-dragging' );
+			clearDropMarks( list );
+		} );
+		item.addEventListener( 'dragover', function ( event ) {
+			if ( ! dragId || dragId === id ) {
+				return;
+			}
+			event.preventDefault();
+			clearDropMarks( list );
+			item.classList.add( dropAfter( item, event ) ? 'is-drop-after' : 'is-drop-before' );
+		} );
+		item.addEventListener( 'drop', function ( event ) {
+			event.preventDefault();
+			if ( ! dragId || dragId === id ) {
+				return;
+			}
+			const after = dropAfter( item, event );
+			const ids = getIds().filter( function ( other ) {
+				return other !== dragId;
+			} );
+			ids.splice( ids.indexOf( id ) + ( after ? 1 : 0 ), 0, dragId );
+			dragId = '';
+			setIds( ids );
+		} );
+	}
+
 	function renderList( list ) {
 		const ids = getIds();
 		while ( list.firstChild ) {
@@ -185,6 +236,11 @@
 		}
 		ids.forEach( function ( id, index ) {
 			const item = el( 'li', 'fold-slides-item' );
+			const handle = el( 'span', 'fold-slides-handle dashicons dashicons-menu' );
+			handle.setAttribute( 'aria-hidden', 'true' );
+			handle.title = l10n.drag;
+			item.appendChild( handle );
+			makeDraggable( item, id, list );
 			const open = el( 'button', 'button-link fold-slides-open' );
 			open.type = 'button';
 			open.title = l10n.edit;

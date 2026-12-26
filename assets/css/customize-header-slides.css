@@ -14,6 +14,24 @@
 	background: #fff;
 }
 
+.fold-slides-handle {
+	flex: 0 0 auto;
+	color: #8c8f94;
+	cursor: move;
+}
+
+.fold-slides-item.is-dragging {
+	opacity: 0.5;
+}
+
+.fold-slides-item.is-drop-before {
+	box-shadow: 0 -3px 0 #2271b1;
+}
+
+.fold-slides-item.is-drop-after {
+	box-shadow: 0 3px 0 #2271b1;
+}
+
 .fold-slides-open {
 	display: flex;
 	flex: 1 1 auto;

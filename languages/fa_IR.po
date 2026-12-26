@@ -466,6 +466,9 @@ msgstr "افزودن اسلاید"
 msgid "Choose slide images"
 msgstr "انتخاب تصاویر اسلاید"
 
+msgid "Drag to reorder"
+msgstr "برای جابه‌جایی بکشید"
+
 msgid "Move up"
 msgstr "انتقال به بالا"
 
@@ -883,5 +886,4 @@ msgid "Read more about %s"
 msgstr "بیشتر درباره %s"
 
 msgid "Popup Widget"
-
 msgstr "ابزارک پنجره بازشو"

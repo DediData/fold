@@ -291,6 +291,7 @@ final class Header_Slides {
 				'slideTitle' => __( 'Slide %1$d: %2$s', 'fold' ),
 				'add'        => __( 'Add slides', 'fold' ),
 				'choose'     => __( 'Choose slide images', 'fold' ),
+				'drag'       => __( 'Drag to reorder', 'fold' ),
 				'moveUp'     => __( 'Move up', 'fold' ),
 				'moveDown'   => __( 'Move down', 'fold' ),
 				'remove'     => __( 'Remove from slider', 'fold' ),

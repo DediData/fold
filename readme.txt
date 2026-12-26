@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.20.0 =
+* Header Slides: reorder slides by drag and drop
+
 = 5.19.0 =
 * Header Slides: add, remove and reorder slides in the Customizer, and edit new slides right away
 

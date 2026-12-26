@@ -344,6 +344,16 @@ final class Theme_Assets {
 			$locale_font = 'Roboto';
 		}//end if
 
+		/**
+		 * Filters the font family list of body text or headings (ADR-0027).
+		 * Only letters, digits, spaces, commas, hyphens and quotes are kept.
+		 *
+		 * @param string $font    Font family list. Default the locale font.
+		 * @param string $context 'body' or 'headings'.
+		 */
+		$body_font    = self::clean_font_family( apply_filters( 'fold_font_family', $locale_font, 'body' ), $locale_font );
+		$heading_font = self::clean_font_family( apply_filters( 'fold_font_family', $locale_font, 'headings' ), $locale_font );
+
 		$custom_style = '
 			html,
 			body,
@@ -371,7 +381,7 @@ final class Theme_Assets {
 			.rtl #wpadminbar *,
 			#wpadminbar>#wp-toolbar>#wp-admin-bar-top-secondary>#wp-admin-bar-search #adminbarsearch input.adminbar-input,
 			.no-font-face #wpadminbar #wp-admin-bar-menu-toggle span.ab-icon:before {
-				font-family: ' . $locale_font . ', Tahoma, Arial, Helvetica, sans-serif;
+				font-family: ' . $body_font . ', Tahoma, Arial, Helvetica, sans-serif;
 			}
 
 			.main-navigation,
@@ -411,7 +421,7 @@ final class Theme_Assets {
 			.mejs-container *,
 			.wp-editor-area,
 			.rtl .wp-editor-area {
-				font-family: ' . $locale_font . ', Tahoma, Arial, Helvetica, sans-serif !important;
+				font-family: ' . $body_font . ', Tahoma, Arial, Helvetica, sans-serif !important;
 			}
 
 			.entry-title,
@@ -431,10 +441,26 @@ final class Theme_Assets {
 			.jumbotron h5,
 			.jumbotron h6,
 			h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h5, .h5, h6, .h6{
-				font-family: ' . $locale_font . ', Arial, sans-serif !important;
+				font-family: ' . $heading_font . ', Arial, sans-serif !important;
 				font-weight: bold;
 			}
 		';
 		wp_add_inline_style( 'theme-style', $custom_style );
+	}
+
+	/**
+	 * Keeps a filtered font family list safe for CSS.
+	 *
+	 * @param mixed  $font     Filtered value.
+	 * @param string $fallback Value used when the filtered one is empty or invalid.
+	 * @return string
+	 */
+	private static function clean_font_family( $font, string $fallback ): string {
+		if ( ! is_string( $font ) ) {
+			return $fallback;
+		}
+		$font = preg_replace( '/[^A-Za-z0-9 ,"\'-]/', '', $font );
+		$font = is_string( $font ) ? trim( $font, ' ,' ) : '';
+		return '' === $font ? $fallback : $font;
 	}
 }

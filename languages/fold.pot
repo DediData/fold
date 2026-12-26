@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T16:52:42+00:00\n"
-"Project-Id-Version: Fold Pro 5.22.0\n"
+"POT-Creation-Date: 2026-12-26T16:57:15+00:00\n"
+"Project-Id-Version: Fold Pro 5.23.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -843,6 +843,54 @@ msgid "Dark"
 msgstr ""
 
 msgid "Menu item image"
+msgstr ""
+
+msgid "Teal"
+msgstr ""
+
+msgid "Forest"
+msgstr ""
+
+msgid "Sunset"
+msgstr ""
+
+msgid "Grape"
+msgstr ""
+
+msgid "Rose"
+msgstr ""
+
+msgid "Graphite"
+msgstr ""
+
+msgid "System fonts"
+msgstr ""
+
+msgid "Classic serif"
+msgstr ""
+
+msgid "Serif headings"
+msgstr ""
+
+msgid "Presets"
+msgstr ""
+
+msgid "Theme default (your colors)"
+msgstr ""
+
+msgid "Color preset"
+msgstr ""
+
+msgid "Replaces the light and dark primary colors while selected."
+msgstr ""
+
+msgid "Theme default"
+msgstr ""
+
+msgid "Font preset"
+msgstr ""
+
+msgid "Changes the Latin font; the font for the site language stays as a fallback."
 msgstr ""
 
 msgid "Reading"

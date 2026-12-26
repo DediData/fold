@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T16:48:31+00:00\n"
-"Project-Id-Version: Fold Pro 5.21.0\n"
+"POT-Creation-Date: 2026-12-26T16:52:42+00:00\n"
+"Project-Id-Version: Fold Pro 5.22.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -843,6 +843,30 @@ msgid "Dark"
 msgstr ""
 
 msgid "Menu item image"
+msgstr ""
+
+msgid "Reading"
+msgstr ""
+
+msgid "Table of contents"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Posts and pages"
+msgstr ""
+
+msgid "Lists the headings (H2 and H3) at the top of long posts."
+msgstr ""
+
+msgid "Minimum headings for the table of contents"
+msgstr ""
+
+msgid "Reading progress bar"
+msgstr ""
+
+msgid "A thin bar at the top of posts that fills as the visitor reads."
 msgstr ""
 
 msgid "Toggle General Settings"

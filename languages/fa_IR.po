@@ -18,7 +18,7 @@ msgstr ""
 
 #. Theme Name of the theme
 msgid "Fold Pro"
-msgstr "Fold Pro"
+msgstr "فولد پرو"
 
 #. Theme URI of the theme
 msgid "https://dedidata.com/fold-pro/"
@@ -846,6 +846,30 @@ msgstr "تیره"
 
 msgid "Menu item image"
 msgstr "تصویر مورد منو"
+
+msgid "Reading"
+msgstr "مطالعه"
+
+msgid "Table of contents"
+msgstr "فهرست مطالب"
+
+msgid "Off"
+msgstr "خاموش"
+
+msgid "Posts and pages"
+msgstr "نوشته‌ها و برگه‌ها"
+
+msgid "Lists the headings (H2 and H3) at the top of long posts."
+msgstr "عنوان‌های H2 و H3 را در بالای نوشته‌های بلند فهرست می‌کند."
+
+msgid "Minimum headings for the table of contents"
+msgstr "کمترین تعداد عنوان برای فهرست مطالب"
+
+msgid "Reading progress bar"
+msgstr "نوار پیشرفت مطالعه"
+
+msgid "A thin bar at the top of posts that fills as the visitor reads."
+msgstr "نواری باریک در بالای نوشته‌ها که با پیشرفت خواندن پر می‌شود."
 
 msgid "Toggle General Settings"
 msgstr "باز و بسته کردن تنظیمات عمومی"

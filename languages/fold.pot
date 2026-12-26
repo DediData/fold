@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T17:04:51+00:00\n"
-"Project-Id-Version: Fold Pro 5.24.0\n"
+"POT-Creation-Date: 2026-12-26T17:16:00+00:00\n"
+"Project-Id-Version: Fold Pro 5.25.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -960,6 +960,67 @@ msgid "Loading..."
 msgstr ""
 
 msgid "Unable to load options. Please try again."
+msgstr ""
+
+msgid "WooCommerce"
+msgstr ""
+
+msgid "Off-canvas cart"
+msgstr ""
+
+msgid "The cart icon and Add to cart open a side panel with the cart instead of the cart page."
+msgstr ""
+
+msgid "Product quick view"
+msgstr ""
+
+msgid "Adds a Quick view link to product lists that shows the product in a dialog."
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "The product could not be loaded."
+msgstr ""
+
+msgid "View full details"
+msgstr ""
+
+msgid "Choose options"
+msgstr ""
+
+msgid "Add to cart"
+msgstr ""
+
+msgid "Adding…"
+msgstr ""
+
+msgid "Added to cart."
+msgstr ""
+
+msgid "The product could not be added to the cart."
+msgstr ""
+
+msgid "Quantity"
+msgstr ""
+
+msgid "On sale"
+msgstr ""
+
+#. translators: %s: average rating, such as 4.5.
+#, php-format
+msgid "Rated %s out of 5"
+msgstr ""
+
+#. translators: %s: product name.
+#, php-format
+msgid "Quick view: %s"
+msgstr ""
+
+msgid "Quick view"
+msgstr ""
+
+msgid "Cart"
 msgstr ""
 
 #. translators: %s: search query

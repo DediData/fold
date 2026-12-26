@@ -964,6 +964,67 @@ msgstr "در حال بارگذاری..."
 msgid "Unable to load options. Please try again."
 msgstr "بارگذاری گزینه‌ها ممکن نشد. لطفاً دوباره تلاش کنید."
 
+msgid "WooCommerce"
+msgstr "ووکامرس"
+
+msgid "Off-canvas cart"
+msgstr "سبد خرید کشویی"
+
+msgid "The cart icon and Add to cart open a side panel with the cart instead of the cart page."
+msgstr "آیکون سبد خرید و «افزودن به سبد» به جای صفحه سبد خرید، پنلی کناری با محتوای سبد باز می‌کنند."
+
+msgid "Product quick view"
+msgstr "نمایش سریع محصول"
+
+msgid "Adds a Quick view link to product lists that shows the product in a dialog."
+msgstr "به فهرست محصولات پیوند «نمایش سریع» اضافه می‌کند که محصول را در یک پنجره نشان می‌دهد."
+
+msgid "Loading…"
+msgstr "در حال بارگذاری…"
+
+msgid "The product could not be loaded."
+msgstr "بارگذاری محصول ممکن نشد."
+
+msgid "View full details"
+msgstr "مشاهده جزئیات کامل"
+
+msgid "Choose options"
+msgstr "انتخاب گزینه‌ها"
+
+msgid "Add to cart"
+msgstr "افزودن به سبد خرید"
+
+msgid "Adding…"
+msgstr "در حال افزودن…"
+
+msgid "Added to cart."
+msgstr "به سبد خرید اضافه شد."
+
+msgid "The product could not be added to the cart."
+msgstr "افزودن محصول به سبد خرید ممکن نشد."
+
+msgid "Quantity"
+msgstr "تعداد"
+
+msgid "On sale"
+msgstr "حراج"
+
+#. translators: %s: average rating, such as 4.5.
+#, php-format
+msgid "Rated %s out of 5"
+msgstr "امتیاز %s از ۵"
+
+#. translators: %s: product name.
+#, php-format
+msgid "Quick view: %s"
+msgstr "نمایش سریع: %s"
+
+msgid "Quick view"
+msgstr "نمایش سریع"
+
+msgid "Cart"
+msgstr "سبد خرید"
+
 #. translators: %s: search query
 #, php-format
 msgid "Search Results for: %s"

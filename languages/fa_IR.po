@@ -897,6 +897,20 @@ msgstr "تیره"
 msgid "Menu item image"
 msgstr "تصویر مورد منو"
 
+msgid "This menu is larger than the server accepts"
+msgstr "این فهرست از ظرفیت سرور بزرگ‌تر است"
+
+#. translators: 1: number of fields the menu form sends, 2: the server limit (max_input_vars).
+#, php-format
+msgid "Saving this menu sends %1$s fields, but the server accepts only %2$s (PHP max_input_vars). Some menu items or their settings may not be saved."
+msgstr "ذخیرهٔ این فهرست %1$s فیلد می‌فرستد، اما سرور فقط %2$s فیلد می‌پذیرد (max_input_vars در PHP). ممکن است برخی از موارد فهرست یا تنظیمات آن‌ها ذخیره نشوند."
+
+msgid "Ask your host to raise max_input_vars (for example to 5000) in php.ini or .user.ini, or split the menu into smaller menus."
+msgstr "از میزبان خود بخواهید مقدار max_input_vars را در php.ini یا .user.ini بیشتر کند (مثلاً ۵۰۰۰)، یا فهرست را به چند فهرست کوچک‌تر تقسیم کنید."
+
+msgid "Save anyway"
+msgstr "با این حال ذخیره شود"
+
 msgid "Teal"
 msgstr "سبزآبی"
 

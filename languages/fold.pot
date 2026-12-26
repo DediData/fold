@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T18:11:10+00:00\n"
-"Project-Id-Version: Fold Pro 5.28.0\n"
+"POT-Creation-Date: 2026-12-26T19:07:59+00:00\n"
+"Project-Id-Version: Fold Pro 5.30.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -893,6 +893,20 @@ msgid "Dark"
 msgstr ""
 
 msgid "Menu item image"
+msgstr ""
+
+msgid "This menu is larger than the server accepts"
+msgstr ""
+
+#. translators: 1: number of fields the menu form sends, 2: the server limit (max_input_vars).
+#, php-format
+msgid "Saving this menu sends %1$s fields, but the server accepts only %2$s (PHP max_input_vars). Some menu items or their settings may not be saved."
+msgstr ""
+
+msgid "Ask your host to raise max_input_vars (for example to 5000) in php.ini or .user.ini, or split the menu into smaller menus."
+msgstr ""
+
+msgid "Save anyway"
 msgstr ""
 
 msgid "Teal"

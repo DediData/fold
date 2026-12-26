@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T17:16:00+00:00\n"
-"Project-Id-Version: Fold Pro 5.25.1\n"
+"POT-Creation-Date: 2026-12-26T17:21:07+00:00\n"
+"Project-Id-Version: Fold Pro 5.26.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -948,6 +948,18 @@ msgid "Reading progress bar"
 msgstr ""
 
 msgid "A thin bar at the top of posts that fills as the visitor reads."
+msgstr ""
+
+msgid "Related posts"
+msgstr ""
+
+msgid "Shows posts from the same categories after each post."
+msgstr ""
+
+msgid "Number of related posts"
+msgstr ""
+
+msgid "Related posts layout"
 msgstr ""
 
 msgid "Toggle General Settings"

@@ -952,6 +952,18 @@ msgstr "نوار پیشرفت مطالعه"
 msgid "A thin bar at the top of posts that fills as the visitor reads."
 msgstr "نواری باریک در بالای نوشته‌ها که با پیشرفت خواندن پر می‌شود."
 
+msgid "Related posts"
+msgstr "نوشته‌های مرتبط"
+
+msgid "Shows posts from the same categories after each post."
+msgstr "پس از هر نوشته، نوشته‌هایی از همان دسته‌ها را نمایش می‌دهد."
+
+msgid "Number of related posts"
+msgstr "تعداد نوشته‌های مرتبط"
+
+msgid "Related posts layout"
+msgstr "چیدمان نوشته‌های مرتبط"
+
 msgid "Toggle General Settings"
 msgstr "باز و بسته کردن تنظیمات عمومی"
 

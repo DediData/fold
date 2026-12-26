@@ -33,6 +33,11 @@ if ( false === strpos( get_page_template(), 'template-fullwidth.php' ) ) {
 	</div>
 </article>
 <?php
+/**
+ * Fires after the post article, before the comments (singular and blog views).
+ */
+do_action( 'fold_after_entry' );
+
 // If comments are open or we have at least one comment, load up the comment template.
 if ( comments_open() || intval( get_comments_number() ) > 0 ) {
 	comments_template();

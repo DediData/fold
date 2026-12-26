@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.28.0 =
+* Tabbed widget area (Sidebar Tabs): lazy, persistent, linkable tabs.
+
 = 5.25.1 =
 * Fix: pages without a header image no longer scroll sideways because of closed menu panels.
 

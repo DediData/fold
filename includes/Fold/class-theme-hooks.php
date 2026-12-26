@@ -45,6 +45,7 @@ final class Theme_Hooks {
 	public function register(): void {
 		add_action( 'after_setup_theme', array( $this->theme, 'setup' ), 10, 0 );
 		add_action( 'widgets_init', array( $this->theme, 'widgets_init' ), 10, 0 );
+		Widget_Tabs::register_hooks();
 		add_action( 'wp_enqueue_scripts', array( $this->theme, 'enqueue_all' ), 10, 0 );
 		add_action( 'customize_register', array( '\Fold\Customizer', 'register' ) );
 		add_action( 'customize_preview_init', array( '\Fold\Customizer', 'live_preview' ) );

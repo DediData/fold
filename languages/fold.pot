@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T17:21:07+00:00\n"
-"Project-Id-Version: Fold Pro 5.26.0\n"
+"POT-Creation-Date: 2026-12-26T17:27:13+00:00\n"
+"Project-Id-Version: Fold Pro 5.27.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -717,6 +717,20 @@ msgid "Edit"
 msgstr ""
 
 msgid "Add a menu"
+msgstr ""
+
+msgid "Sidebar Tabs"
+msgstr ""
+
+msgid "Each widget here becomes a tab at the top of the sidebar; the widget title (or its first heading) is the tab label."
+msgstr ""
+
+#. translators: %s: tab number.
+#, php-format
+msgid "Tab %s"
+msgstr ""
+
+msgid "Sidebar tabs"
 msgstr ""
 
 msgid "Image"

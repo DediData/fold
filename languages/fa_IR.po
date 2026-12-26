@@ -721,6 +721,20 @@ msgstr "ویرایش"
 msgid "Add a menu"
 msgstr "افزودن منو"
 
+msgid "Sidebar Tabs"
+msgstr "زبانه‌های ابزارک کناری"
+
+msgid "Each widget here becomes a tab at the top of the sidebar; the widget title (or its first heading) is the tab label."
+msgstr "هر ابزارک این بخش یک زبانه در بالای ستون کناری می‌شود؛ عنوان ابزارک (یا نخستین سرتیتر آن) برچسب زبانه است."
+
+#. translators: %s: tab number.
+#, php-format
+msgid "Tab %s"
+msgstr "زبانه %s"
+
+msgid "Sidebar tabs"
+msgstr "زبانه‌های ستون کناری"
+
 msgid "Image"
 msgstr "تصویر"
 

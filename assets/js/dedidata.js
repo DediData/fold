@@ -716,7 +716,7 @@
 			addClasses( all( '#top-menu img, #no-header-top-menu img' ), 'transition' );
 
 			/* Start open submenus by default on mobile devices. */
-			const mobileSubmenuSelector = '#top-navbar-collapse .menu-item-has-children, #header-navbar-collapse .menu-item-has-children, .widget_nav_menu .menu-item-has-children';
+			const mobileSubmenuSelector = '#top-navbar-collapse .menu-item-has-children, #header-navbar-collapse .menu-item-has-children';
 			let wasMobileViewport = null;
 			function openSubMenus( resetDismissed ) {
 				const subMenus = all( mobileSubmenuSelector );

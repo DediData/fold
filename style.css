@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.29.1
+Version: 5.30.0
 */
 
 /*
@@ -597,8 +597,7 @@ body > header a {
 	}
 
 	/* Allow Escape to dismiss default-open mobile dropdowns. */
-	.navbar .open.escape-dismissed > .dropdown-menu,
-	.widget_nav_menu .open.escape-dismissed > .dropdown-menu {
+	.navbar .open.escape-dismissed > .dropdown-menu {
 		display: none;
 	}
 
@@ -618,14 +617,6 @@ body > header a {
 
 	.dropdown-menu > li {
 		flex: 1 0 100%; /* Stacks columns vertically on very small screens */
-	}
-
-	.widget_nav_menu .dropdown-menu {
-		display: contents;
-	}
-
-	.widget_nav_menu li {
-		text-align: center;
 	}
 
 	.dropdown-menu .inner-menu {
@@ -738,38 +729,33 @@ body > header a {
 	display: block;
 }
 
+/* Navigation Menu widget (ADR-0035): a plain vertical list; submenus are nested lists, always shown, never flyouts. */
+.widget_nav_menu .menu-item-has-children > .sub-menu,
+.widget_nav_menu .fold-widget-submenu {
+	position: static;
+	display: block;
+	margin-block: 0 0.25rem;
+	margin-inline: 0.75rem 0;
+	padding: 0;
+	padding-inline-start: 0.5rem;
+	border-inline-start: 2px solid var(--bs-border-color);
+	list-style: none;
+}
+
+.widget_nav_menu .fold-widget-submenu > li {
+	display: block;
+	width: auto;
+}
+
+.widget_nav_menu .fold-widget-submenu .nav-link {
+	display: block;
+	padding-block: 0.3rem;
+	padding-inline: 0.75rem;
+	white-space: normal;
+}
+
 @media screen and (min-width: 768px) {
 
-	.widget_nav_menu .dropdown-menu {
-		display: block;
-		opacity: 0;
-		visibility: hidden;
-		pointer-events: none;
-		border: none;
-		transform: translatex(20px);
-		transition: opacity 0.6s cubic-bezier(0.19, 1, 0.22, 1), visibility 0.6s cubic-bezier(0.19, 1, 0.22, 1), transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-		border-bottom: 2px groove var(--bs-primary);
-		margin-top: 8px;
-		left: 90%;
-		top: 0;
-		border-radius: 10px;
-	}
-
-	.widget_nav_menu .dropdown:hover:not(.escape-dismissed) > .dropdown-menu,
-	.widget_nav_menu .dropdown:focus-within:not(.escape-dismissed) > .dropdown-menu,
-	.widget_nav_menu .dropdown.show:not(.escape-dismissed) > .dropdown-menu,
-	.widget_nav_menu .open:not(.escape-dismissed) > .dropdown-menu {
-		opacity: 1;
-		visibility: visible;
-		pointer-events: unset;
-		transform: none;
-	}
-
-	.widget_nav_menu .dropdown-menu > li {
-		width: 100%;
-	}
-
-	.widget_nav_menu .dropdown-menu .submenu-link,
 	.dropdown-menu a,
 	.menu-item-description {
 		white-space: normal;
@@ -1882,13 +1868,6 @@ span a .fa {
 	.flip-back figcaption {
 		transition: none !important;
 		transition-delay: 0s !important;
-	}
-}
-
-/* Keep widget dropdowns visible on mobile widths above the compact layout. */
-@media (min-width: 481px) and (max-width: 767px) {
-	.widget_nav_menu .open > .dropdown-menu {
-		display: block;
 	}
 }
 

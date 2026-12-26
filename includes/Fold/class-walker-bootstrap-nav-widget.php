@@ -22,9 +22,8 @@ final class Walker_Bootstrap_Nav_Widget extends \Walker_Nav_Menu {
 	 * @return void
 	 */
 	public function start_lvl( &$output, $depth = 0, $args = null ) {
-		$classes = 0 === $depth
-			? array( 'dropdown-menu', 'shadow', 'p-2' )
-			: array( 'inner-menu' );
+		// Widget menus are plain vertical lists: submenus are nested lists, never dropdowns (ADR-0035).
+		$classes = array( 'sub-menu', 'fold-widget-submenu', 'list-unstyled' );
 
 		/**
 		 * Filters the CSS classes applied to a menu's submenu list element.
@@ -199,26 +198,9 @@ final class Walker_Bootstrap_Nav_Widget extends \Walker_Nav_Menu {
 			$atts['target'] = (string) $data_object->target;
 			$atts['rel']    = (string) $data_object->xfn;
 			$atts['class']  = 'shadow-sm rounded mb-1';
-			// If item has_children add atts to a.
-			if ( $args->has_children && 0 === $depth ) {
-				// $atts['href']          = '#';
-				$atts['href']          = (string) $data_object->url;
-				$atts['class']        .= ' dropDownT nav-link';
-				$atts['data-bs-toggle'] = 'dropdown';
-				$atts['aria-expanded'] = 'false';
-			} else {
-				$atts['href']   = (string) $data_object->url;
-				$atts['class'] .= ' nav-link';
-				if ( 0 < $depth ) {
-					$atts['class'] .= ' submenu-link mb-1 p-2';
-				}
-				if ( 1 === $depth ) {
-					$atts['class'] .= ' submenu-title-link shadow-sm rounded px-1 py-2 mb-1';
-				}
-				if ( $depth > 1 ) {
-					$atts['class'] .= ' submenu-child-link shadow-sm rounded px-1 py-2 my-1';
-				}
-			}//end if
+			// Every item, with or without children, is a normal link (ADR-0035).
+			$atts['href']  = (string) $data_object->url;
+			$atts['class'] = 0 === $depth ? 'shadow-sm rounded mb-1 nav-link' : 'nav-link submenu-link';
 
 			// Match WordPress core by identifying the current menu item for assistive technology.
 			$atts['aria-current'] = ! empty( $data_object->current ) ? 'page' : '';
@@ -304,12 +286,8 @@ final class Walker_Bootstrap_Nav_Widget extends \Walker_Nav_Menu {
 			}//end if
 
 			$description_span = (string) $data_object->description && 0 < $depth ? '<span class="menu-item-description"><small>' . esc_html( (string) $data_object->description ) . '</small></span>' : '';
-			$arrow_icon       = '';
-			if ( 1 === $depth && $args->has_children ) {
-				$arrow_icon = ' <i class="fas fa-2xs fa-angle-double-down" aria-hidden="true"></i>';
-			}
-			$item_output .= $args->link_before . $title . $arrow_icon . $description_span . $args->link_after;
-			$item_output .= $args->has_children && 0 === $depth ? ' <i class="fas fa-2xs fa-angle-double-down" aria-hidden="true"></i></a>' : '</a>';
+
+			$item_output .= $args->link_before . $title . $description_span . $args->link_after . '</a>';
 			$item_output .= $args->after;
 
 			/**
@@ -370,15 +348,6 @@ final class Walker_Bootstrap_Nav_Widget extends \Walker_Nav_Menu {
 		if ( is_object( $args[0] ) ) {
 			$args[0]->has_children = isset( $children_elements[ $element->$id_field ] );
 		}
-		$is_dropdown = isset( $children_elements[ $element->ID ] ) && 0 === $depth;
-		if ( $is_dropdown ) {
-			$element->classes[] = 'dropdown';
-		}
-
-		if ( $element && ( 1 === $depth ) ) {
-			$element->classes[] = 'col menu-col col-lg-3 col-md-4 col-sm-6';
-		}
-
 		parent::display_element( $element, $children_elements, $max_depth, $depth, $args, $output );
 	}
 

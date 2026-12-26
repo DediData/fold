@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.30.0 =
+* Navigation Menu widget: plain vertical list with nested submenus in the widget editor preview and on the front end (ADR-0035)
+
 = 5.29.1 =
 * Sidebar Tabs: clicking a tab keeps the scroll position; direct #fold-tab links still open the tab (ADR-0034)
 

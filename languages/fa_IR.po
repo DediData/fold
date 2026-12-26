@@ -730,6 +730,17 @@ msgstr "لایسنس Fold Pro غیرفعال یا منقضی شده است. ام
 msgid "Fold Pro license could not be verified. Pro features are unavailable in the administration area until the license can be verified. The public website remains available."
 msgstr "لایسنس Fold Pro تأیید نشد. تا تأیید لایسنس، امکانات Pro در پیشخوان در دسترس نیستند. سایت برای بازدیدکنندگان در دسترس می‌ماند."
 
+msgid "Posts"
+msgstr "نوشته‌ها"
+
+msgid "Products"
+msgstr "محصولات"
+
+#. translators: 1: content type (Posts or Products), 2: category name
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
 msgid "Slide button text"
 msgstr "متن دکمه اسلاید"
 
@@ -772,6 +783,70 @@ msgstr "مدت نمایش اسلاید (ثانیه)"
 msgid "2 to 30. Leave empty for the default."
 msgstr "از ۲ تا ۳۰. برای مقدار پیش‌فرض خالی بگذارید."
 
+msgid "Fold Pro menu options"
+msgstr "گزینه‌های منوی فولد پرو"
+
+msgid "Show the submenu as a mega menu"
+msgstr "نمایش زیرمنو به‌صورت مگامنو"
+
+msgid "Columns"
+msgstr "ستون‌ها"
+
+#. Template Name of the theme
+msgid "Full width"
+msgstr "تمام‌عرض"
+
+msgid "Content column"
+msgstr "ستون محتوا"
+
+msgid "None"
+msgstr "هیچ‌کدام"
+
+msgid "Items"
+msgstr "تعداد موارد"
+
+msgid "The content column shows the latest posts or products of a category."
+msgstr "ستون محتوا آخرین نوشته‌ها یا محصولات یک دسته را نشان می‌دهد."
+
+msgid "Select image"
+msgstr "انتخاب تصویر"
+
+msgid "Remove image"
+msgstr "حذف تصویر"
+
+msgid "Short description"
+msgstr "توضیح کوتاه"
+
+msgid "Badge"
+msgstr "نشان"
+
+msgid "e.g. New"
+msgstr "مثلاً جدید"
+
+msgid "Badge color"
+msgstr "رنگ نشان"
+
+msgid "Blue"
+msgstr "آبی"
+
+msgid "Green"
+msgstr "سبز"
+
+msgid "Red"
+msgstr "قرمز"
+
+msgid "Yellow"
+msgstr "زرد"
+
+msgid "Light blue"
+msgstr "آبی روشن"
+
+msgid "Dark"
+msgstr "تیره"
+
+msgid "Menu item image"
+msgstr "تصویر مورد منو"
+
 msgid "Toggle General Settings"
 msgstr "باز و بسته کردن تنظیمات عمومی"
 
@@ -792,10 +867,6 @@ msgstr "نتایج جستجو برای: %s"
 #, php-format
 msgid "No results found for \"%s\". Try another search."
 msgstr "نتیجه‌ای برای «%s» پیدا نشد. جستجوی دیگری امتحان کنید."
-
-#. Template Name of the theme
-msgid "Full width"
-msgstr "تمام‌عرض"
 
 #. Template Name of the theme
 msgid "No Header"

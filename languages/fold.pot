@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T10:06:43+00:00\n"
-"Project-Id-Version: Fold Pro 5.19.0\n"
+"POT-Creation-Date: 2026-12-26T16:48:31+00:00\n"
+"Project-Id-Version: Fold Pro 5.21.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -728,6 +728,17 @@ msgstr ""
 msgid "Fold Pro license could not be verified. Pro features are unavailable in the administration area until the license can be verified. The public website remains available."
 msgstr ""
 
+msgid "Posts"
+msgstr ""
+
+msgid "Products"
+msgstr ""
+
+#. translators: 1: content type (Posts or Products), 2: category name
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
 msgid "Slide button text"
 msgstr ""
 
@@ -770,6 +781,70 @@ msgstr ""
 msgid "2 to 30. Leave empty for the default."
 msgstr ""
 
+msgid "Fold Pro menu options"
+msgstr ""
+
+msgid "Show the submenu as a mega menu"
+msgstr ""
+
+msgid "Columns"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Full width"
+msgstr ""
+
+msgid "Content column"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "The content column shows the latest posts or products of a category."
+msgstr ""
+
+msgid "Select image"
+msgstr ""
+
+msgid "Remove image"
+msgstr ""
+
+msgid "Short description"
+msgstr ""
+
+msgid "Badge"
+msgstr ""
+
+msgid "e.g. New"
+msgstr ""
+
+msgid "Badge color"
+msgstr ""
+
+msgid "Blue"
+msgstr ""
+
+msgid "Green"
+msgstr ""
+
+msgid "Red"
+msgstr ""
+
+msgid "Yellow"
+msgstr ""
+
+msgid "Light blue"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Menu item image"
+msgstr ""
+
 msgid "Toggle General Settings"
 msgstr ""
 
@@ -789,10 +864,6 @@ msgstr ""
 
 #, php-format
 msgid "No results found for \"%s\". Try another search."
-msgstr ""
-
-#. Template Name of the theme
-msgid "Full width"
 msgstr ""
 
 #. Template Name of the theme

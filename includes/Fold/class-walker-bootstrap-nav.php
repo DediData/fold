@@ -20,6 +20,13 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 	private $submenu_columns = 0;
 
 	/**
+	 * First-level menu item whose submenu is being written.
+	 *
+	 * @var \WP_Post|null
+	 */
+	private $submenu_parent = null;
+
+	/**
 	 * Starts the list before the elements are added.
 	 *
 	 * @see Walker::start_lvl()
@@ -35,6 +42,17 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		if ( 0 === $depth && $this->submenu_columns > 0 ) {
 			// Mega menu width in CSS: one column per item, four or more share fold-cols-4 (ADR-0024).
 			$classes[] = 'fold-cols-' . (string) min( 4, $this->submenu_columns );
+		}
+		if ( 0 === $depth && $this->submenu_parent ) {
+			/**
+			 * Filters the classes of a first-level submenu with its parent item (ADR-0025).
+			 * The class `is-mega` lays the submenu out as a mega panel in any menu mode.
+			 *
+			 * @param string[]  $classes The CSS classes of the submenu `<ul>`.
+			 * @param \WP_Post  $parent  The first-level menu item.
+			 * @param \stdClass $args    An object of wp_nav_menu() arguments.
+			 */
+			$classes = (array) apply_filters( 'fold_nav_submenu_classes', $classes, $this->submenu_parent, $args );
 		}
 
 		/**
@@ -68,6 +86,19 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 	 * @return void
 	 */
 	public function end_lvl( &$output, $depth = 0, $args = null ) {
+		if ( 0 === $depth && $this->submenu_parent ) {
+			/**
+			 * Filters extra HTML (list items) added at the end of a first-level submenu (ADR-0025).
+			 *
+			 * @param string    $html   Extra `<li>` elements. Default empty.
+			 * @param \WP_Post  $parent The first-level menu item.
+			 * @param \stdClass $args   An object of wp_nav_menu() arguments.
+			 */
+			$extra = apply_filters( 'fold_nav_submenu_end', '', $this->submenu_parent, $args );
+			if ( is_string( $extra ) && '' !== $extra ) {
+				$output .= wp_kses_post( $extra );
+			}
+		}
 		$output .= '</ul>';
 	}
 
@@ -393,6 +424,7 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		if ( $is_dropdown ) {
 			$element->classes[] = 'dropdown';
 			$this->submenu_columns = count( $children_elements[ $element->ID ] );
+			$this->submenu_parent  = $element instanceof \WP_Post ? $element : null;
 		}
 
 		if ( $element && ( 1 === $depth ) ) {

@@ -938,7 +938,7 @@
 				const Window100 = Math.round( width );
 				if ( isRtl() ) {
 					// RTL
-					all( ".rtl .top-menu .mega-menu .dropdown-menu" ).forEach(
+					all( ".rtl .top-menu .mega-menu .dropdown-menu, .rtl .top-menu .dropdown-menu.is-mega" ).forEach(
 						function ( dropdown ) {
 							const parent              = dropdown.parentElement;
 							const ParentListItemRight = Math.round( offset( parent ).left + outerWidth( parent ) );
@@ -967,7 +967,7 @@
 					);
 				} else {
 					// LTR
-					all( ".top-menu .mega-menu .dropdown-menu" ).forEach(
+					all( ".top-menu .mega-menu .dropdown-menu, .top-menu .dropdown-menu.is-mega" ).forEach(
 						function ( dropdown ) {
 							const ParentListItemLeft = Math.round( offset( dropdown.parentElement ).left );
 							if ( width >= 768 ) {
@@ -1003,7 +1003,7 @@
 				const Window50 = width * 0.50;
 				const Window95 = width * 0.95;
 				const rtl      = isRtl();
-				all( rtl ? ".rtl #header-menu .mega-menu .dropdown-menu" : "#header-menu .mega-menu .dropdown-menu" ).forEach(
+				all( rtl ? ".rtl #header-menu .mega-menu .dropdown-menu, .rtl #header-menu .dropdown-menu.is-mega" : "#header-menu .mega-menu .dropdown-menu, #header-menu .dropdown-menu.is-mega" ).forEach(
 					function ( dropdown ) {
 						const parent              = dropdown.parentElement;
 						const ParentContainer     = parent && parent.parentElement && parent.parentElement.parentElement ? parent.parentElement.parentElement.parentElement : null;
@@ -1057,7 +1057,7 @@
 				const Window95 = width * 0.95;
 				const rtl      = isRtl();
 				// Top and widget normal menus: fixed width, aligned to the parent's side.
-				all( rtl ? ".rtl .normal-menu .dropdown-menu" : ".normal-menu .dropdown-menu" ).forEach(
+				all( rtl ? ".rtl .normal-menu .dropdown-menu:not(.is-mega)" : ".normal-menu .dropdown-menu:not(.is-mega)" ).forEach(
 					function ( dropdown ) {
 						const parent = dropdown.parentElement;
 						const parentOnRight = rtl
@@ -1076,7 +1076,7 @@
 					}
 				);
 				// Header normal menus: positioned against the header container.
-				all( rtl ? ".rtl #header-menu .normal-menu .dropdown-menu" : "#header-menu .normal-menu .dropdown-menu" ).forEach(
+				all( rtl ? ".rtl #header-menu .normal-menu .dropdown-menu:not(.is-mega)" : "#header-menu .normal-menu .dropdown-menu:not(.is-mega)" ).forEach(
 					function ( dropdown ) {
 						const parent              = dropdown.parentElement;
 						const ParentListItemRight = offset( parent ).left + outerWidth( parent );
@@ -1128,7 +1128,7 @@
 			// Column widths and the mobile layout come from CSS (ADR-0024). Only the side a
 			// dropdown opens to needs measuring; it is done when a menu is about to open, and
 			// again after the window was resized, instead of on every resize.
-			const menuDropdowns = '.top-menu .mega-menu .dropdown-menu, #header-menu .dropdown-menu, .normal-menu .dropdown-menu';
+			const menuDropdowns = '.top-menu .mega-menu .dropdown-menu, .top-menu .dropdown-menu.is-mega, #header-menu .dropdown-menu, .normal-menu .dropdown-menu';
 			let menusPositioned = false;
 			const positionMenus = function () {
 				if ( menusPositioned ) {

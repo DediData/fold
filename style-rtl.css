@@ -629,9 +629,9 @@ body > header a {
 }
 
 /* Menu dropdown widths (ADR-0024): one 250px column per mega menu item up to 1000px (750px below 1024px); normal menus 270px. */
-.normal-menu .dropdown-menu > li,
-#top-menu .normal-menu .dropdown-menu > li,
-#no-header-top-menu .normal-menu .dropdown-menu > li {
+.normal-menu .dropdown-menu:not(.is-mega) > li,
+#top-menu .normal-menu .dropdown-menu:not(.is-mega) > li,
+#no-header-top-menu .normal-menu .dropdown-menu:not(.is-mega) > li {
 	width: 100%;
 }
 
@@ -654,7 +654,7 @@ body > header a {
 		width: 750px;
 	}
 
-	.normal-menu .dropdown-menu {
+	.normal-menu .dropdown-menu:not(.is-mega) {
 		width: 270px;
 	}
 

@@ -1109,6 +1109,12 @@ msgstr "نتایج جستجو برای: %s"
 msgid "No results found for \"%s\". Try another search."
 msgstr "نتیجه‌ای برای «%s» پیدا نشد. جستجوی دیگری امتحان کنید."
 
+msgid "Search for:"
+msgstr "جستجو برای:"
+
+msgid "Search"
+msgstr "جستجو"
+
 #. Template Name of the theme
 msgid "No Header"
 msgstr "بدون سربرگ"
@@ -1162,9 +1168,6 @@ msgstr "ناوبری اصلی"
 
 msgid "View Cart"
 msgstr "مشاهده سبد خرید"
-
-msgid "Search"
-msgstr "جستجو"
 
 msgid "Username or Email Address"
 msgstr "نام کاربری یا نشانی ایمیل"

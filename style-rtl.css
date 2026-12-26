@@ -896,6 +896,141 @@ body > header a {
 	margin: 0 auto;
 }
 
+/* Search form and Search block in widget areas (ADR-0042): input and icon button joined in one
+   rounded field with the theme's border, primary colour and focus ring; logical properties mirror
+   it in RTL; Bootstrap variables follow dark mode. */
+.fold-search-form,
+.fold-search-block {
+	width: 100%;
+	max-width: 600px;
+	margin-inline: auto;
+	text-align: start;
+}
+
+.fold-search-form .fold-search-field,
+.fold-search-block .wp-block-search__inside-wrapper {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 2.75rem;
+	padding: 0.25rem;
+	padding-inline-start: 0;
+	border: var(--bs-border-width, 1px) solid var(--bs-border-color);
+	border-radius: 50rem;
+	background-color: var(--bs-body-bg);
+	color: var(--bs-body-color);
+	transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.fold-search-form .fold-search-field:focus-within,
+.fold-search-block .wp-block-search__inside-wrapper:focus-within {
+	border-color: rgb(var(--bs-primary-rgb));
+	box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.fold-search-form .search-field,
+.fold-search-block .wp-block-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 2.25rem;
+	margin: 0;
+	padding: 0 0.5rem;
+	padding-inline-start: 1rem;
+	border: 0;
+	border-radius: 50rem;
+	outline: 0;
+	background: transparent;
+	color: var(--bs-body-color) !important; /* Beats the inline footer colour set by dedidata.js (stale after a theme switch). */
+	font: inherit;
+	line-height: 1.5;
+	box-shadow: none;
+}
+
+.fold-search-form .search-field::placeholder,
+.fold-search-block .wp-block-search__input::placeholder {
+	color: var(--bs-secondary-color);
+	opacity: 1;
+}
+
+.fold-search-form .search-field::-webkit-search-cancel-button {
+	cursor: pointer;
+}
+
+.fold-search-form .search-submit,
+.fold-search-block .wp-block-search__button {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	min-width: 2.25rem;
+	height: 2.25rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50rem;
+	background-color: rgba(var(--bs-primary-rgb), 0.12);
+	color: rgb(var(--bs-primary-rgb)) !important;
+	font-size: 0.95rem;
+	line-height: 1;
+	cursor: pointer;
+	transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+/* A Search block set to a text button keeps its text, with room for it. */
+.fold-search-block .wp-block-search__button:not(.has-icon) {
+	width: auto;
+	padding-inline: 1rem;
+}
+
+.fold-search-block .wp-block-search__button svg {
+	width: 1.25rem;
+	height: 1.25rem;
+	fill: currentcolor;
+}
+
+@media (hover: hover) {
+
+	.fold-search-form .search-submit:hover,
+	.fold-search-block .wp-block-search__button:hover {
+		background-color: rgb(var(--bs-primary-rgb));
+		color: var(--bs-body-bg) !important;
+	}
+
+}
+
+.fold-search-form .search-submit:focus-visible,
+.fold-search-block .wp-block-search__button:focus-visible {
+	outline: 2px solid rgb(var(--bs-primary-rgb));
+	outline-offset: 1px;
+}
+
+/* The Search block label stays for screen readers (the widget title names the box). */
+.fold-search-block .wp-block-search__label {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.fold-search-form .fold-search-field,
+	.fold-search-block .wp-block-search__inside-wrapper,
+	.fold-search-form .search-submit,
+	.fold-search-block .wp-block-search__button {
+		transition: none;
+	}
+
+}
+
 /* Carousel */
 .carousel-item {
 	-webkit-transition: transform 1s ease-in-out;

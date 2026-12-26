@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.33.1 =
+* Search widget, search blocks in widget areas and the theme search form: input and icon button in one rounded field with the theme's border, colours and focus ring, RTL/LTR and dark mode (ADR-0042)
+
 = 5.33.0 =
 * Navigation Menu widget: Animation speed option (Fast / Normal / Slow, default Normal 400 ms, ease-in-out) for opening and closing submenus, 120 ms hover intent, no animation with reduced motion (ADR-0041)
 

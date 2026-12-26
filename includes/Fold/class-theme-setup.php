@@ -419,6 +419,19 @@ final class Theme_Setup {
 			[data-bs-theme=dark] .form-control:focus {
 				border-color: var(--fold-dark-primary-hex) !important;
 			}
+			<?php
+			if ( '#0d6efd' === strtolower( $light_primary_hex ) ) {
+				// The default link color has 4.27:1 contrast on the light menu bars (#f8f9fa); use the darker shade there (WCAG AA 4.5:1).
+				?>
+			[data-bs-theme=light] #top-menu,
+			[data-bs-theme=light] #no-header-top-menu,
+			[data-bs-theme=light] #header-menu {
+				--bs-link-color: #0a58ca;
+				--bs-link-color-rgb: 10, 88, 202;
+			}
+				<?php
+			}
+			?>
 
 			body.custom-background {
 				<?php echo trim( $style ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS values are allowlisted and the background URL is sanitized and JSON-encoded. ?>

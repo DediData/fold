@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.20.2 =
+* Fix: menu links on the light menu bars meet WCAG AA contrast (4.5:1) with the default color
+
 = 5.20.1 =
 * Use bundled translations instead of the older WordPress.org language pack (fixes English strings in Persian admin)
 

@@ -1827,6 +1827,53 @@ span a .fa {
 	text-align: initial;
 }
 
+/* Display Posts titles and excerpts (ADR-0036): whole lines only, cut with an ellipsis; a fixed number of
+   lines (height = lines x line-height) keeps the cards of one row the same height in every layout.
+   :is(html, #primary) gives ID weight so `#primary .entry-header h4 { line-height: 35px }` cannot change the line height. */
+:is(html, #primary) .dedidata-display-posts .fold-dp-title,
+:is(html, #primary) .dedidata-display-posts .fold-dp-excerpt {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: var(--fold-dp-lines);
+	line-clamp: var(--fold-dp-lines);
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	height: calc(var(--fold-dp-lines) * var(--fold-dp-line-height) * 1em);
+	line-height: var(--fold-dp-line-height);
+}
+
+.dedidata-display-posts .fold-dp-title {
+	--fold-dp-lines: 2;
+	--fold-dp-line-height: 1.6;
+	margin: 0.5rem 0 0.25rem;
+	text-align: center;
+}
+
+.dedidata-display-posts .fold-dp-excerpt {
+	--fold-dp-lines: 4;
+	--fold-dp-line-height: 1.8;
+	margin-block-start: 0.25rem;
+	text-align: justify;
+}
+
+/* Card layouts follow the width of the widget, not the window (ADR-0036): in a sidebar or other narrow area
+   the cards take half or the full width instead of being squeezed to a quarter of it. */
+.dedidata-display-posts:not(.fold-mega-posts) {
+	container-type: inline-size;
+}
+
+@container (max-width: 480px) {
+	.dedidata-display-posts article.float-start {
+		width: 50%;
+	}
+}
+
+@container (max-width: 300px) {
+	.dedidata-display-posts article.float-start {
+		width: 100%;
+	}
+}
+
 /* Respect visitors who request reduced motion for theme-specific effects. */
 @media (prefers-reduced-motion: reduce) {
 	html,

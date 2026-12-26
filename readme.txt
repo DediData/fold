@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.30.1 =
+* Display Posts: titles and excerpts cut at whole lines with an ellipsis; aligned cards in every layout; cards follow the widget width (ADR-0036)
+
 = 5.30.0 =
 * Navigation Menu widget: plain vertical list with nested submenus in the widget editor preview and on the front end (ADR-0035)
 

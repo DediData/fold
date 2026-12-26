@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.20.1 =
+* Use bundled translations instead of the older WordPress.org language pack (fixes English strings in Persian admin)
+
 = 5.20.0 =
 * Header Slides: reorder slides by drag and drop
 

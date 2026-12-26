@@ -13,6 +13,26 @@ namespace Fold;
 final class Theme_Setup {
 
 	/**
+	 * Uses the translation file bundled with the theme instead of the language pack.
+	 *
+	 * @param string|mixed $file   Translation file path.
+	 * @param string       $domain Text domain.
+	 * @return string|mixed File to load.
+	 */
+	public function prefer_bundled_translation( $file, $domain ) {
+		if ( 'fold' !== $domain || ! is_string( $file ) ) {
+			return $file;
+		}
+		$languages = wp_normalize_path( trailingslashit( WP_LANG_DIR ) . 'themes/' );
+		$file      = wp_normalize_path( $file );
+		if ( 0 !== strpos( $file, $languages ) ) {
+			return $file;
+		}
+		$bundled = trailingslashit( get_template_directory() ) . 'languages/' . substr( basename( $file ), strlen( 'fold-' ) );
+		return is_readable( $bundled ) ? $bundled : $file;
+	}
+
+	/**
 	 * Sets up theme defaults and registers support for various WordPress features.
 	 *
 	 * Note that this function is hooked into the after_setup_theme hook, which
@@ -23,6 +43,9 @@ final class Theme_Setup {
 	 */
 	public function setup(): void {
 		// Make theme available for translation.
+		// The bundled translations are newer than the WordPress.org language
+		// pack of the free theme, which would otherwise take priority.
+		add_filter( 'load_translation_file', array( $this, 'prefer_bundled_translation' ), 10, 2 );
 		load_theme_textdomain( 'fold', get_template_directory() . '/languages' );
 
 		// Define and register starter content to showcase the theme on new sites.

@@ -1603,7 +1603,8 @@
 						const hash = this.hash;
 						const targetElement = getHashTarget( hash );
 
-						if ( ! targetElement ) {
+						// Tabs (ADR-0032) select their panel in place; they never scroll the page.
+						if ( ! targetElement || 'tab' === this.getAttribute( 'role' ) || 'tabpanel' === targetElement.getAttribute( 'role' ) ) {
 							return;
 						}
 
@@ -1619,7 +1620,8 @@
 					const hash = window.location.hash;
 					const targetElement = getHashTarget( hash );
 
-					if ( targetElement ) {
+					// A tab panel address is handled by fold-tabs.js (ADR-0032).
+					if ( targetElement && 'tabpanel' !== targetElement.getAttribute( 'role' ) ) {
 						// We need some delay to load DOM completely
 						setTimeout(
 							() => {

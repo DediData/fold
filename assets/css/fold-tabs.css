@@ -1,5 +1,15 @@
 /* Fold tabbed widget area (ADR-0032). Logical properties: LTR and RTL. */
 
+/* A direct link to a tab scrolls the tab row below the fixed top menus (same offset as in-page links). */
+.fold-tabs {
+	scroll-margin-block-start: 100px;
+}
+
+/* The browser's own scroll to #fold-tab-... keeps the tab row in view too. */
+.fold-tab-panel {
+	scroll-margin-block-start: calc(100px + 3rem);
+}
+
 .fold-tabs-nav {
 	display: flex;
 	flex-wrap: wrap;

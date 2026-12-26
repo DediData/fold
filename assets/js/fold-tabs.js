@@ -1,7 +1,8 @@
 /**
  * Fold tabs (ADR-0032, ADR-0007): a tab's content is created from its inert <template> the first
  * time the tab opens, then only hidden and shown, so its state survives. Tabs are real links
- * (#panel-id): the address selects a tab, and "open in new tab" works.
+ * (#panel-id): the address selects a tab, and "open in new tab" works. A plain click selects the tab
+ * in place: no scroll and no new history entry (the address is updated with replaceState).
  */
 ( function () {
 	'use strict';
@@ -30,7 +31,12 @@
 			}
 		} );
 		if ( focus ) {
-			tab.focus();
+			// Selecting a tab never moves the page (the tab is already where the visitor clicked).
+			try {
+				tab.focus( { preventScroll: true } );
+			} catch ( error ) {
+				tab.focus();
+			}
 		}
 	}
 
@@ -54,11 +60,10 @@
 		}
 		const tab = tabFor( id );
 		if ( tab ) {
-			activate( tab.closest( '[data-fold-tabs]' ), tab, false );
-			const panel = document.getElementById( id );
-			if ( panel ) {
-				panel.scrollIntoView( { block: 'nearest' } );
-			}
+			const tabs = tab.closest( '[data-fold-tabs]' );
+			activate( tabs, tab, false );
+			// A direct link (#fold-tab-...) shows the tab row and the opened panel below the fixed menus.
+			tabs.scrollIntoView( { block: 'start' } );
 		}
 	}
 

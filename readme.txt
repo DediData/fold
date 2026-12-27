@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.35.3 =
+* Performance: Display Posts and Related posts need fewer database queries (saved category from cache, images of a list loaded in one batch).
+
 = 5.35.2 =
 * Performance: the first post image on archives and posts loads with high priority and without the fade-in effect (other images keep it); featured images of a page's posts are loaded in one query
 

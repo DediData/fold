@@ -238,7 +238,26 @@ final class Theme_Filters {
 		if ( isset( $attr['alt'] ) && '' !== $attr['alt'] && ! array_key_exists( 'title', $attr ) ) {
 			$attr['title'] = $attr['alt'];
 		}
+		// The image WordPress chose as the likely largest above-the-fold image (fetchpriority=high, at most
+		// one per page) is painted at once: no scroll fade-in (ADR-0048; `dedidata.js` skips `.no-animation`).
+		if ( isset( $attr['fetchpriority'] ) && 'high' === $attr['fetchpriority'] && ! is_admin() ) {
+			$classes       = isset( $attr['class'] ) && is_string( $attr['class'] ) ? $attr['class'] : '';
+			$attr['class'] = trim( $classes . ' no-animation' );
+		}
 		return $attr;
+	}
+
+	/**
+	 * Loads the featured images of the main query's posts in one go before the loop (ADR-0048), like
+	 * `the_post_thumbnail()` does, instead of two queries per post with a distinct image.
+	 *
+	 * @param \WP_Query $query Query whose loop starts.
+	 * @return void
+	 */
+	public function prime_post_thumbnails( $query ): void {
+		if ( $query instanceof \WP_Query && $query->is_main_query() && ! is_admin() && 1 < (int) $query->post_count ) {
+			update_post_thumbnail_cache( $query );
+		}
 	}
 
 	/**

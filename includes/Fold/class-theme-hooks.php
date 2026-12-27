@@ -61,6 +61,7 @@ final class Theme_Hooks {
 		add_filter( 'widget_nav_menu_args', array( $this->filters, 'add_div_nav_widget' ) );
 		add_filter( 'body_class', array( $this->filters, 'body_classes' ) );
 		add_filter( 'wp_get_attachment_image_attributes', array( $this->filters, 'custom_image_attributes' ), 10, 1 );
+		add_action( 'loop_start', array( $this->filters, 'prime_post_thumbnails' ), 10, 1 );
 		add_filter( 'excerpt_length', array( $this->filters, 'custom_excerpt_length' ), 1 );
 		add_filter( 'comment_reply_link', array( $this->filters, 'comment_reply_link' ), 10, 1 );
 		add_filter( 'edit_comment_link', array( $this->filters, 'edit_comment_link' ), 10, 1 );

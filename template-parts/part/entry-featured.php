@@ -54,12 +54,15 @@ if ( ! $featured_image_in_header && has_post_thumbnail() ) {
 		'class'    => 'entry-header-image',
 		'title'    => get_the_title(),
 		'alt'      => $alt_text,
-		'loading'  => is_singular() ? 'eager' : 'lazy',
 		'decoding' => 'async',
 	);
 
-	// The header image already receives high priority on singular pages.
-	// Keep the content image eager, but avoid competing high-priority requests.
+	// The featured image of a singular page and the first post of the main loop are left to WordPress
+	// (wp_get_loading_optimization_attributes(), WP 6.3+): not lazy and, when large enough, fetchpriority=high,
+	// which also skips the scroll fade-in (ADR-0048). Every later image stays lazy and keeps the effect.
+	if ( ! is_singular() && ! ( in_the_loop() && is_main_query() && 0 === (int) $GLOBALS['wp_query']->current_post ) ) {
+		$image_attributes['loading'] = 'lazy';
+	}
 
 	$featured_image = wp_get_attachment_image( $post_thumbnail_id, 'full', false, $image_attributes );
 

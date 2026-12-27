@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.35.2 =
+* Performance: the first post image on archives and posts loads with high priority and without the fade-in effect (other images keep it); featured images of a page's posts are loaded in one query
+
 = 5.35.1 =
 * Performance (WooCommerce): new visitors no longer trigger a second cart request on every first page view; the cart badge loads WooCommerce cart fragments only when the visitor has a cart
 

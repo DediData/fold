@@ -51,6 +51,7 @@ final class Theme_Hooks {
 		add_action( 'wp_enqueue_scripts', array( $this->theme, 'enqueue_all' ), 10, 0 );
 		add_action( 'customize_register', array( '\Fold\Customizer', 'register' ) );
 		add_action( 'customize_preview_init', array( '\Fold\Customizer', 'live_preview' ) );
+		add_action( 'wp_head', array( $this->theme, 'print_head_scripts' ), 0, 0 );
 		add_action( 'wp_head', array( $this->theme, 'add_preconnect_links' ) );
 		add_filter( 'excerpt_more', array( $this->filters, 'excerpt_more' ), 1 );
 		add_filter( 'wp_link_pages_args', array( $this->filters, 'wp_link_pages_args' ), PHP_INT_MAX );

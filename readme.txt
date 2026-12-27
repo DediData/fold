@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.37.6 =
+* Search popup uses get_search_form(); early head scripts printed from wp_head (theme review).
+
 = 5.37.5 =
 * Escaped carousel attributes, post icons and media players; translators comments; comment form printed directly (theme review).
 

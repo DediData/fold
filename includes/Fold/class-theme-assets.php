@@ -38,6 +38,42 @@ final class Theme_Assets {
 	}
 
 	/**
+	 * Prints the early head scripts (wp_head, priority 0): the `fold-js` class on <html> and, when
+	 * visitors may switch light/dark, the stored color mode before the first paint.
+	 *
+	 * @return void
+	 */
+	public function print_head_scripts(): void {
+		?>
+	<script>document.documentElement.classList.add( 'fold-js' );</script>
+		<?php
+		$mode = get_theme_mod( 'bootstrap_theme', 'light' );
+		if ( 'light' !== $mode && 'dark' !== $mode ) {
+			return;
+		}
+		?>
+	<script>
+		(function () {
+			var root = document.documentElement;
+			var theme = root.getAttribute( 'data-fold-default-theme' );
+			var themeStorageKey = root.getAttribute( 'data-fold-theme-storage-key' ) || 'theme';
+			try {
+				var storedTheme = window.localStorage.getItem( themeStorageKey );
+				if ( storedTheme === 'light' || storedTheme === 'dark' ) {
+					theme = storedTheme;
+				}
+			} catch ( error ) {
+				// Use the server-rendered theme when browser storage is unavailable.
+			}
+			if ( theme === 'light' || theme === 'dark' ) {
+				root.setAttribute( 'data-bs-theme', theme );
+			}
+		}());
+	</script>
+		<?php
+	}
+
+	/**
 	 * Enqueues various scripts and styles
 	 *
 	 * @return void Return

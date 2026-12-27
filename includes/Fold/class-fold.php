@@ -96,6 +96,15 @@ final class Fold extends \DediData\Singleton {
 	}
 
 	/**
+	 * Delegates the early head scripts to the theme assets service.
+	 *
+	 * @return void
+	 */
+	public function print_head_scripts(): void {
+		$this->theme_assets->print_head_scripts();
+	}
+
+	/**
 	 * Delegates enqueue all to the theme assets service.
 	 *
 	 * @return void

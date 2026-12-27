@@ -25,27 +25,6 @@ if ( 'light-only' === $mod_bs_theme || 'light' === $mod_bs_theme ) {
 	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
-	<script>document.documentElement.classList.add( 'fold-js' );</script>
-	<?php if ( 'light' === $mod_bs_theme || 'dark' === $mod_bs_theme ) : ?>
-	<script>
-		(function () {
-			var root = document.documentElement;
-			var theme = root.getAttribute( 'data-fold-default-theme' );
-			var themeStorageKey = root.getAttribute( 'data-fold-theme-storage-key' ) || 'theme';
-			try {
-				var storedTheme = window.localStorage.getItem( themeStorageKey );
-				if ( storedTheme === 'light' || storedTheme === 'dark' ) {
-					theme = storedTheme;
-				}
-			} catch ( error ) {
-				// Use the server-rendered theme when browser storage is unavailable.
-			}
-			if ( theme === 'light' || theme === 'dark' ) {
-				root.setAttribute( 'data-bs-theme', theme );
-			}
-		}());
-	</script>
-	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

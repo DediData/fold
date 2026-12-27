@@ -121,6 +121,12 @@ final class Theme_Assets {
 			}
 		}
 
+		// Cross-document view transitions (ADR-0046): a short cross-fade between pages in supported
+		// browsers; pure CSS, ignored elsewhere and skipped for visitors who prefer reduced motion.
+		if ( rest_sanitize_boolean( get_theme_mod( 'fold_page_transitions', true ) ) ) {
+			wp_add_inline_style( 'theme-style', '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}}' );
+		}
+
 		// Additive, opt-in design-system tokens and utilities; Bootstrap remains unchanged.
 		wp_enqueue_style(
 			'fold-design-system',

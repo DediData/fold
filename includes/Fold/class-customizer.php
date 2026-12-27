@@ -858,6 +858,34 @@ final class Customizer {
 			)
 		);
 
+		// Cross-document view transitions between pages (ADR-0046), pure CSS.
+		$wp_customize->add_setting(
+			'fold_page_transitions',
+			array(
+				'type'              => 'theme_mod',
+				'capability'        => 'edit_theme_options',
+				'default'           => true,
+				'transport'         => 'refresh',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_checkbox',
+			)
+		);
+
+		$wp_customize->add_control(
+			new \WP_Customize_Control(
+				$wp_customize,
+				'fold_page_transitions',
+				array(
+					'setting'     => 'fold_page_transitions',
+					'capability'  => 'edit_theme_options',
+					'priority'    => 13,
+					'section'     => 'fold-site-settings',
+					'label'       => esc_html__( 'Smooth page transitions', 'fold' ),
+					'description' => esc_html__( 'In supported browsers, the next page fades in when a link is followed. Visitors who prefer reduced motion never see the effect.', 'fold' ),
+					'type'        => 'checkbox',
+				)
+			)
+		);
+
 		$setting_blog_name = $wp_customize->get_setting( 'blogname' );
 		if ( null !== $setting_blog_name ) {
 			$setting_blog_name->transport = 'postMessage';

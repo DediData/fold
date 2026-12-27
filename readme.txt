@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.35.0 =
+* Smooth page transitions: in supporting browsers the next page fades in (Customizer → Site Settings, on by default, none for visitors who prefer reduced motion)
+
 = 5.33.3 =
 * Performance: pages are safe to prefetch and prerender; the popup window, PWA prompts and the top menu state wait until a prerendered page is shown, and the cart link is never speculated
 

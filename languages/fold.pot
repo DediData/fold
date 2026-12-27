@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T11:59:21+00:00\n"
-"Project-Id-Version: Fold Pro 5.33.3\n"
+"POT-Creation-Date: 2026-12-27T12:02:59+00:00\n"
+"Project-Id-Version: Fold Pro 5.34.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -424,6 +424,12 @@ msgid "Load Font Awesome"
 msgstr ""
 
 msgid "Keep this on if your posts, pages, menus or widgets use Font Awesome icons. When off, the theme draws its own icons without Font Awesome and pages download about 190 KB less."
+msgstr ""
+
+msgid "Smooth page transitions"
+msgstr ""
+
+msgid "In supported browsers, the next page fades in when a link is followed. Visitors who prefer reduced motion never see the effect."
 msgstr ""
 
 msgid "Slide title link"

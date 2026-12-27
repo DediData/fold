@@ -428,6 +428,12 @@ msgstr "بارگذاری Font Awesome"
 msgid "Keep this on if your posts, pages, menus or widgets use Font Awesome icons. When off, the theme draws its own icons without Font Awesome and pages download about 190 KB less."
 msgstr "اگر در نوشته‌ها، برگه‌ها، منوها یا ابزارک‌ها از آیکن‌های Font Awesome استفاده می‌کنید، روشن بماند. با خاموش کردن، قالب آیکن‌های خودش را بدون Font Awesome نمایش می‌دهد و حجم صفحه‌ها حدود ۱۹۰ کیلوبایت کمتر می‌شود."
 
+msgid "Smooth page transitions"
+msgstr "گذار نرم بین صفحه‌ها"
+
+msgid "In supported browsers, the next page fades in when a link is followed. Visitors who prefer reduced motion never see the effect."
+msgstr "در مرورگرهای پشتیبانی‌شده، با دنبال کردن یک پیوند صفحهٔ بعد به‌آرامی نمایان می‌شود. بازدیدکنندگانی که حرکت کمتر را ترجیح می‌دهند این جلوه را نمی‌بینند."
+
 msgid "Slide title link"
 msgstr "پیوند عنوان اسلاید"
 

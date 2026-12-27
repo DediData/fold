@@ -225,7 +225,8 @@ if (
 	</div>
 	<?php
 } elseif ( is_category() ) {
-	$category_image_id = get_term_meta( get_queried_object_id(), 'category-image', true );
+	// The category image is set and stored by Pro; core asks for it through a filter (ADR-0066).
+	$category_image_id = apply_filters( 'fold_category_header_image_id', 0, get_queried_object_id() );
 	$category_image_id = is_numeric( $category_image_id ) ? intval( $category_image_id ) : 0;
 	?>
 	<div id="HeaderCarousel" class="carousel rounded-bottom-3 slide shadow carousel-fade" data-bs-interval="8000">

@@ -26,39 +26,10 @@
 			?>
 		</div>
 		<?php
-		$cat_data             = array();
-		$cat_data['order-by'] = '';
-		if ( is_category() ) {
-			$category             = get_queried_object();
-			$category_id          = $category instanceof WP_Term ? $category->term_id : 0;
-			$cat_data             = get_option( "taxonomy_$category_id" );
-			$cat_data             = is_array( $cat_data ) ? $cat_data : array();
-			$cat_data['order-by'] = array_key_exists( 'order-by', $cat_data ) && is_string( $cat_data['order-by'] ) ? $cat_data['order-by'] : '';
-		}
-		$options_values = array(
-			'date-desc'     => esc_html__( 'New Items', 'fold' ),
-			'date-asc'      => esc_html__( 'Old Items', 'fold' ),
-			'comment-count' => esc_html__( 'Most Comments', 'fold' ),
-			'title'         => esc_html__( 'Title', 'fold' ),
-			'author'        => esc_html__( 'Author', 'fold' ),
-			'modified'      => esc_html__( 'New Modifications', 'fold' ),
-		);
-		if ( \Fold\Template_Tags::visit_count_available() ) {
-			$options_values['visit'] = esc_html__( 'Most Visits', 'fold' );
-		}
-		$get_ordered_by                     = filter_input( \INPUT_GET, 'ordered-by', \FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-		$get_ordered_by                     = is_string( $get_ordered_by ) ? wp_unslash( $get_ordered_by ) : '';
-		$theme_mod_default_category_orderby = get_theme_mod( 'default_category_orderby', 'date-desc' );
-		$theme_mod_default_category_orderby = is_string( $theme_mod_default_category_orderby ) ? $theme_mod_default_category_orderby : '';
-		if ( array_key_exists( $get_ordered_by, $options_values ) ) {
-			$orderby_value = $get_ordered_by;
-		} elseif ( isset( $cat_data['order-by'] ) && array_key_exists( $cat_data['order-by'], $options_values ) ) {
-			$orderby_value = $cat_data['order-by'];
-		} elseif ( is_category() && array_key_exists( $theme_mod_default_category_orderby, $options_values ) ) {
-			$orderby_value = $theme_mod_default_category_orderby;
-		} else {
-			$orderby_value = 'date-desc';
-		}
+		// Free archives use WordPress's date order; Pro answers `fold_archive_orderby` with its own order so the
+		// header shows the matching meta. Core reads no Pro data (ADR-0066).
+		$orderby_value = apply_filters( 'fold_archive_orderby', 'date-desc' );
+		$orderby_value = is_string( $orderby_value ) && in_array( $orderby_value, array( 'date-desc', 'date-asc', 'comment-count', 'title', 'author', 'modified', 'visit' ), true ) ? $orderby_value : 'date-desc';
 		$visit_count = ( is_archive() && ! is_tag() && 'visit' === $orderby_value ) ? \Fold\Template_Tags::visit_count( $id_number ) : '';
 		if ( '' !== $visit_count ) {
 			?>

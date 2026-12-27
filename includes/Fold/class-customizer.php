@@ -969,22 +969,6 @@ final class Customizer {
 	}
 
 	/**
-	 * Sanitizes the default category ordering.
-	 *
-	 * @param mixed $input Input value.
-	 * @return string
-	 */
-	static public function sanitize_category_orderby( $input ): string {
-		$allowed_ordering = array( 'date-desc', 'date-asc', 'comment-count', 'title', 'author', 'modified' );
-
-		if ( Template_Tags::visit_count_available() ) {
-			$allowed_ordering[] = 'visit';
-		}
-
-		return is_string( $input ) && in_array( $input, $allowed_ordering, true ) ? $input : 'date-desc';
-	}
-
-	/**
 	 * Sanitizes the input to ensure it is a valid login form system.
 	 *
 	 * This function checks if the provided input is within the allowed

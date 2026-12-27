@@ -84,23 +84,8 @@ msgstr "بستن"
 msgid "Comments Number"
 msgstr "تعداد دیدگاه‌ها"
 
-msgid "Most Comments"
-msgstr "بیشترین دیدگاه"
-
-msgid "Most Visits"
-msgstr "بیشترین بازدید"
-
-msgid "New Items"
-msgstr "جدیدترین‌ها"
-
-msgid "New Modifications"
-msgstr "تازه‌ویرایش‌شده‌ها"
-
 msgid "No"
 msgstr "خیر"
-
-msgid "Old Items"
-msgstr "قدیمی‌ترین‌ها"
 
 msgid "Open popup window for admin"
 msgstr "باز کردن پنجره بازشو برای مدیر"

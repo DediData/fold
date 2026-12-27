@@ -123,20 +123,6 @@ final class Fold extends \DediData\Singleton {
 	}
 
 	/**
-	 * Retrieve the current page URL.
-	 *
-	 * @return string Return current page url
-	 */
-	public function get_current_page_url(): string {
-		$current_page_url = get_pagenum_link( 1 );
-
-		return remove_query_arg(
-			array( 'ordered-by', 'display-mode', 'items-no' ),
-			$current_page_url
-		);
-	}
-
-	/**
 	 * Delegates excerpt more to the theme filters service.
 	 *
 	 * @return string

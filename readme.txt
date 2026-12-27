@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.35.6 =
+* Performance: small theme stylesheets are printed inline by WordPress, so pages need fewer render-blocking requests.
+
 = 5.35.4 =
 * Performance: the header no longer looks up slides and background images on pages that cannot show them.
 

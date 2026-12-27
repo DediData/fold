@@ -65,6 +65,7 @@ final class Widget_Tabs {
 		$version = wp_get_theme( get_template() )->get( 'Version' );
 		$version = is_string( $version ) ? $version : '';
 		wp_enqueue_style( 'fold-tabs', Asset_Path::template_uri( '/assets/css/fold-tabs.css' ), array( 'fold-ui' ), $version );
+		Asset_Path::inline_small_style( 'fold-tabs', '/assets/css/fold-tabs.css' );
 		wp_enqueue_script(
 			'fold-tabs',
 			Asset_Path::template_uri( '/assets/js/fold-tabs.js' ),

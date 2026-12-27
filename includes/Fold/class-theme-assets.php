@@ -135,6 +135,7 @@ final class Theme_Assets {
 			$parent_theme_version,
 			'all'
 		);
+		Asset_Path::inline_small_style( 'fold-design-system', '/assets/css/fold-design-system.css' );
 
 		// dedidata js load in footer
 		wp_enqueue_script(
@@ -284,6 +285,7 @@ final class Theme_Assets {
 			// Persian RTL
 			// Persian (Afghanistan) RTL
 			wp_enqueue_style( 'dedidata-persian-fonts', Asset_Path::template_uri( '/assets/fonts/persian-fonts.css' ), array(), $parent_theme_version, 'all' );
+			Asset_Path::inline_small_style( 'dedidata-persian-fonts', '/assets/fonts/persian-fonts.css' );
 			$locale_font = 'vazirmatn';
 		} elseif ( 'ar' === $current_locale_2l || 'azb' === $current_locale || 'ckb' === $current_locale || 'ps' === $current_locale_2l || 'haz' === $current_locale || 'ur' === $current_locale_2l || 'ary' === $current_locale || 'skr' === $current_locale ) {
 			// Arabic RTL

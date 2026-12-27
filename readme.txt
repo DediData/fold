@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.37.3 =
+* Free PWA offline pages no longer hard-code a title element (theme review); PWA stays in the free theme.
+
 = 5.35.9 =
 * Docs: Font Awesome font preload was measured and not adopted (slower main image on mobile).
 

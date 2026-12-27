@@ -381,7 +381,7 @@ final class PWA extends \DediData\Singleton {
 								.catch( () => undefined )
 								.then(
 									offline_response => offline_response || new Response(
-									`<!doctype html><html lang="${escapeHtml( OFFLINE_LANG )}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml( OFFLINE_TITLE )}</title><h1>${escapeHtml( OFFLINE_TITLE )}</h1><p>${escapeHtml( OFFLINE_MESSAGE )}</p></html>`,
+									`<!doctype html><html lang="${escapeHtml( OFFLINE_LANG )}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><h1>${escapeHtml( OFFLINE_TITLE )}</h1><p>${escapeHtml( OFFLINE_MESSAGE )}</p><script>document.title = ${JSON.stringify( String( OFFLINE_TITLE ) ).replace( /</g, '\\u003c' )};</script></html>`,
 									{
 										headers: { 'Content-Type': 'text/html; charset=utf-8' },
 										status: 503
@@ -490,14 +490,13 @@ final class PWA extends \DediData\Singleton {
 
 		nocache_headers();
 		header( 'Content-Type: text/html; charset=utf-8' );
-		$lang = get_locale();
 		?>
 		<!DOCTYPE html>
-		<html lang="<?php echo esc_attr( $lang ); ?>">
+		<html <?php language_attributes(); ?>>
 		<head>
 		<meta charset="UTF-8">
 		<meta name="robots" content="noindex, nofollow">
-		<title><?php echo esc_html__( 'Offline', 'fold' ); ?></title>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<style>
 			body { font-family: sans-serif; text-align: center; padding: 2rem; }
 		</style>
@@ -505,6 +504,8 @@ final class PWA extends \DediData\Singleton {
 		<body>
 			<h1><?php echo esc_html__( 'You are offline', 'fold' ); ?></h1>
 			<p><?php echo esc_html__( 'Please check your internet connection', 'fold' ); ?></p>
+			<?php // The document title is set by script: this standalone page is not a theme template, so it has no title-tag output. ?>
+			<script>document.title = <?php echo wp_json_encode( __( 'Offline', 'fold' ), JSON_HEX_TAG | JSON_HEX_AMP ); ?>;</script>
 		</body>
 		</html>
 		<?php

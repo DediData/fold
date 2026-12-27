@@ -162,7 +162,7 @@ final class Theme_Assets {
 		$this->enqueue_fonts();
 
 		// WooCommerce 7.8+ only enqueues cart fragments when its cart widget is rendered.
-		// The theme has its own cart badge, so enqueue the updater when that badge is enabled.
+		// The theme's cart badge loads them only for visitors with a cart (ADR-0047).
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_cart_fragments' ), 20, 0 );
 
 		// WordPress added the script loading strategy argument in version 6.3.
@@ -196,7 +196,13 @@ final class Theme_Assets {
 	}
 
 	/**
-	 * Enqueues WooCommerce cart fragments for the theme's header cart badge.
+	 * Keeps the theme's header cart badge current (ADR-0047).
+	 *
+	 * WooCommerce's cart fragments script costs every new visitor a second, uncached WordPress request
+	 * (`?wc-ajax=get_refreshed_fragments`) and loads jQuery. It is only needed when the visitor has a cart,
+	 * which WooCommerce marks with the `woocommerce_items_in_cart` cookie. Without that cookie the badge is
+	 * printed correctly by the server and a small first-party script corrects it when it can go stale
+	 * (WooCommerce Blocks add/remove, a cached page reaching a visitor with a cart).
 	 *
 	 * @return void
 	 */
@@ -209,7 +215,37 @@ final class Theme_Assets {
 			return;
 		}
 
-		wp_enqueue_script( 'wc-cart-fragments' );
+		$has_cart = isset( $_COOKIE['woocommerce_items_in_cart'] ); // Presence check only.
+
+		/**
+		 * Filters whether WooCommerce's cart fragments script is loaded for the header cart badge.
+		 *
+		 * @param bool $has_cart True when the visitor's request carries WooCommerce's cart cookie.
+		 */
+		if ( apply_filters( 'fold_load_cart_fragments', $has_cart ) ) {
+			wp_enqueue_script( 'wc-cart-fragments' );
+			return;
+		}
+
+		if ( ! class_exists( 'WC_AJAX' ) ) {
+			return;
+		}
+		$version = wp_get_theme( get_template() )->get( 'Version' );
+		wp_enqueue_script(
+			'fold-cart-count',
+			Asset_Path::template_uri( '/assets/js/fold-cart-count.js' ),
+			array(),
+			is_string( $version ) ? $version : '',
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+		wp_add_inline_script(
+			'fold-cart-count',
+			'window.foldCartCount = ' . wp_json_encode( array( 'url' => \WC_AJAX::get_endpoint( 'get_refreshed_fragments' ) ) ) . ';',
+			'before'
+		);
 	}
 
 	/**

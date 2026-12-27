@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.35.1 =
+* Performance (WooCommerce): new visitors no longer trigger a second cart request on every first page view; the cart badge loads WooCommerce cart fragments only when the visitor has a cart
+
 = 5.35.0 =
 * Smooth page transitions: in supporting browsers the next page fades in (Customizer → Site Settings, on by default, none for visitors who prefer reduced motion)
 

@@ -29,8 +29,8 @@
 			?>
 			<div id="footer-bottom" class="row">
 				<div id="created-by" class="col-12 col-sm-6">
-					<a href="<?php echo esc_url( esc_attr__( 'https://dedidata.com', 'fold' ) ); ?>" title="<?php esc_attr_e( 'Free Theme by DediData', 'fold' ); ?>" target="_blank" rel="noopener">
-						<?php esc_attr_e( 'Theme Design by DediData', 'fold' ); ?>
+					<a href="<?php echo esc_url( 'https://dedidata.com' ); ?>" title="<?php esc_attr_e( 'Free Theme by DediData', 'fold' ); ?>" target="_blank" rel="noopener">
+						<?php esc_html_e( 'Theme Design by DediData', 'fold' ); ?>
 					</a>
 				</div>
 				<div id="copyright" class="col-12 col-sm-6">

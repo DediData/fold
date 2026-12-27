@@ -21,8 +21,11 @@ final class Theme_Assets {
 		$current_locale = get_locale();
 
 		if ( 'fa_IR' !== $current_locale && 'fa_AF' !== $current_locale ) {
-			echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
-			echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+			// Only when the Google font is still enqueued (a child theme or plugin may remove it).
+			if ( wp_style_is( 'fold-google-fonts', 'enqueued' ) ) {
+				echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
+				echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+			}
 		} else {
 			// The Persian and Latin subsets are needed on every Persian page; start them
 			// with the stylesheets instead of after them (R15).
@@ -148,26 +151,26 @@ final class Theme_Assets {
 		// Without a child theme the active stylesheet is the parent's, so use its minified build.
 		$theme_style_path = is_child_theme() ? '' : Asset_Path::min( '/style.css' );
 		$theme_style_uri  = is_child_theme() ? get_stylesheet_uri() : get_template_directory_uri() . $theme_style_path;
-		wp_enqueue_style( 'theme-style', $theme_style_uri, $theme_style_dependencies, $active_theme_version, 'all' );
+		wp_enqueue_style( 'fold-style', $theme_style_uri, $theme_style_dependencies, $active_theme_version, 'all' );
 		if ( is_rtl() && file_exists( get_stylesheet_directory() . '/style-rtl.css' ) ) {
-			wp_style_add_data( 'theme-style', 'rtl', 'replace' );
+			wp_style_add_data( 'fold-style', 'rtl', 'replace' );
 			if ( Asset_Path::is_min( $theme_style_path ) ) {
 				// Make WordPress swap style.min.css for style-rtl.min.css.
-				wp_style_add_data( 'theme-style', 'suffix', '.min' );
+				wp_style_add_data( 'fold-style', 'suffix', '.min' );
 			}
 		}
 
 		// Cross-document view transitions (ADR-0046): a short cross-fade between pages in supported
 		// browsers; pure CSS, ignored elsewhere and skipped for visitors who prefer reduced motion.
 		if ( rest_sanitize_boolean( get_theme_mod( 'fold_page_transitions', true ) ) ) {
-			wp_add_inline_style( 'theme-style', '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}}' );
+			wp_add_inline_style( 'fold-style', '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}}' );
 		}
 
 		// Additive, opt-in design-system tokens and utilities; Bootstrap remains unchanged.
 		wp_enqueue_style(
 			'fold-design-system',
 			Asset_Path::template_uri( '/assets/css/fold-design-system.css' ),
-			array( 'theme-style' ),
+			array( 'fold-style' ),
 			$parent_theme_version,
 			'all'
 		);
@@ -175,7 +178,7 @@ final class Theme_Assets {
 
 		// dedidata js load in footer
 		wp_enqueue_script(
-			'dedidata',
+			'fold-script',
 			Asset_Path::template_uri( '/assets/js/dedidata.js' ),
 			array( 'fold-ui' ),
 			$parent_theme_version,
@@ -187,7 +190,7 @@ final class Theme_Assets {
 
 		// Fold Lightbox is downloaded by dedidata.js on the first lightbox click (ADR-0001, ADR-0007).
 		wp_add_inline_script(
-			'dedidata',
+			'fold-script',
 			'window.foldLightboxConfig = ' . wp_json_encode( $this->get_lightbox_config( $parent_theme_version ) ) . ';',
 			'before'
 		);
@@ -295,7 +298,7 @@ final class Theme_Assets {
 	 */
 	public function add_defer_attribute( string $tag, string $handle, string $src ): string {
 		if (
-			! in_array( $handle, array( 'fold-ui', 'dedidata', 'pwa-install', 'fold-theme-customizer' ), true ) ||
+			! in_array( $handle, array( 'fold-ui', 'fold-script', 'fold-pwa-install', 'fold-theme-customizer' ), true ) ||
 			false !== stripos( $tag, ' defer' ) ||
 			false !== stripos( $tag, ' async' )
 		) {
@@ -320,8 +323,8 @@ final class Theme_Assets {
 		if ( 'fa_IR' === $current_locale || 'fa_AF' === $current_locale ) {
 			// Persian RTL
 			// Persian (Afghanistan) RTL
-			wp_enqueue_style( 'dedidata-persian-fonts', Asset_Path::template_uri( '/assets/fonts/persian-fonts.css' ), array(), $parent_theme_version, 'all' );
-			Asset_Path::inline_small_style( 'dedidata-persian-fonts', '/assets/fonts/persian-fonts.css' );
+			wp_enqueue_style( 'fold-persian-fonts', Asset_Path::template_uri( '/assets/fonts/persian-fonts.css' ), array(), $parent_theme_version, 'all' );
+			Asset_Path::inline_small_style( 'fold-persian-fonts', '/assets/fonts/persian-fonts.css' );
 			$locale_font = 'vazirmatn';
 		} elseif ( 'ar' === $current_locale_2l || 'azb' === $current_locale || 'ckb' === $current_locale || 'ps' === $current_locale_2l || 'haz' === $current_locale || 'ur' === $current_locale_2l || 'ary' === $current_locale || 'skr' === $current_locale ) {
 			// Arabic RTL
@@ -332,95 +335,95 @@ final class Theme_Assets {
 			// Urdu RTL
 			// Moroccan Arabic RTL
 			// Saraiki RTL
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Cairo&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Cairo&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = 'Cairo';
 		} elseif ( 'bn_BD' === $current_locale || 'bn_IN' === $current_locale ) {
 			// Bengali (Bangladesh)
 			// Bengali (India)
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Hind+Siliguri&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Hind+Siliguri&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Hind Siliguri"';
 		} elseif ( 'bo' === $current_locale_2l || 'dzo' === $current_locale ) {
 			// Tibetan
 			// Dzongkha
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Jomolhari&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Jomolhari&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = 'Jomolhari';
 		} elseif ( 'gu' === $current_locale_2l ) {
 			// Gujarati
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Hind+Vadodara&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Hind+Vadodara&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Hind Vadodara"';
 		} elseif ( 'he_IL' === $current_locale ) {
 			// Hebrew RTL
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Rubik&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Rubik&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = 'Rubik';
 		} elseif ( 'hi_IN' === $current_locale || 'mr' === $current_locale_2l || 'ne_NP' === $current_locale ) {
 			// Hindi
 			// Marathi
 			// Nepali
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Poppins&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Poppins&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = 'Poppins';
 		} elseif ( 'pa' === $current_locale_2l ) {
 			// Panjabi India
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Mukta+Mahee&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Mukta+Mahee&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Mukta Mahee"';
 		} elseif ( 'ja' === $current_locale_2l ) {
 			// Japanese
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Noto+Sans+JP&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Noto+Sans+JP&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Noto Sans JP"';
 		} elseif ( 'km' === $current_locale_2l ) {
 			// Cambodian
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Hanuman&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Hanuman&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = 'Hanuman';
 		} elseif ( 'kn' === $current_locale_2l ) {
 			// Kannada
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Baloo+Tamma&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Baloo+Tamma&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Baloo Tamma"';
 		} elseif ( 'ko' === $current_locale_2l ) {
 			// Korean
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Noto+Sans+KR&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Noto+Sans+KR&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Noto Sans KR"';
 		} elseif ( 'ml' === $current_locale_2l ) {
 			// Malayalam
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Baloo+Chettan&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Baloo+Chettan&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Baloo Chettan"';
 		} elseif ( 'my' === $current_locale_2l ) {
 			// Burmese
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Padauk&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Padauk&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = 'Padauk';
 		} elseif ( 'or' === $current_locale_2l ) {
 			// Indo-European Oriya
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Baloo+Bhaina&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Baloo+Bhaina&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Baloo Bhaina"';
 		} elseif ( 'si' === $current_locale_2l ) {
 			// Sinhalese
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Abhaya+Libre&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Abhaya+Libre&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Abhaya Libre"';
 		} elseif ( 'ta' === $current_locale_2l ) {
 			// Tamil
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Catamaran&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Catamaran&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = 'Catamaran';
 		} elseif ( 'te' === $current_locale_2l ) {
 			// Telugu
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Hind+Guntur&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Hind+Guntur&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Hind Guntur"';
 		} elseif ( 'th' === $current_locale_2l ) {
 			// Thai
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Kanit&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Kanit&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = 'Kanit';
 		} elseif ( 'zh-hk' === $current_locale_normalized || 'zh-mo' === $current_locale_normalized ) {
 			// Chinese (Hong Kong and Macao)
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Noto+Sans+HK&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Noto+Sans+HK&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Noto Sans HK"';
 		} elseif ( 'zh-hans' === $current_locale_normalized || 'zh-cn' === $current_locale_normalized || 'zh-sg' === $current_locale_normalized ) {
 			// Chinese (Simplified)
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Noto+Sans+SC&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Noto+Sans+SC&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Noto Sans SC"';
 		} elseif ( 'zh-hant' === $current_locale_normalized || 'zh-tw' === $current_locale_normalized ) {
 			// Chinese (Traditional)
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Noto+Sans+TC&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Noto+Sans+TC&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = '"Noto Sans TC"';
 		} else {
 			// Default English & Others
-			wp_enqueue_style( 'dedidata-google-fonts', 'https://fonts.googleapis.com/css?family=Roboto:300&display=swap', array(), $parent_theme_version, 'all' );
+			wp_enqueue_style( 'fold-google-fonts', 'https://fonts.googleapis.com/css?family=Roboto:300&display=swap', array(), $parent_theme_version, 'all' );
 			$locale_font = 'Roboto';
 		}//end if
 
@@ -525,7 +528,7 @@ final class Theme_Assets {
 				font-weight: bold;
 			}
 		';
-		wp_add_inline_style( 'theme-style', $custom_style );
+		wp_add_inline_style( 'fold-style', $custom_style );
 	}
 
 	/**

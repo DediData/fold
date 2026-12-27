@@ -651,7 +651,7 @@ final class PWA extends \DediData\Singleton {
 	}
 
 	/**
-	 * Enqueues a script named 'pwa-install' with a specific version and additional attributes for a WordPress theme.
+	 * Enqueues the PWA install script ('fold-pwa-install') with a specific version and additional attributes for a WordPress theme.
 	 *
 	 * @return void
 	 */
@@ -659,7 +659,7 @@ final class PWA extends \DediData\Singleton {
 		$theme_version = wp_get_theme( get_template() )->get( 'Version' );
 		$theme_version = is_string( $theme_version ) ? $theme_version : '';
 		wp_enqueue_script(
-			'pwa-install',
+			'fold-pwa-install',
 			Asset_Path::template_uri( '/assets/js/pwa-install.js' ),
 			array( 'fold-ui' ),
 			$theme_version,

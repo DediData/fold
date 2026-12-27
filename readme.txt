@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.37.7 =
+* Asset handles use the fold- prefix (theme-style is now fold-style, dedidata is fold-script); footer credit URL fixed; Google Fonts preconnect only when the font loads.
+
 = 5.37.6 =
 * Search popup uses get_search_form(); early head scripts printed from wp_head (theme review).
 

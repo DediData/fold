@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.33.3 =
+* Performance: pages are safe to prefetch and prerender; the popup window, PWA prompts and the top menu state wait until a prerendered page is shown, and the cart link is never speculated
+
 = 5.33.1 =
 * Search widget, search blocks in widget areas and the theme search form: input and icon button in one rounded field with the theme's border, colours and focus ring, RTL/LTR and dark mode (ADR-0042)
 

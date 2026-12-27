@@ -308,6 +308,16 @@
 		}
 	}
 
+	// Runs now, or when a prerendered page is shown (Speculation Rules, ADR-0044),
+	// so side effects the visitor must see happen only once the page is visible.
+	function whenActivated( callback ) {
+		if ( document.prerendering ) {
+			document.addEventListener( 'prerenderingchange', callback, { once: true } );
+		} else {
+			callback();
+		}
+	}
+
 	onReady(
 		function () {
 			// Storage can be unavailable in private browsing or restricted browser contexts.
@@ -1451,6 +1461,10 @@
 			if ( topMenu ) {
 				setTopMenuBGColor();
 				document.addEventListener( 'scroll', setTopMenuBGColor, { passive: true } );
+				if ( document.prerendering ) {
+					// The scroll position may be restored when a prerendered page is shown.
+					document.addEventListener( 'prerenderingchange', setTopMenuBGColor, { once: true } );
+				}
 			}
 
 			const searchModalElement = document.getElementById( 'searchModal' );
@@ -1916,8 +1930,8 @@
 					}
 				);
 			}
-			// START DISPLAY POPUP
-			(function () {
+			// START DISPLAY POPUP (only once the page is visible, not while prerendered)
+			whenActivated( function () {
 				// Storage key
 				const storageKey = root.getAttribute( 'data-fold-popup-storage-key' ) || 'fold_popup_seen';
 				const modal      = document.getElementById( 'widgetModal' );
@@ -1944,7 +1958,7 @@
 						{ once: true }
 					);
 				}
-			})();
+			} );
 			// END DISPLAY POPUP
 		}
 	);

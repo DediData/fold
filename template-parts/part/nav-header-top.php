@@ -99,7 +99,7 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'top-menu-side' ) || $can_displa
 						$cart_count = $woocommerce->cart->get_cart_contents_count();
 						$cart_url   = wc_get_cart_url();
 						?>
-						<a id="cart-item" class="menu-item float-end px-3 py-2 cart-icon-link position-relative" href="<?php echo esc_url( $cart_url ); ?>" title="<?php esc_attr_e( 'View Cart', 'fold' ); ?>">
+						<a id="cart-item" class="menu-item float-end px-3 py-2 cart-icon-link position-relative no-prefetch" href="<?php echo esc_url( $cart_url ); ?>" title="<?php esc_attr_e( 'View Cart', 'fold' ); ?>">
 							<span class="visually-hidden"><?php esc_html_e( 'View Cart', 'fold' ); ?></span>
 							<i class="fas fa-lg fa-shopping-cart" aria-hidden="true"></i>
 							<span class="position-absolute translate-middle badge rounded-pill bg-danger cart-count<?php echo $cart_count > 0 ? '' : ' d-none'; ?>" data-cart-count="<?php echo esc_attr( (string) $cart_count ); ?>" data-cart-announcement="<?php echo esc_attr( $cart_count > 0 ? sprintf( _n( '%s item in cart', '%s items in cart', $cart_count, 'fold' ), number_format_i18n( $cart_count ) ) : __( 'Your cart is empty', 'fold' ) ); ?>">

@@ -24,6 +24,16 @@ if ( manifestLink ) {
 
 const PWA_STORAGE_PREFIX = 'fold-pwa:' + pwaScopePath + ':';
 
+// Runs now, or when a prerendered page is shown (ADR-0044), so a toast never
+// starts its timer while the page is still invisible.
+function whenActivated( callback ) {
+	if ( document.prerendering ) {
+		document.addEventListener( 'prerenderingchange', callback, { once: true } );
+	} else {
+		callback();
+	}
+}
+
 // Detect iOS.
 function isIOS() {
 	return /iphone|ipad|ipod/i.test( navigator.userAgent ) ||
@@ -95,7 +105,7 @@ if ( isIOS() && isSafari() && ! isInStandaloneMode() && canShow( 'pwa-ios-dismis
 			() => rememberDismissal( 'pwa-ios-dismissed-at' )
 		);
 
-		toast.show();
+		whenActivated( () => toast.show() );
 
 		dismissBtn?.addEventListener(
 			'click',
@@ -139,7 +149,7 @@ window.addEventListener(
 		deferredPrompt = event;
 
 		const toast = new bootstrapApi.Toast( installToastEl, { delay: 10000 } );
-		toast.show();
+		whenActivated( () => toast.show() );
 	}
 );
 

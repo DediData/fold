@@ -49,6 +49,15 @@ GNU General Public License for more details.
 
 Images and image assets shown in the theme screenshots are taken by me (Farhad Sakhaei) and are under CC0 licence.
 
+Theme images:
+assets/images/default.webp, License: CC0 1.0 Universal, License URL: https://creativecommons.org/publicdomain/zero/1.0/, Source: original work created for the Fold theme
+assets/images/footer.webp, License: CC0 1.0 Universal, License URL: https://creativecommons.org/publicdomain/zero/1.0/, Source: original work created for the Fold theme
+assets/images/header-bg.webp, License: CC0 1.0 Universal, License URL: https://creativecommons.org/publicdomain/zero/1.0/, Source: original work created for the Fold theme
+assets/images/header-bg-300.webp, License: CC0 1.0 Universal, License URL: https://creativecommons.org/publicdomain/zero/1.0/, Source: original work created for the Fold theme
+assets/images/header-bg-600.webp, License: CC0 1.0 Universal, License URL: https://creativecommons.org/publicdomain/zero/1.0/, Source: original work created for the Fold theme
+assets/images/header-bg-768.webp, License: CC0 1.0 Universal, License URL: https://creativecommons.org/publicdomain/zero/1.0/, Source: original work created for the Fold theme
+assets/images/app.png, License: CC0 1.0 Universal, License URL: https://creativecommons.org/publicdomain/zero/1.0/, Source: original work created for the Fold theme
+
 Fold UI styles (assets/css/fold-ui*.css) are derived from Bootstrap v5.3.3,
 Copyright (c) 2011-2024 The Bootstrap Authors
 MIT License
@@ -73,6 +82,9 @@ MIT License
 https://github.com/lokesh/lightbox2
 
 == Changelog ==
+
+= 5.39.3 =
+* Theme images are now declared in the readme: original work created for the Fold theme, CC0 1.0 Universal.
 
 = 5.39.1 =
 * Visit counts from WP Statistics stay in the free theme as a read-only display; integer counts now show correctly.

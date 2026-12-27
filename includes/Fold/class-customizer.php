@@ -21,8 +21,24 @@ final class Customizer {
 	private static $login_form_systems = array(
 		'WordPress'   => 'WordPress',
 		'WooCommerce' => 'WooCommerce',
-		'WHMCS'       => 'WHMCS',
 	);
+
+	/**
+	 * Login form systems: WordPress and WooCommerce; Pro adds others with `fold_login_form_systems` (ADR-0063).
+	 *
+	 * @return array<string, string>
+	 */
+	public static function login_form_systems(): array {
+		$systems = apply_filters( 'fold_login_form_systems', self::$login_form_systems );
+		$systems = is_array( $systems ) ? $systems : self::$login_form_systems;
+		$clean   = array();
+		foreach ( $systems as $key => $label ) {
+			if ( is_string( $key ) && is_string( $label ) ) {
+				$clean[ $key ] = $label;
+			}
+		}
+		return $clean;
+	}
 
 	/**
 	 * This hooks into 'customize_register' (available as of WP 3.4) and allows
@@ -480,60 +496,7 @@ final class Customizer {
 					'type'           => 'select',
 					// Additional input types such as 'email', 'url', 'number', 'hidden', and 'date' are supported implicitly. Default 'text'.
 					// List of choices for 'radio' or 'select' type controls
-					'choices'        => self::$login_form_systems,
-				)
-			)
-		);
-
-		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
-			'whmcs_url',
-			array(
-				// Is this an 'option' or a 'theme_mod'?
-				'type'              => 'theme_mod',
-				// Optional. Special permissions for accessing this setting.
-				'capability'        => 'edit_theme_options',
-				// Theme features required to support the panel. Default is none.
-				'theme_supports'    => array(),
-				// Default value for the setting. Default is empty string.
-				'default'           => 'https://panel.dedidata.com',
-				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
-				'transport'         => 'refresh',
-				// 'validate_callback' => '',
-				'sanitize_callback' => '\Fold\Customizer::sanitize_whmcs_url',
-				'dirty'             => false,
-			)
-		);
-
-		$wp_customize->add_control(
-			new \WP_Customize_Control(
-				// Pass the $wp_customize object (required)
-				$wp_customize,
-				// Set a unique ID for the control
-				'whmcs_url',
-				array(
-					// Which setting to load and manipulate (serialized is okay)
-					'setting'        => 'whmcs_url',
-					// Optional. Special permissions for accessing this setting.
-					'capability'     => 'edit_theme_options',
-					// Determines the order this control appears in for the specified section , Default: 10
-					'priority'       => 14,
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
-					'section'        => 'fold-login-form-options',
-					// Admin-visible name of the control
-					'label'          => esc_html__( 'WHMCS URL', 'fold' ),
-					'description'    => esc_html__( 'If you selected WHMCS, provide its base URL using HTTPS. The login form is disabled for non-HTTPS URLs.', 'fold' ),
-					// List of custom input attributes for control output, where attribute names are the keys and values are the values.
-					'input_attrs'    => array( 'dir' => 'ltr' ),
-					// Not used for 'checkbox', 'radio', 'select', 'textarea', or 'dropdown-pages' control types. Default empty array.
-					// (bool) Show UI for adding new content, currently only used for the dropdown-pages control. Default false.
-					'allow_addition' => false,
-					// 'active_callback' => '',
-					// Control type. Core controls include 'text', 'checkbox', 'textarea', 'radio', 'select', and 'dropdown-pages'.
-					'type'           => 'text',
-					// Additional input types such as 'email', 'url', 'number', 'hidden', and 'date' are supported implicitly. Default 'text'.
-					// List of choices for 'radio' or 'select' type controls
-					// 'choices'      =>  $login_form_systems,
+					'choices'        => self::login_form_systems(),
 				)
 			)
 		);
@@ -951,39 +914,6 @@ final class Customizer {
 	}
 
 	/**
-	 * Sanitizes the WHMCS endpoint to prevent login credentials being sent over HTTP.
-	 *
-	 * @param mixed $input WHMCS base URL.
-	 * @return string HTTPS URL or an empty string when invalid.
-	 */
-	static public function sanitize_whmcs_url( $input ): string {
-		if ( ! is_string( $input ) ) {
-			return '';
-		}
-
-		$url = esc_url_raw( trim( $input ), array( 'https' ) );
-		if ( '' === $url ) {
-			return '';
-		}
-
-		$parts = wp_parse_url( $url );
-		if (
-			! is_array( $parts ) ||
-			! isset( $parts['scheme'], $parts['host'] ) ||
-			'https' !== strtolower( $parts['scheme'] ) ||
-			'' === $parts['host'] ||
-			isset( $parts['user'] ) ||
-			isset( $parts['pass'] ) ||
-			isset( $parts['query'] ) ||
-			isset( $parts['fragment'] )
-		) {
-			return '';
-		}
-
-		return untrailingslashit( $url );
-	}
-
-	/**
 	 * Sanitizes the menu layout setting.
 	 *
 	 * @param mixed $input Input value.
@@ -1068,7 +998,7 @@ final class Customizer {
 			return 'WordPress';
 		}
 
-		return in_array( $input, self::$login_form_systems, true ) ? $input : 'WordPress';
+		return array_key_exists( $input, self::login_form_systems() ) ? $input : 'WordPress';
 	}
 
 	/**

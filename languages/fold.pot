@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T19:53:46+00:00\n"
-"Project-Id-Version: Fold 5.37.8\n"
+"POT-Creation-Date: 2026-12-27T20:02:48+00:00\n"
+"Project-Id-Version: Fold 5.37.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -194,12 +194,6 @@ msgid "Login form system"
 msgstr ""
 
 msgid "Please select the login form system"
-msgstr ""
-
-msgid "WHMCS URL"
-msgstr ""
-
-msgid "If you selected WHMCS, provide its base URL using HTTPS. The login form is disabled for non-HTTPS URLs."
 msgstr ""
 
 msgid "Display search icon"
@@ -684,12 +678,6 @@ msgid "Forgot Password?"
 msgstr ""
 
 msgid "Username or email address"
-msgstr ""
-
-msgid "Email Address"
-msgstr ""
-
-msgid "Please enter your valid email address!"
 msgstr ""
 
 msgid "Popup Widget"

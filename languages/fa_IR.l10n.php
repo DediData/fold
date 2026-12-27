@@ -67,8 +67,6 @@ return array (
     'Please select the login link text' => 'متن پیوند ورود را انتخاب کنید',
     'Login form system' => 'سیستم فرم ورود',
     'Please select the login form system' => 'سیستم فرم ورود را انتخاب کنید',
-    'WHMCS URL' => 'نشانی WHMCS',
-    'If you selected WHMCS, provide its base URL using HTTPS. The login form is disabled for non-HTTPS URLs.' => 'اگر WHMCS را انتخاب کرده‌اید، نشانی پایه آن را با HTTPS وارد کنید. برای نشانی‌های بدون HTTPS فرم ورود غیرفعال است.',
     'Display search icon' => 'نمایش آیکن جستجو',
     'Display search icon on top menu bar' => 'نمایش آیکن جستجو در نوار منوی بالا',
     'Display cart icon' => 'نمایش آیکن سبد خرید',
@@ -221,8 +219,6 @@ return array (
     'Register!' => 'ثبت‌نام!',
     'Forgot Password?' => 'رمز عبور را فراموش کرده‌اید؟',
     'Username or email address' => 'نام کاربری یا نشانی ایمیل',
-    'Email Address' => 'نشانی ایمیل',
-    'Please enter your valid email address!' => 'لطفاً نشانی ایمیل معتبر وارد کنید!',
     'Popup Widget' => 'ابزارک پنجره بازشو',
   ),
 );

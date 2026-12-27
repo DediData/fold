@@ -5,33 +5,9 @@
  * @package Fold
  */
 
-$theme_mod_display_login_link  = get_theme_mod( 'display_login_link', false );
 $theme_mod_display_search_icon = get_theme_mod( 'display_search_icon', 'yes' );
 $theme_mod_display_cart_icon   = get_theme_mod( 'display_cart_icon', 'yes' );
-$theme_mod_login_form_system   = get_theme_mod( 'login_form_system', 'WordPress' );
-$can_display_login_link        = false;
-
-if ( true === $theme_mod_display_login_link ) {
-	if ( 'WordPress' === $theme_mod_login_form_system ) {
-		$can_display_login_link = true;
-	} elseif (
-		'WooCommerce' === $theme_mod_login_form_system &&
-		function_exists( 'wc_get_page_permalink' ) &&
-		function_exists( 'wc_get_endpoint_url' )
-	) {
-		$woocommerce_account_url = wc_get_page_permalink( 'myaccount' );
-		$woocommerce_account_url = is_string( $woocommerce_account_url ) ? trim( $woocommerce_account_url ) : '';
-		$account_url_parts       = '' !== $woocommerce_account_url ? wp_parse_url( $woocommerce_account_url ) : false;
-		$can_display_login_link  = is_array( $account_url_parts ) &&
-			! empty( $account_url_parts['host'] ) &&
-			isset( $account_url_parts['scheme'] ) &&
-			in_array( strtolower( $account_url_parts['scheme'] ), array( 'http', 'https' ), true );
-	} elseif ( 'WHMCS' === $theme_mod_login_form_system ) {
-		$whmcs_url              = get_theme_mod( 'whmcs_url', 'https://panel.dedidata.com' );
-		$whmcs_url              = is_string( $whmcs_url ) ? $whmcs_url : '';
-		$can_display_login_link = '' !== \Fold\Customizer::sanitize_whmcs_url( $whmcs_url );
-	}
-}
+$can_display_login_link        = \Fold\Template_Tags::login_link_available();
 
 if ( has_nav_menu( 'primary' ) || has_nav_menu( 'top-menu-side' ) || $can_display_login_link || 'yes' === $theme_mod_display_search_icon || 'yes' === $theme_mod_display_cart_icon || is_customize_preview() ) {
 	$menu_mode = get_theme_mod( 'menu_mode', 'mega-menu' );

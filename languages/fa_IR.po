@@ -198,12 +198,6 @@ msgstr "سیستم فرم ورود"
 msgid "Please select the login form system"
 msgstr "سیستم فرم ورود را انتخاب کنید"
 
-msgid "WHMCS URL"
-msgstr "نشانی WHMCS"
-
-msgid "If you selected WHMCS, provide its base URL using HTTPS. The login form is disabled for non-HTTPS URLs."
-msgstr "اگر WHMCS را انتخاب کرده‌اید، نشانی پایه آن را با HTTPS وارد کنید. برای نشانی‌های بدون HTTPS فرم ورود غیرفعال است."
-
 msgid "Display search icon"
 msgstr "نمایش آیکن جستجو"
 
@@ -687,12 +681,6 @@ msgstr "رمز عبور را فراموش کرده‌اید؟"
 
 msgid "Username or email address"
 msgstr "نام کاربری یا نشانی ایمیل"
-
-msgid "Email Address"
-msgstr "نشانی ایمیل"
-
-msgid "Please enter your valid email address!"
-msgstr "لطفاً نشانی ایمیل معتبر وارد کنید!"
 
 msgid "Popup Widget"
 msgstr "ابزارک پنجره بازشو"

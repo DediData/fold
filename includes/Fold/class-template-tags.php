@@ -72,6 +72,46 @@ final class Template_Tags {
 	}
 
 	/**
+	 * Whether the top menu shows the login link: the Customizer option is on and the selected login
+	 * system can be used (ADR-0063). Systems other than WordPress and WooCommerce answer through the
+	 * `fold_login_link_available` filter (Pro).
+	 *
+	 * @return bool
+	 */
+	public static function login_link_available(): bool {
+		if ( true !== get_theme_mod( 'display_login_link', false ) ) {
+			return false;
+		}
+		$system = get_theme_mod( 'login_form_system', 'WordPress' );
+		if ( 'WordPress' === $system ) {
+			return true;
+		}
+		if ( 'WooCommerce' === $system ) {
+			return '' !== self::woocommerce_account_url();
+		}
+		return true === apply_filters( 'fold_login_link_available', false, is_string( $system ) ? $system : '' );
+	}
+
+	/**
+	 * WooCommerce My Account URL when WooCommerce is active and the URL is a valid http(s) URL.
+	 *
+	 * @return string
+	 */
+	public static function woocommerce_account_url(): string {
+		if ( ! function_exists( 'wc_get_page_permalink' ) || ! function_exists( 'wc_get_endpoint_url' ) ) {
+			return '';
+		}
+		$url   = wc_get_page_permalink( 'myaccount' );
+		$url   = is_string( $url ) ? trim( $url ) : '';
+		$parts = '' !== $url ? wp_parse_url( $url ) : false;
+		$valid = is_array( $parts ) &&
+			! empty( $parts['host'] ) &&
+			isset( $parts['scheme'] ) &&
+			in_array( strtolower( $parts['scheme'] ), array( 'http', 'https' ), true );
+		return $valid ? $url : '';
+	}
+
+	/**
 	 * Allowed markup of the post icons (get_post_icon()).
 	 *
 	 * @return array<string, array<string, bool>>

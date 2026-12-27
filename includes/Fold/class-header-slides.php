@@ -74,6 +74,23 @@ final class Header_Slides {
 	}
 
 	/**
+	 * Attachment ID of a header background URL. Only URLs under the uploads folder can be attachments, so
+	 * other URLs (the bundled theme image) skip the unindexed postmeta lookup of attachment_url_to_postid().
+	 *
+	 * @param string $url Image URL.
+	 * @return int Attachment ID, or 0.
+	 */
+	public static function background_attachment_id( string $url ): int {
+		$uploads = wp_get_upload_dir();
+		$base    = isset( $uploads['baseurl'] ) && is_string( $uploads['baseurl'] ) ? preg_replace( '#^https?:#i', '', $uploads['baseurl'] ) : '';
+		$path    = preg_replace( '#^https?:#i', '', $url );
+		if ( ! is_string( $base ) || '' === $base || ! is_string( $path ) || 0 !== strpos( $path, trailingslashit( $base ) ) ) {
+			return 0;
+		}
+		return (int) attachment_url_to_postid( $url );
+	}
+
+	/**
 	 * Parses and validates a comma separated ID list.
 	 *
 	 * @param string $list IDs.

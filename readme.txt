@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.35.4 =
+* Performance: the header no longer looks up slides and background images on pages that cannot show them.
+
 = 5.35.3 =
 * Performance: Display Posts and Related posts need fewer database queries (saved category from cache, images of a list loaded in one batch).
 

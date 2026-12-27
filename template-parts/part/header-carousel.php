@@ -6,16 +6,23 @@
  */
 
 // Slides in order (ADR-0020); Header Media images until the slide list is edited.
+// Only the home/front page can show the slideshow, so other pages skip the slide lookup (ADR-0050).
+$is_home_header   = is_home() || is_front_page();
 $attachments      = array_map(
 	static function ( $attachment_id ) {
 		return array( 'attachment_id' => $attachment_id );
 	},
-	\Fold\Header_Slides::get_slide_ids()
+	$is_home_header ? \Fold\Header_Slides::get_slide_ids() : array()
 );
 $header_image     = get_custom_header();
 $header_image_url = is_object( $header_image ) && isset( $header_image->url ) && is_string( $header_image->url ) ? $header_image->url : '';
+// Size of the bundled header background: known for the parent theme's file, read from disk only for a child theme's copy.
 $default_header_image_path = get_theme_file_path( '/assets/images/header-bg.webp' );
-$default_header_image_data = is_readable( $default_header_image_path ) ? getimagesize( $default_header_image_path ) : false;
+if ( get_template_directory() . '/assets/images/header-bg.webp' === $default_header_image_path ) {
+	$default_header_image_data = array( 1000, 250 );
+} else {
+	$default_header_image_data = is_readable( $default_header_image_path ) ? getimagesize( $default_header_image_path ) : false;
+}
 $default_header_dimension_attributes = '';
 if (
 	is_array( $default_header_image_data ) &&
@@ -33,7 +40,7 @@ if (
 <section class="main-slider">
 <?php
 if (
-	( is_home() || is_front_page() ) &&
+	$is_home_header &&
 	count( $attachments ) > 1 &&
 	! is_random_header_image( 'uploaded' ) &&
 	!( is_header_video_active() && has_header_video() )
@@ -72,7 +79,8 @@ if (
 				*/
 				$sizes      = wp_get_attachment_image_sizes( $attachment_attachment_id, 'full' );
 				$sizes      = is_string( $sizes ) ? $sizes : '';
-				$attachment = wp_prepare_attachment_for_js( $attachment_attachment_id );
+				// The slide must still be an attachment (a cached post lookup, not the media-modal payload).
+				$is_attachment = 'attachment' === get_post_type( $attachment_attachment_id );
 				// Slide settings (ADR-0016): title link, new tab, alignment; legacy link in alt is handled there.
 				$slide_settings = \Fold\Header_Slides::get_settings( $attachment_attachment_id );
 				$attachment_url = $slide_settings['link'];
@@ -126,7 +134,7 @@ if (
 				?>
 				<div class="carousel-item<?php echo 1 === $counter ? ' active' : ''; ?><?php echo esc_attr( $item_class ); ?>"<?php echo $item_extra_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- names are validated and values escaped above. ?> role="group" aria-roledescription="slide" aria-label="<?php /* translators: %s: Slide Number */ printf( esc_html__( 'Slide %s', 'fold' ), esc_attr( strval( $counter ) ) ); ?>">
 				<?php
-				if ( is_array( $attachment ) && '' !== $img_src ) {
+				if ( $is_attachment && '' !== $img_src ) {
 					?>
 					<div class="rounded-bottom-3 overlay"></div>
 					<img <?php echo 1 === $counter ? 'fetchpriority="high"' : 'loading="lazy"'; ?> class="rounded-bottom-3 w-100 slide-<?php echo esc_attr( strval( $counter ) ); ?>" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php echo $dimension_attributes; ?> title="<?php echo esc_attr( $slide_settings['title'] ); ?>" alt="<?php echo esc_attr( $attachment_alt ); ?>" />
@@ -270,7 +278,7 @@ if (
 					if ( '' === $theme_mod_default_header_background ) {
 						$theme_mod_default_header_background = get_theme_file_uri( '/assets/images/header-bg.webp' );
 					}
-					$attachment_id = attachment_url_to_postid( $theme_mod_default_header_background );
+					$attachment_id = \Fold\Header_Slides::background_attachment_id( $theme_mod_default_header_background );
 					if ( 0 !== $attachment_id ) {
 						$img_src    = wp_get_attachment_image_url( $attachment_id, 'full' );
 						$img_src    = is_string( $img_src ) ? $img_src : '';
@@ -371,7 +379,7 @@ if (
 					if ( '' === $theme_mod_default_header_background ) {
 						$theme_mod_default_header_background = get_theme_file_uri( '/assets/images/header-bg.webp' );
 					}
-					$attachment_id = attachment_url_to_postid( $theme_mod_default_header_background );
+					$attachment_id = \Fold\Header_Slides::background_attachment_id( $theme_mod_default_header_background );
 					if ( 0 !== $attachment_id ) {
 						$img_src    = wp_get_attachment_image_url( $attachment_id, 'full' );
 						$img_src    = is_string( $img_src ) ? $img_src : '';

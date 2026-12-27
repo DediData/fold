@@ -1,14 +1,17 @@
 === Fold ===
-Contributors: DediData (Farhad Sakhaei)
-Requires at least: WordPress 5.5.0
-Tested up to: WordPress 7.0.0
+Contributors: dedidata
+Requires at least: 5.5
+Tested up to: 7.0
+Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
-Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
+Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
+
+Fold is a fast, customizable classic theme for blogs, business sites, online shops and news sites, with full RTL support.
 
 == Description ==
 
-Fold is a lightning-fast, highly customizable WordPress theme for any website, such as a Business, Blog, Portfolio, eShop, WooCommerce store, News site, or one-page website. It features clean, optimized code, SEO-friendly structure, responsive design for mobile and tablets, and is PWA-ready, allowing users to install the site as an app on desktop or mobile. Enjoy built-in sliders and mega menus, day/night mode, custom colors, RTL support, popup login and search, and full customization for logos, backgrounds, colors, and automatic language-based fonts. Fold makes building your dream website effortless and stylish.
+Fold is a fast, customizable classic theme for blogs, business sites, online shops and news sites, with full RTL support. It offers responsive layouts, a header image slider, light and dark modes, custom colors, custom logo, background and header, a search popup, widget areas including sidebar tabs and a popup window, WooCommerce styling and fonts chosen by the site language.
 
 For more information about Fold please go to https://dedidata.com/fold.
 
@@ -36,9 +39,9 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
 
-Images and image assets shown in the theme screenshots are taken by me (Farhad Sakhaei) and are under CC0 licence.
+== Resources ==
 
-Fold bundles the following third-party resources:
+Images and image assets shown in the theme screenshots are taken by me (Farhad Sakhaei) and are under CC0 licence.
 
 Fold UI styles (assets/css/fold-ui*.css) are derived from Bootstrap v5.3.3,
 Copyright (c) 2011-2024 The Bootstrap Authors
@@ -58,7 +61,15 @@ Copyright 2015 The Vazirmatn Project Authors.
 See assets/fonts/OFL.txt for the complete license terms.
 https://github.com/rastikerdar/vazirmatn
 
+Fold Lightbox (assets/js/fold-lightbox.js, assets/css/fold-lightbox.css) keeps the look and class names of Lightbox2,
+Copyright (c) Lokesh Dhakar
+MIT License
+https://github.com/lokesh/lightbox2
+
 == Changelog ==
+
+= 5.37.10 =
+* Free theme readme and header follow the WordPress.org format with a free-only description and full resource credits.
 
 = 5.37.7 =
 * Asset handles use the fold- prefix (theme-style is now fold-style, dedidata is fold-script); footer credit URL fixed; Google Fonts preconnect only when the font loads.

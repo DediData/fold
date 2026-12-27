@@ -93,6 +93,34 @@ final class Template_Tags {
 	}
 
 	/**
+	 * Whether a visit count can be shown: the WP Statistics plugin is active, or another plugin answers
+	 * the `fold_visit_count_available` filter (ADR-0065). The theme only displays a count the plugin
+	 * already records; it tracks, stores and sends nothing itself.
+	 *
+	 * @return bool
+	 */
+	public static function visit_count_available(): bool {
+		return true === (bool) apply_filters( 'fold_visit_count_available', function_exists( 'wp_statistics_pages' ) );
+	}
+
+	/**
+	 * Visit count of a post as recorded by the statistics plugin (read-only), or '' when no plugin
+	 * provides one or the "Display visits?" theme_mod is off. Other plugins can supply the count through
+	 * the `fold_visit_count` filter (ADR-0065).
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string
+	 */
+	public static function visit_count( int $post_id ): string {
+		if ( ! self::visit_count_available() || ! (bool) get_theme_mod( 'display_visits', true ) ) {
+			return '';
+		}
+		$count = function_exists( 'wp_statistics_pages' ) ? wp_statistics_pages( 'total', '', $post_id ) : '';
+		$count = apply_filters( 'fold_visit_count', $count, $post_id );
+		return is_scalar( $count ) && '' !== (string) $count ? (string) $count : '0';
+	}
+
+	/**
 	 * WooCommerce My Account URL when WooCommerce is active and the URL is a valid http(s) URL.
 	 *
 	 * @return string

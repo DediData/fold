@@ -218,7 +218,8 @@ final class Customizer {
 			)
 		);
 
-		if ( function_exists( 'wp_statistics_pages' ) ) {
+		// Shows the count a statistics plugin records; the theme tracks nothing (ADR-0065).
+		if ( Template_Tags::visit_count_available() ) {
 			$wp_customize->add_setting(
 				// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
 				'display_visits',
@@ -976,7 +977,7 @@ final class Customizer {
 	static public function sanitize_category_orderby( $input ): string {
 		$allowed_ordering = array( 'date-desc', 'date-asc', 'comment-count', 'title', 'author', 'modified' );
 
-		if ( function_exists( 'wp_statistics_pages' ) ) {
+		if ( Template_Tags::visit_count_available() ) {
 			$allowed_ordering[] = 'visit';
 		}
 

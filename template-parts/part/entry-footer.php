@@ -46,16 +46,14 @@
 		</div>
 		<?php
 	}//end if
-	if ( function_exists( 'wp_statistics_pages' ) && (bool) get_theme_mod( 'display_visits', true ) && ! is_front_page() ) {
+	// Read-only count recorded by a statistics plugin (WP Statistics); the theme tracks nothing (ADR-0065).
+	$visit_count = is_front_page() ? '' : \Fold\Template_Tags::visit_count( $id_number );
+	if ( '' !== $visit_count ) {
 		?>
 		<div class="footer-item total-hits">
 			<i class="fas fa-bar-chart fa-lg" title="<?php esc_attr_e( 'Total Hits', 'fold' ); ?>" aria-hidden="true"></i>
 			<span class="stat-hits" title="<?php esc_attr_e( 'Total Hits', 'fold' ); ?>">
-				<?php
-				$total_page_view = wp_statistics_pages( 'total', '', $id_number );
-				$total_page_view = is_string( $total_page_view ) ? $total_page_view : '0';
-				echo esc_html( $total_page_view );
-				?>
+				<?php echo esc_html( $visit_count ); ?>
 			</span>
 		</div>
 		<?php

@@ -43,7 +43,7 @@
 			'author'        => esc_html__( 'Author', 'fold' ),
 			'modified'      => esc_html__( 'New Modifications', 'fold' ),
 		);
-		if ( function_exists( 'wp_statistics_pages' ) ) {
+		if ( \Fold\Template_Tags::visit_count_available() ) {
 			$options_values['visit'] = esc_html__( 'Most Visits', 'fold' );
 		}
 		$get_ordered_by                     = filter_input( \INPUT_GET, 'ordered-by', \FILTER_SANITIZE_FULL_SPECIAL_CHARS );
@@ -59,16 +59,13 @@
 		} else {
 			$orderby_value = 'date-desc';
 		}
-		if ( ( is_archive() && ! is_tag() ) && function_exists( 'wp_statistics_pages' ) && (bool) get_theme_mod( 'display_visits', 'true' ) && isset( $orderby_value ) && 'visit' === $orderby_value ) {
+		$visit_count = ( is_archive() && ! is_tag() && 'visit' === $orderby_value ) ? \Fold\Template_Tags::visit_count( $id_number ) : '';
+		if ( '' !== $visit_count ) {
 			?>
 			<div class="header-item total-hits col-auto">
 				<i class="fas fa-bar-chart fa-lg" title="<?php esc_attr_e( 'Total Hits', 'fold' ); ?>" aria-hidden="true"></i>
 				<span class="stat-hits" title="<?php esc_attr_e( 'Total Hits', 'fold' ); ?>">
-				<?php
-				$total_page_view = wp_statistics_pages( 'total', '', $id_number );
-				$total_page_view = is_string( $total_page_view ) ? $total_page_view : '0';
-				echo esc_html( $total_page_view );
-				?>
+				<?php echo esc_html( $visit_count ); ?>
 				</span>
 			</div>
 			<?php

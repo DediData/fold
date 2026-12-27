@@ -23,6 +23,12 @@ For more information about Fold please go to https://dedidata.com/fold.
 4. Go to https://dedidata.com/fold for a guide on how to customize this theme.
 5. Navigate to Appearance > Customize in your admin panel and customize to taste.
 
+== Frequently Asked Questions ==
+
+= Does Fold collect or send any data? =
+
+No. Fold does not track visitors, store visitor data or contact remote servers. When the WP Statistics plugin is active, Fold can show the visit count that plugin already records on posts and pages; turn it off in Appearance > Customize > Theme Options > Display visits?.
+
 == Copyright ==
 
 Fold WordPress Theme, Copyright 2025 DediData.com
@@ -67,6 +73,9 @@ MIT License
 https://github.com/lokesh/lightbox2
 
 == Changelog ==
+
+= 5.39.1 =
+* Visit counts from WP Statistics stay in the free theme as a read-only display; integer counts now show correctly.
 
 = 5.37.10 =
 * Free theme readme and header follow the WordPress.org format with a free-only description and full resource credits.

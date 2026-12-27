@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.35.8 =
+* Performance: collapsed Navigation Menu widgets no longer make the page jump while loading.
+
 = 5.35.6 =
 * Performance: small theme stylesheets are printed inline by WordPress, so pages need fewer render-blocking requests.
 

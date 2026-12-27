@@ -759,6 +759,33 @@ body > header a {
 	display: none;
 }
 
+/* Collapsed widgets hide their submenus before the first paint (ADR-0054): header.php adds .fold-js to <html>
+   in the head, so the closed state no longer appears only after fold-widget-menu.js runs. The current page's
+   branch stays open, as in the script. Without JavaScript nothing changes. */
+.fold-js .widget_nav_menu .fold-submenus-collapsed:not(.fold-submenu-js) .menu-item-has-children:not(.current-menu-ancestor):not(.current-menu-parent):not(.current-menu-item) > .fold-widget-submenu {
+	display: none;
+}
+
+/* Same layout as after the script runs; the toggle space is kept while the toggle is still hidden. */
+.fold-js .widget_nav_menu .fold-widget-menu .menu-item-has-children {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+}
+
+.fold-js .widget_nav_menu .fold-widget-menu .menu-item-has-children > a {
+	grid-row: 1;
+	grid-column: 1 / -1;
+	min-width: 0;
+	padding-inline-end: 2.5rem;
+}
+
+.fold-js .widget_nav_menu .fold-widget-menu .menu-item-has-children > .fold-widget-submenu {
+	grid-row: 2;
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
 .widget_nav_menu .fold-submenu-js .menu-item-has-children {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;

@@ -213,10 +213,24 @@ final class Header_Slides {
 			'capability'        => 'edit_theme_options',
 			'transport'         => 'refresh',
 			'default'           => isset( $field['default'] ) ? (string) $field['default'] : '',
-			'sanitize_callback' => static function ( $value ) use ( $field, $key ) {
-				return Header_Slides::sanitize_field( $key, $field, $value );
-			},
+			'sanitize_callback' => array( __CLASS__, 'sanitize_setting' ),
 		);
+	}
+
+	/**
+	 * Sanitize callback of a slide field setting (the field comes from the setting).
+	 *
+	 * @param mixed                     $value   Value.
+	 * @param \WP_Customize_Setting|null $setting Setting being sanitized.
+	 * @return string
+	 */
+	public static function sanitize_setting( $value, $setting = null ): string {
+		$key    = $setting instanceof Customize_Slide_Setting ? $setting->field_key : '';
+		$fields = self::get_customizer_fields();
+		if ( ! isset( $fields[ $key ] ) ) {
+			return '';
+		}
+		return self::sanitize_field( $key, $fields[ $key ], $value );
 	}
 
 	/**
@@ -388,7 +402,15 @@ final class Header_Slides {
 			foreach ( self::get_customizer_fields() as $key => $field ) {
 				$setting_id = 'fold_slide[' . $attachment_id . '][' . $key . ']';
 				$type       = isset( $field['type'] ) ? (string) $field['type'] : 'text';
-				$wp_customize->add_setting( new Customize_Slide_Setting( $wp_customize, $setting_id, self::setting_args( $attachment_id, $key ) ) );
+				$wp_customize->add_setting(
+					new Customize_Slide_Setting(
+						$wp_customize,
+						$setting_id,
+						array(
+							'sanitize_callback' => array( __CLASS__, 'sanitize_setting' ),
+						) + self::setting_args( $attachment_id, $key )
+					)
+				);
 				$control_args = array(
 					'label'       => isset( $field['label'] ) ? (string) $field['label'] : $key,
 					'description' => isset( $field['help'] ) ? (string) $field['help'] : '',

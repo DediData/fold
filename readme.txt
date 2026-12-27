@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.37.4 =
+* Header slide Customizer settings name their sanitize callback at add_setting() (Theme Check).
+
 = 5.37.3 =
 * Free PWA offline pages no longer hard-code a title element (theme review); PWA stays in the free theme.
 

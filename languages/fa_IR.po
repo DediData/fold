@@ -1,5 +1,5 @@
-# Persian (Iran) translation for Fold Pro.
-# This file is distributed under the same license as the theme.
+# Persian (Iran) translation for Fold.
+# This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
@@ -11,30 +11,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-25T20:47:09+00:00\n"
-"Project-Id-Version: Fold Pro 5.17.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
+"Project-Id-Version: Fold 5.17.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
-
-#. Theme Name of the theme
-msgid "Fold Pro"
-msgstr "فولد پرو"
-
-#. Theme URI of the theme
-msgid "https://dedidata.com/fold-pro/"
-msgstr "https://dedidata.com/fold-pro/"
-
-#. Description of the theme
-msgid "Fold Pro is a lightning-fast, highly customizable WordPress theme for any website, such as a Business, Blog, Portfolio, eShop, WooCommerce store, News site, or one-page website. It features clean, optimized code, SEO-friendly structure, responsive design for mobile and tablets, and is PWA-ready, allowing users to install the site as an app on desktop or mobile. Enjoy built-in sliders and mega menus, day/night mode, custom colors, RTL support, popup login and search, and full customization for logos, backgrounds, colors, and automatic language-based fonts. Fold makes building your dream website effortless and stylish."
-msgstr "Fold Pro قالبی بسیار سریع و کاملاً قابل سفارشی‌سازی برای هر نوع سایت وردپرسی است: شرکتی، وبلاگ، نمونه‌کار، فروشگاه اینترنتی و ووکامرس، سایت خبری یا سایت تک‌صفحه‌ای. کد تمیز و بهینه، ساختار سازگار با سئو، طراحی واکنش‌گرا برای موبایل و تبلت، و آمادگی PWA برای نصب سایت به‌صورت اپلیکیشن روی دسکتاپ یا موبایل دارد. اسلایدر و مگامنوی داخلی، حالت روز و شب، رنگ‌های دلخواه، پشتیبانی از راست‌به‌چپ، ورود و جستجوی بازشو، و سفارشی‌سازی کامل لوگو، پس‌زمینه، رنگ‌ها و فونت خودکار بر اساس زبان از دیگر ویژگی‌های آن است. با Fold ساختن سایت دلخواهتان ساده و شیک است."
-
-#. Author of the theme
-msgid "DediData"
-msgstr "DediData"
-
-#. Author URI of the theme
-msgid "https://dedidata.com"
-msgstr "https://dedidata.com"
 
 msgid "Page not found"
 msgstr "صفحه پیدا نشد"
@@ -75,7 +55,7 @@ msgstr "قالب رایگان از DediData"
 msgid "Theme Design by DediData"
 msgstr "طراحی قالب: DediData"
 
-#. Translators: %1$s is current year and %2$s is site name
+#. translators: 1: current year, 2: site name.
 #, php-format
 msgid "Copyright © %1$s %2$s. All rights reserved."
 msgstr "حق نشر © %1$s %2$s. همه حقوق محفوظ است."
@@ -89,107 +69,20 @@ msgstr "رفتن به محتوای اصلی"
 msgid "Go to top"
 msgstr "رفتن به بالا"
 
-msgid "The Fold Pro update package could not be verified."
-msgstr "بسته به‌روزرسانی Fold Pro تأیید نشد."
-
-msgid "The Fold Pro update package must contain one theme directory."
-msgstr "بسته به‌روزرسانی Fold Pro باید فقط یک پوشه قالب داشته باشد."
-
-msgid "The Fold Pro update package directory does not match the installed theme. The existing theme was left unchanged."
-msgstr "پوشه بسته به‌روزرسانی Fold Pro با قالب نصب‌شده یکی نیست. قالب فعلی تغییری نکرد."
-
 msgid "Add widgets here to appear in automatic popup window when your site loads in first view."
 msgstr "ابزارک‌هایی که اینجا اضافه کنید در پنجره بازشو هنگام اولین بازدید از سایت نمایش داده می‌شوند."
 
 msgid "Allows you to customize site settings."
 msgstr "تنظیمات سایت را سفارشی کنید."
 
-msgid "Always redirect to SSL?"
-msgstr "همیشه به SSL هدایت شود؟"
-
 msgid "Author"
 msgstr "نویسنده"
-
-msgid "Auto update all plugins?"
-msgstr "به‌روزرسانی خودکار همه افزونه‌ها؟"
-
-msgid "Automatically redirect all addresses to SSL (https) for better security"
-msgstr "برای امنیت بیشتر، همه نشانی‌ها خودکار به SSL (https) هدایت شوند"
-
-msgid "Automatically update all plugins when a new version is available"
-msgstr "هر وقت نسخه جدیدی آمد، همه افزونه‌ها خودکار به‌روز شوند"
-
-msgid "Category Image"
-msgstr "تصویر دسته"
-
-msgid "Category:"
-msgstr "دسته:"
 
 msgid "Close"
 msgstr "بستن"
 
 msgid "Comments Number"
 msgstr "تعداد دیدگاه‌ها"
-
-msgid "Could not make directory writable on theme cache folder"
-msgstr "امکان نوشتن در پوشه کش قالب فراهم نشد"
-
-msgid "Default Categories Display Mode"
-msgstr "حالت نمایش پیش‌فرض دسته‌ها"
-
-msgid "Default Categories Order"
-msgstr "ترتیب پیش‌فرض دسته‌ها"
-
-msgid "Default Customizer Setting"
-msgstr "تنظیم پیش‌فرض سفارشی‌سازی"
-
-msgid "Delete Image"
-msgstr "حذف تصویر"
-
-msgid "Display Mode"
-msgstr "حالت نمایش"
-
-msgid "Display Mode:"
-msgstr "حالت نمایش:"
-
-msgid "Display Options"
-msgstr "گزینه‌های نمایش"
-
-msgid "Display Posts"
-msgstr "نمایش نوشته‌ها"
-
-msgid "Display posts from a taxonomy"
-msgstr "نمایش نوشته‌های یک طبقه‌بندی"
-
-msgid "Error"
-msgstr "خطا"
-
-msgid "Filter"
-msgstr "فیلتر"
-
-msgid "General Settings"
-msgstr "تنظیمات عمومی"
-
-msgid "Horizontal Big"
-msgstr "افقی بزرگ"
-
-msgid "Horizontal Bigger"
-msgstr "افقی بزرگ‌تر"
-
-msgid "Horizontal Excerpt Big"
-msgstr "افقی با خلاصه، بزرگ"
-
-msgid "Horizontal Excerpt"
-msgstr "افقی با خلاصه"
-
-msgid "Horizontal"
-msgstr "افقی"
-
-msgid "Items Per Page"
-msgstr "تعداد در هر صفحه"
-
-msgid "List"
-msgstr "فهرست"
 
 msgid "Most Comments"
 msgstr "بیشترین دیدگاه"
@@ -203,23 +96,8 @@ msgstr "جدیدترین‌ها"
 msgid "New Modifications"
 msgstr "تازه‌ویرایش‌شده‌ها"
 
-msgid "No Category!"
-msgstr "بدون دسته!"
-
-msgid "No Category"
-msgstr "بدون دسته"
-
-msgid "No Taxonomy!"
-msgstr "بدون طبقه‌بندی!"
-
-msgid "No Taxonomy"
-msgstr "بدون طبقه‌بندی"
-
 msgid "No"
 msgstr "خیر"
-
-msgid "Number of posts:"
-msgstr "تعداد نوشته‌ها:"
 
 msgid "Old Items"
 msgstr "قدیمی‌ترین‌ها"
@@ -227,56 +105,14 @@ msgstr "قدیمی‌ترین‌ها"
 msgid "Open popup window for admin"
 msgstr "باز کردن پنجره بازشو برای مدیر"
 
-msgid "Order By"
-msgstr "مرتب‌سازی بر اساس"
-
-msgid "Order By: "
-msgstr "مرتب‌سازی بر اساس: "
-
-msgid "Please select how you want to display this category posts. You can select default setting in Theme Customizer"
-msgstr "نحوه نمایش نوشته‌های این دسته را انتخاب کنید. تنظیم پیش‌فرض را می‌توانید در سفارشی‌سازی قالب انتخاب کنید"
-
-msgid "Please select the order you want to display this category posts. You can select default setting in Theme Customizer"
-msgstr "ترتیب نمایش نوشته‌های این دسته را انتخاب کنید. تنظیم پیش‌فرض را می‌توانید در سفارشی‌سازی قالب انتخاب کنید"
-
 msgid "Popup Window"
 msgstr "پنجره بازشو"
-
-msgid "Post type:"
-msgstr "نوع نوشته:"
-
-msgid "Posts Brief"
-msgstr "خلاصه نوشته‌ها"
-
-msgid "Posts List"
-msgstr "فهرست نوشته‌ها"
-
-msgid "Posts Thumbnail"
-msgstr "تصاویر نوشته‌ها"
-
-msgid "Posts as Blog"
-msgstr "نوشته‌ها به سبک وبلاگ"
 
 msgid "Search..."
 msgstr "جستجو..."
 
-msgid "Select Category Image"
-msgstr "انتخاب تصویر دسته"
-
-msgid "Select Image"
-msgstr "انتخاب تصویر"
-
-msgid "Select how you want to display categories as default for whole site, You can change this settings for each category in category settings"
-msgstr "نحوه نمایش پیش‌فرض دسته‌ها در کل سایت را انتخاب کنید. برای هر دسته می‌توانید در تنظیمات همان دسته تغییرش دهید"
-
-msgid "Select how you want to order categories as default for whole site, You can change this settings for each category in category settings"
-msgstr "ترتیب پیش‌فرض دسته‌ها در کل سایت را انتخاب کنید. برای هر دسته می‌توانید در تنظیمات همان دسته تغییرش دهید"
-
 msgid "Site Settings"
 msgstr "تنظیمات سایت"
-
-msgid "Taxonomy:"
-msgstr "طبقه‌بندی:"
 
 msgid "Temporary Open popup window for admin, This is suitable when you are designing something in popup window. Note: You should have a widget in the popup window widget area to appear it in popup window."
 msgstr "پنجره بازشو موقتاً برای مدیر باز شود؛ برای وقتی که دارید محتوای پنجره بازشو را طراحی می‌کنید. توجه: باید در ناحیه ابزارک پنجره بازشو ابزارکی باشد تا نمایش داده شود."
@@ -284,26 +120,8 @@ msgstr "پنجره بازشو موقتاً برای مدیر باز شود؛ ب�
 msgid "Title"
 msgstr "عنوان"
 
-msgid "Title:"
-msgstr "عنوان:"
-
 msgid "Total Hits"
 msgstr "کل بازدیدها"
-
-msgid "Unable to create theme cache directory"
-msgstr "ساخت پوشه کش قالب ممکن نشد"
-
-msgid "Use first image of the content rather than post image"
-msgstr "به‌جای تصویر شاخص، از اولین تصویر محتوا استفاده شود"
-
-msgid "Use first image"
-msgstr "استفاده از اولین تصویر"
-
-msgid "Use this image"
-msgstr "استفاده از این تصویر"
-
-msgid "Vertical"
-msgstr "عمودی"
 
 msgid "Yes"
 msgstr "بله"
@@ -683,12 +501,14 @@ msgstr "دیدگاه"
 msgid "Please enter your comment!"
 msgstr "لطفاً دیدگاه خود را وارد کنید!"
 
+#. translators: %s: number of items in the cart.
 #, php-format
 msgid "%s item in cart"
 msgid_plural "%s items in cart"
 msgstr[0] "%s کالا در سبد خرید"
 msgstr[1] "%s کالا در سبد خرید"
 
+#. translators: %s: number of items in the cart.
 msgid "Your cart is empty"
 msgstr "سبد خرید شما خالی است"
 
@@ -773,371 +593,25 @@ msgstr "زبانه %s"
 msgid "Sidebar tabs"
 msgstr "زبانه‌های ستون کناری"
 
-msgid "Image"
-msgstr "تصویر"
-
-msgid "Fold Pro license is inactive or expired. Pro features (header behaviour, table of contents, reading progress, related posts, WooCommerce cart and quick view, presets and mega menu options) are turned off in the administration area and on the website until the license is active. The website stays online with the free theme features."
-msgstr "مجوز فولد پرو غیرفعال است یا منقضی شده است. امکانات پرو (رفتار سربرگ، فهرست مطالب، نوار پیشرفت مطالعه، نوشته‌های مرتبط، سبد خرید کناری و نمایش سریع ووکامرس، پیش‌تنظیم‌ها و گزینه‌های مگامنو) تا فعال شدن مجوز در پیشخوان و در وب‌سایت خاموش هستند. وب‌سایت با امکانات پوستهٔ رایگان در دسترس می‌ماند."
-
-msgid "Fold Pro license could not be verified. Pro features (header behaviour, table of contents, reading progress, related posts, WooCommerce cart and quick view, presets and mega menu options) stay off in the administration area and on the website until the license is verified. The website stays online with the free theme features."
-msgstr "مجوز فولد پرو تأیید نشد. امکانات پرو (رفتار سربرگ، فهرست مطالب، نوار پیشرفت مطالعه، نوشته‌های مرتبط، سبد خرید کناری و نمایش سریع ووکامرس، پیش‌تنظیم‌ها و گزینه‌های مگامنو) تا تأیید مجوز در پیشخوان و در وب‌سایت خاموش می‌مانند. وب‌سایت با امکانات پوستهٔ رایگان در دسترس می‌ماند."
-
-msgid "Posts"
-msgstr "نوشته‌ها"
-
-msgid "Products"
-msgstr "محصولات"
-
-#. translators: 1: content type (Posts or Products), 2: category name
-#, php-format
-msgid "%1$s: %2$s"
-msgstr "%1$s: %2$s"
-
-msgid "Header"
-msgstr "سربرگ"
-
-msgid "Top menu behaviour"
-msgstr "رفتار منوی بالا"
-
-msgid "Classic (fixed over the header image only)"
-msgstr "کلاسیک (ثابت فقط روی تصویر سربرگ)"
-
-msgid "Always fixed at the top"
-msgstr "همیشه ثابت در بالا"
-
-msgid "Hide on scroll down, show on scroll up"
-msgstr "پنهان با پیمایش به پایین، نمایش با پیمایش به بالا"
-
-msgid "Scrolls with the page"
-msgstr "همراه صفحه پیمایش شود"
-
-msgid "Classic keeps the top menu fixed on pages with a header image and in place on other pages."
-msgstr "در حالت کلاسیک، منوی بالا در صفحه‌های دارای تصویر سربرگ ثابت است و در صفحه‌های دیگر سر جای خود می‌ماند."
-
-msgid "Top menu at the top of the page"
-msgstr "منوی بالا در ابتدای صفحه"
-
-msgid "Transparent over the header image"
-msgstr "شفاف روی تصویر سربرگ"
-
-msgid "Solid background"
-msgstr "پس‌زمینه یکدست"
-
-msgid "Sticky header menu"
-msgstr "منوی سربرگ چسبان"
-
-msgid "The menu below the header image stays visible while scrolling."
-msgstr "منوی زیر تصویر سربرگ هنگام پیمایش نمایان می‌ماند."
-
-msgid "Slide button text"
-msgstr "متن دکمه اسلاید"
-
-msgid "Shows a button that opens the slide title link. Leave empty for no button."
-msgstr "دکمه‌ای نمایش می‌دهد که پیوند عنوان اسلاید را باز می‌کند. برای بدون دکمه خالی بگذارید."
-
-msgid "Slide text position"
-msgstr "جایگاه متن اسلاید"
-
-msgid "Top"
-msgstr "بالا"
-
-msgid "Middle"
-msgstr "وسط"
-
-msgid "Bottom"
-msgstr "پایین"
-
-msgid "Hide slide subtitle (caption)"
-msgstr "پنهان کردن زیرعنوان اسلاید"
-
-msgid "Hide slide text (description)"
-msgstr "پنهان کردن متن اسلاید"
-
-msgid "Slide text color"
-msgstr "رنگ متن اسلاید"
-
-msgid "Hex color such as #ffffff. Leave empty for the header text color."
-msgstr "رنگ هگز مثل #ffffff. برای رنگ متن سربرگ خالی بگذارید."
-
-msgid "Slide overlay darkness (%)"
-msgstr "تیرگی لایه روی اسلاید (٪)"
-
-msgid "0 to 90. Leave empty for the default."
-msgstr "از ۰ تا ۹۰. برای مقدار پیش‌فرض خالی بگذارید."
-
-msgid "Slide duration (seconds)"
-msgstr "مدت نمایش اسلاید (ثانیه)"
-
-msgid "2 to 30. Leave empty for the default."
-msgstr "از ۲ تا ۳۰. برای مقدار پیش‌فرض خالی بگذارید."
-
-msgid "Speed"
-msgstr "سرعت"
-
-msgid "Instant navigation"
-msgstr "پیمایش فوری"
-
-msgid "WordPress default"
-msgstr "پیش‌فرض وردپرس"
-
-msgid "Fast: load a page when the pointer rests on its link"
-msgstr "سریع: بارگذاری صفحه وقتی نشانگر روی پیوند آن می‌ماند"
-
-msgid "Instant: prepare the whole page when the pointer rests on its link"
-msgstr "فوری: آماده‌سازی کامل صفحه وقتی نشانگر روی پیوند آن می‌ماند"
-
-msgid "Supported browsers start loading the next page before the click. Instant uses more server resources; a page cache is recommended. Cart, checkout, account and action links are never loaded in advance, and logged-in users keep the WordPress default."
-msgstr "مرورگرهای پشتیبانی‌شده بارگذاری صفحهٔ بعد را پیش از کلیک آغاز می‌کنند. حالت فوری منابع بیشتری از سرور مصرف می‌کند؛ استفاده از کش صفحه توصیه می‌شود. پیوندهای سبد خرید، تسویه حساب، حساب کاربری و پیوندهای عملیاتی هرگز از پیش بارگذاری نمی‌شوند و کاربران واردشده همان پیش‌فرض وردپرس را دارند."
-
-msgid "Fold Pro menu options"
-msgstr "گزینه‌های منوی فولد پرو"
-
-msgid "Show the submenu as a mega menu"
-msgstr "نمایش زیرمنو به‌صورت مگامنو"
-
-msgid "Columns"
-msgstr "ستون‌ها"
-
 #. Template Name of the theme
 msgid "Full width"
 msgstr "تمام‌عرض"
-
-msgid "Content column"
-msgstr "ستون محتوا"
-
-msgid "None"
-msgstr "هیچ‌کدام"
-
-msgid "Items"
-msgstr "تعداد موارد"
-
-msgid "The content column shows the latest posts or products of a category."
-msgstr "ستون محتوا آخرین نوشته‌ها یا محصولات یک دسته را نشان می‌دهد."
-
-msgid "Select image"
-msgstr "انتخاب تصویر"
-
-msgid "Remove image"
-msgstr "حذف تصویر"
-
-msgid "Short description"
-msgstr "توضیح کوتاه"
-
-msgid "Badge"
-msgstr "نشان"
-
-msgid "e.g. New"
-msgstr "مثلاً جدید"
-
-msgid "Badge color"
-msgstr "رنگ نشان"
-
-msgid "Blue"
-msgstr "آبی"
-
-msgid "Green"
-msgstr "سبز"
-
-msgid "Red"
-msgstr "قرمز"
-
-msgid "Yellow"
-msgstr "زرد"
-
-msgid "Light blue"
-msgstr "آبی روشن"
-
-msgid "Dark"
-msgstr "تیره"
-
-msgid "Menu item image"
-msgstr "تصویر مورد منو"
-
-msgid "This menu is larger than the server accepts"
-msgstr "این فهرست از ظرفیت سرور بزرگ‌تر است"
-
-#. translators: 1: number of fields the menu form sends, 2: the server limit (max_input_vars).
-#, php-format
-msgid "Saving this menu sends %1$s fields, but the server accepts only %2$s (PHP max_input_vars). Some menu items or their settings may not be saved."
-msgstr "ذخیرهٔ این فهرست %1$s فیلد می‌فرستد، اما سرور فقط %2$s فیلد می‌پذیرد (max_input_vars در PHP). ممکن است برخی از موارد فهرست یا تنظیمات آن‌ها ذخیره نشوند."
-
-msgid "Ask your host to raise max_input_vars (for example to 5000) in php.ini or .user.ini, or split the menu into smaller menus."
-msgstr "از میزبان خود بخواهید مقدار max_input_vars را در php.ini یا .user.ini بیشتر کند (مثلاً ۵۰۰۰)، یا فهرست را به چند فهرست کوچک‌تر تقسیم کنید."
-
-msgid "Save anyway"
-msgstr "با این حال ذخیره شود"
-
-msgid "Teal"
-msgstr "سبزآبی"
-
-msgid "Forest"
-msgstr "جنگلی"
-
-msgid "Sunset"
-msgstr "غروب"
-
-msgid "Grape"
-msgstr "انگوری"
-
-msgid "Rose"
-msgstr "گلی"
-
-msgid "Graphite"
-msgstr "گرافیتی"
-
-msgid "System fonts"
-msgstr "فونت‌های سیستم"
-
-msgid "Classic serif"
-msgstr "سریف کلاسیک"
-
-msgid "Serif headings"
-msgstr "عنوان‌های سریف"
-
-msgid "Presets"
-msgstr "پیش‌تنظیم‌ها"
-
-msgid "Theme default (your colors)"
-msgstr "پیش‌فرض پوسته (رنگ‌های شما)"
-
-msgid "Color preset"
-msgstr "پیش‌تنظیم رنگ"
-
-msgid "Replaces the light and dark primary colors while selected."
-msgstr "تا وقتی انتخاب شده باشد، رنگ اصلی حالت روشن و تیره را جایگزین می‌کند."
-
-msgid "Theme default"
-msgstr "پیش‌فرض قالب"
-
-msgid "Font preset"
-msgstr "پیش‌تنظیم فونت"
-
-msgid "Changes the Latin font; the font for the site language stays as a fallback."
-msgstr "فونت لاتین را تغییر می‌دهد؛ فونت زبان سایت به‌عنوان جایگزین می‌ماند."
-
-msgid "Reading"
-msgstr "مطالعه"
-
-msgid "Table of contents"
-msgstr "فهرست مطالب"
-
-msgid "Off"
-msgstr "خاموش"
-
-msgid "Posts and pages"
-msgstr "نوشته‌ها و برگه‌ها"
-
-msgid "Lists the headings (H2 and H3) at the top of long posts."
-msgstr "عنوان‌های H2 و H3 را در بالای نوشته‌های بلند فهرست می‌کند."
-
-msgid "Minimum headings for the table of contents"
-msgstr "کمترین تعداد عنوان برای فهرست مطالب"
-
-msgid "Reading progress bar"
-msgstr "نوار پیشرفت مطالعه"
-
-msgid "A thin bar at the top of posts that fills as the visitor reads."
-msgstr "نواری باریک در بالای نوشته‌ها که با پیشرفت خواندن پر می‌شود."
-
-msgid "Related posts"
-msgstr "نوشته‌های مرتبط"
-
-msgid "Shows posts from the same categories after each post."
-msgstr "پس از هر نوشته، نوشته‌هایی از همان دسته‌ها را نمایش می‌دهد."
-
-msgid "Number of related posts"
-msgstr "تعداد نوشته‌های مرتبط"
-
-msgid "Related posts layout"
-msgstr "چیدمان نوشته‌های مرتبط"
-
-msgid "Toggle General Settings"
-msgstr "باز و بسته کردن تنظیمات عمومی"
-
-msgid "Toggle Display Options"
-msgstr "باز و بسته کردن گزینه‌های نمایش"
-
-msgid "Loading..."
-msgstr "در حال بارگذاری..."
-
-msgid "Unable to load options. Please try again."
-msgstr "بارگذاری گزینه‌ها ممکن نشد. لطفاً دوباره تلاش کنید."
-
-msgid "WooCommerce"
-msgstr "ووکامرس"
-
-msgid "Off-canvas cart"
-msgstr "سبد خرید کشویی"
-
-msgid "The cart icon and Add to cart open a side panel with the cart instead of the cart page."
-msgstr "آیکون سبد خرید و «افزودن به سبد» به جای صفحه سبد خرید، پنلی کناری با محتوای سبد باز می‌کنند."
-
-msgid "Product quick view"
-msgstr "نمایش سریع محصول"
-
-msgid "Adds a Quick view link to product lists that shows the product in a dialog."
-msgstr "به فهرست محصولات پیوند «نمایش سریع» اضافه می‌کند که محصول را در یک پنجره نشان می‌دهد."
-
-msgid "Loading…"
-msgstr "در حال بارگذاری…"
-
-msgid "The product could not be loaded."
-msgstr "بارگذاری محصول ممکن نشد."
-
-msgid "View full details"
-msgstr "مشاهده جزئیات کامل"
-
-msgid "Choose options"
-msgstr "انتخاب گزینه‌ها"
-
-msgid "Add to cart"
-msgstr "افزودن به سبد خرید"
-
-msgid "Adding…"
-msgstr "در حال افزودن…"
-
-msgid "Added to cart."
-msgstr "به سبد خرید اضافه شد."
-
-msgid "The product could not be added to the cart."
-msgstr "افزودن محصول به سبد خرید ممکن نشد."
-
-msgid "Quantity"
-msgstr "تعداد"
-
-msgid "On sale"
-msgstr "حراج"
-
-#. translators: %s: average rating, such as 4.5.
-#, php-format
-msgid "Rated %s out of 5"
-msgstr "امتیاز %s از ۵"
-
-#. translators: %s: product name.
-#, php-format
-msgid "Quick view: %s"
-msgstr "نمایش سریع: %s"
-
-msgid "Quick view"
-msgstr "نمایش سریع"
-
-msgid "Cart"
-msgstr "سبد خرید"
 
 #. translators: %s: search query
 #, php-format
 msgid "Search Results for: %s"
 msgstr "نتایج جستجو برای: %s"
 
+#. translators: %s: search query.
 #, php-format
 msgid "No results found for \"%s\". Try another search."
 msgstr "نتیجه‌ای برای «%s» پیدا نشد. جستجوی دیگری امتحان کنید."
 
-msgid "Search for:"
-msgstr "جستجو برای:"
-
 msgid "Search"
 msgstr "جستجو"
+
+msgid "Search for:"
+msgstr "جستجو برای:"
 
 #. Template Name of the theme
 msgid "No Header"
@@ -1219,10 +693,6 @@ msgstr "نشانی ایمیل"
 
 msgid "Please enter your valid email address!"
 msgstr "لطفاً نشانی ایمیل معتبر وارد کنید!"
-
-#, php-format
-msgid "Read more about %s"
-msgstr "بیشتر درباره %s"
 
 msgid "Popup Widget"
 msgstr "ابزارک پنجره بازشو"

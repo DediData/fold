@@ -1,5 +1,5 @@
 # Copyright (C) 2026 DediData
-# This file is distributed under the Commercial.
+# This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
@@ -8,31 +8,11 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T12:02:59+00:00\n"
-"Project-Id-Version: Fold Pro 5.34.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
+"POT-Creation-Date: 2026-12-27T19:53:46+00:00\n"
+"Project-Id-Version: Fold 5.37.8\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
-
-#. Theme Name of the theme
-msgid "Fold Pro"
-msgstr ""
-
-#. Theme URI of the theme
-msgid "https://dedidata.com/fold-pro/"
-msgstr ""
-
-#. Description of the theme
-msgid "Fold Pro is a lightning-fast, highly customizable WordPress theme for any website, such as a Business, Blog, Portfolio, eShop, WooCommerce store, News site, or one-page website. It features clean, optimized code, SEO-friendly structure, responsive design for mobile and tablets, and is PWA-ready, allowing users to install the site as an app on desktop or mobile. Enjoy built-in sliders and mega menus, day/night mode, custom colors, RTL support, popup login and search, and full customization for logos, backgrounds, colors, and automatic language-based fonts. Fold makes building your dream website effortless and stylish."
-msgstr ""
-
-#. Author of the theme
-msgid "DediData"
-msgstr ""
-
-#. Author URI of the theme
-msgid "https://dedidata.com"
-msgstr ""
 
 msgid "Page not found"
 msgstr ""
@@ -73,7 +53,7 @@ msgstr ""
 msgid "Theme Design by DediData"
 msgstr ""
 
-#. Translators: %1$s is current year and %2$s is site name
+#. translators: 1: current year, 2: site name.
 #, php-format
 msgid "Copyright © %1$s %2$s. All rights reserved."
 msgstr ""
@@ -87,106 +67,19 @@ msgstr ""
 msgid "Go to top"
 msgstr ""
 
-msgid "The Fold Pro update package could not be verified."
-msgstr ""
-
-msgid "The Fold Pro update package must contain one theme directory."
-msgstr ""
-
-msgid "The Fold Pro update package directory does not match the installed theme. The existing theme was left unchanged."
-msgstr ""
-
 msgid "Add widgets here to appear in automatic popup window when your site loads in first view."
 msgstr ""
 
 msgid "Allows you to customize site settings."
 msgstr ""
 
-msgid "Always redirect to SSL?"
-msgstr ""
-
 msgid "Author"
-msgstr ""
-
-msgid "Auto update all plugins?"
-msgstr ""
-
-msgid "Automatically redirect all addresses to SSL (https) for better security"
-msgstr ""
-
-msgid "Automatically update all plugins when a new version is available"
-msgstr ""
-
-msgid "Category Image"
-msgstr ""
-
-msgid "Category:"
 msgstr ""
 
 msgid "Close"
 msgstr ""
 
 msgid "Comments Number"
-msgstr ""
-
-msgid "Could not make directory writable on theme cache folder"
-msgstr ""
-
-msgid "Default Categories Display Mode"
-msgstr ""
-
-msgid "Default Categories Order"
-msgstr ""
-
-msgid "Default Customizer Setting"
-msgstr ""
-
-msgid "Delete Image"
-msgstr ""
-
-msgid "Display Mode"
-msgstr ""
-
-msgid "Display Mode:"
-msgstr ""
-
-msgid "Display Options"
-msgstr ""
-
-msgid "Display Posts"
-msgstr ""
-
-msgid "Display posts from a taxonomy"
-msgstr ""
-
-msgid "Error"
-msgstr ""
-
-msgid "Filter"
-msgstr ""
-
-msgid "General Settings"
-msgstr ""
-
-msgid "Horizontal Big"
-msgstr ""
-
-msgid "Horizontal Bigger"
-msgstr ""
-
-msgid "Horizontal Excerpt Big"
-msgstr ""
-
-msgid "Horizontal Excerpt"
-msgstr ""
-
-msgid "Horizontal"
-msgstr ""
-
-msgid "Items Per Page"
-msgstr ""
-
-msgid "List"
 msgstr ""
 
 msgid "Most Comments"
@@ -201,22 +94,7 @@ msgstr ""
 msgid "New Modifications"
 msgstr ""
 
-msgid "No Category!"
-msgstr ""
-
-msgid "No Category"
-msgstr ""
-
-msgid "No Taxonomy!"
-msgstr ""
-
-msgid "No Taxonomy"
-msgstr ""
-
 msgid "No"
-msgstr ""
-
-msgid "Number of posts:"
 msgstr ""
 
 msgid "Old Items"
@@ -225,55 +103,13 @@ msgstr ""
 msgid "Open popup window for admin"
 msgstr ""
 
-msgid "Order By"
-msgstr ""
-
-msgid "Order By: "
-msgstr ""
-
-msgid "Please select how you want to display this category posts. You can select default setting in Theme Customizer"
-msgstr ""
-
-msgid "Please select the order you want to display this category posts. You can select default setting in Theme Customizer"
-msgstr ""
-
 msgid "Popup Window"
-msgstr ""
-
-msgid "Post type:"
-msgstr ""
-
-msgid "Posts Brief"
-msgstr ""
-
-msgid "Posts List"
-msgstr ""
-
-msgid "Posts Thumbnail"
-msgstr ""
-
-msgid "Posts as Blog"
 msgstr ""
 
 msgid "Search..."
 msgstr ""
 
-msgid "Select Category Image"
-msgstr ""
-
-msgid "Select Image"
-msgstr ""
-
-msgid "Select how you want to display categories as default for whole site, You can change this settings for each category in category settings"
-msgstr ""
-
-msgid "Select how you want to order categories as default for whole site, You can change this settings for each category in category settings"
-msgstr ""
-
 msgid "Site Settings"
-msgstr ""
-
-msgid "Taxonomy:"
 msgstr ""
 
 msgid "Temporary Open popup window for admin, This is suitable when you are designing something in popup window. Note: You should have a widget in the popup window widget area to appear it in popup window."
@@ -282,25 +118,7 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-msgid "Title:"
-msgstr ""
-
 msgid "Total Hits"
-msgstr ""
-
-msgid "Unable to create theme cache directory"
-msgstr ""
-
-msgid "Use first image of the content rather than post image"
-msgstr ""
-
-msgid "Use first image"
-msgstr ""
-
-msgid "Use this image"
-msgstr ""
-
-msgid "Vertical"
 msgstr ""
 
 msgid "Yes"
@@ -681,12 +499,14 @@ msgstr ""
 msgid "Please enter your comment!"
 msgstr ""
 
+#. translators: %s: number of items in the cart.
 #, php-format
 msgid "%s item in cart"
 msgid_plural "%s items in cart"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %s: number of items in the cart.
 msgid "Your cart is empty"
 msgstr ""
 
@@ -771,355 +591,8 @@ msgstr ""
 msgid "Sidebar tabs"
 msgstr ""
 
-msgid "Image"
-msgstr ""
-
-msgid "Fold Pro license is inactive or expired. Pro features (header behaviour, table of contents, reading progress, related posts, WooCommerce cart and quick view, presets and mega menu options) are turned off in the administration area and on the website until the license is active. The website stays online with the free theme features."
-msgstr ""
-
-msgid "Fold Pro license could not be verified. Pro features (header behaviour, table of contents, reading progress, related posts, WooCommerce cart and quick view, presets and mega menu options) stay off in the administration area and on the website until the license is verified. The website stays online with the free theme features."
-msgstr ""
-
-msgid "Posts"
-msgstr ""
-
-msgid "Products"
-msgstr ""
-
-#. translators: 1: content type (Posts or Products), 2: category name
-#, php-format
-msgid "%1$s: %2$s"
-msgstr ""
-
-msgid "Header"
-msgstr ""
-
-msgid "Top menu behaviour"
-msgstr ""
-
-msgid "Classic (fixed over the header image only)"
-msgstr ""
-
-msgid "Always fixed at the top"
-msgstr ""
-
-msgid "Hide on scroll down, show on scroll up"
-msgstr ""
-
-msgid "Scrolls with the page"
-msgstr ""
-
-msgid "Classic keeps the top menu fixed on pages with a header image and in place on other pages."
-msgstr ""
-
-msgid "Top menu at the top of the page"
-msgstr ""
-
-msgid "Transparent over the header image"
-msgstr ""
-
-msgid "Solid background"
-msgstr ""
-
-msgid "Sticky header menu"
-msgstr ""
-
-msgid "The menu below the header image stays visible while scrolling."
-msgstr ""
-
-msgid "Slide button text"
-msgstr ""
-
-msgid "Shows a button that opens the slide title link. Leave empty for no button."
-msgstr ""
-
-msgid "Slide text position"
-msgstr ""
-
-msgid "Top"
-msgstr ""
-
-msgid "Middle"
-msgstr ""
-
-msgid "Bottom"
-msgstr ""
-
-msgid "Hide slide subtitle (caption)"
-msgstr ""
-
-msgid "Hide slide text (description)"
-msgstr ""
-
-msgid "Slide text color"
-msgstr ""
-
-msgid "Hex color such as #ffffff. Leave empty for the header text color."
-msgstr ""
-
-msgid "Slide overlay darkness (%)"
-msgstr ""
-
-msgid "0 to 90. Leave empty for the default."
-msgstr ""
-
-msgid "Slide duration (seconds)"
-msgstr ""
-
-msgid "2 to 30. Leave empty for the default."
-msgstr ""
-
-msgid "Speed"
-msgstr ""
-
-msgid "Instant navigation"
-msgstr ""
-
-msgid "WordPress default"
-msgstr ""
-
-msgid "Fast: load a page when the pointer rests on its link"
-msgstr ""
-
-msgid "Instant: prepare the whole page when the pointer rests on its link"
-msgstr ""
-
-msgid "Supported browsers start loading the next page before the click. Instant uses more server resources; a page cache is recommended. Cart, checkout, account and action links are never loaded in advance, and logged-in users keep the WordPress default."
-msgstr ""
-
-msgid "Fold Pro menu options"
-msgstr ""
-
-msgid "Show the submenu as a mega menu"
-msgstr ""
-
-msgid "Columns"
-msgstr ""
-
 #. Template Name of the theme
 msgid "Full width"
-msgstr ""
-
-msgid "Content column"
-msgstr ""
-
-msgid "None"
-msgstr ""
-
-msgid "Items"
-msgstr ""
-
-msgid "The content column shows the latest posts or products of a category."
-msgstr ""
-
-msgid "Select image"
-msgstr ""
-
-msgid "Remove image"
-msgstr ""
-
-msgid "Short description"
-msgstr ""
-
-msgid "Badge"
-msgstr ""
-
-msgid "e.g. New"
-msgstr ""
-
-msgid "Badge color"
-msgstr ""
-
-msgid "Blue"
-msgstr ""
-
-msgid "Green"
-msgstr ""
-
-msgid "Red"
-msgstr ""
-
-msgid "Yellow"
-msgstr ""
-
-msgid "Light blue"
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Menu item image"
-msgstr ""
-
-msgid "This menu is larger than the server accepts"
-msgstr ""
-
-#. translators: 1: number of fields the menu form sends, 2: the server limit (max_input_vars).
-#, php-format
-msgid "Saving this menu sends %1$s fields, but the server accepts only %2$s (PHP max_input_vars). Some menu items or their settings may not be saved."
-msgstr ""
-
-msgid "Ask your host to raise max_input_vars (for example to 5000) in php.ini or .user.ini, or split the menu into smaller menus."
-msgstr ""
-
-msgid "Save anyway"
-msgstr ""
-
-msgid "Teal"
-msgstr ""
-
-msgid "Forest"
-msgstr ""
-
-msgid "Sunset"
-msgstr ""
-
-msgid "Grape"
-msgstr ""
-
-msgid "Rose"
-msgstr ""
-
-msgid "Graphite"
-msgstr ""
-
-msgid "System fonts"
-msgstr ""
-
-msgid "Classic serif"
-msgstr ""
-
-msgid "Serif headings"
-msgstr ""
-
-msgid "Presets"
-msgstr ""
-
-msgid "Theme default (your colors)"
-msgstr ""
-
-msgid "Color preset"
-msgstr ""
-
-msgid "Replaces the light and dark primary colors while selected."
-msgstr ""
-
-msgid "Theme default"
-msgstr ""
-
-msgid "Font preset"
-msgstr ""
-
-msgid "Changes the Latin font; the font for the site language stays as a fallback."
-msgstr ""
-
-msgid "Reading"
-msgstr ""
-
-msgid "Table of contents"
-msgstr ""
-
-msgid "Off"
-msgstr ""
-
-msgid "Posts and pages"
-msgstr ""
-
-msgid "Lists the headings (H2 and H3) at the top of long posts."
-msgstr ""
-
-msgid "Minimum headings for the table of contents"
-msgstr ""
-
-msgid "Reading progress bar"
-msgstr ""
-
-msgid "A thin bar at the top of posts that fills as the visitor reads."
-msgstr ""
-
-msgid "Related posts"
-msgstr ""
-
-msgid "Shows posts from the same categories after each post."
-msgstr ""
-
-msgid "Number of related posts"
-msgstr ""
-
-msgid "Related posts layout"
-msgstr ""
-
-msgid "Toggle General Settings"
-msgstr ""
-
-msgid "Toggle Display Options"
-msgstr ""
-
-msgid "Loading..."
-msgstr ""
-
-msgid "Unable to load options. Please try again."
-msgstr ""
-
-msgid "WooCommerce"
-msgstr ""
-
-msgid "Off-canvas cart"
-msgstr ""
-
-msgid "The cart icon and Add to cart open a side panel with the cart instead of the cart page."
-msgstr ""
-
-msgid "Product quick view"
-msgstr ""
-
-msgid "Adds a Quick view link to product lists that shows the product in a dialog."
-msgstr ""
-
-msgid "Loading…"
-msgstr ""
-
-msgid "The product could not be loaded."
-msgstr ""
-
-msgid "View full details"
-msgstr ""
-
-msgid "Choose options"
-msgstr ""
-
-msgid "Add to cart"
-msgstr ""
-
-msgid "Adding…"
-msgstr ""
-
-msgid "Added to cart."
-msgstr ""
-
-msgid "The product could not be added to the cart."
-msgstr ""
-
-msgid "Quantity"
-msgstr ""
-
-msgid "On sale"
-msgstr ""
-
-#. translators: %s: average rating, such as 4.5.
-#, php-format
-msgid "Rated %s out of 5"
-msgstr ""
-
-#. translators: %s: product name.
-#, php-format
-msgid "Quick view: %s"
-msgstr ""
-
-msgid "Quick view"
-msgstr ""
-
-msgid "Cart"
 msgstr ""
 
 #. translators: %s: search query
@@ -1127,14 +600,15 @@ msgstr ""
 msgid "Search Results for: %s"
 msgstr ""
 
+#. translators: %s: search query.
 #, php-format
 msgid "No results found for \"%s\". Try another search."
 msgstr ""
 
-msgid "Search for:"
+msgid "Search"
 msgstr ""
 
-msgid "Search"
+msgid "Search for:"
 msgstr ""
 
 #. Template Name of the theme
@@ -1216,10 +690,6 @@ msgid "Email Address"
 msgstr ""
 
 msgid "Please enter your valid email address!"
-msgstr ""
-
-#, php-format
-msgid "Read more about %s"
 msgstr ""
 
 msgid "Popup Widget"

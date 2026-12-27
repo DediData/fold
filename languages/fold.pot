@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T22:56:10+00:00\n"
-"Project-Id-Version: Fold Pro 5.33.0\n"
+"POT-Creation-Date: 2026-12-27T11:59:21+00:00\n"
+"Project-Id-Version: Fold Pro 5.33.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold-pro\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -861,6 +861,24 @@ msgid "Slide duration (seconds)"
 msgstr ""
 
 msgid "2 to 30. Leave empty for the default."
+msgstr ""
+
+msgid "Speed"
+msgstr ""
+
+msgid "Instant navigation"
+msgstr ""
+
+msgid "WordPress default"
+msgstr ""
+
+msgid "Fast: load a page when the pointer rests on its link"
+msgstr ""
+
+msgid "Instant: prepare the whole page when the pointer rests on its link"
+msgstr ""
+
+msgid "Supported browsers start loading the next page before the click. Instant uses more server resources; a page cache is recommended. Cart, checkout, account and action links are never loaded in advance, and logged-in users keep the WordPress default."
 msgstr ""
 
 msgid "Fold Pro menu options"

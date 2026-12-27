@@ -865,6 +865,24 @@ msgstr "مدت نمایش اسلاید (ثانیه)"
 msgid "2 to 30. Leave empty for the default."
 msgstr "از ۲ تا ۳۰. برای مقدار پیش‌فرض خالی بگذارید."
 
+msgid "Speed"
+msgstr "سرعت"
+
+msgid "Instant navigation"
+msgstr "پیمایش فوری"
+
+msgid "WordPress default"
+msgstr "پیش‌فرض وردپرس"
+
+msgid "Fast: load a page when the pointer rests on its link"
+msgstr "سریع: بارگذاری صفحه وقتی نشانگر روی پیوند آن می‌ماند"
+
+msgid "Instant: prepare the whole page when the pointer rests on its link"
+msgstr "فوری: آماده‌سازی کامل صفحه وقتی نشانگر روی پیوند آن می‌ماند"
+
+msgid "Supported browsers start loading the next page before the click. Instant uses more server resources; a page cache is recommended. Cart, checkout, account and action links are never loaded in advance, and logged-in users keep the WordPress default."
+msgstr "مرورگرهای پشتیبانی‌شده بارگذاری صفحهٔ بعد را پیش از کلیک آغاز می‌کنند. حالت فوری منابع بیشتری از سرور مصرف می‌کند؛ استفاده از کش صفحه توصیه می‌شود. پیوندهای سبد خرید، تسویه حساب، حساب کاربری و پیوندهای عملیاتی هرگز از پیش بارگذاری نمی‌شوند و کاربران واردشده همان پیش‌فرض وردپرس را دارند."
+
 msgid "Fold Pro menu options"
 msgstr "گزینه‌های منوی فولد پرو"
 

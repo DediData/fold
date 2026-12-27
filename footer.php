@@ -35,10 +35,9 @@
 				</div>
 				<div id="copyright" class="col-12 col-sm-6">
 					<?php
-					// Translators: %1$s is current year and %2$s is site name
-					$format_string = esc_html__( 'Copyright © %1$s %2$s. All rights reserved.', 'fold' );
 					printf(
-						$format_string,
+						/* translators: 1: current year, 2: site name. */
+						esc_html__( 'Copyright © %1$s %2$s. All rights reserved.', 'fold' ),
 						esc_html( gmdate( 'Y' ) ),
 						esc_html( get_bloginfo( 'name' ) )
 					);

@@ -183,10 +183,10 @@ final class Widget_Tabs {
 			printf(
 				'<a class="fold-tab%5$s" id="%1$s-tab" href="#%1$s" role="tab" aria-controls="%1$s" aria-selected="%2$s" tabindex="%3$s">%4$s</a>',
 				esc_attr( $tab['id'] ),
-				0 === $index ? 'true' : 'false',
-				0 === $index ? '0' : '-1',
+				esc_attr( 0 === $index ? 'true' : 'false' ),
+				esc_attr( 0 === $index ? '0' : '-1' ),
 				esc_html( $tab['label'] ),
-				0 === $index ? ' active' : ''
+				esc_attr( 0 === $index ? ' active' : '' )
 			);
 		}
 		echo '</div>';

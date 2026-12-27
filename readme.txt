@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.37.5 =
+* Escaped carousel attributes, post icons and media players; translators comments; comment form printed directly (theme review).
+
 = 5.37.4 =
 * Header slide Customizer settings name their sanitize callback at add_setting() (Theme Check).
 

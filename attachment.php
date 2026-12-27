@@ -63,14 +63,14 @@ get_header();
 							is_string( $mime_type ) &&
 							0 === strpos( $mime_type, 'audio/' )
 						) {
-							echo wp_audio_shortcode( array( 'src' => $attachment_url ) );
+							echo wp_kses( wp_audio_shortcode( array( 'src' => $attachment_url ) ), \Fold\Template_Tags::media_allowed_html() );
 						} elseif (
 							is_string( $attachment_url ) &&
 							'' !== $attachment_url &&
 							is_string( $mime_type ) &&
 							0 === strpos( $mime_type, 'video/' )
 						) {
-							echo wp_video_shortcode( array( 'src' => $attachment_url ) );
+							echo wp_kses( wp_video_shortcode( array( 'src' => $attachment_url ) ), \Fold\Template_Tags::media_allowed_html() );
 						} elseif ( is_string( $attachment_url ) && '' !== $attachment_url ) {
 							?>
 							<p><a href="<?php echo esc_url( $attachment_url ); ?>"><?php esc_html_e( 'View or download attachment', 'fold' ); ?></a></p>

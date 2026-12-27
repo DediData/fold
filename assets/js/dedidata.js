@@ -382,6 +382,14 @@
 				const formSelector = 'form[data-toggle="validator"]';
 				const fieldSelector = 'input, textarea, select';
 
+				// Comment form: use the same feedback instead of the browser's (replaces server-side output buffering).
+				document.querySelectorAll( 'form.comment-form' ).forEach( function ( form ) {
+					form.removeAttribute( 'novalidate' );
+					if ( ! form.hasAttribute( 'data-toggle' ) ) {
+						form.setAttribute( 'data-toggle', 'validator' );
+					}
+				} );
+
 				function getValidationParts(field) {
 					if ( ! field || ! field.form || ! field.form.matches( formSelector ) || ! field.matches( fieldSelector ) ) {
 						return null;

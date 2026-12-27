@@ -64,6 +64,7 @@ get_header(); ?>
 				<p class="text-center" role="status">
 					<?php
 					printf(
+						/* translators: %s: search query. */
 						esc_html__( 'No results found for "%s". Try another search.', 'fold' ),
 						esc_html( get_search_query( false ) )
 					);

@@ -72,6 +72,75 @@ final class Template_Tags {
 	}
 
 	/**
+	 * Allowed markup of the post icons (get_post_icon()).
+	 *
+	 * @return array<string, array<string, bool>>
+	 */
+	public static function icon_allowed_html(): array {
+		return array(
+			'i'    => array(
+				'class'       => true,
+				'aria-hidden' => true,
+			),
+			'span' => array(
+				'class' => true,
+			),
+		);
+	}
+
+	/**
+	 * Allowed markup of the audio/video player HTML (wp_audio_shortcode(), wp_video_shortcode()).
+	 *
+	 * @return array<string, array<string, bool>>
+	 */
+	public static function media_allowed_html(): array {
+		$allowed          = wp_kses_allowed_html( 'post' );
+		$media_attributes = array(
+			'class'       => true,
+			'id'          => true,
+			'preload'     => true,
+			'style'       => true,
+			'controls'    => true,
+			'loop'        => true,
+			'autoplay'    => true,
+			'muted'       => true,
+			'src'         => true,
+			'width'       => true,
+			'height'      => true,
+			'poster'      => true,
+			'playsinline' => true,
+		);
+		$allowed['audio']  = $media_attributes;
+		$allowed['video']  = $media_attributes;
+		$allowed['source'] = array(
+			'type' => true,
+			'src'  => true,
+		);
+		$allowed['track']  = array(
+			'kind'    => true,
+			'label'   => true,
+			'src'     => true,
+			'srclang' => true,
+		);
+		return $allowed;
+	}
+
+	/**
+	 * Prints HTML attributes, each name validated and each value escaped.
+	 *
+	 * @param array<string, scalar> $attributes Attribute names and values.
+	 * @return void
+	 */
+	public static function the_attributes( array $attributes ): void {
+		foreach ( $attributes as $name => $value ) {
+			if ( ! is_string( $name ) || 1 !== preg_match( '/\A[a-z][a-z0-9-]*\z/', $name ) || ! is_scalar( $value ) ) {
+				continue;
+			}
+			echo ' ' . esc_attr( $name ) . '="' . esc_attr( (string) $value ) . '"';
+		}
+	}
+
+	/**
 	 * Sanitizes embedded media while preserving allowlisted iframe embeds.
 	 *
 	 * @param string $html Embedded media HTML.
@@ -118,21 +187,8 @@ final class Template_Tags {
 	 * @return void Return
 	 */
 	public static function validate_comment_form(): void {
-		ob_start();
+		// dedidata.js removes `novalidate` and adds the inline validation feedback (form.comment-form).
 		comment_form();
-		$comment_form = ob_get_clean();
-
-		if ( ! is_string( $comment_form ) || '' === $comment_form ) {
-			return;
-		}
-
-		// Remove novalidate without leaving an invalid attribute fragment.
-		$comment_form = preg_replace( "/\\snovalidate(?:\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s>]+))?(?=\\s|>)/i", '', $comment_form, 1 );
-
-		// Add the validator hook to the form tag unless it already exists.
-		$comment_form = preg_replace( '/<form\b(?![^>]*\bdata-toggle\s*=)/i', '<form data-toggle="validator"', $comment_form, 1 );
-
-		echo is_string( $comment_form ) ? $comment_form : '';
 	}
 
 	/**

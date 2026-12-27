@@ -17,11 +17,11 @@
 			$id_number = get_the_ID();
 			$id_number = is_int( $id_number ) ? $id_number : 0;
 			if ( is_single() || is_page() ) {
-				echo '<h1 class="entry-title">' . $icons . esc_html( get_the_title() ) . '</h1>';
+				echo '<h1 class="entry-title">' . wp_kses( $icons, \Fold\Template_Tags::icon_allowed_html() ) . esc_html( get_the_title() ) . '</h1>';
 			} else {
 				$permalink = get_permalink();
 				$permalink = is_string( $permalink ) ? $permalink : '';
-				echo '<h2 class="entry-title text-start">' . $icons . '<a href="' . esc_url( $permalink ) . '" title="' . esc_attr( get_the_title() ) . '" rel="bookmark">' . esc_html( get_the_title() ) . '</a></h2>';
+				echo '<h2 class="entry-title text-start">' . wp_kses( $icons, \Fold\Template_Tags::icon_allowed_html() ) . '<a href="' . esc_url( $permalink ) . '" title="' . esc_attr( get_the_title() ) . '" rel="bookmark">' . esc_html( get_the_title() ) . '</a></h2>';
 			}
 			?>
 		</div>

@@ -575,17 +575,6 @@ final class Theme_Setup {
 	}
 
 	/**
-	 * Modifies the comment form output to include data validation attributes.
-	 *
-	 * @return void Return
-	 */
-	public static function validate_comment_form(): void {
-		ob_start();
-		comment_form();
-		echo str_replace( 'novalidate', 'data-toggle="validator" ', ob_get_clean() );
-	}
-
-	/**
 	 * Generates paginated navigation links for comments.
 	 *
 	 * @param array<mixed> $args Is used to display pagination links for comments in WordPress.

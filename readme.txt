@@ -60,6 +60,9 @@ https://github.com/rastikerdar/vazirmatn
 
 == Changelog ==
 
+= 5.35.9 =
+* Docs: Font Awesome font preload was measured and not adopted (slower main image on mobile).
+
 = 5.35.8 =
 * Performance: collapsed Navigation Menu widgets no longer make the page jump while loading.
 

@@ -209,15 +209,6 @@ final class Fold extends \DediData\Singleton {
 	}
 
 	/**
-	 * Delegates order by stock status to the theme filters service.
-	 *
-	 * @return array
-	 */
-	public function order_by_stock_status( array $posts_clauses ): array {
-		return $this->theme_filters->order_by_stock_status( $posts_clauses );
-	}
-
-	/**
 	 * Delegates refresh cart count corner to the theme filters service.
 	 *
 	 * @return array

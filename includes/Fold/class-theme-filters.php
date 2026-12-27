@@ -274,46 +274,6 @@ final class Theme_Filters {
 	}
 
 	/**
-	 * Orders the main WooCommerce product archive query by stock status.
-	 *
-	 * Products without stock-status metadata remain in the result set.
-	 *
-	 * @param array<mixed> $posts_clauses An array that contains various parts of the SQL query.
-	 * @param \WP_Query   $query         The current WordPress query.
-	 * @return array<mixed> Modified query clauses.
-	 */
-	public function order_by_stock_status( array $posts_clauses, \WP_Query $query ): array {
-		if (
-			! isset( $GLOBALS['wpdb'] ) ||
-			is_admin() ||
-			! $query->is_main_query() ||
-			( ! $query->is_post_type_archive( 'product' ) && ! $query->is_page( wc_get_page_id( 'shop' ) ) && ! $query->is_tax( get_object_taxonomies( 'product' ) ) )
-		) {
-			return $posts_clauses;
-		}
-
-		$wpdb = $GLOBALS['wpdb'];
-
-		if (
-			! isset( $posts_clauses['join'], $posts_clauses['orderby'] ) ||
-			! is_string( $posts_clauses['join'] ) ||
-			! is_string( $posts_clauses['orderby'] ) ||
-			false !== strpos( $posts_clauses['join'], 'istockstatus' )
-		) {
-			return $posts_clauses;
-		}
-
-		$posts_clauses['join'] .= $wpdb->prepare(
-			" LEFT JOIN {$wpdb->postmeta} AS istockstatus ON ( {$wpdb->posts}.ID = istockstatus.post_id AND istockstatus.meta_key = %s ) ",
-			'_stock_status'
-		);
-
-		$posts_clauses['orderby'] = " CASE istockstatus.meta_value WHEN 'instock' THEN 0 WHEN 'onbackorder' THEN 1 WHEN 'outofstock' THEN 2 ELSE 3 END ASC, " . $posts_clauses['orderby'];
-
-		return $posts_clauses;
-	}
-
-	/**
 	 * Used to update the cart count displayed on a webpage using WooCommerce.
 	 *
 	 * @param array $fragments Contains HTML fragments that will be used to update specific parts of the page via AJAX. In

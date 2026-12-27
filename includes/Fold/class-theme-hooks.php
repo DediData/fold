@@ -73,8 +73,6 @@ final class Theme_Hooks {
 		// Detect the WooCommerce API rather than the per-site plugin list.
 		// This also supports WooCommerce activated network-wide on multisite.
 		if ( function_exists( 'WC' ) ) {
-			// Order product collections by stock status, in stock products first.
-			add_filter( 'posts_clauses', array( $this->filters, 'order_by_stock_status' ), 2000, 2 );
 			add_filter( 'woocommerce_add_to_cart_fragments', array( $this->filters, 'refresh_cart_count_corner' ) );
 		}
 	}

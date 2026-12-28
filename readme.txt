@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.43.3 =
+* Removed the outdated pro-features.txt support note from the theme package (Q103).
+
 = 5.43.2 =
 * PWA: manifest and theme-color meta use the Customizer primary color and follow light/dark; the manifest, service worker and offline page work on servers where filter_input( INPUT_SERVER ) is empty (ADR-0082).
 

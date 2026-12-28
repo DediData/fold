@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.43.2 =
+* PWA: manifest and theme-color meta use the Customizer primary color and follow light/dark; the manifest, service worker and offline page work on servers where filter_input( INPUT_SERVER ) is empty (ADR-0082).
+
 = 5.43.1 =
 * Performance: the post images a layout shows in the first viewport load eagerly without the fade-in, and exactly one image per page has high fetch priority (ADR-0081).
 

@@ -684,7 +684,20 @@
 				} );
 			}
 
+			// The theme-color meta tag (printed with the PWA, ADR-0082) follows the light/dark mode on screen.
+			const themeColorMeta = document.querySelector( 'meta[name="theme-color"][data-fold-light][data-fold-dark]' );
+			function setThemeColor( theme ) {
+				if ( ! themeColorMeta ) {
+					return;
+				}
+				const color = themeColorMeta.getAttribute( 'dark' === theme ? 'data-fold-dark' : 'data-fold-light' );
+				if ( color && /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test( color ) ) {
+					themeColorMeta.setAttribute( 'content', color );
+				}
+			}
+
 			function setBodyThemeClasses( theme ) {
+				setThemeColor( theme );
 				if ( 'dark' === theme ) {
 					if ( body.classList.contains( 'light-theme' ) ) {
 						body.classList.remove( 'light-theme' );

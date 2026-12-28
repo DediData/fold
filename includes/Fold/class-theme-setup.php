@@ -265,6 +265,33 @@ final class Theme_Setup {
 	}
 
 	/**
+	 * The Customizer primary color of a color mode as a six-digit hex color (presets included).
+	 *
+	 * @param string $mode 'light' or 'dark'.
+	 * @return string
+	 */
+	public static function primary_color( string $mode ): string {
+		$default = 'dark' === $mode ? '#3090ff' : '#0d6efd';
+		$hex     = get_theme_mod( 'dark' === $mode ? 'dark_primary_color' : 'light_primary_color', $default );
+		$hex     = is_string( $hex ) ? sanitize_hex_color( $hex ) : null;
+		$hex     = is_string( $hex ) && '' !== $hex ? $hex : $default;
+		if ( 4 === strlen( $hex ) ) {
+			$hex = '#' . $hex[1] . $hex[1] . $hex[2] . $hex[2] . $hex[3] . $hex[3];
+		}
+		return $hex;
+	}
+
+	/**
+	 * Whether the site's default color mode (Customizer → Theme Options) is dark.
+	 *
+	 * @return bool
+	 */
+	public static function default_color_mode_is_dark(): bool {
+		$mode = get_theme_mod( 'bootstrap_theme', 'light' );
+		return 'dark' === $mode || 'dark-only' === $mode;
+	}
+
+	/**
 	 * Generates custom background styles and header text colors.
 	 *
 	 * @return void
@@ -276,20 +303,10 @@ final class Theme_Setup {
 		if ( 'blank' === $head_txt_color || ! is_string( $head_txt_color ) || ! preg_match( '/\\A[0-9a-fA-F]{6}\\z/', $head_txt_color ) ) {
 			$head_txt_color = 'ffffff';
 		}
-		$light_primary_hex = get_theme_mod( 'light_primary_color', '#0d6efd' );
-		$light_primary_hex = is_string( $light_primary_hex ) ? sanitize_hex_color( $light_primary_hex ) : null;
-		$light_primary_hex = $light_primary_hex ? $light_primary_hex : '#0d6efd';
-		if ( 4 === strlen( $light_primary_hex ) ) {
-			$light_primary_hex = '#' . $light_primary_hex[1] . $light_primary_hex[1] . $light_primary_hex[2] . $light_primary_hex[2] . $light_primary_hex[3] . $light_primary_hex[3];
-		}
+		$light_primary_hex = self::primary_color( 'light' );
 		list( $light_primary_r, $light_primary_g, $light_primary_b ) = sscanf( $light_primary_hex, '#%02x%02x%02x' );
 
-		$dark_primary_hex = get_theme_mod( 'dark_primary_color', '#3090ff' );
-		$dark_primary_hex = is_string( $dark_primary_hex ) ? sanitize_hex_color( $dark_primary_hex ) : null;
-		$dark_primary_hex = $dark_primary_hex ? $dark_primary_hex : '#3090ff';
-		if ( 4 === strlen( $dark_primary_hex ) ) {
-			$dark_primary_hex = '#' . $dark_primary_hex[1] . $dark_primary_hex[1] . $dark_primary_hex[2] . $dark_primary_hex[2] . $dark_primary_hex[3] . $dark_primary_hex[3];
-		}
+		$dark_primary_hex = self::primary_color( 'dark' );
 		list( $dark_primary_r, $dark_primary_g, $dark_primary_b ) = sscanf( $dark_primary_hex, '#%02x%02x%02x' );
 
 		// $style = isset( $color ) ? "background-color: #$color !important;" : '';

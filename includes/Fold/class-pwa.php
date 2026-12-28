@@ -22,11 +22,24 @@ final class PWA extends \DediData\Singleton {
 		add_action( 'wp_footer', array( $this, 'register_service_worker' ), 10, 0 );
 		add_action( 'wp_footer', array( $this, 'toast' ), 10, 0 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'wpa_install' ), 10, 0 );
-		add_action(
-			'wp_head',
-			function () {
-				echo '<link rel="manifest" href="' . esc_url( $this->get_pwa_endpoint_url( 'manifest.json' ) ) . '">';
-			}
+		add_action( 'wp_head', array( $this, 'head_links' ), 10, 0 );
+	}
+
+	/**
+	 * Prints the manifest link and the theme-color meta tag (ADR-0082): the primary color of the default color
+	 * mode; `data-fold-light`/`data-fold-dark` let the theme script follow the visitor's light/dark choice.
+	 *
+	 * @return void
+	 */
+	public function head_links(): void {
+		echo '<link rel="manifest" href="' . esc_url( $this->get_pwa_endpoint_url( 'manifest.json' ) ) . '">' . "\n";
+		$light = Theme_Setup::primary_color( 'light' );
+		$dark  = Theme_Setup::primary_color( 'dark' );
+		printf(
+			'<meta name="theme-color" content="%1$s" data-fold-light="%2$s" data-fold-dark="%3$s">' . "\n",
+			esc_attr( Theme_Setup::default_color_mode_is_dark() ? $dark : $light ),
+			esc_attr( $light ),
+			esc_attr( $dark )
 		);
 	}
 
@@ -38,6 +51,19 @@ final class PWA extends \DediData\Singleton {
 	 */
 	private function get_pwa_endpoint_url( string $endpoint ): string {
 		return PWA_Loader::endpoint_url( $endpoint );
+	}
+
+	/**
+	 * The current request URI, read from `$_SERVER` (`filter_input( INPUT_SERVER )` returns null on some
+	 * server APIs, such as FastCGI setups and PHP's built-in server), unslashed and sanitized as a URL.
+	 *
+	 * @return string Request URI, or an empty string.
+	 */
+	private static function request_uri(): string {
+		if ( ! isset( $_SERVER['REQUEST_URI'] ) || ! is_string( $_SERVER['REQUEST_URI'] ) ) {
+			return '';
+		}
+		return esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) );
 	}
 
 	/**
@@ -80,12 +106,7 @@ final class PWA extends \DediData\Singleton {
 	 * @return void Generating a JSON manifest file for a web application. The function first checks if the requested URI is for `manifest.json`. If not, it returns early.
 	 */
 	public function manifest() {
-		$server_request_uri = filter_input( \INPUT_SERVER, 'REQUEST_URI', \FILTER_UNSAFE_RAW );
-		if ( ! isset( $server_request_uri ) ) {
-			return;
-		}
-
-		if ( ! $this->is_pwa_endpoint( (string) $server_request_uri, 'manifest.json' ) ) {
+		if ( ! $this->is_pwa_endpoint( self::request_uri(), 'manifest.json' ) ) {
 			return;
 		}
 
@@ -95,8 +116,10 @@ final class PWA extends \DediData\Singleton {
 		// Site info
 		$site_name        = get_bloginfo( 'name' );
 		$short_name       = wp_html_excerpt( $site_name, 12, '' );
-		$theme_color      = '#0a84ff';
-		$background_color = '#ffffff';
+		// The primary color of the site's default color mode (Customizer → Colors, ADR-0082).
+		$is_dark          = Theme_Setup::default_color_mode_is_dark();
+		$theme_color      = Theme_Setup::primary_color( $is_dark ? 'dark' : 'light' );
+		$background_color = $is_dark ? '#212529' : '#ffffff';
 
 		// site icon from customizer
 		$site_icon_id = absint( get_option( 'site_icon' ) );
@@ -228,8 +251,7 @@ final class PWA extends \DediData\Singleton {
 	 * It also includes logic to serve offline content when the user is offline and to cache static assets for faster loading.
 	 */
 	public function service_worker() {
-		$server_request_uri = filter_input( \INPUT_SERVER, 'REQUEST_URI', \FILTER_UNSAFE_RAW );
-		if ( ! $this->is_pwa_endpoint( (string) $server_request_uri, 'sw.js' ) ) {
+		if ( ! $this->is_pwa_endpoint( self::request_uri(), 'sw.js' ) ) {
 			return;
 		}
 
@@ -467,8 +489,7 @@ final class PWA extends \DediData\Singleton {
 	 * @return void HTML content for an offline page will be returned.
 	 */
 	public function offline_page() {
-		$server_request_uri = filter_input( \INPUT_SERVER, 'REQUEST_URI', \FILTER_UNSAFE_RAW );
-		if ( ! $this->is_pwa_endpoint( (string) $server_request_uri, 'offline.html' ) ) {
+		if ( ! $this->is_pwa_endpoint( self::request_uri(), 'offline.html' ) ) {
 			return;
 		}
 

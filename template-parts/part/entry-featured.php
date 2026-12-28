@@ -57,10 +57,11 @@ if ( ! $featured_image_in_header && has_post_thumbnail() ) {
 		'decoding' => 'async',
 	);
 
-	// The featured image of a singular page and the first post of the main loop are left to WordPress
-	// (wp_get_loading_optimization_attributes(), WP 6.3+): not lazy and, when large enough, fetchpriority=high,
-	// which also skips the scroll fade-in (ADR-0048). Every later image stays lazy and keeps the effect.
-	if ( ! is_singular() && ! ( in_the_loop() && is_main_query() && 0 === (int) $GLOBALS['wp_query']->current_post ) ) {
+	// The featured image of a singular page and the first featured image of the main loop (even when earlier
+	// posts have none) are left to WordPress (wp_get_loading_optimization_attributes(), WP 6.3+): not lazy and,
+	// when large enough, fetchpriority=high, which also skips the scroll fade-in (ADR-0048, ADR-0079). Every
+	// later image stays lazy and keeps the effect.
+	if ( ! is_singular() && ! \Fold\Template_Tags::claim_first_loop_image() ) {
 		$image_attributes['loading'] = 'lazy';
 	}
 

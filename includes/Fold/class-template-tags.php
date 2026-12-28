@@ -434,6 +434,22 @@ final class Template_Tags {
 	}
 
 	/**
+	 * Whether the featured image being printed is the first one of the main loop on a non-singular page,
+	 * the likely largest above-the-fold image (ADR-0048, ADR-0079). The first call that returns true claims
+	 * it, so posts without a featured image before it no longer make it lazy.
+	 *
+	 * @return bool
+	 */
+	public static function claim_first_loop_image(): bool {
+		static $claimed = false;
+		if ( $claimed || is_singular() || ! in_the_loop() || ! is_main_query() ) {
+			return false;
+		}
+		$claimed = true;
+		return true;
+	}
+
+	/**
 	 * Prints HTML with meta information for the current post-date/time and author.
 	 *
 	 * @return void Return

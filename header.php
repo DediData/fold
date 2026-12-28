@@ -22,7 +22,6 @@ if ( 'light-only' === $mod_bs_theme || 'light' === $mod_bs_theme ) {
 <html <?php language_attributes(); ?> data-bs-theme="<?php echo esc_attr( $extra_prop ); ?>" data-fold-default-theme="<?php echo esc_attr( $extra_prop ); ?>" data-fold-theme-storage-key="<?php echo esc_attr( $theme_storage_key ); ?>" data-fold-popup-storage-key="<?php echo esc_attr( $popup_storage_key ); ?>">
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php wp_head(); ?>

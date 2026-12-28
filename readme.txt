@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.42.1 =
+* SEO: related post titles follow the heading order (h3 under the section title, same look), the first featured image of the main loop is no longer lazy-loaded when earlier posts have none (faster mobile LCP), header home links use rel=home (ADR-0079).
+
 = 5.41.8 =
 * Docs: standing quality principles (security, SEO, design, performance, code quality) for every change (ADR-0077).
 

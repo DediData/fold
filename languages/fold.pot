@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T20:20:57+00:00\n"
-"Project-Id-Version: Fold 5.39.1\n"
+"POT-Creation-Date: 2026-12-28T00:08:12+00:00\n"
+"Project-Id-Version: Fold 5.39.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -107,6 +107,162 @@ msgid "Total Hits"
 msgstr ""
 
 msgid "Yes"
+msgstr ""
+
+msgid "Rounded with shadow"
+msgstr ""
+
+msgid "Card"
+msgstr ""
+
+msgid "Outline pill"
+msgstr ""
+
+msgid "Accent bar"
+msgstr ""
+
+msgid "Check list"
+msgstr ""
+
+msgid "Fold"
+msgstr ""
+
+msgid "Hero with call to action"
+msgstr ""
+
+msgid "A large heading, a short text and two buttons."
+msgstr ""
+
+msgid "Latest posts grid"
+msgstr ""
+
+msgid "The three newest posts with image, title, excerpt and date."
+msgstr ""
+
+msgid "Pricing plans"
+msgstr ""
+
+msgid "Three plan cards with price, features and a button; the middle one is highlighted."
+msgstr ""
+
+msgid "Frequently asked questions"
+msgstr ""
+
+msgid "Questions that open to show their answers."
+msgstr ""
+
+msgid "Contact band"
+msgstr ""
+
+msgid "A colored band inviting visitors to get in touch."
+msgstr ""
+
+msgid "Welcome"
+msgstr ""
+
+msgid "Build a fast, beautiful website for your business"
+msgstr ""
+
+msgid "Write your story, show your products and let your visitors find what they need in a few clicks."
+msgstr ""
+
+msgid "Get started"
+msgstr ""
+
+msgid "Learn more"
+msgstr ""
+
+msgid "Latest articles"
+msgstr ""
+
+msgid "Choose plan"
+msgstr ""
+
+#. translators: Example monthly price in a pricing plan pattern; replace with a price in your currency.
+msgid "$5 / month"
+msgstr ""
+
+#. translators: Example monthly price in a pricing plan pattern; replace with a price in your currency.
+msgid "$12 / month"
+msgstr ""
+
+#. translators: Example monthly price in a pricing plan pattern; replace with a price in your currency.
+msgid "$25 / month"
+msgstr ""
+
+msgid "Choose your plan"
+msgstr ""
+
+msgid "Simple prices, no hidden costs. Upgrade or cancel at any time."
+msgstr ""
+
+msgid "Starter"
+msgstr ""
+
+msgid "One website"
+msgstr ""
+
+msgid "10 GB storage"
+msgstr ""
+
+msgid "Free SSL certificate"
+msgstr ""
+
+msgid "Business"
+msgstr ""
+
+msgid "Five websites"
+msgstr ""
+
+msgid "50 GB storage"
+msgstr ""
+
+msgid "Daily backups"
+msgstr ""
+
+msgid "Professional"
+msgstr ""
+
+msgid "Unlimited websites"
+msgstr ""
+
+msgid "200 GB storage"
+msgstr ""
+
+msgid "Priority support"
+msgstr ""
+
+msgid "How long does delivery take?"
+msgstr ""
+
+msgid "Orders are usually delivered within two to four working days."
+msgstr ""
+
+msgid "Can I change my order?"
+msgstr ""
+
+msgid "Yes, contact us before the order ships and we will update it for you."
+msgstr ""
+
+msgid "Which payment methods do you accept?"
+msgstr ""
+
+msgid "You can pay online with your bank card or choose another method at checkout."
+msgstr ""
+
+msgid "How do I get support?"
+msgstr ""
+
+msgid "Send us a message from the contact page and we will answer as soon as possible."
+msgstr ""
+
+msgid "Have a question?"
+msgstr ""
+
+msgid "Our team is happy to help you choose the right option."
+msgstr ""
+
+msgid "Contact us"
 msgstr ""
 
 msgid "Primary Theme Color for Light Mode"

@@ -111,6 +111,162 @@ msgstr "کل بازدیدها"
 msgid "Yes"
 msgstr "بله"
 
+msgid "Rounded with shadow"
+msgstr "گرد با سایه"
+
+msgid "Card"
+msgstr "کارت"
+
+msgid "Outline pill"
+msgstr "کپسولی توخالی"
+
+msgid "Accent bar"
+msgstr "نوار رنگی"
+
+msgid "Check list"
+msgstr "فهرست تیک‌دار"
+
+msgid "Fold"
+msgstr "فولد"
+
+msgid "Hero with call to action"
+msgstr "بخش معرفی با دعوت به اقدام"
+
+msgid "A large heading, a short text and two buttons."
+msgstr "یک عنوان بزرگ، یک متن کوتاه و دو دکمه."
+
+msgid "Latest posts grid"
+msgstr "شبکه تازه‌ترین نوشته‌ها"
+
+msgid "The three newest posts with image, title, excerpt and date."
+msgstr "سه نوشته تازه با تصویر، عنوان، خلاصه و تاریخ."
+
+msgid "Pricing plans"
+msgstr "پلن‌های قیمت"
+
+msgid "Three plan cards with price, features and a button; the middle one is highlighted."
+msgstr "سه کارت پلن با قیمت، امکانات و یک دکمه؛ پلن میانی برجسته است."
+
+msgid "Frequently asked questions"
+msgstr "پرسش‌های متداول"
+
+msgid "Questions that open to show their answers."
+msgstr "پرسش‌هایی که با باز شدن، پاسخ خود را نشان می‌دهند."
+
+msgid "Contact band"
+msgstr "نوار تماس"
+
+msgid "A colored band inviting visitors to get in touch."
+msgstr "یک نوار رنگی که بازدیدکنندگان را به تماس دعوت می‌کند."
+
+msgid "Welcome"
+msgstr "خوش آمدید"
+
+msgid "Build a fast, beautiful website for your business"
+msgstr "یک وب‌سایت سریع و زیبا برای کسب‌وکار خود بسازید"
+
+msgid "Write your story, show your products and let your visitors find what they need in a few clicks."
+msgstr "داستان خود را بنویسید، محصولاتتان را نمایش دهید و بگذارید بازدیدکنندگان با چند کلیک آنچه را می‌خواهند پیدا کنند."
+
+msgid "Get started"
+msgstr "شروع کنید"
+
+msgid "Learn more"
+msgstr "بیشتر بدانید"
+
+msgid "Latest articles"
+msgstr "تازه‌ترین مقاله‌ها"
+
+msgid "Choose plan"
+msgstr "انتخاب پلن"
+
+#. translators: Example monthly price in a pricing plan pattern; replace with a price in your currency.
+msgid "$5 / month"
+msgstr "۲۵۰٬۰۰۰ تومان / ماهانه"
+
+#. translators: Example monthly price in a pricing plan pattern; replace with a price in your currency.
+msgid "$12 / month"
+msgstr "۶۰۰٬۰۰۰ تومان / ماهانه"
+
+#. translators: Example monthly price in a pricing plan pattern; replace with a price in your currency.
+msgid "$25 / month"
+msgstr "۱٬۲۰۰٬۰۰۰ تومان / ماهانه"
+
+msgid "Choose your plan"
+msgstr "پلن خود را انتخاب کنید"
+
+msgid "Simple prices, no hidden costs. Upgrade or cancel at any time."
+msgstr "قیمت‌های ساده، بدون هزینه پنهان. هر زمان خواستید ارتقا دهید یا لغو کنید."
+
+msgid "Starter"
+msgstr "پایه"
+
+msgid "One website"
+msgstr "یک وب‌سایت"
+
+msgid "10 GB storage"
+msgstr "۱۰ گیگابایت فضا"
+
+msgid "Free SSL certificate"
+msgstr "گواهی SSL رایگان"
+
+msgid "Business"
+msgstr "تجاری"
+
+msgid "Five websites"
+msgstr "پنج وب‌سایت"
+
+msgid "50 GB storage"
+msgstr "۵۰ گیگابایت فضا"
+
+msgid "Daily backups"
+msgstr "پشتیبان‌گیری روزانه"
+
+msgid "Professional"
+msgstr "حرفه‌ای"
+
+msgid "Unlimited websites"
+msgstr "وب‌سایت نامحدود"
+
+msgid "200 GB storage"
+msgstr "۲۰۰ گیگابایت فضا"
+
+msgid "Priority support"
+msgstr "پشتیبانی ویژه"
+
+msgid "How long does delivery take?"
+msgstr "ارسال سفارش چقدر طول می‌کشد؟"
+
+msgid "Orders are usually delivered within two to four working days."
+msgstr "سفارش‌ها معمولاً ظرف دو تا چهار روز کاری تحویل داده می‌شوند."
+
+msgid "Can I change my order?"
+msgstr "آیا می‌توانم سفارشم را تغییر دهم؟"
+
+msgid "Yes, contact us before the order ships and we will update it for you."
+msgstr "بله، پیش از ارسال سفارش با ما تماس بگیرید تا آن را برایتان به‌روز کنیم."
+
+msgid "Which payment methods do you accept?"
+msgstr "چه روش‌های پرداختی را می‌پذیرید؟"
+
+msgid "You can pay online with your bank card or choose another method at checkout."
+msgstr "می‌توانید با کارت بانکی خود آنلاین پرداخت کنید یا هنگام تسویه حساب روش دیگری را انتخاب کنید."
+
+msgid "How do I get support?"
+msgstr "چگونه پشتیبانی دریافت کنم؟"
+
+msgid "Send us a message from the contact page and we will answer as soon as possible."
+msgstr "از صفحه تماس برای ما پیام بفرستید تا در اولین فرصت پاسخ دهیم."
+
+msgid "Have a question?"
+msgstr "پرسشی دارید؟"
+
+msgid "Our team is happy to help you choose the right option."
+msgstr "تیم ما با کمال میل در انتخاب گزینه مناسب کمکتان می‌کند."
+
+msgid "Contact us"
+msgstr "تماس با ما"
+
 msgid "Primary Theme Color for Light Mode"
 msgstr "رنگ اصلی قالب در حالت روشن"
 

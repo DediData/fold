@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.40.0 =
+* Block patterns (Fold category: hero, latest posts grid, pricing plans, FAQ, contact band) and block styles (rounded image, card, outline pill button, accent quote, check list); styles load only where used (ADR-0069).
+
 = 5.39.3 =
 * Theme images are now declared in the readme: original work created for the Fold theme, CC0 1.0 Universal.
 

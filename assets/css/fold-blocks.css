@@ -1,0 +1,231 @@
+/*
+ * Fold block patterns and block styles (ADR-0069).
+ *
+ * Loaded only on pages that use a Fold pattern or block style, and in the block editor.
+ * Colors come from the theme's Bootstrap variables, so the Customizer colors and dark mode
+ * ([data-bs-theme=dark]) apply; the fallbacks are for the editor. Logical properties keep RTL
+ * and LTR the same.
+ */
+
+/* Block style: Image, Rounded with shadow. */
+.wp-block-image.is-style-fold-rounded-shadow img {
+	border-radius: var(--fold-radius-lg, 1rem);
+	box-shadow: var(--bs-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.15));
+}
+
+/* Block style: Group, Card. */
+.wp-block-group.is-style-fold-card {
+	box-sizing: border-box;
+	height: 100%;
+	padding: var(--fold-space-5, 1.5rem);
+	border: 1px solid var(--bs-border-color, #dee2e6);
+	border-radius: var(--fold-radius-lg, 1rem);
+	background-color: var(--bs-tertiary-bg, #f8f9fa);
+	color: var(--bs-body-color, #212529);
+	box-shadow: var(--bs-box-shadow-sm, 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075));
+}
+
+.wp-block-group.is-style-fold-card > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-group.is-style-fold-card > :last-child {
+	margin-bottom: 0;
+}
+
+/* Block style: Button, Outline pill. */
+.wp-block-button.is-style-fold-pill .wp-block-button__link {
+	border: 2px solid currentColor;
+	border-radius: 999px;
+	background-color: transparent;
+	color: var(--bs-primary, #0d6efd);
+	padding-inline: 1.5em;
+}
+
+.wp-block-button.is-style-fold-pill .wp-block-button__link:hover,
+.wp-block-button.is-style-fold-pill .wp-block-button__link:focus-visible {
+	background-color: var(--bs-primary, #0d6efd);
+	border-color: var(--bs-primary, #0d6efd);
+	color: #fff;
+}
+
+/* Block style: Quote, Accent bar. */
+.wp-block-quote.is-style-fold-accent {
+	margin-inline: 0;
+	padding: var(--fold-space-4, 1rem) var(--fold-space-5, 1.5rem);
+	border: 0;
+	border-inline-start: 0.3rem solid var(--bs-primary, #0d6efd);
+	border-radius: var(--fold-radius-md, 0.5rem);
+	background-color: var(--bs-tertiary-bg, #f8f9fa);
+	font-size: 1.125em;
+}
+
+.wp-block-quote.is-style-fold-accent cite {
+	display: block;
+	margin-top: var(--fold-space-2, 0.5rem);
+	color: var(--bs-secondary-color, #6c757d);
+	font-size: 0.85em;
+	font-style: normal;
+}
+
+/* Block style: List, Check list. */
+.wp-block-list.is-style-fold-check,
+ul.is-style-fold-check {
+	padding-inline-start: 0;
+	list-style: none;
+}
+
+.is-style-fold-check > li {
+	position: relative;
+	margin-bottom: var(--fold-space-2, 0.5rem);
+	padding-inline-start: 1.75em;
+}
+
+.is-style-fold-check > li::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0.2em;
+	top: 0.35em;
+	width: 0.45em;
+	height: 0.8em;
+	border: solid var(--bs-success, #198754);
+	border-width: 0 0.15em 0.15em 0;
+	transform: rotate(45deg);
+}
+
+/* Patterns. */
+.fold-pattern-hero .wp-block-button:not([class*="is-style-"]) .wp-block-button__link:not(.has-background),
+.fold-pattern-featured .wp-block-button:not([class*="is-style-"]) .wp-block-button__link:not(.has-background) {
+	background-color: var(--bs-primary, #0d6efd);
+	color: #fff;
+}
+
+.fold-pattern-hero,
+.fold-pattern-band {
+	box-sizing: border-box;
+	margin-block: var(--fold-space-6, 2rem);
+	padding: var(--fold-space-7, 3rem) var(--fold-space-5, 1.5rem);
+	border-radius: var(--fold-radius-lg, 1rem);
+}
+
+.fold-pattern-hero {
+	background-color: var(--bs-tertiary-bg, #f8f9fa);
+	background-image: linear-gradient(135deg, rgba(var(--bs-primary-rgb, 13, 110, 253), 0.14), transparent 70%);
+	color: var(--bs-body-color, #212529);
+}
+
+.fold-pattern-hero h2 {
+	margin-top: 0;
+	font-size: clamp(1.6rem, 4vw, 2.5rem);
+	line-height: 1.3;
+}
+
+.fold-pattern-hero > p:not(.fold-pattern-kicker) {
+	max-width: 40rem;
+	font-size: 1.125em;
+}
+
+.fold-pattern-kicker {
+	margin-bottom: var(--fold-space-2, 0.5rem);
+	color: var(--bs-primary, #0d6efd);
+	font-weight: 700;
+}
+
+.fold-pattern-band {
+	background-color: var(--bs-primary, #0d6efd);
+	color: #fff;
+}
+
+.fold-pattern-band h2 {
+	margin-top: 0;
+	color: inherit;
+}
+
+.fold-pattern-band .wp-block-buttons {
+	margin-bottom: 0;
+}
+
+.fold-pattern-band .is-style-fold-pill .wp-block-button__link {
+	color: #fff;
+}
+
+.fold-pattern-band .is-style-fold-pill .wp-block-button__link:hover,
+.fold-pattern-band .is-style-fold-pill .wp-block-button__link:focus-visible {
+	border-color: #fff;
+	background-color: #fff;
+	color: var(--bs-primary, #0d6efd);
+}
+
+.fold-pattern-plans,
+.fold-pattern-posts,
+.fold-pattern-faq {
+	margin-block: var(--fold-space-6, 2rem);
+}
+
+.fold-pattern-plans .wp-block-columns {
+	gap: var(--fold-space-5, 1.5rem);
+}
+
+.fold-pattern-featured.is-style-fold-card {
+	border: 2px solid var(--bs-primary, #0d6efd);
+	box-shadow: var(--bs-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.15));
+}
+
+.fold-pattern-price {
+	margin-block: var(--fold-space-2, 0.5rem) var(--fold-space-4, 1rem);
+	color: var(--bs-primary, #0d6efd);
+	font-size: 1.25em;
+	font-weight: 700;
+}
+
+.fold-pattern-posts .wp-block-post-template {
+	gap: var(--fold-space-5, 1.5rem);
+}
+
+.fold-pattern-posts .wp-block-post-featured-image img {
+	border-radius: var(--fold-radius-md, 0.5rem);
+}
+
+.fold-pattern-posts .wp-block-post-title {
+	margin-block: var(--fold-space-3, 0.75rem) var(--fold-space-2, 0.5rem);
+	font-size: 1.2em;
+}
+
+.fold-pattern-posts .wp-block-post-date {
+	color: var(--bs-secondary-color, #6c757d);
+	font-size: 0.875em;
+}
+
+.fold-pattern-faq .wp-block-details {
+	margin-bottom: var(--fold-space-3, 0.75rem);
+	padding: var(--fold-space-3, 0.75rem) var(--fold-space-4, 1rem);
+	border: 1px solid var(--bs-border-color, #dee2e6);
+	border-radius: var(--fold-radius-md, 0.5rem);
+	background-color: var(--bs-body-bg, #fff);
+}
+
+.fold-pattern-faq .wp-block-details summary {
+	cursor: pointer;
+	font-weight: 700;
+}
+
+.fold-pattern-faq .wp-block-details[open] summary {
+	margin-bottom: var(--fold-space-2, 0.5rem);
+}
+
+.fold-pattern-faq .wp-block-details > p:last-child {
+	margin-bottom: 0;
+}
+
+@media (max-width: 575.98px) {
+	.fold-pattern-hero,
+	.fold-pattern-band {
+		padding: var(--fold-space-6, 2rem) var(--fold-space-4, 1rem);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-button.is-style-fold-pill .wp-block-button__link {
+		transition: background-color var(--fold-motion-duration, 180ms) var(--fold-motion-easing, ease), color var(--fold-motion-duration, 180ms) var(--fold-motion-easing, ease);
+	}
+}

@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.41.8 =
+* Docs: standing quality principles (security, SEO, design, performance, code quality) for every change (ADR-0077).
+
 = 5.41.7 =
 * Fix: on plain permalinks the canonical link of filtered archive pages no longer contains a stray "#038;" and drops the filter arguments.
 

@@ -132,20 +132,29 @@
 
 	const FIXED_SELECTOR = '.fixed-top, .fixed-bottom, .is-fixed, .sticky-top';
 
-	function scrollbarWidth() {
-		return Math.abs( window.innerWidth - document.documentElement.clientWidth );
+	/*
+	 * Space the page gains on each side when its scrollbar is hidden, measured rather than assumed (ADR-0074).
+	 * With `scrollbar-gutter: stable` on the root (the theme's style.css) the scrollbar space stays reserved and the
+	 * page keeps its size, so nothing is compensated. Without it (older browsers, or a child theme that removes it)
+	 * the page grows on the side where the scrollbar was (the right in Chrome and Safari, also for RTL pages; the
+	 * left in browsers that put it there), and exactly that side gets the padding back.
+	 */
+	function pageEdges() {
+		const rect = document.documentElement.getBoundingClientRect();
+		return { left: rect.left, right: rect.right };
 	}
 
-	function adjust( element, property, width ) {
+	function adjust( element, property, width, priority ) {
 		if ( element !== document.body && window.innerWidth > element.clientWidth + width ) {
 			return;
 		}
 		const store = getStore( element );
 		if ( undefined === store[ 'scroll-' + property ] ) {
 			store[ 'scroll-' + property ] = element.style.getPropertyValue( property );
+			store[ 'scroll-priority-' + property ] = element.style.getPropertyPriority( property );
 		}
 		const current = parseFloat( getComputedStyle( element ).getPropertyValue( property ) ) || 0;
-		element.style.setProperty( property, ( current + width ) + 'px' );
+		element.style.setProperty( property, ( current + width ) + 'px', priority || '' );
 	}
 
 	function restore( element, property ) {
@@ -154,31 +163,42 @@
 			return;
 		}
 		const value = store[ 'scroll-' + property ];
+		const priority = store[ 'scroll-priority-' + property ] || '';
 		delete store[ 'scroll-' + property ];
+		delete store[ 'scroll-priority-' + property ];
 		if ( value ) {
-			element.style.setProperty( property, value );
+			element.style.setProperty( property, value, priority );
 		} else {
 			element.style.removeProperty( property );
 		}
 	}
 
 	function hideScrollbar() {
-		const width = scrollbarWidth();
 		const body = document.body;
 		const store = getStore( body );
+		const before = pageEdges();
 		store[ 'scroll-overflow-value' ] = body.style.overflow;
 		body.style.overflow = 'hidden';
-		if ( width > 0 ) {
-			const side = isRtl() ? 'padding-left' : 'padding-right';
-			adjust( body, side, width );
+		const after = pageEdges();
+		const gained = {
+			left: Math.round( before.left - after.left ),
+			right: Math.round( after.right - before.right ),
+		};
+		[ 'left', 'right' ].forEach( function ( side ) {
+			const width = gained[ side ];
+			if ( width <= 0 ) {
+				return;
+			}
+			// Important so it is not undone by the rule that neutralises other scripts' padding on body.modal-open (style.css).
+			adjust( body, 'padding-' + side, width, 'important' );
 			document.querySelectorAll( FIXED_SELECTOR ).forEach( function ( element ) {
 				if ( element.classList.contains( 'sticky-top' ) ) {
-					adjust( element, isRtl() ? 'margin-left' : 'margin-right', -width );
+					adjust( element, 'margin-' + side, -width );
 				} else {
-					adjust( element, side, width );
+					adjust( element, 'padding-' + side, width );
 				}
 			} );
-		}
+		} );
 	}
 
 	function resetScrollbar() {

@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.41.4 =
+* Fixed: opening a popup (search, login, cart, quick view) no longer shifts the page or shows a strip on the left in RTL; scrollbar space is compensated only when the page really gains it (ADR-0074).
+
 = 5.41.3 =
 * Fixed: on pages without a header image the top menu no longer covers the page content between 768 and 991 px (ADR-0073).
 

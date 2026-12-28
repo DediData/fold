@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T15:54:05+00:00\n"
-"Project-Id-Version: Fold 5.42.1\n"
+"POT-Creation-Date: 2026-12-28T21:44:05+00:00\n"
+"Project-Id-Version: Fold 5.43.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -373,10 +373,19 @@ msgstr ""
 msgid "Enable PWA (Progressive Web Application) installation. Uses the Site Icon when available, with a theme icon fallback."
 msgstr ""
 
-msgid "Load Font Awesome"
+msgid "Full Font Awesome"
 msgstr ""
 
-msgid "Keep this on if your posts, pages, menus or widgets use Font Awesome icons. When off, the theme draws its own icons without Font Awesome and pages download about 190 KB less."
+msgid "The theme draws its own icons without Font Awesome. The full Font Awesome is only needed for other Font Awesome icons in your posts, pages, menus or widgets; it loads without delaying the page. Choose Always if a plugin uses the Font Awesome font in its own styles or adds icons after the page loads."
+msgstr ""
+
+msgid "Automatic: only on pages that use other Font Awesome icons"
+msgstr ""
+
+msgid "Always"
+msgstr ""
+
+msgid "Never"
 msgstr ""
 
 msgid "Smooth page transitions"

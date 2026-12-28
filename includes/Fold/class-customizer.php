@@ -793,31 +793,36 @@ final class Customizer {
 			)
 		);
 
-		// Font Awesome is optional; the theme's own icons fall back to built-in SVG (ADR-0013).
+		// The theme draws its own icons as built-in SVG; the full Font Awesome loads without blocking
+		// rendering, when the page uses other Font Awesome icons (default), always or never (ADR-0083).
 		$wp_customize->add_setting(
-			'load_font_awesome',
+			'font_awesome',
 			array(
 				'type'              => 'theme_mod',
 				'capability'        => 'edit_theme_options',
-				// On by default so existing sites that use Font Awesome icons in their content keep them.
-				'default'           => true,
+				'default'           => Theme_Assets::font_awesome_mode(),
 				'transport'         => 'refresh',
-				'sanitize_callback' => '\Fold\Customizer::sanitize_checkbox',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_font_awesome',
 			)
 		);
 
 		$wp_customize->add_control(
 			new \WP_Customize_Control(
 				$wp_customize,
-				'load_font_awesome',
+				'font_awesome',
 				array(
-					'setting'     => 'load_font_awesome',
+					'setting'     => 'font_awesome',
 					'capability'  => 'edit_theme_options',
 					'priority'    => 12,
 					'section'     => 'fold-site-settings',
-					'label'       => esc_html__( 'Load Font Awesome', 'fold' ),
-					'description' => esc_html__( 'Keep this on if your posts, pages, menus or widgets use Font Awesome icons. When off, the theme draws its own icons without Font Awesome and pages download about 190 KB less.', 'fold' ),
-					'type'        => 'checkbox',
+					'label'       => esc_html__( 'Full Font Awesome', 'fold' ),
+					'description' => esc_html__( 'The theme draws its own icons without Font Awesome. The full Font Awesome is only needed for other Font Awesome icons in your posts, pages, menus or widgets; it loads without delaying the page. Choose Always if a plugin uses the Font Awesome font in its own styles or adds icons after the page loads.', 'fold' ),
+					'type'        => 'select',
+					'choices'     => array(
+						'auto'   => esc_html__( 'Automatic: only on pages that use other Font Awesome icons', 'fold' ),
+						'always' => esc_html__( 'Always', 'fold' ),
+						'never'  => esc_html__( 'Never', 'fold' ),
+					),
 				)
 			)
 		);
@@ -944,6 +949,16 @@ final class Customizer {
 		$allowed_modes = array( 'light', 'dark', 'light-only', 'dark-only' );
 
 		return is_string( $input ) && in_array( $input, $allowed_modes, true ) ? $input : 'light';
+	}
+
+	/**
+	 * Sanitizes the Font Awesome loading mode (ADR-0083).
+	 *
+	 * @param mixed $input Input value.
+	 * @return string
+	 */
+	static public function sanitize_font_awesome( $input ): string {
+		return is_string( $input ) && in_array( $input, array( 'auto', 'always', 'never' ), true ) ? $input : 'auto';
 	}
 
 	/**

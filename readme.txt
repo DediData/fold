@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.44.0 =
+* Font Awesome no longer blocks rendering: the theme's icons are always built-in SVG and the full Font Awesome loads afterwards only on pages that use other Font Awesome icons (Customizer → Site Settings → Full Font Awesome: Automatic, Always, Never) (ADR-0083).
+
 = 5.43.3 =
 * Removed the outdated pro-features.txt support note from the theme package (Q103).
 

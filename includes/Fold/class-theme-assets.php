@@ -109,7 +109,10 @@ final class Theme_Assets {
 			'all'
 		);
 
-		// Font Awesome CSS.
+		// Icons (ADR-0083): the theme's own icons are built-in SVG (fold-icons.css, small, render-blocking so
+		// they paint with the page); the full Font Awesome is added without blocking rendering by a tiny loader,
+		// when the page uses other Font Awesome icons (auto), always or never. Nothing when the official
+		// Font Awesome plugin is active.
 		$active_plugins         = (array) get_option( 'active_plugins', array() );
 		$network_active_plugins = is_multisite() ? (array) get_site_option( 'active_sitewide_plugins', array() ) : array();
 
@@ -117,12 +120,7 @@ final class Theme_Assets {
 			! in_array( 'font-awesome/index.php', $active_plugins, true ) &&
 			! isset( $network_active_plugins['font-awesome/index.php'] )
 		) {
-			if ( get_theme_mod( 'load_font_awesome', true ) ) {
-				wp_enqueue_style( 'font-awesome', get_template_directory_uri() . '/assets/font-awesome/css/all.min.css', array(), $parent_theme_version, 'all' );
-			} else {
-				// The theme's own icons as built-in SVG, without the Font Awesome files (ADR-0013).
-				wp_enqueue_style( 'fold-icons', Asset_Path::template_uri( '/assets/css/fold-icons.css' ), array(), $parent_theme_version, 'all' );
-			}
+			wp_enqueue_style( 'fold-icons', Asset_Path::template_uri( '/assets/css/fold-icons.css' ), array(), $parent_theme_version, 'all' );
 		}
 
 		// Load the parent stylesheet before the child stylesheet when a child theme is active.
@@ -188,6 +186,10 @@ final class Theme_Assets {
 			)
 		);
 
+		if ( wp_style_is( 'fold-icons', 'enqueued' ) ) {
+			$this->enqueue_font_awesome_loader( $parent_theme_version );
+		}
+
 		// Fold Lightbox is downloaded by dedidata.js on the first lightbox click (ADR-0001, ADR-0007).
 		wp_add_inline_script(
 			'fold-script',
@@ -211,6 +213,50 @@ final class Theme_Assets {
 		if ( isset( $wp_version ) && version_compare( $wp_version, '6.3', '<' ) ) {
 			add_filter( 'script_loader_tag', array( $this, 'add_defer_attribute' ), 10, 3 );
 		}
+	}
+
+	/**
+	 * The Font Awesome loading mode (ADR-0083): the `font_awesome` theme mod; sites that turned the old
+	 * "Load Font Awesome" checkbox off (ADR-0013) keep "never".
+	 *
+	 * @return string 'auto', 'always' or 'never'.
+	 */
+	public static function font_awesome_mode(): string {
+		$mode = get_theme_mod( 'font_awesome', '' );
+		if ( in_array( $mode, array( 'auto', 'always', 'never' ), true ) ) {
+			return $mode;
+		}
+		return rest_sanitize_boolean( get_theme_mod( 'load_font_awesome', true ) ) ? 'auto' : 'never';
+	}
+
+	/**
+	 * Adds the full Font Awesome stylesheet without blocking rendering (ADR-0083): `dedidata.js` (deferred)
+	 * adds it in "auto" mode only when the page (including inert tab templates) has a Font Awesome icon the
+	 * theme does not draw itself (the theme's icon names come from `--fold-icons` in fold-icons.css), and in
+	 * "always" mode on every page. Theme icons never use the webfont, so the font files are only
+	 * downloaded for other icons (`font-display: swap`).
+	 *
+	 * @param string $version Theme version for cache busting.
+	 * @return void
+	 */
+	private function enqueue_font_awesome_loader( string $version ): void {
+		$mode = self::font_awesome_mode();
+		if ( 'never' === $mode ) {
+			return;
+		}
+		// Elements waiting for the stylesheet keep the icon's box, so nothing moves when it arrives.
+		wp_add_inline_style( 'fold-icons', ':is(.far,.fab,.fa-regular,.fa-brands,.fa-classic)[class*="fa-"]{display:inline-block;line-height:1;text-align:center;width:var(--fa-width,1.25em)}' );
+		// dedidata.js (deferred) reads this and adds the stylesheet.
+		wp_add_inline_script(
+			'fold-script',
+			'window.foldFontAwesome = ' . wp_json_encode(
+				array(
+					'url'  => add_query_arg( 'ver', rawurlencode( $version ), get_template_directory_uri() . '/assets/font-awesome/css/all.min.css' ),
+					'mode' => $mode,
+				)
+			) . ';',
+			'before'
+		);
 	}
 
 	/**

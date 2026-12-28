@@ -375,11 +375,20 @@ msgstr "فعال‌سازی PWA (نصب اپلیکیشن)"
 msgid "Enable PWA (Progressive Web Application) installation. Uses the Site Icon when available, with a theme icon fallback."
 msgstr "امکان نصب سایت به‌صورت اپلیکیشن (PWA). از نماد سایت استفاده می‌شود و اگر نباشد، آیکن قالب."
 
-msgid "Load Font Awesome"
-msgstr "بارگذاری Font Awesome"
+msgid "Full Font Awesome"
+msgstr "Font Awesome کامل"
 
-msgid "Keep this on if your posts, pages, menus or widgets use Font Awesome icons. When off, the theme draws its own icons without Font Awesome and pages download about 190 KB less."
-msgstr "اگر در نوشته‌ها، برگه‌ها، منوها یا ابزارک‌ها از آیکن‌های Font Awesome استفاده می‌کنید، روشن بماند. با خاموش کردن، قالب آیکن‌های خودش را بدون Font Awesome نمایش می‌دهد و حجم صفحه‌ها حدود ۱۹۰ کیلوبایت کمتر می‌شود."
+msgid "The theme draws its own icons without Font Awesome. The full Font Awesome is only needed for other Font Awesome icons in your posts, pages, menus or widgets; it loads without delaying the page. Choose Always if a plugin uses the Font Awesome font in its own styles or adds icons after the page loads."
+msgstr "قالب آیکن‌های خودش را بدون Font Awesome نمایش می‌دهد. Font Awesome کامل فقط برای آیکن‌های دیگر Font Awesome در نوشته‌ها، برگه‌ها، منوها یا ابزارک‌های شما لازم است و بدون کند کردن نمایش صفحه بارگذاری می‌شود. اگر افزونه‌ای در استایل‌های خودش از فونت Font Awesome استفاده می‌کند یا پس از بارگذاری صفحه آیکن اضافه می‌کند، «همیشه» را انتخاب کنید."
+
+msgid "Automatic: only on pages that use other Font Awesome icons"
+msgstr "خودکار: فقط در صفحه‌هایی که از آیکن‌های دیگر Font Awesome استفاده می‌کنند"
+
+msgid "Always"
+msgstr "همیشه"
+
+msgid "Never"
+msgstr "هرگز"
 
 msgid "Smooth page transitions"
 msgstr "گذار نرم بین صفحه‌ها"

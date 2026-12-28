@@ -318,6 +318,59 @@
 		}
 	}
 
+	/*
+	 * Full Font Awesome without blocking rendering (ADR-0083). The theme draws its own icons (fold-icons.css,
+	 * names listed in its --fold-icons property); the full stylesheet is added in "always" mode, or in "auto"
+	 * mode when the page, including inert tab templates, has another Font Awesome icon. A deferred script
+	 * runs after the document is parsed, so every element is there.
+	 */
+	( function loadFontAwesome( config ) {
+		if ( ! config || 'string' !== typeof config.url || ! /^(https?:)?\/\//.test( config.url ) ) {
+			return;
+		}
+		function load() {
+			if ( document.getElementById( 'fold-font-awesome-css' ) ) {
+				return;
+			}
+			const link = document.createElement( 'link' );
+			link.id = 'fold-font-awesome-css';
+			link.rel = 'stylesheet';
+			link.href = config.url;
+			document.head.appendChild( link );
+		}
+		if ( 'always' === config.mode ) {
+			load();
+			return;
+		}
+		const own = ' ' + getComputedStyle( document.documentElement ).getPropertyValue( '--fold-icons' ).replace( /["']/g, '' ).trim() + ' ';
+		const styles = /^(fa|fas|far|fab|fa-solid|fa-regular|fa-brands|fa-classic|fa-sharp|fa-sharp-solid)$/;
+		const helpers = /^fa-(fw|width-auto|[0-9]*xs|[0-9]*xl|[0-9]+x|sm|lg|li|ul|border|inverse|pull-(left|right|start|end)|spin.*|pulse|beat.*|fade|bounce|flip.*|shake|rotate-.+|stack.*|swap-opacity)$/;
+		function hasOtherIcon( root ) {
+			const elements = root.querySelectorAll( '[class*="fa"]' );
+			for ( let i = 0; i < elements.length; i++ ) {
+				const names = ( elements[ i ].getAttribute( 'class' ) || '' ).split( /\s+/ );
+				let styled = false;
+				let other = false;
+				names.forEach( function ( name ) {
+					if ( styles.test( name ) ) {
+						styled = true;
+					} else if ( 0 === name.indexOf( 'fa-' ) && ! helpers.test( name ) && -1 === own.indexOf( ' ' + name + ' ' ) ) {
+						other = true;
+					}
+				} );
+				if ( styled && other ) {
+					return true;
+				}
+			}
+			return false;
+		}
+		if ( hasOtherIcon( document ) || all( 'template' ).some( function ( template ) {
+			return template.content && hasOtherIcon( template.content );
+		} ) ) {
+			load();
+		}
+	}( window.foldFontAwesome ) );
+
 	onReady(
 		function () {
 			// Storage can be unavailable in private browsing or restricted browser contexts.

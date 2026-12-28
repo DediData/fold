@@ -13,6 +13,20 @@ namespace Fold;
 final class Template_Tags {
 
 	/**
+	 * Whether the header image is the page's one high-priority image (ADR-0081).
+	 *
+	 * @var bool
+	 */
+	private static $header_priority = true;
+
+	/**
+	 * WordPress's high-priority flag before begin_header_images() held it.
+	 *
+	 * @var bool
+	 */
+	private static $saved_priority_flag = true;
+
+	/**
 	 * Attachment ID of a header background URL. Only URLs under the uploads folder can be attachments, so
 	 * other URLs (the bundled theme image) skip the unindexed postmeta lookup of attachment_url_to_postid().
 	 * Lives here so pages without slides do not load the header slide class (ADR-0050, ADR-0072).
@@ -447,6 +461,94 @@ final class Template_Tags {
 		}
 		$claimed = true;
 		return true;
+	}
+
+	/**
+	 * Whether the header shows the featured image of the current post or page instead of the default
+	 * header image (option "Display featured image in header" and an image at least 1000px wide whose
+	 * height is at most 55% of its width). The content then does not repeat it.
+	 *
+	 * @return bool
+	 */
+	public static function featured_image_in_header(): bool {
+		static $in_header = null;
+		if ( null !== $in_header ) {
+			return $in_header;
+		}
+		$in_header = false;
+		if (
+			'yes' !== get_theme_mod( 'display_featured_in_header', 'no' ) ||
+			! is_singular() ||
+			is_front_page() ||
+			is_home() ||
+			'template-no-header.php' === get_page_template_slug() ||
+			( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) ||
+			! has_post_thumbnail( get_queried_object_id() )
+		) {
+			return $in_header;
+		}
+		$image = wp_get_attachment_image_src( (int) get_post_thumbnail_id( get_queried_object_id() ), 'full' );
+		if ( is_array( $image ) && isset( $image[1], $image[2] ) && 1000 <= (int) $image[1] ) {
+			$in_header = 55 >= ( (int) $image[2] * 100 / (int) $image[1] );
+		}
+		return $in_header;
+	}
+
+	/**
+	 * Starts the header images and decides whether the header image is the page's one `fetchpriority=high`
+	 * image (ADR-0081): the first slide when the slideshow shows, any header image when the content does not
+	 * start with a featured image. Otherwise the content's first featured image is the LCP candidate, so
+	 * WordPress's high-priority flag is held while the header prints (core then gives none to a header image)
+	 * and released by end_header_images().
+	 *
+	 * @param bool $is_slideshow Whether the header shows the slideshow.
+	 * @return bool Whether the header image prints `fetchpriority="high"`.
+	 */
+	public static function begin_header_images( bool $is_slideshow ): bool {
+		self::$header_priority = $is_slideshow || ! self::content_starts_with_featured_image();
+		if ( ! self::$header_priority && function_exists( 'wp_high_priority_element_flag' ) ) {
+			self::$saved_priority_flag = wp_high_priority_element_flag();
+			wp_high_priority_element_flag( false );
+		}
+		return self::$header_priority;
+	}
+
+	/**
+	 * Ends the header images (ADR-0081): when the header image had the priority, WordPress is told so no
+	 * content image gets a second `fetchpriority=high`; otherwise the flag held by begin_header_images()
+	 * is released for the content.
+	 *
+	 * @return void
+	 */
+	public static function end_header_images(): void {
+		if ( ! function_exists( 'wp_high_priority_element_flag' ) ) {
+			return;
+		}
+		wp_high_priority_element_flag( self::$header_priority ? false : self::$saved_priority_flag );
+	}
+
+	/**
+	 * Whether the main content starts with a featured image the visitor sees in the first viewport on
+	 * phones: the featured image of a singular page (unless the header shows it) or, on other pages, a
+	 * featured image of one of the first two posts of the main query (post meta is already cached).
+	 *
+	 * @return bool
+	 */
+	private static function content_starts_with_featured_image(): bool {
+		if ( is_singular() ) {
+			return has_post_thumbnail( get_queried_object_id() ) && ! self::featured_image_in_header();
+		}
+		global $wp_query;
+		if ( ! $wp_query instanceof \WP_Query ) {
+			return false;
+		}
+		// The first viewport of a phone holds at most the first post and the start of the second.
+		foreach ( array_slice( $wp_query->posts, 0, 2 ) as $post ) {
+			if ( has_post_thumbnail( $post ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

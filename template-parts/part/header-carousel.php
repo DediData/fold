@@ -38,12 +38,13 @@ if (
 ?>
 <section class="main-slider">
 <?php
-if (
-	$is_home_header &&
+$is_slideshow = $is_home_header &&
 	count( $attachments ) > 1 &&
 	! is_random_header_image( 'uploaded' ) &&
-	!( is_header_video_active() && has_header_video() )
-) {
+	!( is_header_video_active() && has_header_video() );
+// One fetchpriority=high image per page: the first slide, or the header image when no featured image starts the content (ADR-0081).
+$header_priority = \Fold\Template_Tags::begin_header_images( $is_slideshow );
+if ( $is_slideshow ) {
 	?>
 	<div id="HeaderCarousel" class="carousel rounded-bottom-3 slide shadow carousel-fade" data-bs-interval="8000">
 		<div class="carousel-indicators d-none d-sm-flex">
@@ -210,7 +211,7 @@ if (
 					$theme_mod_default_header_600        = get_theme_file_uri( '/assets/images/header-bg-600.webp' );
 					$theme_mod_default_header_768        = get_theme_file_uri( '/assets/images/header-bg-768.webp' );
 					?>
-					<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1"<?php \Fold\Template_Tags::the_attributes( $default_header_dimension_attributes ); ?> src="<?php echo esc_url( $theme_mod_default_header_background ); ?>" srcset="<?php echo esc_url( $theme_mod_default_header_background ); ?> 1000w, <?php echo esc_url( $theme_mod_default_header_600 ); ?> 600w, <?php echo esc_url( $theme_mod_default_header_300 ); ?> 300w, <?php echo esc_url( $theme_mod_default_header_768 ); ?> 768w" sizes="(max-width: 1000px) 100vw, 1000px" alt="" />
+					<img decoding="async"<?php echo $header_priority ? ' fetchpriority="high"' : ''; ?> class="rounded-bottom-3 w-100 slide-1"<?php \Fold\Template_Tags::the_attributes( $default_header_dimension_attributes ); ?> src="<?php echo esc_url( $theme_mod_default_header_background ); ?>" srcset="<?php echo esc_url( $theme_mod_default_header_background ); ?> 1000w, <?php echo esc_url( $theme_mod_default_header_600 ); ?> 600w, <?php echo esc_url( $theme_mod_default_header_300 ); ?> 300w, <?php echo esc_url( $theme_mod_default_header_768 ); ?> 768w" sizes="(max-width: 1000px) 100vw, 1000px" alt="" />
 					<?php
 				}
 				if ( display_header_text() ) {
@@ -268,7 +269,7 @@ if (
 						);
 					}
 					?>
-					<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php \Fold\Template_Tags::the_attributes( $dimension_attributes ); ?> alt="<?php echo esc_attr( $category_image_alt ); ?>" />
+					<img decoding="async"<?php echo $header_priority ? ' fetchpriority="high"' : ''; ?> class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php \Fold\Template_Tags::the_attributes( $dimension_attributes ); ?> alt="<?php echo esc_attr( $category_image_alt ); ?>" />
 					<?php
 				} else {
 					$theme_mod_default_header_background = get_theme_mod( 'default_header_background', get_theme_file_uri( '/assets/images/header-bg.webp' ) );
@@ -300,7 +301,7 @@ if (
 							);
 						}
 						?>
-						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php \Fold\Template_Tags::the_attributes( $dimension_attributes ); ?> alt="" />
+						<img decoding="async"<?php echo $header_priority ? ' fetchpriority="high"' : ''; ?> class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php \Fold\Template_Tags::the_attributes( $dimension_attributes ); ?> alt="" />
 						<?php
 					} else {
 						$theme_mod_default_header_300 = get_theme_file_uri( '/assets/images/header-bg-300.webp' );
@@ -322,7 +323,7 @@ if (
 							);
 						}
 						?>
-						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1"<?php \Fold\Template_Tags::the_attributes( $dimension_attributes ); ?> src="<?php echo esc_url( $theme_mod_default_header_background ); ?>"<?php \Fold\Template_Tags::the_attributes( $responsive_attributes ); ?> alt="" />
+						<img decoding="async"<?php echo $header_priority ? ' fetchpriority="high"' : ''; ?> class="rounded-bottom-3 w-100 slide-1"<?php \Fold\Template_Tags::the_attributes( $dimension_attributes ); ?> src="<?php echo esc_url( $theme_mod_default_header_background ); ?>"<?php \Fold\Template_Tags::the_attributes( $responsive_attributes ); ?> alt="" />
 						<?php
 					}//end if
 				}//end if
@@ -366,7 +367,7 @@ if (
 							'title'   => get_the_title(),
 							'loading'       => 'eager',
 							'decoding'      => 'async',
-							'fetchpriority' => 'high',
+							'fetchpriority' => $header_priority ? 'high' : false,
 							// 'loading' => 'lazy',
 							// 'decoding' => 'async',
 							// 'decoding' => 'sync',
@@ -406,7 +407,7 @@ if (
 							);
 						}
 						?>
-						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php \Fold\Template_Tags::the_attributes( $dimension_attributes ); ?> alt="" />
+						<img decoding="async"<?php echo $header_priority ? ' fetchpriority="high"' : ''; ?> class="rounded-bottom-3 w-100 slide-1" src="<?php echo esc_url( $img_src ); ?>" srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>" <?php \Fold\Template_Tags::the_attributes( $dimension_attributes ); ?> alt="" />
 						<?php
 					} else {
 						$theme_mod_default_header_300 = get_theme_file_uri( '/assets/images/header-bg-300.webp' );
@@ -428,7 +429,7 @@ if (
 							);
 						}
 						?>
-						<img decoding="async" fetchpriority="high" class="rounded-bottom-3 w-100 slide-1"<?php \Fold\Template_Tags::the_attributes( $dimension_attributes ); ?> src="<?php echo esc_url( $theme_mod_default_header_background ); ?>"<?php \Fold\Template_Tags::the_attributes( $responsive_attributes ); ?> alt="" />
+						<img decoding="async"<?php echo $header_priority ? ' fetchpriority="high"' : ''; ?> class="rounded-bottom-3 w-100 slide-1"<?php \Fold\Template_Tags::the_attributes( $dimension_attributes ); ?> src="<?php echo esc_url( $theme_mod_default_header_background ); ?>"<?php \Fold\Template_Tags::the_attributes( $responsive_attributes ); ?> alt="" />
 						<?php
 					}//end if
 				}//end if
@@ -439,5 +440,6 @@ if (
 	</div>
 	<?php
 }//end if
+\Fold\Template_Tags::end_header_images();
 ?>
 </section>

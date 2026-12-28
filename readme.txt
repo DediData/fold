@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.43.1 =
+* Performance: the post images a layout shows in the first viewport load eagerly without the fade-in, and exactly one image per page has high fetch priority (ADR-0081).
+
 = 5.42.1 =
 * SEO: related post titles follow the heading order (h3 under the section title, same look), the first featured image of the main loop is no longer lazy-loaded when earlier posts have none (faster mobile LCP), header home links use rel=home (ADR-0079).
 

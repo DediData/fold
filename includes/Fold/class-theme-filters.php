@@ -239,10 +239,12 @@ final class Theme_Filters {
 			$attr['title'] = $attr['alt'];
 		}
 		// The image WordPress chose as the likely largest above-the-fold image (fetchpriority=high, at most
-		// one per page) is painted at once: no scroll fade-in (ADR-0048; `dedidata.js` skips `.no-animation`).
+		// one per page, ADR-0081) is painted at once: no scroll fade-in (ADR-0048; `dedidata.js` skips `.no-animation`).
 		if ( isset( $attr['fetchpriority'] ) && 'high' === $attr['fetchpriority'] && ! is_admin() ) {
-			$classes       = isset( $attr['class'] ) && is_string( $attr['class'] ) ? $attr['class'] : '';
-			$attr['class'] = trim( $classes . ' no-animation' );
+			$classes = isset( $attr['class'] ) && is_string( $attr['class'] ) ? $attr['class'] : '';
+			if ( ! in_array( 'no-animation', explode( ' ', $classes ), true ) ) {
+				$attr['class'] = trim( $classes . ' no-animation' );
+			}
 		}
 		return $attr;
 	}

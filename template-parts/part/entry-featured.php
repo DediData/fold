@@ -5,41 +5,8 @@
  * @package Fold
  */
 
-$display_featured_in_header = 'yes' === get_theme_mod( 'display_featured_in_header', 'no' );
-$is_woocommerce_view        = function_exists( 'is_woocommerce' ) && (
-	is_woocommerce() ||
-	( function_exists( 'is_shop' ) && is_shop() ) ||
-	( function_exists( 'is_cart' ) && is_cart() ) ||
-	( function_exists( 'is_checkout' ) && is_checkout() ) ||
-	( function_exists( 'is_account_page' ) && is_account_page() ) ||
-	( function_exists( 'is_product' ) && is_product() ) ||
-	( function_exists( 'is_product_category' ) && is_product_category() ) ||
-	( function_exists( 'is_product_tag' ) && is_product_tag() )
-);
-$featured_image_in_header   = false;
-
 // Only suppress the content image when the header template actually renders it.
-if (
-	$display_featured_in_header &&
-	is_singular() &&
-	! is_front_page() &&
-	! is_home() &&
-	'template-no-header.php' !== get_page_template_slug() &&
-	! $is_woocommerce_view &&
-	has_post_thumbnail()
-) {
-	$header_image = wp_get_attachment_image_src( get_post_thumbnail_id(), 'full' );
-	if (
-		is_array( $header_image ) &&
-		isset( $header_image[1], $header_image[2] ) &&
-		is_numeric( $header_image[1] ) &&
-		is_numeric( $header_image[2] ) &&
-		1000 <= (int) $header_image[1] &&
-		55 >= ( (int) $header_image[2] * 100 / (int) $header_image[1] )
-	) {
-		$featured_image_in_header = true;
-	}
-}
+$featured_image_in_header = \Fold\Template_Tags::featured_image_in_header();
 
 if ( ! $featured_image_in_header && has_post_thumbnail() ) {
 	$post_thumbnail_id = absint( get_post_thumbnail_id() );
@@ -58,10 +25,12 @@ if ( ! $featured_image_in_header && has_post_thumbnail() ) {
 	);
 
 	// The featured image of a singular page and the first featured image of the main loop (even when earlier
-	// posts have none) are left to WordPress (wp_get_loading_optimization_attributes(), WP 6.3+): not lazy and,
-	// when large enough, fetchpriority=high, which also skips the scroll fade-in (ADR-0048, ADR-0079). Every
-	// later image stays lazy and keeps the effect.
-	if ( ! is_singular() && ! \Fold\Template_Tags::claim_first_loop_image() ) {
+	// posts have none) are above-the-fold candidates: left to WordPress (wp_get_loading_optimization_attributes(),
+	// WP 6.3+) for loading and fetchpriority (none when the header slideshow has it), and painted without the
+	// scroll fade-in (ADR-0048, ADR-0079, ADR-0081). Every later image stays lazy and keeps the effect.
+	if ( is_singular() || \Fold\Template_Tags::claim_first_loop_image() ) {
+		$image_attributes['class'] .= ' no-animation';
+	} else {
 		$image_attributes['loading'] = 'lazy';
 	}
 

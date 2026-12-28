@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.41.5 =
+* Docs: every bug fix starts with a GitHub issue that the fix PR closes (ADR-0075).
+
 = 5.41.4 =
 * Fixed: opening a popup (search, login, cart, quick view) no longer shifts the page or shows a strip on the left in RTL; scrollbar space is compensated only when the page really gains it (ADR-0074).
 

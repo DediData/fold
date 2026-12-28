@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.41.6 =
+* Docs: bug fixes no longer need a GitHub issue; they go straight to a branch and PR (ADR-0076 supersedes ADR-0075).
+
 = 5.41.5 =
 * Docs: every bug fix starts with a GitHub issue that the fix PR closes (ADR-0075).
 

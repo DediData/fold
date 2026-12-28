@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.41.2
+Version: 5.41.3
 */
 
 /*
@@ -372,6 +372,19 @@ body > header a {
 
 #no-header-top-menu #header-logo {
 	min-height: 80px;
+}
+
+/*
+ * The header bars are absolutely positioned; from 992px the logo block gives the in-flow menu its 80px height.
+ * Between 768px and 991px the logo is hidden, so the expanded menu keeps the same height itself instead of
+ * collapsing to 0 and letting the bars cover the page content (ADR-0073).
+ */
+@media (min-width: 768px) {
+
+	#no-header-top-menu .navbar-collapse {
+		min-height: 80px;
+	}
+
 }
 
 #header-logo img,

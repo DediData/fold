@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.41.3 =
+* Fixed: on pages without a header image the top menu no longer covers the page content between 768 and 991 px (ADR-0073).
+
 = 5.41.2 =
 * Free: the PWA code loads only on front-end requests of sites that enable it and the header slide code only in the Customizer and on the home page; output is unchanged (ADR-0072).
 

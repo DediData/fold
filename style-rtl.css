@@ -372,6 +372,19 @@ body > header a {
 	min-height: 80px;
 }
 
+/*
+ * The header bars are absolutely positioned; from 992px the logo block gives the in-flow menu its 80px height.
+ * Between 768px and 991px the logo is hidden, so the expanded menu keeps the same height itself instead of
+ * collapsing to 0 and letting the bars cover the page content (ADR-0073).
+ */
+@media (min-width: 768px) {
+
+	#no-header-top-menu .navbar-collapse {
+		min-height: 80px;
+	}
+
+}
+
 #header-logo img,
 #no-header-top-menu #header-logo img {
 	height: 80px;

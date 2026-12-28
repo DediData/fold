@@ -12,14 +12,7 @@ if ( false === strpos( get_page_template(), 'template-fullwidth.php' ) ) {
 }
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( $post_class ); ?>>
-	<?php
-	if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_shop() || is_cart() || is_checkout() || is_account_page() || is_product() || is_product_category() || is_product_tag() ) ) {
-		?>
-		<div class="pb-2"><?php woocommerce_breadcrumb(); ?></div>
-		<?php
-	}
-	get_template_part( 'template-parts/part/entry-header' );
-	?>
+	<?php get_template_part( 'template-parts/part/entry-header' ); ?>
 	<div class="entry-content">
 		<?php get_template_part( 'template-parts/part/entry-featured' ); ?>
 		<?php

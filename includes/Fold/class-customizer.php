@@ -827,6 +827,57 @@ final class Customizer {
 			)
 		);
 
+		// The theme's breadcrumb trail (ADR-0084): shown by default, above or below the content.
+		$wp_customize->add_setting(
+			'fold_breadcrumbs',
+			array(
+				'type'              => 'theme_mod',
+				'capability'        => 'edit_theme_options',
+				'default'           => true,
+				'transport'         => 'refresh',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_checkbox',
+			)
+		);
+
+		$wp_customize->add_control(
+			'fold_breadcrumbs',
+			array(
+				'priority'    => 13,
+				'section'     => 'fold-site-settings',
+				'label'       => esc_html__( 'Show breadcrumbs', 'fold' ),
+				'description' => esc_html__( 'A trail of links from the home page to the current page (category, parent pages, shop). With Yoast SEO or Rank Math active, their breadcrumbs are shown instead.', 'fold' ),
+				'type'        => 'checkbox',
+			)
+		);
+
+		$wp_customize->add_setting(
+			'fold_breadcrumbs_position',
+			array(
+				'type'              => 'theme_mod',
+				'capability'        => 'edit_theme_options',
+				'default'           => 'top',
+				'transport'         => 'refresh',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_breadcrumbs_position',
+			)
+		);
+
+		$wp_customize->add_control(
+			'fold_breadcrumbs_position',
+			array(
+				'priority'        => 14,
+				'section'         => 'fold-site-settings',
+				'label'           => esc_html__( 'Breadcrumbs position', 'fold' ),
+				'type'            => 'select',
+				'choices'         => array(
+					'top'    => esc_html__( 'Above the content', 'fold' ),
+					'bottom' => esc_html__( 'Below the content', 'fold' ),
+				),
+				'active_callback' => static function ( $control ) {
+					return $control instanceof \WP_Customize_Control && rest_sanitize_boolean( $control->manager->get_setting( 'fold_breadcrumbs' )->value() );
+				},
+			)
+		);
+
 		// Cross-document view transitions between pages (ADR-0046), pure CSS.
 		$wp_customize->add_setting(
 			'fold_page_transitions',
@@ -959,6 +1010,16 @@ final class Customizer {
 	 */
 	static public function sanitize_font_awesome( $input ): string {
 		return is_string( $input ) && in_array( $input, array( 'auto', 'always', 'never' ), true ) ? $input : 'auto';
+	}
+
+	/**
+	 * Sanitizes the breadcrumbs position (ADR-0084).
+	 *
+	 * @param mixed $input Input value.
+	 * @return string
+	 */
+	public static function sanitize_breadcrumbs_position( $input ): string {
+		return 'bottom' === $input ? 'bottom' : 'top';
 	}
 
 	/**

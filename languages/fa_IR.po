@@ -267,6 +267,22 @@ msgstr "تیم ما با کمال میل در انتخاب گزینه مناسب
 msgid "Contact us"
 msgstr "تماس با ما"
 
+msgid "Breadcrumb"
+msgstr "مسیر راهنما"
+
+msgid "Home"
+msgstr "خانه"
+
+#. translators: %s: page number
+#, php-format
+msgid "Page %s"
+msgstr "صفحه %s"
+
+#. translators: %s: search query
+#, php-format
+msgid "Search Results for: %s"
+msgstr "نتایج جستجو برای: %s"
+
 msgid "Primary Theme Color for Light Mode"
 msgstr "رنگ اصلی قالب در حالت روشن"
 
@@ -389,6 +405,21 @@ msgstr "همیشه"
 
 msgid "Never"
 msgstr "هرگز"
+
+msgid "Show breadcrumbs"
+msgstr "نمایش مسیر راهنما"
+
+msgid "A trail of links from the home page to the current page (category, parent pages, shop). With Yoast SEO or Rank Math active, their breadcrumbs are shown instead."
+msgstr "زنجیره‌ای از پیوندها از صفحه اصلی تا صفحه فعلی (دسته‌بندی، صفحه‌های والد، فروشگاه). وقتی Yoast SEO یا Rank Math فعال باشد، مسیر راهنمای آن‌ها نمایش داده می‌شود."
+
+msgid "Breadcrumbs position"
+msgstr "جایگاه مسیر راهنما"
+
+msgid "Above the content"
+msgstr "بالای محتوا"
+
+msgid "Below the content"
+msgstr "پایین محتوا"
 
 msgid "Smooth page transitions"
 msgstr "گذار نرم بین صفحه‌ها"
@@ -741,11 +772,6 @@ msgstr "زبانه‌های ستون کناری"
 msgid "Full width"
 msgstr "تمام‌عرض"
 
-#. translators: %s: search query
-#, php-format
-msgid "Search Results for: %s"
-msgstr "نتایج جستجو برای: %s"
-
 #. translators: %s: search query.
 #, php-format
 msgid "No results found for \"%s\". Try another search."
@@ -764,9 +790,6 @@ msgstr "بدون سربرگ"
 #. Template Name of the theme
 msgid "No Sidebar"
 msgstr "بدون ستون کناری"
-
-msgid "Breadcrumb"
-msgstr "مسیر راهنما"
 
 msgid "Tags"
 msgstr "برچسب‌ها"

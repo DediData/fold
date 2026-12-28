@@ -8,6 +8,7 @@
  * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
  */
 
+get_template_part( 'template-parts/part/breadcrumbs', null, array( 'position' => 'bottom' ) );
 ?>
 	</main>
 </div>

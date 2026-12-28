@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.44.0
+Version: 5.45.0
 */
 
 /*
@@ -2233,4 +2233,201 @@ span a .fa {
    light secondary tone so button text meets WCAG AA 4.5:1 (R16). Border and hover are unchanged. */
 [data-bs-theme=dark] .btn-outline-secondary {
 	--bs-btn-color: #adb5bd;
+}
+
+/* Breadcrumbs (ADR-0084): one quiet card above (or below) the content, aligned with the content cards;
+   separators are drawn in CSS and point in the reading direction; long names are shortened with an
+   ellipsis at the end of their own script (full name in title); phones collapse the middle of the trail. */
+.fold-breadcrumbs-wrap {
+	margin-bottom: 1rem;
+}
+
+.fold-breadcrumbs-bottom {
+	margin-bottom: 1.5rem;
+	margin-top: 0.5rem;
+}
+
+.fold-breadcrumbs {
+	background-color: var(--bs-body-bg);
+	border: 1px solid var(--bs-border-color-translucent);
+	border-radius: var(--bs-border-radius);
+	box-shadow: var(--bs-box-shadow-sm);
+	color: var(--bs-secondary-color);
+	font-size: 0.875rem;
+	line-height: 1.5;
+	padding: 0.5rem 1rem;
+}
+
+/* With a sidebar the content row reaches the container edge, like the header and sidebar cards. */
+#main:has(> .container > .row) > .fold-breadcrumbs-wrap > .fold-breadcrumbs,
+#main:has(> .container > .row) > .fold-breadcrumbs-wrap > .rank-math-breadcrumb {
+	margin-left: calc(var(--bs-gutter-x, 1.5rem) * -0.5);
+	margin-right: calc(var(--bs-gutter-x, 1.5rem) * -0.5);
+}
+
+.fold-breadcrumbs-list {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.fold-breadcrumbs-item {
+	align-items: center;
+	display: inline-flex;
+	min-width: 0;
+}
+
+.fold-breadcrumbs-item + .fold-breadcrumbs-item::before {
+	border-right: 0.125em solid currentColor;
+	border-top: 0.125em solid currentColor;
+	content: "";
+	display: inline-block;
+	flex: none;
+	height: 0.4em;
+	margin: 0 0.65em;
+	opacity: 0.5;
+	transform: translateY(-0.1em) rotate(45deg);
+	width: 0.4em;
+}
+
+.fold-breadcrumbs-link,
+.fold-breadcrumbs-current {
+	display: inline-block;
+	max-width: 18rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	unicode-bidi: plaintext;
+	vertical-align: bottom;
+	white-space: nowrap;
+}
+
+.fold-breadcrumbs-link {
+	border-radius: 0.25rem;
+	color: var(--bs-link-color);
+	text-decoration: none;
+}
+
+.fold-breadcrumbs-link:hover {
+	color: var(--bs-link-hover-color);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.fold-breadcrumbs-link:focus-visible {
+	outline: 2px solid var(--bs-link-color);
+	outline-offset: 2px;
+}
+
+.fold-breadcrumbs-current {
+	color: var(--bs-emphasis-color, var(--bs-body-color));
+	font-weight: 600;
+	max-width: 32rem;
+}
+
+.fold-breadcrumbs-home .fa-home {
+	margin-right: 0.4em;
+}
+
+.fold-breadcrumbs-more {
+	display: none;
+}
+
+/* Phones: one line with home (icon), an ellipsis for the hidden middle, the parent and the current page. */
+@media (max-width: 575.98px) {
+	.fold-breadcrumbs {
+		padding: 0.5rem 0.75rem;
+	}
+
+	#main:has(> .container > .row) > .fold-breadcrumbs-wrap > .fold-breadcrumbs,
+	#main:has(> .container > .row) > .fold-breadcrumbs-wrap > .rank-math-breadcrumb {
+		margin-left: calc(var(--bs-gutter-x, 1.5rem) * -0.5 + 0.5rem);
+		margin-right: calc(var(--bs-gutter-x, 1.5rem) * -0.5 + 0.5rem);
+	}
+
+	.fold-breadcrumbs-list {
+		flex-wrap: nowrap;
+	}
+
+	.fold-breadcrumbs-item {
+		flex: none;
+	}
+
+	.fold-breadcrumbs-item:not(.fold-breadcrumbs-home):not(.fold-breadcrumbs-more):not(:nth-last-child(-n+2)) {
+		display: none;
+	}
+
+	.fold-breadcrumbs-more {
+		display: inline-flex;
+		letter-spacing: 0.05em;
+	}
+
+	.fold-breadcrumbs-item:nth-last-child(2):not(.fold-breadcrumbs-home),
+	.fold-breadcrumbs-item:last-child {
+		flex: 0 1 auto;
+	}
+
+	.fold-breadcrumbs-link {
+		max-width: 10rem;
+	}
+
+	.fold-breadcrumbs-current {
+		max-width: 100%;
+	}
+
+	.fold-breadcrumbs-home .fa-home {
+		margin: 0;
+	}
+
+	.fold-breadcrumbs-home-label {
+		border: 0;
+		clip: rect(0, 0, 0, 0);
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		padding: 0;
+		position: absolute;
+		white-space: nowrap;
+		width: 1px;
+	}
+
+	/* The touch target of the icon-only home link. */
+	.fold-breadcrumbs-home .fold-breadcrumbs-link {
+		align-items: center;
+		display: inline-flex;
+		justify-content: center;
+		margin: -0.25rem;
+		min-height: 2rem;
+		min-width: 2rem;
+	}
+}
+
+/* SEO plugin breadcrumbs (Yoast SEO, Rank Math) in the same card. */
+.fold-breadcrumbs-wrap > .rank-math-breadcrumb {
+	background-color: var(--bs-body-bg);
+	border: 1px solid var(--bs-border-color-translucent);
+	border-radius: var(--bs-border-radius);
+	box-shadow: var(--bs-box-shadow-sm);
+	font-size: 0.875rem;
+	padding: 0.5rem 1rem;
+}
+
+.fold-breadcrumbs-wrap .rank-math-breadcrumb p {
+	line-height: 1.5;
+	margin: 0;
+}
+
+.fold-breadcrumbs-wrap .yoast-breadcrumb a,
+.fold-breadcrumbs-wrap .rank-math-breadcrumb a {
+	text-decoration: none;
+}
+
+/* Each name keeps its own direction, so a trail of Latin names still reads in the page direction. */
+.fold-breadcrumbs-wrap .yoast-breadcrumb span,
+.fold-breadcrumbs-wrap .rank-math-breadcrumb a,
+.fold-breadcrumbs-wrap .rank-math-breadcrumb .last {
+	unicode-bidi: isolate;
 }

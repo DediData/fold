@@ -55,4 +55,4 @@ if ( 'light-only' === $mod_bs_theme || 'light' === $mod_bs_theme ) {
 		?>
 	</header>
 	<main id="main" class="mt-3" tabindex="-1">
-		<?php get_template_part( 'template-parts/part/breadcrumbs' ); ?>
+		<?php get_template_part( 'template-parts/part/breadcrumbs', null, array( 'position' => 'top' ) ); ?>

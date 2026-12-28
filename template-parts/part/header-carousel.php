@@ -276,7 +276,7 @@ if (
 					if ( '' === $theme_mod_default_header_background ) {
 						$theme_mod_default_header_background = get_theme_file_uri( '/assets/images/header-bg.webp' );
 					}
-					$attachment_id = \Fold\Header_Slides::background_attachment_id( $theme_mod_default_header_background );
+					$attachment_id = \Fold\Template_Tags::header_background_attachment_id( $theme_mod_default_header_background );
 					if ( 0 !== $attachment_id ) {
 						$img_src    = wp_get_attachment_image_url( $attachment_id, 'full' );
 						$img_src    = is_string( $img_src ) ? $img_src : '';
@@ -379,7 +379,7 @@ if (
 					if ( '' === $theme_mod_default_header_background ) {
 						$theme_mod_default_header_background = get_theme_file_uri( '/assets/images/header-bg.webp' );
 					}
-					$attachment_id = \Fold\Header_Slides::background_attachment_id( $theme_mod_default_header_background );
+					$attachment_id = \Fold\Template_Tags::header_background_attachment_id( $theme_mod_default_header_background );
 					if ( 0 !== $attachment_id ) {
 						$img_src    = wp_get_attachment_image_url( $attachment_id, 'full' );
 						$img_src    = is_string( $img_src ) ? $img_src : '';

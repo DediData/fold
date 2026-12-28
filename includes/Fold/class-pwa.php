@@ -16,13 +16,6 @@ final class PWA extends \DediData\Singleton {
 	 * Constructor
 	 */
 	public function __construct() {
-		if ( is_admin() ) {
-			return;
-		}
-		if ( true !== get_theme_mod( 'enable_pwa', true ) ) {
-			add_action( 'wp_footer', array( $this, 'unregister_service_worker' ), 10, 0 );
-			return;
-		}
 		add_action( 'wp_loaded', array( $this, 'manifest' ), 10, 0 );
 		add_action( 'wp_loaded', array( $this, 'service_worker' ), 10, 0 );
 		add_action( 'wp_loaded', array( $this, 'offline_page' ), 10, 0 );
@@ -44,16 +37,7 @@ final class PWA extends \DediData\Singleton {
 	 * @return string Endpoint URL.
 	 */
 	private function get_pwa_endpoint_url( string $endpoint ): string {
-		global $wp_rewrite;
-
-		if (
-			empty( get_option( 'permalink_structure' ) ) ||
-			( isset( $wp_rewrite ) && method_exists( $wp_rewrite, 'using_index_permalinks' ) && $wp_rewrite->using_index_permalinks() )
-		) {
-			return add_query_arg( 'fold_pwa', $endpoint, home_url( '/' ) );
-		}
-
-		return home_url( '/' . ltrim( $endpoint, '/' ) );
+		return PWA_Loader::endpoint_url( $endpoint );
 	}
 
 	/**
@@ -510,56 +494,6 @@ final class PWA extends \DediData\Singleton {
 		</html>
 		<?php
 		exit;
-	}
-
-	/**
-	 * Unregisters this site's service worker and removes its PWA caches when PWA is disabled.
-	 *
-	 * @return void
-	 */
-	public function unregister_service_worker() {
-		$service_worker_scope = home_url( '/' );
-		$service_worker_urls  = array(
-			$this->get_pwa_endpoint_url( 'sw.js' ),
-			home_url( '/sw.js' ),
-		);
-		$cache_prefix         = 'pwa-static-fold-' . substr( md5( home_url( '/' ) ), 0, 12 ) . '-';
-		?>
-		<script>
-			if ( 'serviceWorker' in navigator ) {
-				navigator.serviceWorker.getRegistrations().then( function ( registrations ) {
-					return Promise.all(
-						registrations
-							.filter( function ( registration ) {
-								return registration.scope === <?php echo wp_json_encode( $service_worker_scope ); ?> &&
-									[ registration.active, registration.waiting, registration.installing ].some( function ( worker ) {
-										return worker && <?php echo wp_json_encode( $service_worker_urls ); ?>.indexOf( worker.scriptURL ) !== -1;
-									} );
-							} )
-							.map( function ( registration ) {
-								return registration.unregister();
-							} )
-					);
-				} ).then( function () {
-					if ( 'caches' in window ) {
-						return caches.keys().then( function ( keys ) {
-							return Promise.all(
-								keys
-									.filter( function ( key ) {
-										return key.indexOf( <?php echo wp_json_encode( $cache_prefix ); ?> ) === 0;
-									} )
-									.map( function ( key ) {
-										return caches.delete( key );
-									} )
-							);
-						} );
-					}
-				} ).catch( function ( error ) {
-					console.warn( 'Fold PWA: service worker deactivation failed.', error );
-				} );
-			}
-		</script>
-		<?php
 	}
 
 	/**

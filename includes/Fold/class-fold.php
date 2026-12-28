@@ -22,8 +22,11 @@ final class Fold extends \DediData\Singleton {
 		$this->theme_filters        = new Theme_Filters();
 		$theme_hooks = new Theme_Hooks( $this, $this->theme_filters );
 		$theme_hooks->register();
-		\Fold\PWA::get_instance();
-		( new Header_Slides() )->register_hooks();
+		// The PWA and the header slide Customizer code load only where they are used (ADR-0072).
+		PWA_Loader::register();
+		if ( isset( $GLOBALS['wp_customize'] ) && $GLOBALS['wp_customize'] instanceof \WP_Customize_Manager ) {
+			( new Header_Slides() )->register_hooks();
+		}
 	}
 
 	/**

@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.41.2 =
+* Free: the PWA code loads only on front-end requests of sites that enable it and the header slide code only in the Customizer and on the home page; output is unchanged (ADR-0072).
+
 = 5.40.0 =
 * Block patterns (Fold category: hero, latest posts grid, pricing plans, FAQ, contact band) and block styles (rounded image, card, outline pill button, accent quote, check list); styles load only where used (ADR-0069).
 

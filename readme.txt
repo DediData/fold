@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.54.2 =
+* Content cards, the sidebar and the breadcrumbs share the same edges on every screen size; in post lists the title, text and meta start at one edge (ADR-0096).
+
 = 5.54.1 =
 * Content tables get borders, a header band, light striping and their own keyboard-reachable horizontal scroll on phones; translators comment for "Read more about %s" (ADR-0095).
 

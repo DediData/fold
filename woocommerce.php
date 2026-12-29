@@ -11,7 +11,7 @@ get_header(); ?>
 	$sidebar_condition = is_active_sidebar( 'sidebar-1' );
 	$extra_class = '';
 	if ( $sidebar_condition ) {
-		$extra_class = ' col-md-8 col-lg-9 order-1 order-md-2 p-2';
+		$extra_class = ' col-md-8 col-lg-9 order-1 order-md-2 fold-with-sidebar';
 		echo '<div class="row">';
 	}
 	?>

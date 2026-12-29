@@ -2929,6 +2929,42 @@ body.fold-reading-width .entry-content > :is(p, h2, h3, h4, h5, h6, ul, ol, dl, 
 	margin-inline: max(0px, calc((100% - var(--fold-reading-measure, 70ch)) / 2));
 }
 
+/* Shared edges (ADR-0096): content cards line up with the breadcrumbs and the sidebar card; a 1rem gap on the
+   sidebar side; on phones the sidebar keeps the same gutter as the content cards. */
+#primary.fold-with-sidebar {
+	padding: 0 0 0.5rem;
+}
+
+@media (min-width: 768px) {
+	#primary.fold-with-sidebar {
+		padding-inline-start: 1rem;
+	}
+}
+
+@media (max-width: 767.98px) {
+	#primary.fold-with-sidebar {
+		padding-inline: 0.5rem;
+	}
+
+	#primary.fold-with-sidebar ~ #secondary {
+		width: calc(100% - 1rem);
+		margin-inline: 0.5rem;
+	}
+}
+
+/* Listings: title, text and meta share the card's start edge; the reading measure starts there too. */
+body:is(.blog, .archive, .search) #primary article.hentry > .entry-header {
+	padding-inline: 0;
+}
+
+body:is(.blog, .archive, .search) #primary article.hentry > .entry-header .entry-title {
+	padding-inline: 0;
+}
+
+body.fold-reading-width:is(.blog, .archive, .search) .entry-content > :is(p, h2, h3, h4, h5, h6, ul, ol, dl, blockquote, pre, table, figure, hr, address, details, .fold-table-scroll, [class*="wp-block-"]):not(.alignwide, .alignfull, .alignleft, .alignright, .featured-image) {
+	margin-inline: 0 max(0px, calc(100% - var(--fold-reading-measure, 70ch)));
+}
+
 /* Design v2 (ADR-0089): compact color-mode toggle in the header bar; phones get one bar (brand, search,
    toggle, menu button) and an off-canvas drawer that holds every header menu. */
 .theme-toggle.fold-theme-toggle-bar {

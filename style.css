@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.60.1
+Version: 5.60.2
 */
 
 /*
@@ -2927,6 +2927,64 @@ html:not(.fold-js) :is(.fold-bar-search, #search-item, .theme-toggle) {
 	html:not(.fold-js) #top-menu.fixed-top {
 		position: absolute;
 		overflow-x: clip;
+	}
+
+	/* Without JavaScript nothing moves half of the top menu into the second bar, so the first bar holds every
+	   item and the second only the search form (ADR-0112). The bars become a flex row instead of two fixed
+	   halves: the search bar takes its form's width, the menu bar the rest; items never break inside their
+	   names and wrap as whole items onto a second row when they do not fit. */
+	html:not(.fold-js) :is(#top-menu, #no-header-top-menu) {
+		padding-block: 0;
+	}
+
+	html:not(.fold-js) :is(#top-menu, #no-header-top-menu) > .container-fluid {
+		padding-inline: 0;
+	}
+
+	html:not(.fold-js) :is(#top-menu, #no-header-top-menu) .header-bar {
+		position: relative;
+		width: auto;
+		height: auto;
+		min-height: 80px;
+	}
+
+	html:not(.fold-js) :is(#top-menu, #no-header-top-menu) #first-header-bar {
+		flex: 1 1 0;
+		min-width: 0;
+		padding-inline: 0.5rem;
+	}
+
+	html:not(.fold-js) :is(#top-menu, #no-header-top-menu) #second-header-bar {
+		flex: 0 0 auto;
+		padding-inline: 0.75rem;
+	}
+
+	html:not(.fold-js) :is(#top-menu, #no-header-top-menu) #first-header-bar > .navbar-nav {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	html:not(.fold-js) :is(#top-menu, #no-header-top-menu) .header-bar > .navbar-nav > li > a {
+		white-space: nowrap;
+	}
+
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+	/* Tablet widths without JavaScript: a narrower header search form leaves the menu its room (ADR-0112). */
+	html:not(.fold-js) .fold-nojs-search-bar {
+		width: 11rem;
+		margin-inline: 0.25rem;
+	}
+
+	html:not(.fold-js) :is(#top-menu, #no-header-top-menu) .header-bar > .navbar-nav > li {
+		padding: 0.2rem 0.25rem !important; /* over the walker's .px-2 .py-2 utilities */
+	}
+
+	html:not(.fold-js) :is(#top-menu, #no-header-top-menu) .header-bar > .navbar-nav > li > a {
+		padding-inline: 0.25rem;
+		font-size: 0.9375rem;
 	}
 
 }

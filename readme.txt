@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.60.2 =
+* Without JavaScript the wide header bar stays tidy at tablet and desktop widths: menu items no longer break inside their names and the search form only takes its own room.
+
 = 5.60.1 =
 * Without JavaScript the header menu over the header image is readable (dark glass and light links) and scrolls away with the image.
 

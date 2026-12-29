@@ -21,7 +21,16 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'top-menu-side' ) || $can_displa
 				<?php
 				if ( has_custom_logo() ) {
 					$fold_logo_id = absint( get_theme_mod( 'custom_logo' ) );
-					echo wp_get_attachment_image( $fold_logo_id, 'thumbnail', false, array( 'class' => 'fold-bar-logo', 'alt' => '', 'loading' => 'eager' ) );
+					echo wp_get_attachment_image(
+						$fold_logo_id,
+						'thumbnail',
+						false,
+						array(
+							'class'   => 'fold-bar-logo',
+							'alt'     => '',
+							'loading' => 'eager',
+						)
+					);
 				} else {
 					?>
 					<i class="fas fa-home fa-lg" aria-hidden="true"></i>
@@ -102,7 +111,7 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'top-menu-side' ) || $can_displa
 							<span class="visually-hidden"><?php esc_html_e( 'View Cart', 'fold' ); ?></span>
 							<i class="fas fa-lg fa-shopping-cart" aria-hidden="true"></i>
 							<span class="position-absolute translate-middle badge rounded-pill bg-danger cart-count<?php echo $cart_count > 0 ? '' : ' d-none'; ?>" data-cart-count="<?php echo esc_attr( (string) $cart_count ); ?>" data-cart-announcement="<?php echo esc_attr( $cart_count > 0 ? sprintf( /* translators: %s: number of items in the cart. */ _n( '%s item in cart', '%s items in cart', $cart_count, 'fold' ), number_format_i18n( $cart_count ) ) : __( 'Your cart is empty', 'fold' ) ); ?>">
-								<?php if ( $cart_count > 0 ) { echo esc_html( strval( $cart_count ) ); } ?>
+								<?php echo $cart_count > 0 ? esc_html( strval( $cart_count ) ) : ''; ?>
 							</span>
 						</a>
 						<span id="cart-count-announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>

@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.55.1 =
+* Code style: the phone bar templates now pass the WordPress coding standard (PHPCS); no visible change.
+
 = 5.55.0 =
 * Phones: submenus in the menu drawer open and close like an accordion — a toggle button next to each parent (screen-reader label, keyboard, RTL-aware arrow), the current page's section open, parent links navigate on one tap; without JavaScript every submenu stays visible (ADR-0100).
 

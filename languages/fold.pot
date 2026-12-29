@@ -2,17 +2,17 @@
 # This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T12:39:57+00:00\n"
-"Project-Id-Version: Fold 5.55.3\n"
+"Project-Id-Version: Fold 5.55.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-29T15:38:28+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: fold\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 msgid "Page not found"
 msgstr ""
@@ -36,12 +36,10 @@ msgid "View or download attachment"
 msgstr ""
 
 #. translators: %s: post title
-#, php-format
 msgid "One Reply to “%s”"
 msgstr ""
 
 #. translators: 1: number of comments, 2: post title
-#, php-format
 msgid "%1$s Reply to “%2$s”"
 msgid_plural "%1$s Replies to “%2$s”"
 msgstr[0] ""
@@ -57,7 +55,6 @@ msgid "Theme Design by DediData"
 msgstr ""
 
 #. translators: 1: current year, 2: site name.
-#, php-format
 msgid "Copyright © %1$s %2$s. All rights reserved."
 msgstr ""
 
@@ -272,12 +269,10 @@ msgid "Home"
 msgstr ""
 
 #. translators: %s: page number
-#, php-format
 msgid "Page %s"
 msgstr ""
 
 #. translators: %s: search query
-#, php-format
 msgid "Search Results for: %s"
 msgstr ""
 
@@ -483,7 +478,6 @@ msgid "Text"
 msgstr ""
 
 #. translators: 1: slide number, 2: slide title
-#, php-format
 msgid "Slide %1$d: %2$s"
 msgstr ""
 
@@ -557,7 +551,6 @@ msgid "Add to Home Screen"
 msgstr ""
 
 #. translators: 1: iOS share icon, 2: "Add to Home Screen" label
-#, php-format
 msgid "In Safari, tap %1$s and choose %2$s."
 msgstr ""
 
@@ -637,7 +630,6 @@ msgid "Continue reading"
 msgstr ""
 
 #. translators: %s: post title.
-#, php-format
 msgid "“%s”"
 msgstr ""
 
@@ -709,7 +701,6 @@ msgid "Please enter your comment!"
 msgstr ""
 
 #. translators: %s: number of items in the cart.
-#, php-format
 msgid "%s item in cart"
 msgid_plural "%s items in cart"
 msgstr[0] ""
@@ -744,7 +735,6 @@ msgid "Your comment is awaiting moderation. This is a preview; your comment will
 msgstr ""
 
 #. translators: 1: comment date, 2: comment time
-#, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
@@ -752,7 +742,6 @@ msgid "Edit"
 msgstr ""
 
 #. translators: %s: menu item title.
-#, php-format
 msgid "Open or close the %s submenu"
 msgstr ""
 
@@ -793,19 +782,13 @@ msgid "Each widget here becomes a tab at the top of the sidebar; the widget titl
 msgstr ""
 
 #. translators: %s: tab number.
-#, php-format
 msgid "Tab %s"
 msgstr ""
 
 msgid "Sidebar tabs"
 msgstr ""
 
-#. Template Name of the theme
-msgid "Full width"
-msgstr ""
-
 #. translators: %s: search query.
-#, php-format
 msgid "No results found for \"%s\". Try another search."
 msgstr ""
 
@@ -813,14 +796,6 @@ msgid "Search"
 msgstr ""
 
 msgid "Search for:"
-msgstr ""
-
-#. Template Name of the theme
-msgid "No Header"
-msgstr ""
-
-#. Template Name of the theme
-msgid "No Sidebar"
 msgstr ""
 
 msgid "Tags"
@@ -836,12 +811,10 @@ msgid "Pagination"
 msgstr ""
 
 #. translators: %d: Slide number
-#, php-format
 msgid "Go to slide %d"
 msgstr ""
 
 #. translators: %s: Slide Number
-#, php-format
 msgid "Slide %s"
 msgstr ""
 

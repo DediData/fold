@@ -38,12 +38,10 @@ msgid "View or download attachment"
 msgstr "مشاهده یا دانلود پیوست"
 
 #. translators: %s: post title
-#, php-format
 msgid "One Reply to “%s”"
 msgstr "یک پاسخ به «%s»"
 
 #. translators: 1: number of comments, 2: post title
-#, php-format
 msgid "%1$s Reply to “%2$s”"
 msgid_plural "%1$s Replies to “%2$s”"
 msgstr[0] "%1$s پاسخ به «%2$s»"
@@ -59,7 +57,6 @@ msgid "Theme Design by DediData"
 msgstr "طراحی قالب: DediData"
 
 #. translators: 1: current year, 2: site name.
-#, php-format
 msgid "Copyright © %1$s %2$s. All rights reserved."
 msgstr "حق نشر © %1$s %2$s. همه حقوق محفوظ است."
 
@@ -274,12 +271,10 @@ msgid "Home"
 msgstr "خانه"
 
 #. translators: %s: page number
-#, php-format
 msgid "Page %s"
 msgstr "صفحه %s"
 
 #. translators: %s: search query
-#, php-format
 msgid "Search Results for: %s"
 msgstr "نتایج جستجو برای: %s"
 
@@ -485,7 +480,6 @@ msgid "Text"
 msgstr "متن"
 
 #. translators: 1: slide number, 2: slide title
-#, php-format
 msgid "Slide %1$d: %2$s"
 msgstr "اسلاید %1$d: %2$s"
 
@@ -559,7 +553,6 @@ msgid "Add to Home Screen"
 msgstr "افزودن به صفحه اصلی"
 
 #. translators: 1: iOS share icon, 2: "Add to Home Screen" label
-#, php-format
 msgid "In Safari, tap %1$s and choose %2$s."
 msgstr "در سافاری، روی %1$s بزنید و %2$s را انتخاب کنید."
 
@@ -639,7 +632,6 @@ msgid "Continue reading"
 msgstr "ادامه مطلب"
 
 #. translators: %s: post title.
-#, php-format
 msgid "“%s”"
 msgstr "«%s»"
 
@@ -711,7 +703,6 @@ msgid "Please enter your comment!"
 msgstr "لطفاً دیدگاه خود را وارد کنید!"
 
 #. translators: %s: number of items in the cart.
-#, php-format
 msgid "%s item in cart"
 msgid_plural "%s items in cart"
 msgstr[0] "%s کالا در سبد خرید"
@@ -746,7 +737,6 @@ msgid "Your comment is awaiting moderation. This is a preview; your comment will
 msgstr "دیدگاه شما در انتظار بررسی است. این یک پیش‌نمایش است؛ دیدگاه شما پس از تأیید نمایش داده می‌شود."
 
 #. translators: 1: comment date, 2: comment time
-#, php-format
 msgid "%1$s at %2$s"
 msgstr "%1$s ساعت %2$s"
 
@@ -754,7 +744,6 @@ msgid "Edit"
 msgstr "ویرایش"
 
 #. translators: %s: menu item title.
-#, php-format
 msgid "Open or close the %s submenu"
 msgstr "باز و بسته کردن زیرمنوی %s"
 
@@ -795,19 +784,13 @@ msgid "Each widget here becomes a tab at the top of the sidebar; the widget titl
 msgstr "هر ابزارک این بخش یک زبانه در بالای ستون کناری می‌شود؛ عنوان ابزارک (یا نخستین سرتیتر آن) برچسب زبانه است."
 
 #. translators: %s: tab number.
-#, php-format
 msgid "Tab %s"
 msgstr "زبانه %s"
 
 msgid "Sidebar tabs"
 msgstr "زبانه‌های ستون کناری"
 
-#. Template Name of the theme
-msgid "Full width"
-msgstr "تمام‌عرض"
-
 #. translators: %s: search query.
-#, php-format
 msgid "No results found for \"%s\". Try another search."
 msgstr "نتیجه‌ای برای «%s» پیدا نشد. جستجوی دیگری امتحان کنید."
 
@@ -816,14 +799,6 @@ msgstr "جستجو"
 
 msgid "Search for:"
 msgstr "جستجو برای:"
-
-#. Template Name of the theme
-msgid "No Header"
-msgstr "بدون سربرگ"
-
-#. Template Name of the theme
-msgid "No Sidebar"
-msgstr "بدون ستون کناری"
 
 msgid "Tags"
 msgstr "برچسب‌ها"
@@ -838,12 +813,10 @@ msgid "Pagination"
 msgstr "صفحه‌بندی"
 
 #. translators: %d: Slide number
-#, php-format
 msgid "Go to slide %d"
 msgstr "رفتن به اسلاید %d"
 
 #. translators: %s: Slide Number
-#, php-format
 msgid "Slide %s"
 msgstr "اسلاید %s"
 

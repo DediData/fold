@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.54.0 =
+* Customizer options for the position of post meta (default above the content, under the title), page meta (default below) and tags (default below) (ADR-0090).
+
 = 5.53.0 =
 * Design v2: compact color-mode button next to search in the header bar; on phones one header bar (site name, search, color mode, menu) with an accessible side drawer holding every header menu (ADR-0089).
 

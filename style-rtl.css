@@ -2644,6 +2644,33 @@ textarea[dir="auto"]:placeholder-shown {
 	font-size: 0.9375em;
 }
 
+/* Meta above the content (ADR-0090): a compact centered byline under the title, tags (when moved up) after it. */
+.entry-footer.entry-meta-above {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0 1.25rem;
+	margin-block: -0.25rem 1rem;
+	padding-inline: 10px;
+}
+
+.entry-meta-above div.footer-item {
+	height: auto;
+	padding: 0.125rem 0;
+}
+
+.entry-meta-above .fa-lg {
+	margin-inline-end: 0.2rem;
+	font-size: 1em;
+	vertical-align: -0.0625em;
+}
+
+.entry-meta-above .tags-links {
+	flex-basis: 100%;
+	padding: 0;
+}
+
 /* Tags: rounded chips that do not move on hover. */
 .tags-links a {
 	margin: 0.25rem;

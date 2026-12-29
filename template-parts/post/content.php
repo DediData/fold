@@ -13,6 +13,7 @@ if ( false === strpos( get_page_template(), 'template-fullwidth.php' ) ) {
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( $post_class ); ?>>
 	<?php get_template_part( 'template-parts/part/entry-header' ); ?>
+	<?php get_template_part( 'template-parts/part/entry-footer', null, array( 'position' => 'above' ) ); ?>
 	<div class="entry-content">
 		<?php get_template_part( 'template-parts/part/entry-featured' ); ?>
 		<?php
@@ -21,7 +22,7 @@ if ( false === strpos( get_page_template(), 'template-fullwidth.php' ) ) {
 		?>
 	</div>
 	<div>
-		<?php get_template_part( 'template-parts/part/entry-footer' ); ?>
+		<?php get_template_part( 'template-parts/part/entry-footer', null, array( 'position' => 'below' ) ); ?>
 	</div>
 </article>
 <?php

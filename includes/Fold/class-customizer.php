@@ -878,6 +878,51 @@ final class Customizer {
 			)
 		);
 
+		// Post meta, page meta and tags above or below the content (ADR-0090).
+		$entry_positions = array(
+			'fold_post_meta_position' => array(
+				'default' => 'above',
+				'label'   => esc_html__( 'Post meta position', 'fold' ),
+				'desc'    => esc_html__( 'Date, author, categories, visits and comment count of single posts.', 'fold' ),
+			),
+			'fold_page_meta_position' => array(
+				'default' => 'below',
+				'label'   => esc_html__( 'Page meta position', 'fold' ),
+				'desc'    => esc_html__( 'Visits and comment count of pages.', 'fold' ),
+			),
+			'fold_tags_position'      => array(
+				'default' => 'below',
+				'label'   => esc_html__( 'Tags position', 'fold' ),
+				'desc'    => esc_html__( 'Tags of single posts; above, they are shown with the post meta under the title.', 'fold' ),
+			),
+		);
+		foreach ( $entry_positions as $entry_setting => $entry_control ) {
+			$wp_customize->add_setting(
+				$entry_setting,
+				array(
+					'type'              => 'theme_mod',
+					'capability'        => 'edit_theme_options',
+					'default'           => $entry_control['default'],
+					'transport'         => 'refresh',
+					'sanitize_callback' => '\Fold\Customizer::sanitize_entry_position',
+				)
+			);
+			$wp_customize->add_control(
+				$entry_setting,
+				array(
+					'priority'    => 15,
+					'section'     => 'fold-site-settings',
+					'label'       => $entry_control['label'],
+					'description' => $entry_control['desc'],
+					'type'        => 'select',
+					'choices'     => array(
+						'above' => esc_html__( 'Above the content', 'fold' ),
+						'below' => esc_html__( 'Below the content', 'fold' ),
+					),
+				)
+			);
+		}
+
 		// Design v2 (ADR-0087): light gray canvas with white cards, and a limited reading width; both on by default.
 		$design_switches = array(
 			'fold_light_canvas'  => array(
@@ -1054,6 +1099,20 @@ final class Customizer {
 	 */
 	public static function sanitize_breadcrumbs_position( $input ): string {
 		return 'bottom' === $input ? 'bottom' : 'top';
+	}
+
+	/**
+	 * Sanitizes a meta or tags position (ADR-0090): `above` or `below`, else the setting's default.
+	 *
+	 * @param mixed                      $input   Input value.
+	 * @param \WP_Customize_Setting|null $setting Setting being sanitized.
+	 * @return string
+	 */
+	public static function sanitize_entry_position( $input, $setting = null ): string {
+		if ( 'above' === $input || 'below' === $input ) {
+			return $input;
+		}
+		return $setting instanceof \WP_Customize_Setting && 'above' === $setting->default ? 'above' : 'below';
 	}
 
 	/**

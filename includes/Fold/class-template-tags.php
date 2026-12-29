@@ -575,6 +575,27 @@ final class Template_Tags {
 	}
 
 	/**
+	 * Where the entry meta or the tags of the current singular view go (ADR-0090).
+	 *
+	 * Single posts: meta above by default, tags below; pages: meta below. Every other view keeps both below.
+	 *
+	 * @param string $part `meta` or `tags`.
+	 * @return string `above` or `below`.
+	 */
+	public static function entry_part_position( string $part ): string {
+		if ( 'tags' === $part ) {
+			$value = is_single() ? get_theme_mod( 'fold_tags_position', 'below' ) : 'below';
+			return 'above' === $value ? 'above' : 'below';
+		}
+		if ( is_single() ) {
+			$value = get_theme_mod( 'fold_post_meta_position', 'above' );
+			return 'below' === $value ? 'below' : 'above';
+		}
+		$value = is_page() ? get_theme_mod( 'fold_page_meta_position', 'below' ) : 'below';
+		return 'above' === $value ? 'above' : 'below';
+	}
+
+	/**
 	 * Prints HTML with meta information for the current post-date/time and author.
 	 *
 	 * @return void Return

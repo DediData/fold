@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.53.0
+Version: 5.54.0
 */
 
 /*
@@ -2642,6 +2642,33 @@ span a .fa {
 .entry-footer {
 	color: var(--bs-secondary-color);
 	font-size: 0.9375em;
+}
+
+/* Meta above the content (ADR-0090): a compact centered byline under the title, tags (when moved up) after it. */
+.entry-footer.entry-meta-above {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0 1.25rem;
+	margin-block: -0.25rem 1rem;
+	padding-inline: 10px;
+}
+
+.entry-meta-above div.footer-item {
+	height: auto;
+	padding: 0.125rem 0;
+}
+
+.entry-meta-above .fa-lg {
+	margin-inline-end: 0.2rem;
+	font-size: 1em;
+	vertical-align: -0.0625em;
+}
+
+.entry-meta-above .tags-links {
+	flex-basis: 100%;
+	padding: 0;
 }
 
 /* Tags: rounded chips that do not move on hover. */

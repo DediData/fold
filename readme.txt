@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.57.0 =
+* DediData can push the latest version to a licensed site from its panel ("Force update"): the site installs it in the background with WordPress's updater and reports the result (ADR-0107).
+
 = 5.56.1 =
 * Reading width limit (~70ch) is now off by default; turn it on in Customizer if wanted (ADR-0106).
 

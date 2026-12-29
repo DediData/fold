@@ -5,7 +5,7 @@ return array (
   'language' => 'fa_IR',
   'project-id-version' => 'Fold 5.17.0',
   'pot-creation-date' => '2026-12-25T20:47:09+00:00',
-  'po-revision-date' => 'YEAR-MO-DA HO:MI+ZONE',
+  'translation-revision-date' => 'YEAR-MO-DA HO:MI+ZONE',
   'x-generator' => 'WP-CLI 3.0.1',
   'messages' => 
   array (
@@ -260,9 +260,12 @@ return array (
     'Each widget here becomes a tab at the top of the sidebar; the widget title (or its first heading) is the tab label.' => 'هر ابزارک این بخش یک زبانه در بالای ستون کناری می‌شود؛ عنوان ابزارک (یا نخستین سرتیتر آن) برچسب زبانه است.',
     'Tab %s' => 'زبانه %s',
     'Sidebar tabs' => 'زبانه‌های ستون کناری',
+    'Full width' => 'تمام‌عرض',
     'No results found for "%s". Try another search.' => 'نتیجه‌ای برای «%s» پیدا نشد. جستجوی دیگری امتحان کنید.',
     'Search' => 'جستجو',
     'Search for:' => 'جستجو برای:',
+    'No Header' => 'بدون سربرگ',
+    'No Sidebar' => 'بدون ستون کناری',
     'Tags' => 'برچسب‌ها',
     ', ' => '، ',
     'Categories' => 'دسته‌ها',

@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.58.1 =
+* WP-Optimize: after an update its minify cache also gets a new version, so combined CSS/JS is rebuilt from the new files (ADR-0108).
+
 = 5.58.0 =
 * After an update the theme clears the caches of common cache and optimization plugins (WP Rocket, LiteSpeed, W3 Total Cache, WP Super Cache, Autoptimize, WP Fastest Cache and others) and the object cache once, so old pages that point to removed stylesheets are no longer served (ADR-0108).
 

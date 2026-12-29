@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.52.0 =
+* Design v2: solid primary buttons (comment submit, login, install) use the Customizer primary color with accessible text and hover/active shades in light and dark mode (ADR-0088).
+
 = 5.51.0 =
 * Design v2: light gray page background with white cards and a comfortable ~70-character reading width, each with its own Customizer switch (on by default); sites with their own background keep it (ADR-0087).
 

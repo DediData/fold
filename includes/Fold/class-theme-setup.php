@@ -282,6 +282,70 @@ final class Theme_Setup {
 	}
 
 	/**
+	 * Solid primary button colors for one color mode (ADR-0088): the primary as background, hover and
+	 * active shades (darker in light mode, lighter in dark mode) and the text color, white or near-black,
+	 * whichever keeps the higher contrast on all three backgrounds.
+	 *
+	 * @param string $hex  Sanitized six-digit primary color (`#rrggbb`).
+	 * @param bool   $dark Whether the colors are for dark mode.
+	 * @return array<string, string> Keys bg, hover, active (hex), text (hex), rgb (`r, g, b` of the background).
+	 */
+	public static function primary_button_colors( string $hex, bool $dark ): array {
+		$rgb    = array_map( 'hexdec', str_split( ltrim( $hex, '#' ), 2 ) );
+		$target = $dark ? 255 : 0;
+		$mix    = static function ( float $amount ) use ( $rgb, $target ): array {
+			return array_map(
+				static function ( $channel ) use ( $amount, $target ): int {
+					return (int) round( $channel + ( $target - $channel ) * $amount );
+				},
+				$rgb
+			);
+		};
+		$shades = array(
+			'bg'     => $rgb,
+			'hover'  => $mix( 0.15 ),
+			'active' => $mix( 0.25 ),
+		);
+		$luminance = static function ( array $color ): float {
+			$linear = array_map(
+				static function ( $channel ): float {
+					$channel /= 255;
+					return $channel <= 0.04045 ? $channel / 12.92 : ( ( $channel + 0.055 ) / 1.055 ) ** 2.4;
+				},
+				$color
+			);
+			return 0.2126 * $linear[0] + 0.7152 * $linear[1] + 0.0722 * $linear[2];
+		};
+		$worst = static function ( array $text ) use ( $shades, $luminance ): float {
+			$text_l = $luminance( $text );
+			$ratios = array_map(
+				static function ( $shade ) use ( $luminance, $text_l ): float {
+					$shade_l = $luminance( $shade );
+					return ( max( $shade_l, $text_l ) + 0.05 ) / ( min( $shade_l, $text_l ) + 0.05 );
+				},
+				$shades
+			);
+			return (float) min( $ratios );
+		};
+		$white = array( 255, 255, 255 );
+		$ink   = array( 17, 20, 24 );
+		$text  = $worst( $white ) >= $worst( $ink ) ? $white : $ink;
+		$hexes = array_map(
+			static function ( array $color ): string {
+				return vsprintf( '#%02x%02x%02x', $color );
+			},
+			$shades
+		);
+		return array(
+			'bg'     => $hexes['bg'],
+			'hover'  => $hexes['hover'],
+			'active' => $hexes['active'],
+			'text'   => vsprintf( '#%02x%02x%02x', $text ),
+			'rgb'    => implode( ', ', $rgb ),
+		);
+	}
+
+	/**
 	 * Whether the site's default color mode (Customizer → Theme Options) is dark.
 	 *
 	 * @return bool
@@ -400,6 +464,29 @@ final class Theme_Setup {
 				--bs-btn-disabled-color: var(--fold-dark-primary-hex) !important;
 				--bs-btn-disabled-border-color: var(--fold-dark-primary-hex) !important;
 			}
+			<?php
+			// Solid primary buttons follow the primary color (ADR-0088); no !important, so later child theme or Additional CSS rules win.
+			foreach ( array( 'light' => $light_primary_hex, 'dark' => $dark_primary_hex ) as $button_mode => $button_hex ) {
+				$button = self::primary_button_colors( $button_hex, 'dark' === $button_mode );
+				?>
+			[data-bs-theme=<?php echo esc_html( $button_mode ); ?>] .btn-primary {
+				--bs-btn-color: <?php echo esc_html( $button['text'] ); ?>;
+				--bs-btn-bg: <?php echo esc_html( $button['bg'] ); ?>;
+				--bs-btn-border-color: <?php echo esc_html( $button['bg'] ); ?>;
+				--bs-btn-hover-color: <?php echo esc_html( $button['text'] ); ?>;
+				--bs-btn-hover-bg: <?php echo esc_html( $button['hover'] ); ?>;
+				--bs-btn-hover-border-color: <?php echo esc_html( $button['hover'] ); ?>;
+				--bs-btn-focus-shadow-rgb: <?php echo esc_html( $button['rgb'] ); ?>;
+				--bs-btn-active-color: <?php echo esc_html( $button['text'] ); ?>;
+				--bs-btn-active-bg: <?php echo esc_html( $button['active'] ); ?>;
+				--bs-btn-active-border-color: <?php echo esc_html( $button['active'] ); ?>;
+				--bs-btn-disabled-color: <?php echo esc_html( $button['text'] ); ?>;
+				--bs-btn-disabled-bg: <?php echo esc_html( $button['bg'] ); ?>;
+				--bs-btn-disabled-border-color: <?php echo esc_html( $button['bg'] ); ?>;
+			}
+				<?php
+			}
+			?>
 			[data-bs-theme=light] .pagination {
 				--bs-pagination-active-border-color: var(--fold-light-primary-hex) !important;
 				--bs-pagination-active-bg: var(--fold-light-primary-hex) !important;

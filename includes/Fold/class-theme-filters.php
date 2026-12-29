@@ -164,7 +164,7 @@ final class Theme_Filters {
 			? preg_split( '/\s+/', trim( $args['class_submit'] ) )
 			: array();
 		$submit_classes       = is_array( $submit_classes ) ? array_filter( $submit_classes ) : array();
-		$args['class_submit'] = implode( ' ', array_unique( array_merge( $submit_classes, array( 'btn', 'btn-outline-primary' ) ) ) );
+		$args['class_submit'] = implode( ' ', array_unique( array_merge( $submit_classes, array( 'btn', 'btn-primary' ) ) ) );
 
 		return $args;
 	}

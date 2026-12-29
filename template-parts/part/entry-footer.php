@@ -61,7 +61,11 @@ $fold_sections = 'above' === $fold_position ? array( 'meta', 'tags' ) : array( '
 			<?php endif; ?>
 			<div class="footer-item">
 				<?php FOLD()::posted_on(); ?>
-				<?php FOLD()::modified_on(); ?>
+				<?php
+				if ( \Fold\Template_Tags::modified_later() ) {
+					FOLD()::modified_on();
+				}
+				?>
 			</div>
 			<?php
 		}//end if

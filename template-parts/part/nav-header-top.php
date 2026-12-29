@@ -28,7 +28,8 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'top-menu-side' ) || $can_displa
 					<?php
 				}
 				?>
-				<span class="fold-bar-title"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
+				<?php // On the front page the header image already shows the site name: keep it for screen readers only (ADR-0097). ?>
+				<span class="fold-bar-title<?php echo is_front_page() ? ' visually-hidden' : ''; ?>"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
 			</a>
 			<div class="fold-bar-actions d-flex d-md-none align-items-center">
 				<?php if ( 'yes' === $theme_mod_display_search_icon ) { ?>

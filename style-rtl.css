@@ -2144,6 +2144,18 @@ span a .fa {
 	text-align: justify;
 }
 
+/* Related posts (ADR-0098): compact titles, an incomplete last row is centered. */
+.fold-related-posts > div {
+	display: flex !important;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+:is(html, #primary) .fold-related-posts .fold-dp-title {
+	font-size: 1rem;
+	font-weight: 600;
+}
+
 /* Card layouts follow the width of the widget, not the window (ADR-0036): in a sidebar or other narrow area
    the cards take half or the full width instead of being squeezed to a quarter of it. */
 .dedidata-display-posts:not(.fold-mega-posts) {

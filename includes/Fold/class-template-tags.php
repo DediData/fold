@@ -596,12 +596,25 @@ final class Template_Tags {
 	}
 
 	/**
+	 * Whether the current post was modified on a later calendar day than it was published (ADR-0099).
+	 *
+	 * @return bool
+	 */
+	public static function modified_later(): bool {
+		$published = get_the_date( 'Y-m-d' );
+		$modified  = get_the_modified_date( 'Y-m-d' );
+		return is_string( $published ) && is_string( $modified ) && $modified > $published;
+	}
+
+	/**
 	 * Prints HTML with meta information for the current post-date/time and author.
 	 *
 	 * @return void Return
 	 */
 	public static function posted_on(): void {
-		$time_string    = '<time class="entry-date published" title="' . esc_attr__( 'Posted on', 'fold' ) . '" datetime="%1$s">%2$s</time>';
+		// Not modified on a later day: the published time is also the updated time (ADR-0099).
+		$time_class     = self::modified_later() ? 'entry-date published' : 'entry-date published updated';
+		$time_string    = '<time class="' . $time_class . '" title="' . esc_attr__( 'Posted on', 'fold' ) . '" datetime="%1$s">%2$s</time>';
 		$active_plugins         = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
 		$network_active_plugins = is_multisite() ? (array) get_site_option( 'active_sitewide_plugins', array() ) : array();
 		$parsidate_is_active    = (

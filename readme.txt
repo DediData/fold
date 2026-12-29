@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.56.1 =
+* Reading width limit (~70ch) is now off by default; turn it on in Customizer if wanted (ADR-0106).
+
 = 5.55.5 =
 * Accessibility: classic widget titles are h2 headings (same look), the same level as block widget headings, so classic widgets no longer break the heading order (ADR-0104).
 

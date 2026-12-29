@@ -923,7 +923,7 @@ final class Customizer {
 			);
 		}
 
-		// Design v2 (ADR-0087): light gray canvas with white cards, and a limited reading width; both on by default.
+		// Design v2 (ADR-0087): light gray canvas with white cards (on by default) and a limited reading width (off by default, ADR-0106).
 		$design_switches = array(
 			'fold_light_canvas'  => array(
 				'label'       => esc_html__( 'Light gray page background with white cards', 'fold' ),
@@ -932,6 +932,7 @@ final class Customizer {
 			'fold_reading_width' => array(
 				'label'       => esc_html__( 'Limit the reading width', 'fold' ),
 				'description' => esc_html__( 'Keeps lines of text at a comfortable length (about 70 characters); wide and full-width blocks keep their width.', 'fold' ),
+				'default'     => false,
 			),
 		);
 		foreach ( $design_switches as $design_setting => $design_control ) {
@@ -940,7 +941,7 @@ final class Customizer {
 				array(
 					'type'              => 'theme_mod',
 					'capability'        => 'edit_theme_options',
-					'default'           => true,
+					'default'           => $design_control['default'] ?? true,
 					'transport'         => 'refresh',
 					'sanitize_callback' => '\Fold\Customizer::sanitize_checkbox',
 				)

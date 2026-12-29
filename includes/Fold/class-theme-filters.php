@@ -214,7 +214,7 @@ final class Theme_Filters {
 		if ( rest_sanitize_boolean( get_theme_mod( 'fold_light_canvas', true ) ) && '' === get_background_image() && in_array( strtolower( (string) get_background_color() ), array( '', 'ffffff', 'fff' ), true ) ) {
 			$classes[] = 'fold-light-canvas';
 		}
-		if ( rest_sanitize_boolean( get_theme_mod( 'fold_reading_width', true ) ) ) {
+		if ( rest_sanitize_boolean( get_theme_mod( 'fold_reading_width', false ) ) ) {
 			$classes[] = 'fold-reading-width';
 		}
 

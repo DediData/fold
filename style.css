@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.55.2
+Version: 5.55.3
 */
 
 /*
@@ -2488,6 +2488,25 @@ span a .fa {
 	text-decoration-color: currentColor;
 }
 
+/* Links inside running text outside the post content (comments, widget text,
+   Latest Comments, excerpts, RSS): underlined like content links, so they do
+   not rely on color alone (WCAG 1.4.1, ADR-0102). */
+.comment-content a:not(.btn, .wp-element-button),
+.widget :is(p, .textwidget, .wp-block-latest-comments__comment-meta, .wp-block-latest-comments__comment-excerpt, .wp-block-latest-posts__post-excerpt, .wp-block-rss__item-excerpt, .recentcomments) a:not(.btn, .wp-element-button) {
+	text-decoration-line: underline;
+	text-decoration-style: solid;
+	text-decoration-thickness: 1px;
+	text-decoration-color: rgba(var(--bs-link-color-rgb), 0.4);
+	text-underline-offset: var(--fold-underline-offset);
+	transition: color var(--fold-duration) ease, text-decoration-color var(--fold-duration) ease;
+}
+
+.comment-content a:not(.btn, .wp-element-button):hover,
+.widget :is(p, .textwidget, .wp-block-latest-comments__comment-meta, .wp-block-latest-comments__comment-excerpt, .wp-block-latest-posts__post-excerpt, .wp-block-rss__item-excerpt, .recentcomments) a:not(.btn, .wp-element-button):hover,
+#page-footer .widget :is(p, .textwidget, .wp-block-latest-comments__comment-meta, .wp-block-latest-comments__comment-excerpt, .wp-block-latest-posts__post-excerpt, .wp-block-rss__item-excerpt, .recentcomments) a:not(.btn, .wp-element-button) {
+	text-decoration-color: currentColor;
+}
+
 .entry-content :not(pre) > code,
 .comment-content :not(pre) > code {
 	padding: 0.1em 0.35em;
@@ -2805,6 +2824,20 @@ span a .fa {
 	display: block;
 	border-radius: var(--fold-radius-control);
 	font-weight: 700;
+}
+
+/* Calendar block in dark mode: core paints fixed light-mode grays (#40464d
+   text, #ddd header and borders); use the theme's dark tokens instead. */
+[data-bs-theme=dark] .wp-block-calendar table:not(.has-text-color) {
+	color: var(--bs-body-color);
+}
+
+[data-bs-theme=dark] .wp-block-calendar table:not(.has-text-color) :is(th, td) {
+	border-color: var(--bs-border-color);
+}
+
+[data-bs-theme=dark] .wp-block-calendar table:not(.has-background) th {
+	background: var(--bs-tertiary-bg);
 }
 
 /* Footer: light rules on the colored footer, underline on hover. */

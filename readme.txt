@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.55.3 =
+* Accessibility: links inside widget text, the Latest Comments block, excerpts and comments are underlined so they do not rely on color (axe link-in-text-block); the Calendar block uses the theme's dark colors in dark mode (ADR-0102).
+
 = 5.55.2 =
 * Tables in posts and comments get their scroll box in the page HTML, so a wide table scrolls inside its own box instead of being cut off even when JavaScript is off; block tables look and behave as before (ADR-0101).
 

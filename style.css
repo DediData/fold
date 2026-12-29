@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.60.2
+Version: 5.60.3
 */
 
 /*
@@ -930,10 +930,6 @@ body > header a {
 	margin-bottom: 20px;
 }
 
-#secondary .widget-title {
-	padding: 5px 10px;
-}
-
 .widget_search {
 	text-align: center;
 }
@@ -1625,13 +1621,6 @@ a i {
 
 #page-footer .widget {
 	margin-bottom: 15px;
-}
-
-#page-footer .widget-title {
-	border-bottom: 1px solid #111;
-	padding-bottom: 15px;
-	margin-bottom: 10px;
-	text-align: center;
 }
 
 #page-footer a {
@@ -2766,8 +2755,8 @@ span a .fa {
 	color: var(--bs-emphasis-color);
 }
 
-/* Widgets: block headings sized like classic widget titles; lists separated by hairlines. */
-:is(#secondary, #page-footer) .widget_block :is(h2, h3, h4).wp-block-heading {
+/* Widgets: classic widget titles look the same as block widget headings (ADR-0113); lists separated by hairlines. */
+:is(#secondary, #page-footer) :is(.widget_block :is(h2, h3, h4).wp-block-heading, .widget-title) {
 	margin-bottom: 0.75rem;
 	font-size: 1.3rem;
 	line-height: var(--fold-heading-line-height);
@@ -2841,10 +2830,6 @@ span a .fa {
 }
 
 /* Footer: light rules on the colored footer, underline on hover. */
-#page-footer .widget-title {
-	border-bottom-color: rgba(255, 255, 255, 0.25);
-}
-
 #page-footer a:hover {
 	text-decoration: underline;
 	text-underline-offset: var(--fold-underline-offset);

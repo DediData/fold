@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.60.3 =
+* Classic widget titles now look the same as block widget headings in the sidebar and the footer.
+
 = 5.60.2 =
 * Without JavaScript the wide header bar stays tidy at tablet and desktop widths: menu items no longer break inside their names and the search form only takes its own room.
 

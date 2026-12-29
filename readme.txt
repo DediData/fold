@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.55.5 =
+* Accessibility: classic widget titles are h2 headings (same look), the same level as block widget headings, so classic widgets no longer break the heading order (ADR-0104).
+
 = 5.55.4 =
 * Without JavaScript the header hides the search and color-mode buttons (they need the script) and shows a plain search form in their place, so search stays reachable (ADR-0103).
 

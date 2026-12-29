@@ -26,8 +26,8 @@ final class Sidebar_Registration {
 				'description'   => esc_html__( 'Add widgets here to appear in your sidebar.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h4 class="widget-title">',
-				'after_title'   => '</h4>',
+				'before_title'  => '<h2 class="widget-title h4">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -37,8 +37,8 @@ final class Sidebar_Registration {
 				'description'   => esc_html__( 'Add widgets here to appear in your top of content in Frontpage.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h4 class="widget-title">',
-				'after_title'   => '</h4>',
+				'before_title'  => '<h2 class="widget-title h4">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -48,8 +48,8 @@ final class Sidebar_Registration {
 				'description'   => esc_html__( 'Add widgets here to appear in your bottom of content in Frontpage.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -59,8 +59,8 @@ final class Sidebar_Registration {
 				'description'   => esc_html__( 'Add widgets here to appear in your top of content.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h4 class="widget-title">',
-				'after_title'   => '</h4>',
+				'before_title'  => '<h2 class="widget-title h4">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -70,8 +70,8 @@ final class Sidebar_Registration {
 				'description'   => esc_html__( 'Add widgets here to appear in your bottom of content.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h4 class="widget-title">',
-				'after_title'   => '</h4>',
+				'before_title'  => '<h2 class="widget-title h4">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -81,8 +81,8 @@ final class Sidebar_Registration {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer top.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -92,8 +92,8 @@ final class Sidebar_Registration {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer bottom.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -103,8 +103,8 @@ final class Sidebar_Registration {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 1.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -114,8 +114,8 @@ final class Sidebar_Registration {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 2.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -125,8 +125,8 @@ final class Sidebar_Registration {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 3.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(
@@ -136,8 +136,8 @@ final class Sidebar_Registration {
 				'description'   => esc_html__( 'Add widgets here to appear in your footer column 4.', 'fold' ),
 				'before_widget' => '<div id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="widget-title">',
-				'after_title'   => '</h3>',
+				'before_title'  => '<h2 class="widget-title h3">',
+				'after_title'   => '</h2>',
 			)
 		);
 		register_sidebar(

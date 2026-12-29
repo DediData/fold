@@ -53,6 +53,10 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'top-menu-side' ) || $can_displa
 					<span class="fold-drawer-title"><?php esc_html_e( 'Menu', 'fold' ); ?></span>
 					<button type="button" class="fold-drawer-close fold-bar-button" aria-label="<?php esc_attr_e( 'Close menu', 'fold' ); ?>"><i class="fas fa-xmark fa-lg" aria-hidden="true"></i></button>
 				</div>
+				<?php if ( 'yes' === $theme_mod_display_search_icon ) { ?>
+				<?php // Without JavaScript the search popup cannot open: a plain search form takes its place (ADR-0103). ?>
+				<noscript><div class="fold-nojs-search fold-nojs-search-phone d-md-none"><?php get_search_form( array( 'aria_label' => __( 'Header search', 'fold' ) ) ); ?></div></noscript>
+				<?php } ?>
 				<div id="first-header-bar" class="header-bar d-flex justify-content-center align-items-center bg-gradient">
 					<a class="navbar-brand d-none d-md-block" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" title="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"><i class="fas fa-home fa-lg" aria-hidden="true"></i></a>
 					<?php
@@ -122,6 +126,10 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'top-menu-side' ) || $can_displa
 							<i class="fas fa-lg fa-search" aria-hidden="true"></i>
 						</button>
 						<?php
+						// Without JavaScript the search popup cannot open: a plain search form takes its place (ADR-0103).
+						echo '<noscript><div class="fold-nojs-search fold-nojs-search-bar d-none d-md-block">';
+						get_search_form( array( 'aria_label' => __( 'Header search', 'fold' ) ) );
+						echo '</div></noscript>';
 					}
 
 					get_template_part( 'template-parts/part/theme-toggle', null, array( 'variant' => 'bar' ) );

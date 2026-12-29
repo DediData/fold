@@ -871,6 +871,9 @@ msgstr "منو"
 msgid "Close menu"
 msgstr "بستن منو"
 
+msgid "Header search"
+msgstr "جستجوی سربرگ"
+
 msgid "View Cart"
 msgstr "مشاهده سبد خرید"
 

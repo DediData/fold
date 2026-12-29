@@ -2850,6 +2850,23 @@ textarea[dir="auto"]:placeholder-shown {
 	text-underline-offset: var(--fold-underline-offset);
 }
 
+/* Without JavaScript (ADR-0103): the buttons that only open the search popup or switch the color
+   mode would do nothing, so they are not shown; a plain search form printed in <noscript> takes the
+   search button's place (top of the phone menu list, header bar from 768 px). With JavaScript the
+   class is on <html> before the first paint, so nothing moves. */
+html:not(.fold-js) :is(.fold-bar-search, #search-item, .theme-toggle) {
+	display: none !important;
+}
+
+.fold-nojs-search-phone {
+	padding: 0.5rem 0.75rem;
+}
+
+.fold-nojs-search-bar {
+	width: 14rem;
+	margin-inline: 0.5rem;
+}
+
 /* Color-mode toggle: the theme's own moon/sun icons instead of emoji. */
 .theme-toggle .fa-sun,
 [data-bs-theme=dark] .theme-toggle .fa-moon {
@@ -3277,6 +3294,11 @@ body.fold-reading-width:is(.blog, .archive, .search) .entry-content > :is(p, h2,
 
 	html:not(.fold-js) :is(.fold-drawer-head, .fold-bar-actions [data-fold-drawer]) {
 		display: none !important;
+	}
+
+	/* The bar keeps its 44 px row when the script-only buttons are hidden (ADR-0103). */
+	html:not(.fold-js) .fold-bar-brand {
+		min-height: 44px;
 	}
 
 	html:not(.fold-js) #top-navbar-collapse .dropdown-menu {

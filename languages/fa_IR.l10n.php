@@ -280,6 +280,7 @@ return array (
     'Primary navigation' => 'ناوبری اصلی',
     'Menu' => 'منو',
     'Close menu' => 'بستن منو',
+    'Header search' => 'جستجوی سربرگ',
     'View Cart' => 'مشاهده سبد خرید',
     'Username or Email Address' => 'نام کاربری یا نشانی ایمیل',
     'Please enter your username or email address!' => 'لطفاً نام کاربری یا نشانی ایمیل خود را وارد کنید!',

@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.55.4 =
+* Without JavaScript the header hides the search and color-mode buttons (they need the script) and shows a plain search form in their place, so search stays reachable (ADR-0103).
+
 = 5.55.3 =
 * Accessibility: links inside widget text, the Latest Comments block, excerpts and comments are underlined so they do not rely on color (axe link-in-text-block); the Calendar block uses the theme's dark colors in dark mode (ADR-0102).
 

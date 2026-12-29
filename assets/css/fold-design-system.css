@@ -33,6 +33,34 @@
 	--fold-container-max: 75rem;
 }
 
+/*
+ * Design refresh tokens (ADR-0085), used by style.css / style-rtl.css. :where() keeps them at zero
+ * specificity, so a child theme's or Additional CSS :root value wins although this file loads later.
+ * Colors derive from the Bootstrap variables the Customizer primary color already sets.
+ */
+:where(:root) {
+	--fold-radius-control: 0.5rem;
+	--fold-radius-card: 0.75rem;
+	--fold-radius-pill: 50rem;
+	--fold-shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+	--fold-shadow-2: 0 1px 3px rgba(16, 24, 40, 0.06), 0 6px 16px -4px rgba(16, 24, 40, 0.12);
+	--fold-shadow-3: 0 4px 8px -4px rgba(16, 24, 40, 0.08), 0 16px 32px -8px rgba(16, 24, 40, 0.18);
+	--fold-content-font-size: 1.0625rem;
+	--fold-content-line-height: 1.75;
+	--fold-heading-line-height: 1.3;
+	--fold-underline-offset: 0.25em;
+	--fold-focus-color: var(--bs-emphasis-color, #000);
+	--fold-duration: 0.18s;
+	--fold-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Persian and Arabic scripts need taller lines for dots and descenders. */
+:where([dir="rtl"]) {
+	--fold-content-line-height: 1.95;
+	--fold-heading-line-height: 1.55;
+	--fold-underline-offset: 0.4em;
+}
+
 /* Opt-in layout primitives. No existing markup is affected. */
 .fold-u-container {
 	box-sizing: border-box;

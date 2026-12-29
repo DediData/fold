@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.45.0
+Version: 5.46.0
 */
 
 /*
@@ -1969,13 +1969,14 @@ span a .fa {
 	box-shadow: 0 0 0 5px #fff;
 }
 
-/* Keep keyboard focus visible even when the customizable primary color has low contrast. */
+/* Keep keyboard focus visible even when the customizable primary color has low contrast:
+   the darkest text color with a page-colored gap, in light and dark mode (ADR-0085). */
 .form-control:focus-visible,
 .form-select:focus-visible,
 .form-check-input:focus-visible {
-	outline: 2px solid #000 !important;
+	outline: 2px solid var(--fold-focus-color, #000) !important;
 	outline-offset: 2px;
-	box-shadow: 0 0 0 5px #fff !important;
+	box-shadow: 0 0 0 5px var(--bs-body-bg, #fff) !important;
 }
 
 .flip-wrapper {
@@ -2430,4 +2431,155 @@ span a .fa {
 .fold-breadcrumbs-wrap .rank-math-breadcrumb a,
 .fold-breadcrumbs-wrap .rank-math-breadcrumb .last {
 	unicode-bidi: isolate;
+}
+
+/* Design refresh (ADR-0085), part 1: reading typography, content blocks, links, buttons and focus.
+   Additive rules on existing selectors; tokens in fold-design-system.css. Same block in style.css. */
+.entry-content,
+.comment-content {
+	font-size: var(--fold-content-font-size);
+	line-height: var(--fold-content-line-height);
+}
+
+.entry-title,
+.entry-content :is(h1, h2, h3, h4, h5, h6),
+.comment-content :is(h1, h2, h3, h4, h5, h6) {
+	text-wrap: balance;
+}
+
+.entry-content :is(h1, h2, h3, h4, h5, h6),
+.comment-content :is(h1, h2, h3, h4, h5, h6) {
+	line-height: var(--fold-heading-line-height);
+	margin-bottom: 0.6em;
+}
+
+.entry-content > :is(h2, h3, h4, h5, h6):not(:first-child) {
+	margin-top: 1.6em;
+}
+
+.entry-content a {
+	text-decoration-style: solid;
+	text-decoration-thickness: 1px;
+	text-decoration-color: rgba(var(--bs-link-color-rgb), 0.4);
+	text-underline-offset: var(--fold-underline-offset);
+	transition: color var(--fold-duration) ease, text-decoration-color var(--fold-duration) ease;
+}
+
+.entry-content a:hover {
+	text-decoration-style: solid;
+	text-decoration-color: currentColor;
+}
+
+.entry-content :not(pre) > code,
+.comment-content :not(pre) > code {
+	padding: 0.1em 0.35em;
+	border-radius: 0.375rem;
+	background-color: rgba(var(--bs-emphasis-color-rgb), 0.06);
+	font-size: 0.875em;
+}
+
+.entry-content pre,
+.comment-content pre {
+	margin-block: 1.5em;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--bs-border-color-translucent);
+	border-radius: var(--fold-radius-control);
+	background-color: var(--bs-tertiary-bg);
+	color: var(--bs-body-color);
+	font-size: 0.875em;
+	line-height: 1.7;
+	overflow: auto;
+}
+
+/* Code is written left to right, also on right-to-left sites. */
+.entry-content pre.wp-block-code,
+.entry-content pre:has(> code),
+.comment-content pre:has(> code) {
+	direction: ltr;
+	text-align: left;
+}
+
+.entry-content pre code {
+	color: inherit;
+	font-size: inherit;
+}
+
+.entry-content blockquote:not([class*="is-style-"]),
+.comment-content blockquote {
+	margin: 1.5em 0;
+	padding-block: 0.25em;
+	padding-inline: 1.25em 0;
+	border-inline-start: 3px solid var(--bs-border-color);
+}
+
+.entry-content blockquote:not([class*="is-style-"]) > :last-child {
+	margin-bottom: 0;
+}
+
+.entry-content blockquote:not([class*="is-style-"]) cite {
+	display: block;
+	margin-top: 0.5em;
+	color: var(--bs-secondary-color);
+	font-size: 0.875em;
+	font-style: normal;
+}
+
+.entry-content .wp-block-table {
+	margin-block: 1.5em;
+}
+
+.entry-content .wp-block-table :is(th, td) {
+	border-color: var(--bs-border-color);
+	padding: 0.5em 0.75em;
+}
+
+.entry-content .wp-block-table thead {
+	border-bottom: 2px solid var(--bs-border-color);
+}
+
+.entry-content .wp-block-table thead th {
+	--bs-table-bg: var(--bs-tertiary-bg);
+	font-weight: 700;
+}
+
+.entry-content :is(figcaption, .wp-element-caption) {
+	margin-top: 0.5em;
+	color: var(--bs-secondary-color);
+	font-size: 0.875em;
+	text-align: center;
+}
+
+/* Buttons and links: one visible, high-contrast focus ring in light and dark mode (keyboard only). */
+.btn,
+.wp-block-button__link {
+	transition: color var(--fold-duration) ease, background-color var(--fold-duration) ease, border-color var(--fold-duration) ease, box-shadow var(--fold-duration) ease, transform var(--fold-duration) var(--fold-ease);
+}
+
+.btn:focus-visible,
+.wp-element-button:focus-visible,
+.wp-block-button__link:focus-visible {
+	outline: 2px solid var(--fold-focus-color);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+:where(a, summary, [role="tab"]):focus-visible {
+	outline: 2px solid var(--fold-focus-color);
+	outline-offset: 2px;
+}
+
+.form-control::placeholder {
+	opacity: 0.8;
+}
+
+.input-group-text {
+	background-color: var(--bs-tertiary-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.entry-content a,
+	.btn,
+	.wp-block-button__link {
+		transition: none;
+	}
 }

@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.46.0 =
+* Design refresh part 1 (ADR-0085): design tokens, larger and airier reading text for Persian and Latin, styled code blocks, quotes, tables and captions, quieter link underlines, and a keyboard focus ring that stays visible in dark mode.
+
 = 5.44.0 =
 * Font Awesome no longer blocks rendering: the theme's icons are always built-in SVG and the full Font Awesome loads afterwards only on pages that use other Font Awesome icons (Customizer → Site Settings → Full Font Awesome: Automatic, Always, Never) (ADR-0083).
 

@@ -2529,18 +2529,51 @@ textarea[dir="auto"]:placeholder-shown {
 	margin-block: 1.5em;
 }
 
-.entry-content .wp-block-table :is(th, td) {
-	border-color: var(--bs-border-color);
+/* Content tables (ADR-0095): bare tables and block tables; tables with a class (WooCommerce, plugins) keep theirs. */
+:is(.entry-content, .comment-content) :is(table:not([class]), .wp-block-table table) {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9375em;
+	line-height: 1.6;
+}
+
+:is(.entry-content, .comment-content) > table:not([class]) {
+	margin-block: 1.5em;
+}
+
+:is(.entry-content, .comment-content) :is(table:not([class]), .wp-block-table table) :is(th, td) {
 	padding: 0.5em 0.75em;
+	border: 1px solid var(--bs-border-color);
+	text-align: start;
+	vertical-align: top;
 }
 
-.entry-content .wp-block-table thead {
-	border-bottom: 2px solid var(--bs-border-color);
-}
-
-.entry-content .wp-block-table thead th {
-	--bs-table-bg: var(--bs-tertiary-bg);
+:is(.entry-content, .comment-content) :is(table:not([class]), .wp-block-table table) :is(thead th, tfoot td, tfoot th) {
+	background-color: var(--bs-tertiary-bg);
 	font-weight: 700;
+	vertical-align: bottom;
+}
+
+:is(.entry-content, .comment-content) :is(table:not([class]), :not(.is-style-stripes) > table) tbody tr:nth-child(even) > :is(td, th) {
+	background-color: rgba(var(--bs-emphasis-color-rgb), 0.035);
+}
+
+/* Wide tables scroll inside their own box; the script wraps bare tables and makes an overflowing box a keyboard stop. */
+:is(.entry-content, .comment-content) :is(.wp-block-table, .fold-table-scroll) {
+	overflow-x: auto;
+}
+
+:is(.entry-content, .comment-content) .fold-table-scroll {
+	margin-block: 1.5em;
+}
+
+:is(.entry-content, .comment-content) .fold-table-scroll > table:not([class]) {
+	margin: 0;
+}
+
+:is(.wp-block-table, .fold-table-scroll):focus-visible {
+	outline: 2px solid rgba(var(--bs-primary-rgb), 0.8);
+	outline-offset: 2px;
 }
 
 .entry-content :is(figcaption, .wp-element-caption) {
@@ -2891,7 +2924,7 @@ body.fold-reading-width .entry-content {
 	--fold-reading-measure: var(--fold-reading-width);
 }
 
-body.fold-reading-width .entry-content > :is(p, h2, h3, h4, h5, h6, ul, ol, dl, blockquote, pre, table, figure, hr, address, details, [class*="wp-block-"]):not(.alignwide, .alignfull, .alignleft, .alignright, .featured-image) {
+body.fold-reading-width .entry-content > :is(p, h2, h3, h4, h5, h6, ul, ol, dl, blockquote, pre, table, figure, hr, address, details, .fold-table-scroll, [class*="wp-block-"]):not(.alignwide, .alignfull, .alignleft, .alignright, .featured-image) {
 	/* Same start edge for every block, also for tables and other blocks narrower than the measure. */
 	margin-inline: max(0px, calc((100% - var(--fold-reading-measure, 70ch)) / 2));
 }

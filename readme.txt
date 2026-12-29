@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.54.1 =
+* Content tables get borders, a header band, light striping and their own keyboard-reachable horizontal scroll on phones; translators comment for "Read more about %s" (ADR-0095).
+
 = 5.54.0 =
 * Customizer options for the position of post meta (default above the content, under the title), page meta (default below) and tags (default below) (ADR-0090).
 

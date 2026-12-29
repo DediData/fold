@@ -1744,8 +1744,7 @@
 				}
 			);
 
-			// Fix to support Bootstrap
-			addClasses( all( '.wp-block-table table' ), 'table table-striped table-bordered table-hover table-condensed table-responsive text-center' );
+			// Captions use the UI kit's caption style. Block tables are styled by CSS alone (ADR-0095).
 			addClasses( all( 'figcaption' ), 'figure-caption' );
 
 			function setPageFooterHeight() {
@@ -2142,6 +2141,55 @@
 					}
 				);
 			}
+			// Content tables scroll sideways inside their own box (ADR-0095). Bare tables are wrapped in one;
+			// a box that overflows becomes a keyboard stop so its hidden columns can be reached without a mouse.
+			( function contentTables() {
+				const boxes = [];
+				all( '.entry-content table, .comment-content table' ).forEach( function ( table ) {
+					const parent = table.parentElement;
+					if ( ! parent || parent.closest( 'table' ) ) {
+						return;
+					}
+					if ( parent.classList.contains( 'wp-block-table' ) || parent.classList.contains( 'fold-table-scroll' ) ) {
+						boxes.push( parent );
+						return;
+					}
+					if ( table.hasAttribute( 'class' ) ) {
+						return;
+					}
+					const box = document.createElement( 'div' );
+					box.className = 'fold-table-scroll';
+					parent.insertBefore( box, table );
+					box.appendChild( table );
+					boxes.push( box );
+				} );
+				if ( ! boxes.length ) {
+					return;
+				}
+				function update() {
+					boxes.forEach( function ( box ) {
+						if ( box.scrollWidth > box.clientWidth + 1 ) {
+							if ( ! box.hasAttribute( 'tabindex' ) ) {
+								box.setAttribute( 'tabindex', '0' );
+								box.setAttribute( 'data-fold-scroll-stop', '' );
+							}
+						} else if ( box.hasAttribute( 'data-fold-scroll-stop' ) ) {
+							box.removeAttribute( 'tabindex' );
+							box.removeAttribute( 'data-fold-scroll-stop' );
+						}
+					} );
+				}
+				update();
+				if ( 'ResizeObserver' in window ) {
+					const observer = new window.ResizeObserver( update );
+					boxes.forEach( function ( box ) {
+						observer.observe( box );
+					} );
+				} else {
+					window.addEventListener( 'resize', update );
+				}
+			}() );
+
 			// START DISPLAY POPUP (only once the page is visible, not while prerendered)
 			whenActivated( function () {
 				// Storage key

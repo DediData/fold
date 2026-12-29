@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.50.1 =
+* Docs: history moved to docs/archive, compact current docs for contributors (ADR-0094). No theme code changed.
+
 = 5.50.0 =
 * Accessibility-ready: better header, menu and footer contrast, visible comment field labels, "Continue reading" links that name their post, comment heading order, named search forms; the free build now claims the accessibility-ready tag (ADR-0093).
 

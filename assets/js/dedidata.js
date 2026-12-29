@@ -768,8 +768,12 @@
 
 			const themeToggle = document.getElementById( 'theme-toggle' );
 			root.setAttribute( 'data-bs-theme', savedTheme );
+			// The toggle draws its moon/sun icons in CSS (ADR-0085); a child theme's older text-only button keeps its emoji.
+			const toggleUsesText = themeToggle && ! themeToggle.firstElementChild;
 			if ( themeToggle ) {
-				themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+				if ( toggleUsesText ) {
+					themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+				}
 				themeToggle.setAttribute( 'aria-pressed', savedTheme === 'dark' ? 'true' : 'false' );
 			}
 			if ( savedTheme === 'dark' ) {
@@ -789,7 +793,9 @@
 						const next    = current === 'dark' ? 'light' : 'dark';
 						root.setAttribute( 'data-bs-theme', next );
 						setStoredValue( themeStorageKey, next );
-						this.textContent = next === 'dark' ? '☀️' : '🌙';
+						if ( toggleUsesText ) {
+							this.textContent = next === 'dark' ? '☀️' : '🌙';
+						}
 						this.setAttribute( 'aria-pressed', next === 'dark' ? 'true' : 'false' );
 						swapLightDarkBackgrounds();
 						setBodyThemeClasses( next );

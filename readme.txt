@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.47.0 =
+* Design refresh part 2 (ADR-0085): softer, consistent shadows and rounded cards, a deeper dark mode with elevated cards, outlined comment cards, quieter post meta, tag chips, cleaner sidebar lists and calendar, moon/sun icons on the color-mode toggle, a link-style Forgot password, and two-line header titles on phones.
+
 = 5.46.0 =
 * Design refresh part 1 (ADR-0085): design tokens, larger and airier reading text for Persian and Latin, styled code blocks, quotes, tables and captions, quieter link underlines, and a keyboard focus ring that stays visible in dark mode.
 

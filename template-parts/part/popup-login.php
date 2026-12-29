@@ -57,7 +57,7 @@ if ( \Fold\Template_Tags::login_link_available() ) {
 										<?php
 									}
 									?>
-									<a class="btn btn-warning"  rel="nofollow" href="<?php echo esc_url( wp_lostpassword_url() ); ?>"><?php esc_html_e( 'Forgot Password?', 'fold' ); ?></a>&nbsp;
+									<a class="btn btn-link" rel="nofollow" href="<?php echo esc_url( wp_lostpassword_url() ); ?>"><?php esc_html_e( 'Forgot Password?', 'fold' ); ?></a>&nbsp;
 							</div>
 						</form>
 					</div>
@@ -112,7 +112,7 @@ if ( \Fold\Template_Tags::login_link_available() ) {
 									<?php if ( $woocommerce_registration_enabled ) { ?>
 									<a class="btn btn-success" href="<?php echo esc_url( $woocommerce_account_url ); ?>" rel="nofollow"><?php esc_html_e( 'Register!', 'fold' ); ?></a>&nbsp;
 									<?php } ?>
-									<a class="btn btn-warning"  rel="nofollow" href="<?php echo esc_url( $woocommerce_lost_password_url ); ?>"><?php esc_html_e( 'Forgot Password?', 'fold' ); ?></a>&nbsp;
+									<a class="btn btn-link" rel="nofollow" href="<?php echo esc_url( $woocommerce_lost_password_url ); ?>"><?php esc_html_e( 'Forgot Password?', 'fold' ); ?></a>&nbsp;
 							</div>
 						</form>
 					</div>

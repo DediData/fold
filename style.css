@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.46.0
+Version: 5.47.0
 */
 
 /*
@@ -1304,7 +1304,7 @@ body > header a {
 }
 
 #primary .thumbnails-mode .entry-header:hover {
-	box-shadow: inset 0 0 1px 2px rgba(99, 102, 241, 0.15) !important;
+	box-shadow: inset 0 0 0 2px rgba(var(--bs-primary-rgb), 0.25) !important;
 }
 
 #primary .thumbnails-mode .entry-title {
@@ -1521,7 +1521,7 @@ a i {
 		top: 30px;
 		right: 101.1%;
 		border: 15px solid transparent;
-		border-right: 15px solid lightgray;
+		border-right: 15px solid var(--bs-border-color);
 	}
 
 	#comments ol #respond {
@@ -1672,18 +1672,18 @@ a i {
 	bottom: 15px;
 	right: 50%;
 	transform: translatex(50%);
-	background: #FFF;
-	color: #222;
-	border: 1px solid #CCC;
+	background: var(--bs-body-bg);
+	color: var(--bs-body-color);
+	border: 1px solid var(--bs-border-color);
 	border-radius: 50%;
 	width: 40px;
 	height: 40px;
 	cursor: pointer;
-	box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+	box-shadow: var(--bs-box-shadow);
 	font-size: 18px;
 	line-height: 40px;
 	text-align: center;
-	transition: all 0.3s ease;
+	transition: transform var(--fold-duration, 0.18s) ease, background-color var(--fold-duration, 0.18s) ease;
 	z-index: 9999;
 }
 
@@ -1692,16 +1692,17 @@ a i {
 }
 
 :root[data-bs-theme="dark"] .theme-toggle {
-	background: #333;
+	background: #2b3035;
 	color: #F0F0F0;
-	border-color: #555;
+	border-color: #495057;
 }
 
 :root[data-bs-theme="dark"] {
-	--bs-box-shadow: 0 0.5rem 1rem rgba(255, 255, 255, 0.1) !important;
-	--bs-box-shadow-sm: 0 0.125rem 0.25rem rgba(255, 255, 255, 0.06) !important;
-	--bs-box-shadow-lg: 0 1rem 3rem rgba(255, 255, 255, 0.1) !important;
-	--bs-box-shadow-inset: inset 0 1px 2px rgba(255, 255, 255, 0.06) !important;
+	/* Dark shadows on the deeper canvas instead of white glows (ADR-0085). */
+	--bs-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 6px 16px -4px rgba(0, 0, 0, 0.45) !important;
+	--bs-box-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+	--bs-box-shadow-lg: 0 4px 8px -4px rgba(0, 0, 0, 0.35), 0 16px 32px -8px rgba(0, 0, 0, 0.55) !important;
+	--bs-box-shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.3) !important;
 }
 
 :root[data-bs-theme="dark"] .wp-caption {
@@ -2580,6 +2581,189 @@ span a .fa {
 	.entry-content a,
 	.btn,
 	.wp-block-button__link {
+		transition: none;
+	}
+}
+
+/* Design refresh (ADR-0085), part 2: elevation and radius, dark canvas and surfaces, post meta, tags,
+   widgets, comments, footer, color-mode toggle icons and phone header titles. Same block in style.css. */
+:root,
+[data-bs-theme=light] {
+	--bs-box-shadow: var(--fold-shadow-2);
+	--bs-box-shadow-sm: var(--fold-shadow-1);
+	--bs-box-shadow-lg: var(--fold-shadow-3);
+}
+
+:root,
+[data-bs-theme=light],
+[data-bs-theme=dark] {
+	--bs-border-radius: var(--fold-radius-control);
+	--bs-border-radius-lg: var(--fold-radius-card);
+}
+
+/* Content cards: posts, comments, sidebar, breadcrumbs and the header menu bar. */
+#primary article.rounded,
+#comments.rounded,
+#secondary.rounded,
+#header-menu.rounded,
+.fold-breadcrumbs {
+	border-radius: var(--fold-radius-card) !important;
+}
+
+/* Dark mode: a deeper page canvas; the cards keep the former page color as their surface, so text and
+   link contrast on them is unchanged. Sites with their own background color or image keep it. */
+[data-bs-theme=dark] {
+	--bs-body-bg: #16181b;
+	--bs-body-bg-rgb: 22, 24, 27;
+	--fold-surface: #212529;
+}
+
+[data-bs-theme=dark] body:not(.custom-background) :is(#primary .shadow:not(img), #secondary.shadow, #comments, .fold-breadcrumbs),
+[data-bs-theme=dark] :is(.dropdown-menu, .modal-content) {
+	background-color: var(--fold-surface);
+}
+
+[data-bs-theme=dark] :is(.dropdown-menu, .modal) {
+	--bs-dropdown-bg: var(--fold-surface);
+	--bs-modal-bg: var(--fold-surface);
+}
+
+/* Nested cards (comments inside the comments card) are outlined, not shadowed twice. */
+#comments .comment-content.shadow {
+	border: 1px solid var(--bs-border-color-translucent);
+	box-shadow: none !important;
+}
+
+#comments .comment-author.shadow {
+	box-shadow: none !important;
+}
+
+/* Post meta: quieter than the content. */
+.entry-footer {
+	color: var(--bs-secondary-color);
+	font-size: 0.9375em;
+}
+
+/* Tags: rounded chips that do not move on hover. */
+.tags-links a {
+	margin: 0.25rem;
+	padding: 0.2rem 0.75rem;
+	border: 1px solid var(--bs-border-color-translucent);
+	border-radius: var(--fold-radius-pill);
+	background-color: var(--bs-tertiary-bg);
+	color: var(--bs-body-color);
+	font-size: 0.875em;
+	line-height: 1.5;
+	text-transform: none;
+	transition: border-color var(--fold-duration) ease, background-color var(--fold-duration) ease;
+}
+
+.tags-links a::before,
+.tags-links a::after {
+	content: none;
+}
+
+.tags-links a:hover {
+	margin: 0.25rem;
+	border-color: rgba(var(--bs-primary-rgb), 0.6);
+	background-color: var(--bs-secondary-bg);
+	color: var(--bs-emphasis-color);
+}
+
+/* Widgets: block headings sized like classic widget titles; lists separated by hairlines. */
+:is(#secondary, #page-footer) .widget_block :is(h2, h3, h4).wp-block-heading {
+	margin-bottom: 0.75rem;
+	font-size: 1.3rem;
+	line-height: var(--fold-heading-line-height);
+}
+
+#secondary :is(.widget_recent_entries, .widget_categories, .widget_archive, .widget_pages, .widget_meta, .widget_recent_comments) ul,
+#secondary :is(ul.wp-block-latest-posts, ul.wp-block-categories, ul.wp-block-archives, ol.wp-block-latest-comments, ul.wp-block-page-list) {
+	margin-bottom: 0;
+	padding-inline-start: 0;
+	list-style: none;
+}
+
+#secondary :is(.widget_recent_entries, .widget_categories, .widget_archive, .widget_pages, .widget_meta, .widget_recent_comments) li,
+#secondary :is(.wp-block-latest-posts, .wp-block-categories, .wp-block-archives, .wp-block-latest-comments, .wp-block-page-list) li {
+	margin: 0;
+	padding-block: 0.4rem;
+	border-bottom: 1px solid var(--bs-border-color-translucent);
+	line-height: 1.7;
+}
+
+#secondary :is(.widget_categories, .widget_pages, .wp-block-categories, .wp-block-page-list) li li:last-child,
+#secondary :is(.widget_recent_entries, .widget_categories, .widget_archive, .widget_pages, .widget_meta, .widget_recent_comments) li:last-child,
+#secondary :is(.wp-block-latest-posts, .wp-block-categories, .wp-block-archives, .wp-block-latest-comments, .wp-block-page-list) > li:last-child {
+	border-bottom: 0;
+}
+
+#secondary :is(.widget_categories, .widget_pages, .wp-block-categories, .wp-block-page-list) li ul {
+	margin-top: 0.4rem;
+	padding-inline-start: 1rem;
+	border-top: 1px solid var(--bs-border-color-translucent);
+	list-style: none;
+}
+
+/* Calendar: an even grid with the month on top. */
+.wp-calendar-table {
+	width: 100%;
+	table-layout: fixed;
+}
+
+.wp-calendar-table caption {
+	caption-side: top;
+	padding-top: 0;
+	color: var(--bs-body-color);
+	font-weight: 700;
+	text-align: center;
+}
+
+.wp-calendar-table :is(th, td) {
+	padding: 0.25rem 0;
+	text-align: center;
+}
+
+.wp-calendar-table td a {
+	display: block;
+	border-radius: var(--fold-radius-control);
+	font-weight: 700;
+}
+
+/* Footer: light rules on the colored footer, underline on hover. */
+#page-footer .widget-title {
+	border-bottom-color: rgba(255, 255, 255, 0.25);
+}
+
+#page-footer a:hover {
+	text-decoration: underline;
+	text-underline-offset: var(--fold-underline-offset);
+}
+
+/* Color-mode toggle: the theme's own moon/sun icons instead of emoji. */
+.theme-toggle .fa-sun,
+[data-bs-theme=dark] .theme-toggle .fa-moon {
+	display: none;
+}
+
+[data-bs-theme=dark] .theme-toggle .fa-sun {
+	display: inline-block;
+}
+
+/* Phones: header titles keep to two lines inside the header image. */
+@media (max-width: 575.98px) {
+	#HeaderCarousel .carousel-caption .page-title {
+		display: -webkit-box;
+		overflow: hidden;
+		font-size: 1rem;
+		line-height: 1.5;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tags-links a {
 		transition: none;
 	}
 }

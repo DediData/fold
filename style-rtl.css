@@ -2920,6 +2920,15 @@ html:not(.fold-js) :is(.fold-bar-search, #search-item, .theme-toggle) {
 		--fold-focus-color: #fff;
 	}
 
+	/* The header prints #top-menu with .in-top, so the dark glass and light links do not need the script
+	   (ADR-0111). Without JavaScript nothing switches the bar to its solid scrolled style, so it scrolls
+	   away with the header image instead of floating over light content; the bars' rounded ends past the
+	   edges are clipped as the fixed bar's are by the viewport. */
+	html:not(.fold-js) #top-menu.fixed-top {
+		position: absolute;
+		overflow-x: clip;
+	}
+
 }
 
 #top-menu.in-top:not(.opened) .navbar-brand,
@@ -3299,6 +3308,13 @@ body.fold-reading-width:is(.blog, .archive, .search) .entry-content > :is(p, h2,
 	/* The bar keeps its 44 px row when the script-only buttons are hidden (ADR-0103). */
 	html:not(.fold-js) .fold-bar-brand {
 		min-height: 44px;
+	}
+
+	/* Without JavaScript the phone bar sits on the page background, not on the header image, so the
+	   server-printed .in-top (ADR-0111) must not turn the brand white. */
+	html:not(.fold-js) #top-menu.in-top :is(.navbar-brand, .fold-bar-title) {
+		color: var(--bs-navbar-brand-color);
+		filter: none;
 	}
 
 	html:not(.fold-js) #top-navbar-collapse .dropdown-menu {

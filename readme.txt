@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.60.1 =
+* Without JavaScript the header menu over the header image is readable (dark glass and light links) and scrolls away with the image.
+
 = 5.58.1 =
 * WP-Optimize: after an update its minify cache also gets a new version, so combined CSS/JS is rebuilt from the new files (ADR-0108).
 

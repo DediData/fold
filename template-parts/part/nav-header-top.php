@@ -15,7 +15,7 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'top-menu-side' ) || $can_displa
 		$menu_mode = 'mega-menu';
 	}
 	?>
-	<nav aria-label="<?php esc_attr_e( 'Primary navigation', 'fold' ); ?>" id="top-menu" class="top-menu navbar navbar-expand-md fixed-top transition" style="top: auto;">
+	<nav aria-label="<?php esc_attr_e( 'Primary navigation', 'fold' ); ?>" id="top-menu" class="top-menu navbar navbar-expand-md fixed-top transition in-top" style="top: auto;">
 		<div class="container-fluid">
 			<a class="navbar-brand fold-bar-brand d-flex d-md-none" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 				<?php

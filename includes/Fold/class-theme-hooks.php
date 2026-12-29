@@ -67,6 +67,9 @@ final class Theme_Hooks {
 		add_filter( 'excerpt_length', array( $this->filters, 'custom_excerpt_length' ), 1 );
 		add_filter( 'comment_reply_link', array( $this->filters, 'comment_reply_link' ), 10, 1 );
 		add_filter( 'edit_comment_link', array( $this->filters, 'edit_comment_link' ), 10, 1 );
+		// After wpautop/blocks (the_content) and after comment wpautop (priority 30) (ADR-0101).
+		add_filter( 'the_content', array( $this->filters, 'wrap_content_tables' ), 20 );
+		add_filter( 'comment_text', array( $this->filters, 'wrap_content_tables' ), 40 );
 		// To support JC Submenu plugin.
 		add_filter( 'jcs/enable_public_walker', array( $this->filters, 'jc_disable_public_walker' ) );
 		add_filter( 'get_the_archive_title_prefix', '__return_empty_string', 1 );

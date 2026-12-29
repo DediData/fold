@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.55.2 =
+* Tables in posts and comments get their scroll box in the page HTML, so a wide table scrolls inside its own box instead of being cut off even when JavaScript is off; block tables look and behave as before (ADR-0101).
+
 = 5.55.1 =
 * Code style: the phone bar templates now pass the WordPress coding standard (PHPCS); no visible change.
 

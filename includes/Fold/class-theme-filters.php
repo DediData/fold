@@ -338,6 +338,58 @@ final class Theme_Filters {
 	}
 
 	/**
+	 * Gives wide content tables their own scroll box in the HTML (ADR-0101), so they never widen the page,
+	 * also without JavaScript. Bare tables (no class attribute) are wrapped in `div.fold-table-scroll`; a
+	 * block table's `figure.wp-block-table` already scrolls. Both boxes start as keyboard stops
+	 * (`tabindex="0"` + `data-fold-scroll-stop`); dedidata.js removes the stop from boxes that fit
+	 * (ADR-0095). Tables with a class (plugins, WooCommerce), nested tables and boxes that already
+	 * carry a tabindex are left alone.
+	 *
+	 * @param string $content Post or comment HTML.
+	 * @return string The HTML with scroll boxes.
+	 */
+	public function wrap_content_tables( $content ) {
+		if ( ! is_string( $content ) || false === stripos( $content, '<table' ) || is_admin() || is_feed() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return $content;
+		}
+		$parts = preg_split( '#(<table\b[^>]*>|</table\s*>)#i', $content, -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( ! is_array( $parts ) ) {
+			return $content;
+		}
+		$output  = '';
+		$depth   = 0;
+		$wrapped = false;
+		foreach ( $parts as $part ) {
+			if ( 0 === stripos( $part, '<table' ) ) {
+				if ( 0 === $depth ) {
+					$box     = '#<figure\b(?=[^>]*\bclass\s*=\s*(["\'])[^"\']*\bwp-block-table\b)(?![^>]*\btabindex\s*=)([^>]*)>\s*$#i';
+					$wrapped = false;
+					if ( preg_match( $box, $output ) ) {
+						$output = (string) preg_replace( $box, '<figure$2 tabindex="0" data-fold-scroll-stop>', $output, 1 );
+					} elseif ( ! preg_match( '#\sclass\s*=#i', $part ) && ! preg_match( '#<(?:figure|div)\b[^>]*\b(?:wp-block-table|fold-table-scroll)\b[^>]*>\s*$#i', $output ) ) {
+						$output .= '<div class="fold-table-scroll" tabindex="0" data-fold-scroll-stop>';
+						$wrapped = true;
+					}
+				}
+				++$depth;
+				$output .= $part;
+				continue;
+			}
+			if ( 0 === stripos( $part, '</table' ) ) {
+				$depth   = max( 0, $depth - 1 );
+				$output .= $part;
+				if ( 0 === $depth && $wrapped ) {
+					$output .= '</div>';
+					$wrapped = false;
+				}
+				continue;
+			}
+			$output .= $part;
+		}
+		return $wrapped ? $output . '</div>' : $output;
+	}
+
+	/**
 	 * Returns false to disable the public walker.
 	 *
 	 * @return boolean Return

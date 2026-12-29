@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.47.1 =
+* Docs: design v2 decisions recorded (ADR-0086 to ADR-0090)
+
 = 5.47.0 =
 * Design refresh part 2 (ADR-0085): softer, consistent shadows and rounded cards, a deeper dark mode with elevated cards, outlined comment cards, quieter post meta, tag chips, cleaner sidebar lists and calendar, moon/sun icons on the color-mode toggle, a link-style Forgot password, and two-line header titles on phones.
 

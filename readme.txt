@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.60.4 =
+* The footer credit's label, name and link are translatable; in Persian it reads «طراحی سایت توسط: پارس میزبان» linked to parsmizban.com.
+
 = 5.60.3 =
 * Classic widget titles now look the same as block widget headings in the sidebar and the footer.
 

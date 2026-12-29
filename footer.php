@@ -30,9 +30,19 @@ get_template_part( 'template-parts/part/breadcrumbs', null, array( 'position' =>
 			?>
 			<div id="footer-bottom" class="row">
 				<div id="created-by" class="col-12 col-sm-6">
-					<a href="<?php echo esc_url( 'https://dedidata.com' ); ?>" title="<?php esc_attr_e( 'Free Theme by DediData', 'fold' ); ?>" target="_blank" rel="noopener">
-						<?php esc_html_e( 'Theme Design by DediData', 'fold' ); ?>
-					</a>
+					<?php
+					// The credit's label, name and link are separate strings, so a translation can name another designer (ADR-0114).
+					/* translators: Name of the theme designer in the footer credit; the link goes to their website. */
+					$fold_credit_name = _x( 'DediData', 'footer credit', 'fold' );
+					/* translators: Website of the theme designer named in the footer credit. */
+					$fold_credit_url = _x( 'https://dedidata.com', 'footer credit', 'fold' );
+					/* translators: %s: name of the theme designer. */
+					$fold_credit_title = sprintf( __( 'Free Theme by %s', 'fold' ), $fold_credit_name );
+					/* translators: Label before the theme designer's name in the footer credit. */
+					esc_html_e( 'Theme Design by', 'fold' );
+					echo ' ';
+					?>
+					<a href="<?php echo esc_url( $fold_credit_url ); ?>" title="<?php echo esc_attr( $fold_credit_title ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $fold_credit_name ); ?></a>
 				</div>
 				<div id="copyright" class="col-12 col-sm-6">
 					<?php

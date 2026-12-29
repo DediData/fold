@@ -52,11 +52,24 @@ msgstr[1] "%1$s پاسخ به «%2$s»"
 msgid "Comments are closed."
 msgstr "دیدگاه‌ها بسته شده‌اند."
 
-msgid "Free Theme by DediData"
-msgstr "قالب رایگان از DediData"
+#. translators: Name of the theme designer in the footer credit; the link goes to their website.
+msgctxt "footer credit"
+msgid "DediData"
+msgstr "پارس میزبان"
 
-msgid "Theme Design by DediData"
-msgstr "طراحی قالب: DediData"
+#. translators: Website of the theme designer named in the footer credit.
+msgctxt "footer credit"
+msgid "https://dedidata.com"
+msgstr "https://parsmizban.com"
+
+#. translators: %s: name of the theme designer.
+#, php-format
+msgid "Free Theme by %s"
+msgstr "طراحی سایت توسط %s"
+
+#. translators: Label before the theme designer's name in the footer credit.
+msgid "Theme Design by"
+msgstr "طراحی سایت توسط:"
 
 #. translators: 1: current year, 2: site name.
 #, php-format

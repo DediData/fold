@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.53.0 =
+* Design v2: compact color-mode button next to search in the header bar; on phones one header bar (site name, search, color mode, menu) with an accessible side drawer holding every header menu (ADR-0089).
+
 = 5.52.0 =
 * Design v2: solid primary buttons (comment submit, login, install) use the Customizer primary color with accessible text and hover/active shades in light and dark mode (ADR-0088).
 

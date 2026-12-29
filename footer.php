@@ -49,12 +49,7 @@ get_template_part( 'template-parts/part/breadcrumbs', null, array( 'position' =>
 	</div>
 </footer>
 <?php
-$mod_bs_theme = get_theme_mod( 'bootstrap_theme', 'light' );
-if ( 'light' === $mod_bs_theme || 'dark' === $mod_bs_theme ) {
-	?>
-	<button type="button" id="theme-toggle" class="theme-toggle" aria-label="<?php esc_attr_e( 'Toggle color theme', 'fold' ); ?>" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i></button>
-	<?php
-}
+get_template_part( 'template-parts/part/theme-toggle', null, array( 'variant' => 'floating' ) );
 get_template_part( 'template-parts/sidebars/popup-modal' );
 wp_footer();
 ?>

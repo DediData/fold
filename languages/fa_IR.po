@@ -63,9 +63,6 @@ msgstr "طراحی قالب: DediData"
 msgid "Copyright © %1$s %2$s. All rights reserved."
 msgstr "حق نشر © %1$s %2$s. همه حقوق محفوظ است."
 
-msgid "Toggle color theme"
-msgstr "تغییر حالت رنگ"
-
 msgid "Skip to main content"
 msgstr "رفتن به محتوای اصلی"
 
@@ -850,6 +847,12 @@ msgstr "ناوبری سربرگ"
 msgid "Primary navigation"
 msgstr "ناوبری اصلی"
 
+msgid "Menu"
+msgstr "منو"
+
+msgid "Close menu"
+msgstr "بستن منو"
+
 msgid "View Cart"
 msgstr "مشاهده سبد خرید"
 
@@ -873,6 +876,9 @@ msgstr "رمز عبور را فراموش کرده‌اید؟"
 
 msgid "Username or email address"
 msgstr "نام کاربری یا نشانی ایمیل"
+
+msgid "Toggle color theme"
+msgstr "تغییر حالت رنگ"
 
 msgid "Popup Widget"
 msgstr "ابزارک پنجره بازشو"

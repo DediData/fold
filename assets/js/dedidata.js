@@ -766,16 +766,19 @@
 				}
 			}
 
-			const themeToggle = document.getElementById( 'theme-toggle' );
+			// Every color-mode toggle (header bar, phone bar, floating fallback, a child theme's own; ADR-0089).
+			const themeToggles = all( '.theme-toggle' );
 			root.setAttribute( 'data-bs-theme', savedTheme );
 			// The toggle draws its moon/sun icons in CSS (ADR-0085); a child theme's older text-only button keeps its emoji.
-			const toggleUsesText = themeToggle && ! themeToggle.firstElementChild;
-			if ( themeToggle ) {
-				if ( toggleUsesText ) {
-					themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-				}
-				themeToggle.setAttribute( 'aria-pressed', savedTheme === 'dark' ? 'true' : 'false' );
+			function syncThemeToggles( theme ) {
+				themeToggles.forEach( function ( toggle ) {
+					if ( ! toggle.firstElementChild ) {
+						toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+					}
+					toggle.setAttribute( 'aria-pressed', theme === 'dark' ? 'true' : 'false' );
+				} );
 			}
+			syncThemeToggles( savedTheme );
 			if ( savedTheme === 'dark' ) {
 				if ( ! body.classList.contains( 'dark-only-theme' ) && null !== validStoredTheme && currentData !== validStoredTheme ) {
 					swapLightDarkBackgrounds();
@@ -784,23 +787,152 @@
 				swapLightDarkBackgrounds();
 			}
 			setBodyThemeClasses( savedTheme );
-			// Click on button
-			if ( themeToggle ) {
-				themeToggle.addEventListener(
+			themeToggles.forEach( function ( toggle ) {
+				toggle.addEventListener(
 					'click',
 					function () {
 						const current = root.getAttribute( 'data-bs-theme' );
 						const next    = current === 'dark' ? 'light' : 'dark';
 						root.setAttribute( 'data-bs-theme', next );
 						setStoredValue( themeStorageKey, next );
-						if ( toggleUsesText ) {
-							this.textContent = next === 'dark' ? '☀️' : '🌙';
-						}
-						this.setAttribute( 'aria-pressed', next === 'dark' ? 'true' : 'false' );
+						syncThemeToggles( next );
 						swapLightDarkBackgrounds();
 						setBodyThemeClasses( next );
 					}
 				);
+			} );
+
+			/*
+			 * Phone drawer (ADR-0089): below 768 px the top menu's collapse is an off-canvas panel. The header
+			 * menus move into it (one copy of each menu) while their own bar is hidden by CSS; focus is trapped,
+			 * Escape, the close button and the backdrop close it, focus returns to the menu button.
+			 */
+			const drawerToggler = one( '[data-fold-drawer]' );
+			const drawer = drawerToggler ? document.getElementById( drawerToggler.getAttribute( 'data-fold-drawer' ) ) : null;
+			if ( drawer ) {
+				const phoneQuery = window.matchMedia( '(max-width: 767.98px)' );
+				const drawerHost = drawer.closest( 'nav' ) || body;
+				const movedMenus = [];
+				let drawerBackdrop = null;
+				const focusableInDrawer = function () {
+					return all( 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])', drawer ).filter( function ( element ) {
+						return element.getClientRects().length > 0 && 'hidden' !== getComputedStyle( element ).visibility;
+					} );
+				};
+				const mountHeaderMenus = function () {
+					const headerCollapse = document.getElementById( 'header-navbar-collapse' );
+					const headerNav = headerCollapse ? headerCollapse.closest( 'nav' ) : null;
+					if ( ! phoneQuery.matches || movedMenus.length || ! headerNav || 'none' !== getComputedStyle( headerNav ).display ) {
+						return;
+					}
+					const sideBar = one( '#second-header-bar', drawer );
+					const sideMenu = sideBar ? one( ':scope > ul', sideBar ) : null;
+					let anchor = sideMenu;
+					childrenMatching( headerCollapse, 'ul' ).forEach( function ( menu ) {
+						movedMenus.push( menu );
+						if ( anchor ) {
+							anchor.after( menu );
+						} else if ( sideBar ) {
+							sideBar.prepend( menu );
+						} else {
+							drawer.appendChild( menu );
+						}
+						anchor = menu;
+					} );
+				};
+				const unmountHeaderMenus = function () {
+					const headerCollapse = document.getElementById( 'header-navbar-collapse' );
+					if ( headerCollapse ) {
+						movedMenus.forEach( function ( menu ) {
+							headerCollapse.appendChild( menu );
+						} );
+					}
+					movedMenus.length = 0;
+				};
+				const closeDrawer = function ( returnFocus ) {
+					if ( ! drawer.classList.contains( 'is-open' ) ) {
+						return;
+					}
+					drawer.classList.remove( 'is-open' );
+					drawerToggler.setAttribute( 'aria-expanded', 'false' );
+					root.classList.remove( 'fold-drawer-open' );
+					if ( drawerBackdrop ) {
+						drawerBackdrop.remove();
+						drawerBackdrop = null;
+					}
+					if ( returnFocus ) {
+						drawerToggler.focus();
+					}
+				};
+				const openDrawer = function () {
+					mountHeaderMenus();
+					drawerBackdrop = document.createElement( 'div' );
+					drawerBackdrop.className = 'fold-drawer-backdrop';
+					drawerBackdrop.addEventListener( 'click', function () { closeDrawer( true ); } );
+					drawerHost.insertBefore( drawerBackdrop, drawerHost.firstChild );
+					drawer.classList.add( 'is-open' );
+					drawerToggler.setAttribute( 'aria-expanded', 'true' );
+					root.classList.add( 'fold-drawer-open' );
+					openSubMenus( true );
+					const first = focusableInDrawer()[0];
+					if ( first ) {
+						window.setTimeout( function () { first.focus(); }, 30 );
+					}
+				};
+				drawerToggler.addEventListener( 'click', function () {
+					if ( drawer.classList.contains( 'is-open' ) ) {
+						closeDrawer( true );
+					} else {
+						openDrawer();
+					}
+				} );
+				all( '.fold-drawer-close', drawer ).forEach( function ( button ) {
+					button.addEventListener( 'click', function () { closeDrawer( true ); } );
+				} );
+				drawer.addEventListener( 'click', function ( event ) {
+					const link = event.target.closest( 'a[href]' );
+					if ( link && ! link.classList.contains( 'dropDownT' ) && drawer.classList.contains( 'is-open' ) ) {
+						closeDrawer( false );
+					}
+				} );
+				document.addEventListener( 'keydown', function ( event ) {
+					if ( ! drawer.classList.contains( 'is-open' ) ) {
+						return;
+					}
+					if ( 'Escape' === event.key ) {
+						event.preventDefault();
+						closeDrawer( true );
+						return;
+					}
+					if ( 'Tab' !== event.key ) {
+						return;
+					}
+					const focusable = focusableInDrawer();
+					if ( ! focusable.length ) {
+						return;
+					}
+					const firstItem = focusable[0];
+					const lastItem = focusable[ focusable.length - 1 ];
+					if ( event.shiftKey && ( document.activeElement === firstItem || ! drawer.contains( document.activeElement ) ) ) {
+						event.preventDefault();
+						lastItem.focus();
+					} else if ( ! event.shiftKey && ( document.activeElement === lastItem || ! drawer.contains( document.activeElement ) ) ) {
+						event.preventDefault();
+						firstItem.focus();
+					}
+				} );
+				const onViewportChange = function () {
+					if ( phoneQuery.matches ) {
+						mountHeaderMenus();
+					} else {
+						closeDrawer( false );
+						unmountHeaderMenus();
+					}
+				};
+				if ( phoneQuery.addEventListener ) {
+					phoneQuery.addEventListener( 'change', onViewportChange );
+				}
+				mountHeaderMenus();
 			}
 
 			addClasses( all( '#top-menu img, #no-header-top-menu img' ), 'transition' );

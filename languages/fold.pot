@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T10:52:37+00:00\n"
-"Project-Id-Version: Fold 5.50.1\n"
+"POT-Creation-Date: 2026-12-29T11:06:09+00:00\n"
+"Project-Id-Version: Fold 5.52.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -59,9 +59,6 @@ msgstr ""
 #. translators: 1: current year, 2: site name.
 #, php-format
 msgid "Copyright © %1$s %2$s. All rights reserved."
-msgstr ""
-
-msgid "Toggle color theme"
 msgstr ""
 
 msgid "Skip to main content"
@@ -848,6 +845,12 @@ msgstr ""
 msgid "Primary navigation"
 msgstr ""
 
+msgid "Menu"
+msgstr ""
+
+msgid "Close menu"
+msgstr ""
+
 msgid "View Cart"
 msgstr ""
 
@@ -870,6 +873,9 @@ msgid "Forgot Password?"
 msgstr ""
 
 msgid "Username or email address"
+msgstr ""
+
+msgid "Toggle color theme"
 msgstr ""
 
 msgid "Popup Widget"

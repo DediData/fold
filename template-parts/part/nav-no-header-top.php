@@ -17,11 +17,33 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'top-menu-side' ) || $can_displa
 	?>
 	<nav aria-label="<?php esc_attr_e( 'Primary navigation', 'fold' ); ?>" id="no-header-top-menu" class="top-menu navbar navbar-expand-md">
 		<div class="container-fluid">
-			<button class="navbar-toggler z-3" type="button" data-bs-toggle="collapse" data-bs-target="#top-navbar-collapse" aria-controls="top-navbar-collapse" aria-expanded="false" aria-label="<?php esc_attr_e( 'Toggle navigation', 'fold' ); ?>">
-				<span class="navbar-toggler-icon"></span>
-			</button>
-			<a class="navbar-brand d-block d-md-none" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" title="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"><i class="fas fa-home fa-lg" aria-hidden="true"></i></a>
-			<div id="top-navbar-collapse" class="collapse navbar-collapse">
+			<a class="navbar-brand fold-bar-brand d-flex d-md-none" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+				<?php
+				if ( has_custom_logo() ) {
+					$fold_logo_id = absint( get_theme_mod( 'custom_logo' ) );
+					echo wp_get_attachment_image( $fold_logo_id, 'thumbnail', false, array( 'class' => 'fold-bar-logo', 'alt' => '', 'loading' => 'eager' ) );
+				} else {
+					?>
+					<i class="fas fa-home fa-lg" aria-hidden="true"></i>
+					<?php
+				}
+				?>
+				<span class="fold-bar-title"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
+			</a>
+			<div class="fold-bar-actions d-flex d-md-none align-items-center">
+				<?php if ( 'yes' === $theme_mod_display_search_icon ) { ?>
+				<button type="button" class="fold-bar-button fold-bar-search" aria-label="<?php esc_attr_e( 'Search', 'fold' ); ?>" aria-controls="searchModal" data-bs-toggle="modal" data-bs-target="#searchModal" aria-haspopup="dialog"><i class="fas fa-lg fa-search" aria-hidden="true"></i></button>
+				<?php } ?>
+				<?php get_template_part( 'template-parts/part/theme-toggle', null, array( 'variant' => 'phone' ) ); ?>
+				<button class="navbar-toggler fold-bar-button" type="button" data-fold-drawer="top-navbar-collapse" aria-controls="top-navbar-collapse" aria-expanded="false" aria-label="<?php esc_attr_e( 'Toggle navigation', 'fold' ); ?>">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+			</div>
+			<div id="top-navbar-collapse" class="collapse navbar-collapse fold-drawer">
+				<div class="fold-drawer-head d-md-none">
+					<span class="fold-drawer-title"><?php esc_html_e( 'Menu', 'fold' ); ?></span>
+					<button type="button" class="fold-drawer-close fold-bar-button" aria-label="<?php esc_attr_e( 'Close menu', 'fold' ); ?>"><i class="fas fa-xmark fa-lg" aria-hidden="true"></i></button>
+				</div>
 				<div id="first-header-bar" class="header-bar d-flex justify-content-center align-items-center bg-gradient">
 					<a class="navbar-brand d-none d-md-block" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" title="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"><i class="fas fa-home fa-lg" aria-hidden="true"></i></a>
 					<?php
@@ -92,6 +114,8 @@ if ( has_nav_menu( 'primary' ) || has_nav_menu( 'top-menu-side' ) || $can_displa
 						</button>
 						<?php
 					}
+
+					get_template_part( 'template-parts/part/theme-toggle', null, array( 'variant' => 'bar' ) );
 
 					if ( $can_display_login_link ) {
 						$login_link_texts                = FOLD()::login_link_texts();

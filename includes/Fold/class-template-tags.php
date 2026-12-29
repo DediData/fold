@@ -13,6 +13,13 @@ namespace Fold;
 final class Template_Tags {
 
 	/**
+	 * Whether a header bar printed the color-mode toggle, so the footer skips its floating fallback (ADR-0089).
+	 *
+	 * @var bool
+	 */
+	public static $theme_toggle_in_header = false;
+
+	/**
 	 * Whether the header image is the page's one high-priority image (ADR-0081).
 	 *
 	 * @var bool

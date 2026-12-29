@@ -2767,3 +2767,71 @@ textarea[dir="auto"]:placeholder-shown {
 		transition: none;
 	}
 }
+
+/* Accessibility-ready (ADR-0093): text and controls on the header image, the menu bars and the footer keep
+   WCAG AA contrast (4.5:1 text, 3:1 icons and focus rings) in light and dark mode. */
+#HeaderCarousel .overlay {
+	opacity: 0.3;
+}
+
+#HeaderCarousel .carousel-caption {
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 16px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 768px) {
+
+	.in-top .header-bar {
+		background-color: rgba(16, 18, 20, 0.55);
+		background-image: none;
+		-webkit-backdrop-filter: blur(8px) saturate(1.2);
+		backdrop-filter: blur(8px) saturate(1.2);
+	}
+
+	#top-menu.in-top .header-bar > a,
+	#top-menu.in-top .header-bar > button,
+	#top-menu.in-top .header-bar > ul > li > a {
+		--fold-focus-color: #fff;
+	}
+
+}
+
+#top-menu.in-top:not(.opened) .navbar-brand,
+#top-menu.in-top:not(.opened) .navbar-toggler {
+	--fold-focus-color: #fff;
+}
+
+#top-menu.in-top:not(.opened) .navbar-brand {
+	filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+}
+
+#top-menu.in-top:not(.opened) .navbar-toggler {
+	background-color: rgba(16, 18, 20, 0.55);
+	border-color: rgba(255, 255, 255, 0.6);
+}
+
+#top-menu.in-top:not(.opened) .navbar-toggler-icon {
+	--bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23fff' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* The light sheen of .bg-gradient would lower the contrast of the menu links on the dark header bar and the footer bar. */
+[data-bs-theme=dark] #header-menu.bg-gradient,
+#bottom-menu.bg-gradient {
+	background-image: none !important;
+}
+
+/* Comment form fields carry visible labels; placeholders are not labels. */
+.comment-form .comment-form-label {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-weight: 600;
+	font-size: 0.9375em;
+}
+
+.comment-form .comment-form-label .required {
+	color: var(--bs-danger-text-emphasis, #b02a37);
+}
+
+/* The reply title is an h2 for heading order; it keeps its former size. */
+.comment-reply-title {
+	font-size: 1.3rem;
+}

@@ -36,9 +36,9 @@ final class Theme_Filters {
 		$permalink_id = get_permalink( $the_id );
 		$permalink_id = is_string( $permalink_id ) ? $permalink_id : '';
 		$link         = sprintf(
-			'<p class="link-more"><a href="%1$s" class="more-link btn btn-outline-primary" title="%2$s"><span class="fas fa-eye" aria-hidden="true"></span> ' . esc_html__( 'Continue reading', 'fold' ) . '</a></p>',
+			'<p class="link-more"><a href="%1$s" class="more-link btn btn-outline-primary">%2$s</a></p>',
 			esc_url( $permalink_id ),
-			esc_attr( get_the_title() )
+			Template_Tags::continue_reading_text()
 		);
 		return ' &hellip; ' . $link;
 	}
@@ -108,28 +108,28 @@ final class Theme_Filters {
 		$required_attr = $req ? ' required="required"' : '';
 		$fields = array_replace( $fields, array(
 			'author' => '<div class="form-group has-feedback mb-3 comment-form-author">
+							<label class="form-label comment-form-label" for="author">' . esc_html__( 'Name', 'fold' ) . ( $req ? ' <span class="required" aria-hidden="true">*</span>' : '' ) . '</label>
 							<div class="input-group">
-								<label class="screen-reader-text" for="author">' . esc_html__( 'Name', 'fold' ) . '</label>
 								<span class="input-group-text input-group-addon" aria-hidden="true"><i class="fas fa-user fa-lg"></i></span>
-								<input placeholder="' . esc_attr__( 'Name', 'fold' ) . ( $req ? ' *' : '' ) . '" dir="auto" class="form-control" id="author" name="author" type="text" value="' . esc_attr( $commenter['comment_author'] ) . '" size="30" maxlength="245" autocomplete="name" ' . $required_attr . ' data-error="' . esc_attr__( 'Please enter your name!', 'fold' ) . '"' . $aria_req . ' />
+								<input dir="auto" class="form-control" id="author" name="author" type="text" value="' . esc_attr( $commenter['comment_author'] ) . '" size="30" maxlength="245" autocomplete="name" ' . $required_attr . ' data-error="' . esc_attr__( 'Please enter your name!', 'fold' ) . '"' . $aria_req . ' />
 							</div>
 							<span class="fas form-control-feedback" aria-hidden="true"></span>
 							<div class="help-block with-errors"></div>
 						</div>',
 			'email'  => '<div class="form-group has-feedback mb-3 comment-form-email">
+								<label class="form-label comment-form-label" for="email">' . esc_html__( 'Email', 'fold' ) . ( $req ? ' <span class="required" aria-hidden="true">*</span>' : '' ) . '</label>
 								<div class="input-group">
-									<label class="screen-reader-text" for="email">' . esc_html__( 'Email', 'fold' ) . '</label>
 									<span class="input-group-text input-group-addon" aria-hidden="true"><i class="fas fa-at fa-lg"></i></span>
-									<input placeholder="' . esc_attr__( 'Email', 'fold' ) . ( $req ? ' *' : '' ) . '" dir="ltr" class="form-control" id="email" name="email" type="email" value="' . esc_attr( $commenter['comment_author_email'] ) . '" size="30" maxlength="100" autocomplete="email" ' . $required_attr . ' data-error="' . esc_attr__( 'Please enter your email address!', 'fold' ) . '"' . $aria_req . ' />
+									<input dir="ltr" class="form-control" id="email" name="email" type="email" value="' . esc_attr( $commenter['comment_author_email'] ) . '" size="30" maxlength="100" autocomplete="email" ' . $required_attr . ' data-error="' . esc_attr__( 'Please enter your email address!', 'fold' ) . '"' . $aria_req . ' />
 								</div>
 								<span class="fas form-control-feedback" aria-hidden="true"></span>
 								<div class="help-block with-errors"></div>
 							</div>',
 			'url'    => '<div class="form-group has-feedback mb-3 comment-form-url">
+								<label class="form-label comment-form-label" for="url">' . esc_html__( 'Website', 'fold' ) . '</label>
 								<div class="input-group">
-									<label class="screen-reader-text" for="url">' . esc_html__( 'Website', 'fold' ) . '</label>
 									<span class="input-group-text input-group-addon" aria-hidden="true"><i class="fas fa-globe fa-lg"></i></span>
-									<input placeholder="' . esc_attr__( 'Website', 'fold' ) . '" dir="ltr" class="form-control" id="url" name="url" type="url" value="' . esc_attr( $commenter['comment_author_url'] ) . '" size="30" maxlength="200" autocomplete="url" data-error="' . esc_attr__( 'Please enter a valid website starting with http:// on nothing!', 'fold' ) . '" />
+									<input dir="ltr" class="form-control" id="url" name="url" type="url" value="' . esc_attr( $commenter['comment_author_url'] ) . '" size="30" maxlength="200" autocomplete="url" data-error="' . esc_attr__( 'Please enter a valid website starting with http:// on nothing!', 'fold' ) . '" />
 								</div>
 								<span class="fas form-control-feedback" aria-hidden="true"></span>
 								<div class="help-block with-errors"></div>
@@ -148,14 +148,17 @@ final class Theme_Filters {
 	public function bootstrap_comment_form( array $args ): array {
 		$args['comment_field'] = '
 			<div class="form-group has-feedback mb-3 comment-form-comment">
+				<label class="form-label comment-form-label" for="comment">' . esc_html__( 'Comment', 'fold' ) . ' <span class="required" aria-hidden="true">*</span></label>
 				<div class="input-group">
-					<label class="screen-reader-text" for="comment">' . esc_html__( 'Comment', 'fold' ) . '</label>
 					<span class="input-group-text input-group-addon" aria-hidden="true"><i class="fas fa-comments fa-lg"></i></span>
-					<textarea placeholder="' . esc_attr__( 'Comment', 'fold' ) . '" dir="auto" class="form-control" id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required" data-error="' . esc_attr__( 'Please enter your comment!', 'fold' ) . '"></textarea>
+					<textarea dir="auto" class="form-control" id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required" data-error="' . esc_attr__( 'Please enter your comment!', 'fold' ) . '"></textarea>
 				</div>
 				<span class="fas form-control-feedback" aria-hidden="true"></span>
 				<div class="help-block with-errors"></div>
 			</div>';
+		// The reply title follows the post's h1 (and the comments list h2), so it is an h2 (heading order, ADR-0093).
+		$args['title_reply_before'] = '<h2 id="reply-title" class="comment-reply-title">';
+		$args['title_reply_after']  = '</h2>';
 		// Preserve classes supplied by WordPress, plugins, or callers of comment_form().
 		$submit_classes = isset( $args['class_submit'] ) && is_string( $args['class_submit'] )
 			? preg_split( '/\s+/', trim( $args['class_submit'] ) )

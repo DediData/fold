@@ -5,7 +5,7 @@ Tested up to: 7.0
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
-Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
+Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
 
 Fold is a fast, customizable classic theme for blogs, business sites, online shops and news sites, with full RTL support.
 
@@ -82,6 +82,9 @@ MIT License
 https://github.com/lokesh/lightbox2
 
 == Changelog ==
+
+= 5.50.0 =
+* Accessibility-ready: better header, menu and footer contrast, visible comment field labels, "Continue reading" links that name their post, comment heading order, named search forms; the free build now claims the accessibility-ready tag (ADR-0093).
 
 = 5.49.0 =
 * License: the whole code base is now GNU GPL v3 or later, with the full license text in a LICENSE file; no functional change (ADR-0092).

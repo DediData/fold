@@ -12,8 +12,7 @@
 	<div class="entry-content">
 		<?php get_template_part( 'template-parts/part/entry-featured' ); ?>
 		<?php
-		/* translators: %s: Name of current post */
-		the_content( '<span class="fas fa-eye btn btn-default"></span> ' . esc_html__( 'Continue reading', 'fold' ) );
+		the_content( \Fold\Template_Tags::continue_reading_text() );
 		get_template_part( 'template-parts/part/entry-pagination' );
 		?>
 	</div>

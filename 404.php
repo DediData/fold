@@ -21,7 +21,7 @@ if ( $sidebar_condition ) {
 			<section class="shadow rounded mb-3 p-3">
 				<h1 class="page-title"><?php esc_html_e( 'Page not found', 'fold' ); ?></h1>
 				<p><?php esc_html_e( 'It looks like nothing was found at this location. Maybe try a search?', 'fold' ); ?></p>
-				<?php get_search_form(); ?>
+				<?php get_search_form( array( 'aria_label' => __( 'Search the site', 'fold' ) ) ); ?>
 			</section>
 			<?php
 			get_template_part( 'template-parts/sidebars/content-top-frontend' );

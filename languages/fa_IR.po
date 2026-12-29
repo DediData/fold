@@ -22,6 +22,9 @@ msgstr "صفحه پیدا نشد"
 msgid "It looks like nothing was found at this location. Maybe try a search?"
 msgstr "به نظر می‌رسد چیزی در این نشانی پیدا نشد. شاید جستجو کمک کند؟"
 
+msgid "Search the site"
+msgstr "جستجو در سایت"
+
 msgid "Previous"
 msgstr "قبلی"
 
@@ -605,6 +608,14 @@ msgstr "ابزارک‌هایی که اینجا اضافه کنید در ستو�
 msgid "Sticky post"
 msgstr "نوشته سنجاق‌شده"
 
+msgid "Continue reading"
+msgstr "ادامه مطلب"
+
+#. translators: %s: post title.
+#, php-format
+msgid "“%s”"
+msgstr "«%s»"
+
 msgid "Login"
 msgstr "ورود"
 
@@ -647,10 +658,6 @@ msgstr "لغو بارگذاری تصویر"
 #. translators: Keep %1 (current image number) and %2 (total images) unchanged.
 msgid "Image %1 of %2"
 msgstr "تصویر %1 از %2"
-
-#. translators: %s: Name of current post
-msgid "Continue reading"
-msgstr "ادامه مطلب"
 
 msgid "Name"
 msgstr "نام"

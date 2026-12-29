@@ -104,6 +104,22 @@ final class Template_Tags {
 	}
 
 	/**
+	 * "Continue reading" link text that names the post for screen readers, so the links of a list differ (ADR-0093).
+	 *
+	 * @return string Escaped HTML: decorative icon, visible text and the post title in screen-reader text.
+	 */
+	public static function continue_reading_text(): string {
+		return '<span class="fas fa-eye" aria-hidden="true"></span> ' . esc_html__( 'Continue reading', 'fold' )
+			. '<span class="screen-reader-text"> ' . esc_html(
+				sprintf(
+					/* translators: %s: post title. */
+					__( '“%s”', 'fold' ),
+					wp_strip_all_tags( get_the_title() )
+				)
+			) . '</span>';
+	}
+
+	/**
 	 * Whether the top menu shows the login link: the Customizer option is on and the selected login
 	 * system can be used (ADR-0063). Systems other than WordPress and WooCommerce answer through the
 	 * `fold_login_link_available` filter (Pro).

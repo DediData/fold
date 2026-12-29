@@ -70,7 +70,7 @@ get_header(); ?>
 					);
 					?>
 				</p>
-				<?php get_search_form(); ?>
+				<?php get_search_form( array( 'aria_label' => __( 'Search the site', 'fold' ) ) ); ?>
 				<?php
 			} elseif ( is_home() ) {
 				?>

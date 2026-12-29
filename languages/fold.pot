@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T21:54:57+00:00\n"
-"Project-Id-Version: Fold 5.44.0\n"
+"POT-Creation-Date: 2026-12-29T10:35:06+00:00\n"
+"Project-Id-Version: Fold 5.49.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -18,6 +18,9 @@ msgid "Page not found"
 msgstr ""
 
 msgid "It looks like nothing was found at this location. Maybe try a search?"
+msgstr ""
+
+msgid "Search the site"
 msgstr ""
 
 msgid "Previous"
@@ -603,6 +606,14 @@ msgstr ""
 msgid "Sticky post"
 msgstr ""
 
+msgid "Continue reading"
+msgstr ""
+
+#. translators: %s: post title.
+#, php-format
+msgid "“%s”"
+msgstr ""
+
 msgid "Login"
 msgstr ""
 
@@ -644,10 +655,6 @@ msgstr ""
 
 #. translators: Keep %1 (current image number) and %2 (total images) unchanged.
 msgid "Image %1 of %2"
-msgstr ""
-
-#. translators: %s: Name of current post
-msgid "Continue reading"
 msgstr ""
 
 msgid "Name"

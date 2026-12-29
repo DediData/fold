@@ -740,6 +740,11 @@ body > header a {
 	display: block;
 }
 
+/* Header menu submenu toggles exist for the phone drawer only (ADR-0100). */
+.fold-subnav-toggle {
+	display: none;
+}
+
 /* Navigation Menu widget (ADR-0035): a plain vertical list; submenus are nested lists, always shown, never flyouts. */
 .widget_nav_menu .menu-item-has-children > .sub-menu,
 .widget_nav_menu .fold-widget-submenu {
@@ -3222,12 +3227,89 @@ body.fold-reading-width:is(.blog, .archive, .search) .entry-content > :is(p, h2,
 	html:not(.fold-js) #top-navbar-collapse {
 		display: block;
 	}
+
+	/* Without JavaScript the bar is not fixed and the menu is a plain full-width list under it, with every
+	   submenu visible; the drawer's menu and close buttons need the script, so they are hidden (ADR-0100). */
+	html:not(.fold-js) :is(#top-menu, #no-header-top-menu).fixed-top {
+		position: relative;
+	}
+
+	html:not(.fold-js) :is(#top-menu, #no-header-top-menu) > .container-fluid {
+		flex-wrap: wrap;
+	}
+
+	html:not(.fold-js) #top-navbar-collapse {
+		flex: 1 0 100%;
+	}
+
+	html:not(.fold-js) :is(.fold-drawer-head, .fold-bar-actions [data-fold-drawer]) {
+		display: none !important;
+	}
+
+	html:not(.fold-js) #top-navbar-collapse .dropdown-menu {
+		display: block;
+	}
+
+	/* Drawer submenu accordion (ADR-0100): the parent link keeps its width and navigates; its own
+	   44 px toggle sits over the inline end. Collapsed submenus are not rendered, so the focus trap and
+	   screen readers skip them. Chevron: inline end when collapsed (right in LTR, left in RTL), down when open. */
+	html.fold-js .fold-drawer .navbar-nav > .menu-item-has-children {
+		position: relative;
+	}
+
+	html.fold-js .fold-drawer .navbar-nav > .menu-item-has-children > a {
+		padding-inline-end: 3.25rem !important;
+	}
+
+	html.fold-js .fold-drawer .navbar-nav > .menu-item-has-children > a > .fa-angle-double-down {
+		display: none;
+	}
+
+	html.fold-js .fold-drawer .fold-subnav-toggle:not([hidden]) {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--bs-border-radius);
+		background: transparent;
+		color: var(--bs-emphasis-color);
+		cursor: pointer;
+	}
+
+	html.fold-js .fold-drawer .fold-subnav-toggle:hover {
+		background-color: var(--bs-tertiary-bg);
+	}
+
+	html.fold-js .fold-drawer .fold-subnav-toggle i {
+		font-size: 0.8rem;
+		transform: rotate(90deg);
+		transition: transform 0.2s ease-in-out;
+	}
+
+	html.fold-js .fold-drawer .fold-subnav-toggle[aria-expanded="true"] i {
+		transform: none;
+	}
+
+	html.fold-js .fold-drawer .navbar-nav > .menu-item-has-children > .dropdown-menu {
+		display: none !important;
+	}
+
+	html.fold-js .fold-drawer .navbar-nav > .menu-item-has-children.fold-subnav-open > .dropdown-menu {
+		display: block !important;
+	}
 }
 
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
 
 	html.fold-js .fold-drawer,
-	html.fold-js .fold-drawer.is-open {
+	html.fold-js .fold-drawer.is-open,
+	html.fold-js .fold-drawer .fold-subnav-toggle i {
 		transition: none;
 	}
 }

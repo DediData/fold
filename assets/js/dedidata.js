@@ -933,7 +933,42 @@
 					phoneQuery.addEventListener( 'change', onViewportChange );
 				}
 				mountHeaderMenus();
+
+				/*
+				 * Drawer submenu accordion (ADR-0100): each first-level parent has its own toggle button
+				 * (printed hidden by the nav walker, shown by CSS only inside the phone drawer). Submenus start
+				 * collapsed except the current page's branch. In the drawer the parent link is a plain link:
+				 * the capture listener keeps the dropdown and double-tap handlers away from it.
+				 */
+				const setSubnav = function ( toggle, open ) {
+					const item = toggle.closest( 'li' );
+					toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+					if ( item ) {
+						item.classList.toggle( 'fold-subnav-open', open );
+					}
+				};
+				all( '.fold-subnav-toggle' ).forEach( function ( toggle ) {
+					const item = toggle.closest( 'li' );
+					toggle.removeAttribute( 'hidden' );
+					setSubnav( toggle, !! item && item.matches( '.current-menu-item, .current-menu-parent, .current-menu-ancestor' ) );
+					toggle.addEventListener( 'click', function () {
+						setSubnav( toggle, 'true' !== toggle.getAttribute( 'aria-expanded' ) );
+					} );
+				} );
+				drawer.addEventListener(
+					'click',
+					function ( event ) {
+						if ( phoneQuery.matches && event.target.closest && event.target.closest( 'a.dropDownT' ) ) {
+							event.stopPropagation();
+						}
+					},
+					true
+				);
 			}
+			// True for an element inside the phone drawer, where the accordion owns the submenu state.
+			const inPhoneDrawer = function ( element ) {
+				return !! drawer && viewportWidth() < 768 && drawer.contains( element );
+			};
 
 			addClasses( all( '#top-menu img, #no-header-top-menu img' ), 'transition' );
 
@@ -958,6 +993,13 @@
 					function ( item ) {
 						const toggles = childrenMatching( item, 'a.dropDownT' );
 						if ( ! toggles.length ) {
+							return;
+						}
+						if ( inPhoneDrawer( item ) ) {
+							// The drawer's toggle button carries the state; the parent link is a plain link there.
+							toggles.forEach( function ( toggle ) {
+								toggle.removeAttribute( 'aria-expanded' );
+							} );
 							return;
 						}
 						if ( resetDismissed || enteredMobileViewport || initialMobileViewport ) {
@@ -992,6 +1034,9 @@
 			window.addEventListener( 'resize', function () { openSubMenus( false ); } );
 			/* Keep dropdown disclosure state aligned with CSS hover and keyboard-focus visibility. */
 			function markDropdownExpanded() {
+				if ( inPhoneDrawer( this ) ) {
+					return;
+				}
 				this.classList.remove( 'escape-dismissed' );
 				childrenMatching( this, 'a.dropDownT' ).forEach( function ( toggle ) {
 					toggle.setAttribute( 'aria-expanded', 'true' );
@@ -1043,6 +1088,9 @@
 				}
 			);
 			function markDropdownCollapsed( event ) {
+				if ( inPhoneDrawer( this ) ) {
+					return;
+				}
 				const nextTarget = event.relatedTarget;
 				const inNormalMenu = !! this.closest( '.normal-menu' );
 				const isNormalMenuDesktop = inNormalMenu && viewportWidth() >= 768;

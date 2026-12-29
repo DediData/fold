@@ -27,6 +27,13 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 	private $submenu_parent = null;
 
 	/**
+	 * Id of the first-level submenu that follows the item just written (ADR-0100), or ''.
+	 *
+	 * @var string
+	 */
+	private $next_submenu_id = '';
+
+	/**
 	 * Starts the list before the elements are added.
 	 *
 	 * @see Walker::start_lvl()
@@ -63,7 +70,12 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		 * @param int      $depth   Depth of menu item.
 		 */
 		$class_names = implode( ' ', apply_filters( 'nav_menu_submenu_css_class', $classes, $args, $depth ) );
-		$submenu_atts = apply_filters( 'nav_menu_submenu_attributes', array( 'class' => $class_names ), $args, $depth );
+		$submenu_atts = array( 'class' => $class_names );
+		if ( 0 === $depth && '' !== $this->next_submenu_id ) {
+			// Target of the phone drawer's submenu toggle (aria-controls, ADR-0100).
+			$submenu_atts['id'] = $this->next_submenu_id;
+		}
+		$submenu_atts = apply_filters( 'nav_menu_submenu_attributes', $submenu_atts, $args, $depth );
 
 		$submenu_attributes = '';
 		foreach ( $submenu_atts as $attr => $value ) {
@@ -117,6 +129,9 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 		$classes   = isset( $data_object->classes ) && is_array( $data_object->classes ) ? $data_object->classes : array();
 		$classes[] = 'menu-item-' . (string) $data_object->ID;
 		$classes[] = 'list-unstyled';
+		if ( 0 === $depth ) {
+			$this->next_submenu_id = '';
+		}
 		$classes[] = 'nav-item';
 		if ( 0 === $depth ) {
 			$classes[] = 'px-2 py-2 text-center';
@@ -360,6 +375,17 @@ final class Walker_Bootstrap_Nav extends \Walker_Nav_Menu {
 			}
 			$item_output .= $args->link_before . $title . $arrow_icon . $description_span . $args->link_after;
 			$item_output .= $args->has_children && 0 === $depth ? ' <i class="fas fa-2xs fa-angle-double-down" aria-hidden="true"></i></a>' : '</a>';
+
+			// First-level parents get a submenu toggle for the phone drawer accordion (ADR-0100). It stays
+			// hidden until dedidata.js runs and CSS shows it only inside the open drawer, so without
+			// JavaScript, and on wide screens, the menu works exactly as before. The link keeps navigating.
+			$menu_depth = isset( $args->depth ) ? (int) $args->depth : 0;
+			if ( $args->has_children && 0 === $depth && ( 0 === $menu_depth || 1 < $menu_depth ) ) {
+				$this->next_submenu_id = ( '' !== $current_object_id ? $current_object_id : $default_item_id ) . '-submenu';
+				/* translators: %s: menu item title. */
+				$toggle_label = sprintf( __( 'Open or close the %s submenu', 'fold' ), trim( wp_strip_all_tags( $title ) ) );
+				$item_output .= '<button type="button" class="fold-subnav-toggle" aria-expanded="false" aria-controls="' . esc_attr( $this->next_submenu_id ) . '" aria-label="' . esc_attr( $toggle_label ) . '" hidden><i class="fas fa-chevron-down" aria-hidden="true"></i></button>';
+			}
 			$item_output .= $args->after;
 
 			/**

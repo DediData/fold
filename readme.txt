@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.55.0 =
+* Phones: submenus in the menu drawer open and close like an accordion — a toggle button next to each parent (screen-reader label, keyboard, RTL-aware arrow), the current page's section open, parent links navigate on one tap; without JavaScript every submenu stays visible (ADR-0100).
+
 = 5.54.2 =
 * Content cards, the sidebar and the breadcrumbs share the same edges on every screen size; in post lists the title, text and meta start at one edge (ADR-0096).
 

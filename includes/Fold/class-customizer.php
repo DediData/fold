@@ -878,6 +878,40 @@ final class Customizer {
 			)
 		);
 
+		// Design v2 (ADR-0087): light gray canvas with white cards, and a limited reading width; both on by default.
+		$design_switches = array(
+			'fold_light_canvas'  => array(
+				'label'       => esc_html__( 'Light gray page background with white cards', 'fold' ),
+				'description' => esc_html__( 'Light mode only. Not used when the site has its own background color or image (Colors, Background image).', 'fold' ),
+			),
+			'fold_reading_width' => array(
+				'label'       => esc_html__( 'Limit the reading width', 'fold' ),
+				'description' => esc_html__( 'Keeps lines of text at a comfortable length (about 70 characters); wide and full-width blocks keep their width.', 'fold' ),
+			),
+		);
+		foreach ( $design_switches as $design_setting => $design_control ) {
+			$wp_customize->add_setting(
+				$design_setting,
+				array(
+					'type'              => 'theme_mod',
+					'capability'        => 'edit_theme_options',
+					'default'           => true,
+					'transport'         => 'refresh',
+					'sanitize_callback' => '\Fold\Customizer::sanitize_checkbox',
+				)
+			);
+			$wp_customize->add_control(
+				$design_setting,
+				array(
+					'priority'    => 12,
+					'section'     => 'fold-site-settings',
+					'label'       => $design_control['label'],
+					'description' => $design_control['description'],
+					'type'        => 'checkbox',
+				)
+			);
+		}
+
 		// Cross-document view transitions between pages (ADR-0046), pure CSS.
 		$wp_customize->add_setting(
 			'fold_page_transitions',

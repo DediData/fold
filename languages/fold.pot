@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T10:35:06+00:00\n"
-"Project-Id-Version: Fold 5.49.0\n"
+"POT-Creation-Date: 2026-12-29T10:52:37+00:00\n"
+"Project-Id-Version: Fold 5.50.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -420,6 +420,18 @@ msgid "Above the content"
 msgstr ""
 
 msgid "Below the content"
+msgstr ""
+
+msgid "Light gray page background with white cards"
+msgstr ""
+
+msgid "Light mode only. Not used when the site has its own background color or image (Colors, Background image)."
+msgstr ""
+
+msgid "Limit the reading width"
+msgstr ""
+
+msgid "Keeps lines of text at a comfortable length (about 70 characters); wide and full-width blocks keep their width."
 msgstr ""
 
 msgid "Smooth page transitions"

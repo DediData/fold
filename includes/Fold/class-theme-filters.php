@@ -210,6 +210,14 @@ final class Theme_Filters {
 			$classes[] = 'fold-customizer';
 		}
 
+		// Design v2 (ADR-0087): the light canvas only without a custom background color or image.
+		if ( rest_sanitize_boolean( get_theme_mod( 'fold_light_canvas', true ) ) && '' === get_background_image() && in_array( strtolower( (string) get_background_color() ), array( '', 'ffffff', 'fff' ), true ) ) {
+			$classes[] = 'fold-light-canvas';
+		}
+		if ( rest_sanitize_boolean( get_theme_mod( 'fold_reading_width', true ) ) ) {
+			$classes[] = 'fold-reading-width';
+		}
+
 		$mod_bs_theme = get_theme_mod( 'bootstrap_theme', 'light' );
 		if ( ! in_array( $mod_bs_theme, array( 'light', 'dark', 'light-only', 'dark-only' ), true ) ) {
 			$mod_bs_theme = 'light';

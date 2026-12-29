@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.51.0 =
+* Design v2: light gray page background with white cards and a comfortable ~70-character reading width, each with its own Customizer switch (on by default); sites with their own background keep it (ADR-0087).
+
 = 5.50.1 =
 * Docs: history moved to docs/archive, compact current docs for contributors (ADR-0094). No theme code changed.
 

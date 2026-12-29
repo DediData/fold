@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.50.1
+Version: 5.51.0
 */
 
 /*
@@ -2618,7 +2618,7 @@ span a .fa {
 	--fold-surface: #212529;
 }
 
-[data-bs-theme=dark] body:not(.custom-background) :is(#primary .shadow:not(img), #secondary.shadow, #comments, .fold-breadcrumbs),
+[data-bs-theme=dark] body:not(.custom-background) :is(#primary :is(.shadow, .shadow-sm):not(img), #secondary.shadow, #comments, .fold-breadcrumbs),
 [data-bs-theme=dark] :is(.dropdown-menu, .modal-content) {
 	background-color: var(--fold-surface);
 }
@@ -2834,4 +2834,37 @@ span a .fa {
 /* The reply title is an h2 for heading order; it keeps its former size. */
 .comment-reply-title {
 	font-size: 1.3rem;
+}
+
+/* Design v2 (ADR-0087): light gray canvas with white cards (light mode, no custom background) and a
+   ~70ch reading width for the text flow of the content. Tokens are overridable on :root. */
+:where(:root) {
+	--fold-canvas-bg: #eef1f5;
+	--fold-surface-bg: #fff;
+	--fold-reading-width: 70ch;
+}
+
+@property --fold-reading-measure {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+
+[data-bs-theme=light] body.fold-light-canvas {
+	background-color: var(--fold-canvas-bg);
+}
+
+[data-bs-theme=light] body.fold-light-canvas :is(#primary :is(.shadow, .shadow-sm):not(img), #secondary.shadow, #comments, .fold-breadcrumbs, #header-menu) {
+	background-color: var(--fold-surface-bg) !important;
+}
+
+/* The measure is resolved once in the content's own font (registered property), so headings and
+   paragraphs share one line length. */
+body.fold-reading-width .entry-content {
+	--fold-reading-measure: var(--fold-reading-width);
+}
+
+body.fold-reading-width .entry-content > :is(p, h2, h3, h4, h5, h6, ul, ol, dl, blockquote, pre, table, figure, hr, address, details, [class*="wp-block-"]):not(.alignwide, .alignfull, .alignleft, .alignright, .featured-image) {
+	/* Same start edge for every block, also for tables and other blocks narrower than the measure. */
+	margin-inline: max(0px, calc((100% - var(--fold-reading-measure, 70ch)) / 2));
 }

@@ -424,6 +424,18 @@ msgstr "بالای محتوا"
 msgid "Below the content"
 msgstr "پایین محتوا"
 
+msgid "Light gray page background with white cards"
+msgstr "پس‌زمینه خاکستری روشن با کارت‌های سفید"
+
+msgid "Light mode only. Not used when the site has its own background color or image (Colors, Background image)."
+msgstr "فقط در حالت روشن. وقتی سایت رنگ یا تصویر پس‌زمینه خودش را دارد (رنگ‌ها، تصویر پس‌زمینه) استفاده نمی‌شود."
+
+msgid "Limit the reading width"
+msgstr "محدود کردن پهنای متن"
+
+msgid "Keeps lines of text at a comfortable length (about 70 characters); wide and full-width blocks keep their width."
+msgstr "طول سطرهای متن را در اندازه‌ای راحت برای خواندن نگه می‌دارد (حدود ۷۰ نویسه)؛ بلوک‌های عریض و تمام‌عرض پهنای خود را حفظ می‌کنند."
+
 msgid "Smooth page transitions"
 msgstr "گذار نرم بین صفحه‌ها"
 

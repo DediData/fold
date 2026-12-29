@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.49.0 =
+* License: the whole code base is now GNU GPL v3 or later, with the full license text in a LICENSE file; no functional change (ADR-0092).
+
 = 5.47.1 =
 * Docs: design v2 decisions recorded (ADR-0086 to ADR-0090)
 

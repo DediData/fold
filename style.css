@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.61.1
+Version: 5.61.2
 */
 
 /*
@@ -2061,23 +2061,27 @@ span a .fa {
 .effect-zoom,
 .effect-pop {
 	opacity: 0;
-	transform: translate3d(0, 0, 0);
+	transform: none;
 	transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-	will-change: opacity, transform;
 	transition-delay: 0s;
 }
 
 /* Active state */
+/*
+ * No permanent will-change or translate3d (ADR-0118): hundreds of effect elements each kept their own compositor
+ * layer for the whole visit, which made scrolling long pages stall. The browser composites the opacity/transform
+ * transition on its own while it runs; a shown element ends with no transform and no layer.
+ */
 .effect-show {
 	opacity: 1 !important;
-	transform: translate3d(0, 0, 0) !important;
+	transform: none !important;
 }
 
 /* Effects – initial transforms */
 
 /* Fade */
 .effect-fade {
-	transform: translate3d(0, 0, 0);
+	transform: none;
 }
 
 /* Slide Up */
@@ -2348,7 +2352,6 @@ span a .fa {
 		opacity: 1 !important;
 		transform: none !important;
 		transition: none !important;
-		will-change: auto;
 	}
 
 	a img,

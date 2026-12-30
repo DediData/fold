@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.61.2 =
+* Fix: long pages no longer get stuck and jerk up and down while scrolling: your own scrolling now stops a running animated scroll (table of contents, back-to-top, links to a section), those animations no longer fight the browser's smooth scrolling, back-to-top goes all the way to the top, and scroll effects and header scripts do far less work per frame. Comments and comment author names now take their direction from their own text, so English comments on a Persian site (and the reverse) show punctuation correctly.
+
 = 5.61.1 =
 * Docs: older work log entries moved to the archive (ADR-0116). No theme code change.
 

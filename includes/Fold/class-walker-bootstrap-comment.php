@@ -49,7 +49,7 @@ final class Walker_Bootstrap_Comment extends \Walker_Comment {
 					?>
 					<div class="comment-author vcard">
 						<span class="comment-author-line">
-							<b class="fn"><?php echo wp_kses_post( $comment_author ); ?></b>
+							<b class="fn" dir="auto"><?php echo wp_kses_post( $comment_author ); ?></b>
 							<?php if ( $by_post_author ) { ?>
 								<span class="comment-author-badge"><?php echo esc_html_x( 'Author', 'comment by the post author', 'fold' ); ?></span>
 							<?php } ?>
@@ -85,7 +85,7 @@ final class Walker_Bootstrap_Comment extends \Walker_Comment {
 				<?php if ( $is_pending ) { ?>
 					<p class="comment-awaiting-moderation"><i class="fas fa-hourglass-half" aria-hidden="true"></i> <?php echo esc_html( $moderation_note ); ?></p>
 				<?php } ?>
-				<div class="comment-content">
+				<div class="comment-content" dir="auto">
 					<?php comment_text(); ?>
 				</div>
 				<?php

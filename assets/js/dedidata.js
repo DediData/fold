@@ -254,16 +254,43 @@
 
 	// Animated page scroll (replaces jQuery's animate( { scrollTop } )).
 	let scrollAnimation = null;
+	// The stylesheet sets scroll-behavior: smooth on the root. While this script animates the scroll itself, each
+	// per-frame position must apply at once: under smooth behavior every write starts a new smooth scroll that
+	// chases the previous one, so the page lags, overshoots and jerks (ADR-0118).
+	function smoothScrollOff( off ) {
+		document.documentElement.style.scrollBehavior = off ? 'auto' : '';
+	}
+
 	function stopScroll() {
 		if ( scrollAnimation ) {
 			cancelAnimationFrame( scrollAnimation );
 			scrollAnimation = null;
+			smoothScrollOff( false );
 		}
 	}
 
+	// The visitor's own scrolling always wins: a wheel turn, touch, scrollbar press or key stops an animated scroll
+	// at once. Before, the script kept writing its positions over the visitor's scroll, so the page seemed stuck
+	// and then jerked up and down between the two (ADR-0118).
+	[ 'wheel', 'touchstart', 'pointerdown', 'keydown' ].forEach(
+		function ( type ) {
+			window.addEventListener(
+				type,
+				function () {
+					stopScroll();
+				},
+				{ passive: true, capture: true }
+			);
+		}
+	);
+
 	function setPageScroll( top ) {
+		smoothScrollOff( true );
 		document.documentElement.scrollTop = top;
 		document.body.scrollTop = top;
+		if ( ! scrollAnimation ) {
+			smoothScrollOff( false );
+		}
 	}
 
 	function animateScroll( top, duration, easing, done ) {
@@ -278,10 +305,12 @@
 				return;
 			}
 			scrollAnimation = null;
+			smoothScrollOff( false );
 			if ( done ) {
 				done();
 			}
 		}
+		smoothScrollOff( true );
 		scrollAnimation = requestAnimationFrame( step );
 	}
 
@@ -1031,7 +1060,19 @@
 			);
 			openSubMenus( true );
 			// Reconcile the mobile default-open state when crossing the responsive breakpoint.
-			window.addEventListener( 'resize', function () { openSubMenus( false ); } );
+			// Phone browsers fire resize while their address bar slides in and out during a scroll; only a width
+			// change can cross the breakpoint (ADR-0118).
+			let subMenusWidth = viewportWidth();
+			window.addEventListener(
+				'resize',
+				function () {
+					const width = viewportWidth();
+					if ( width !== subMenusWidth ) {
+						subMenusWidth = width;
+						openSubMenus( false );
+					}
+				}
+			);
 			/* Keep dropdown disclosure state aligned with CSS hover and keyboard-focus visibility. */
 			function markDropdownExpanded() {
 				if ( inPhoneDrawer( this ) ) {
@@ -1494,7 +1535,9 @@
 					'click',
 					function ( event ) {
 						event.preventDefault();
-						event.stopPropagation();
+						// The link points at #main for no-JS visitors; the in-page link handler below must not
+						// replace this scroll to the very top with a scroll to #main (ADR-0118).
+						event.stopImmediatePropagation();
 						if ( prefersReducedMotion() ) {
 							stopScroll();
 							setPageScroll( 0 );
@@ -1663,16 +1706,34 @@
 				);
 			}
 
-			function setTopMenuBGColor() {
+			// Last applied state: the classes are only rewritten when the scroll side of the 50px line, the
+			// width or the colour scheme changes, not on every scroll event (ADR-0118).
+			let topMenuState = '';
+			// Width read on resize only, so the scroll path reads no layout after other scripts wrote styles.
+			let topMenuWidth = viewportWidth();
+			window.addEventListener(
+				'resize',
+				function () {
+					topMenuWidth = viewportWidth();
+				},
+				{ passive: true }
+			);
+			function setTopMenuBGColor( force ) {
 				if ( ! topMenu ) {
 					return;
 				}
 				const currentTheme = root.getAttribute( 'data-bs-theme' );
 				const ThemeBg      = 'bg-' + currentTheme;
-				const width        = viewportWidth();
+				const width        = topMenuWidth;
+				const inTop        = scrollTopValue() < 50;
+				const state        = [ inTop, currentTheme, width < 600, width < 768 ].join( '|' );
+				if ( true !== force && state === topMenuState ) {
+					return;
+				}
+				topMenuState = state;
 				const adminBarTopMenus = all( '.admin-bar #top-menu' );
 				const headerBars   = all( '#first-header-bar, #second-header-bar', topMenu );
-				if ( scrollTopValue() < 50 ) {
+				if ( inTop ) {
 					// Scroll is in top
 					topMenu.classList.add( "in-top" );
 					topMenu.classList.remove( "not-in-top" );
@@ -1719,8 +1780,24 @@
 			}
 
 			if ( topMenu ) {
-				setTopMenuBGColor();
-				document.addEventListener( 'scroll', setTopMenuBGColor, { passive: true } );
+				setTopMenuBGColor( true );
+				let topMenuScheduled = false;
+				document.addEventListener(
+					'scroll',
+					function () {
+						if ( topMenuScheduled ) {
+							return;
+						}
+						topMenuScheduled = true;
+						requestAnimationFrame(
+							function () {
+								topMenuScheduled = false;
+								setTopMenuBGColor();
+							}
+						);
+					},
+					{ passive: true }
+				);
 				if ( document.prerendering ) {
 					// The scroll position may be restored when a prerendered page is shown.
 					document.addEventListener( 'prerenderingchange', setTopMenuBGColor, { once: true } );
@@ -1961,8 +2038,22 @@
 			// Skip very small elements. Effect classes only change opacity and transform, not size.
 			const sizedMatches = matches.filter( match => outerHeight( match.element ) >= 15 );
 
+			// An element inside another effect element already moves with it: a second, nested animation only
+			// doubles the per-frame work while scrolling (ADR-0118).
+			const matched = new Set( sizedMatches.map( match => match.element ) );
+			const outerMatches = sizedMatches.filter(
+				match => {
+					for ( let parent = match.element.parentElement; parent; parent = parent.parentElement ) {
+						if ( matched.has( parent ) ) {
+							return false;
+						}
+					}
+					return true;
+				}
+			);
+
 			const elements = new Set();
-			sizedMatches.forEach(
+			outerMatches.forEach(
 				match => {
 					match.element.classList.add( 'effect-' + match.effect );
 					elements.add( match.element );

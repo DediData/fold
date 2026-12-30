@@ -7,11 +7,29 @@ License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
 
-Fold is a fast, customizable classic theme for blogs, business sites, online shops and news sites, with full RTL support.
+Fold is a fast, accessibility-ready classic theme for blogs, magazines, business sites and WooCommerce shops, built for both left-to-right and right-to-left languages.
 
 == Description ==
 
-Fold is a fast, customizable classic theme for blogs, business sites, online shops and news sites, with full RTL support. It offers responsive layouts, a header image slider, light and dark modes, custom colors, custom logo, background and header, a search popup, widget areas including sidebar tabs and a popup window, WooCommerce styling and fonts chosen by the site language.
+Fold is a fast, accessibility-ready classic WordPress theme for blogs, magazines, business sites and WooCommerce shops. It is designed from the start for both left-to-right and right-to-left languages, with complete Persian support, and stays light: no jQuery on the front end, minified styles and scripts, and its own small icon set.
+
+Key features:
+
+* Light and dark modes with a switch your visitors can use, plus a primary color for each mode.
+* RTL and Persian ready: mirrored layouts, the bundled Vazirmatn font for Persian and Arabic text, fonts chosen by the site language, Persian dates with the WP-Parsidate plugin, and a complete Persian (fa_IR) translation.
+* Accessibility-ready: a skip link, visible keyboard focus, menus and popups that work with the keyboard, and motion effects that respect the visitor's reduced-motion setting.
+* Lightweight: styles and scripts load only where they are used, the full Font Awesome only on pages that need it, and the first image loads early while the rest load lazily.
+* Clean, semantic HTML5 with one main heading per page, responsive images and a breadcrumb trail above or below the content.
+* Comfortable reading: type sized for Persian and Latin scripts, styled tables, code and quotes, and an image lightbox with captions, keyboard and touch support.
+* Comments: card-style threaded comments with avatars, an Author badge, clear reply lines and a tidy form; each comment takes its text direction from its own words.
+* Menus: dropdowns for mouse, touch and keyboard, an off-canvas menu drawer on phones, and Navigation Menu widgets with collapsible submenus.
+* Header: custom logo, header image or video, a header image slider with accessible controls, and the featured image as the header.
+* Widgets: sidebar, content and footer areas (four footer columns), a Sidebar Tabs area that shows widgets as tabs, and a Popup Window area.
+* Customizer options for colors, header and background, breadcrumbs, post and page meta, popup search and login, the cart icon, smooth page transitions and more.
+* Block editor ready: editor styles, wide and full-width blocks, five block patterns and five block styles.
+* WooCommerce: styled shop pages and a header cart badge that stays up to date.
+* Install as an app: an optional web app manifest and offline page so visitors can add the site to their home screen.
+* Translation-ready, with page templates for full width, no header and no sidebar.
 
 For more information about Fold please go to https://dedidata.com/fold.
 
@@ -82,6 +100,9 @@ MIT License
 https://github.com/lokesh/lightbox2
 
 == Changelog ==
+
+= 5.61.3 =
+* Docs: rewritten theme description that properly introduces the theme and its features.
 
 = 5.61.2 =
 * Fix: long pages no longer get stuck and jerk up and down while scrolling: your own scrolling now stops a running animated scroll (table of contents, back-to-top, links to a section), those animations no longer fight the browser's smooth scrolling, back-to-top goes all the way to the top, and scroll effects and header scripts do far less work per frame. Comments and comment author names now take their direction from their own text, so English comments on a Persian site (and the reverse) show punctuation correctly.

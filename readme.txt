@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.61.1 =
+* Docs: older work log entries moved to the archive (ADR-0116). No theme code change.
+
 = 5.61.0 =
 * Comments redesign: each comment is a card with a round avatar, author, Author badge and date, replies on a thread line, Reply and Edit as icon+label buttons, "Cancel reply" as a separate small button in the reply title, and a tidier form (name/email/website in a grid, larger primary submit) (ADR-0115).
 

@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.60.4
+Version: 5.60.5
 */
 
 /*
@@ -183,11 +183,6 @@ body > header a {
 	border-bottom: 2px solid transparent;
 }
 
-.dropdown-menu .submenu-link:hover,
-.widget_nav_menu a:hover {
-	border-bottom: 2px solid;
-}
-
 #top-menu .navbar-nav > li,
 #top-menu .navbar-nav > a,
 #no-header-top-menu .navbar-nav > li,
@@ -220,14 +215,18 @@ body > header a {
 	margin-bottom: -2px;
 }
 
+/* Menu links have exactly one underline, this rule, on hover and on keyboard focus (ADR-0117):
+   no border or text underline is added on top of it. */
 #top-menu .navbar-nav > li:hover::after,
-#top-menu .navbar-nav > a:hover::after,
+#top-menu .navbar-nav > li:has(> a:focus-visible)::after,
+#top-menu .navbar-nav > a:is(:hover, :focus-visible)::after,
 #no-header-top-menu .navbar-nav > li:hover::after,
-#no-header-top-menu .navbar-nav > a:hover::after,
-#bottom-menu .navbar-nav > li > a:hover::after,
-#header-menu .navbar-nav > li > a:hover::after,
-.dropdown-menu li a:hover::after,
-.widget_nav_menu a:hover::after {
+#no-header-top-menu .navbar-nav > li:has(> a:focus-visible)::after,
+#no-header-top-menu .navbar-nav > a:is(:hover, :focus-visible)::after,
+#bottom-menu .navbar-nav > li > a:is(:hover, :focus-visible)::after,
+#header-menu .navbar-nav > li > a:is(:hover, :focus-visible)::after,
+.dropdown-menu li a:is(:hover, :focus-visible)::after,
+.widget_nav_menu a:is(:hover, :focus-visible)::after {
 	width: 90%;
 	opacity: 1;
 }
@@ -1506,6 +1505,13 @@ a i {
 	min-width: 170px;
 }
 
+/* Content after the floated name/email/website fields starts below them (ADR-0117): otherwise the consent
+   paragraph lies over the fields (a transformed scroll-effect paragraph is painted above the floats and takes
+   their clicks) and its checkbox or the submit button wraps into a gap beside a taller field. */
+.comment-form :is(.comment-form-author, .comment-form-email, .comment-form-url) ~ :not(.comment-form-author, .comment-form-email, .comment-form-url) {
+	clear: both;
+}
+
 .has-feedback .form-control {
 	padding-left: 6px;
 }
@@ -1587,9 +1593,11 @@ a i {
 	background-position: top;
 }
 
+/* The fixed "curtain" footer needs dedidata.js to give #wrapper a bottom margin of the footer's height;
+   without JavaScript it stays in the flow, else it is hidden behind the page (ADR-0117). */
 @media screen and (min-width: 1024px) {
 
-	#page-footer {
+	.fold-js #page-footer {
 		position: fixed;
 		bottom: 0;
 		z-index: -1;
@@ -2504,6 +2512,12 @@ span a .fa {
 	font-size: 0.875em;
 }
 
+/* Bootstrap's light code pink (#d63384) is under 4.5:1 on the tinted code background; its darker shade
+   passes (ADR-0117). Dark mode keeps Bootstrap's lighter pink. */
+:root:not([data-bs-theme=dark]) :is(.entry-content, .comment-content) :not(pre) > code {
+	color: #ab296a;
+}
+
 .entry-content pre,
 .comment-content pre {
 	margin-block: 1.5em;
@@ -2830,7 +2844,7 @@ span a .fa {
 }
 
 /* Footer: light rules on the colored footer, underline on hover. */
-#page-footer a:hover {
+#page-footer a:not(:is(#bottom-menu, .widget_nav_menu, .dropdown-menu) a):hover {
 	text-decoration: underline;
 	text-underline-offset: var(--fold-underline-offset);
 }

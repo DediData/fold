@@ -149,16 +149,17 @@ final class Theme_Filters {
 		$args['comment_field'] = '
 			<div class="form-group has-feedback mb-3 comment-form-comment">
 				<label class="form-label comment-form-label" for="comment">' . esc_html__( 'Comment', 'fold' ) . ' <span class="required" aria-hidden="true">*</span></label>
-				<div class="input-group">
-					<span class="input-group-text input-group-addon" aria-hidden="true"><i class="fas fa-comments fa-lg"></i></span>
-					<textarea dir="auto" class="form-control" id="comment" name="comment" cols="45" rows="8" maxlength="65525" required="required" data-error="' . esc_attr__( 'Please enter your comment!', 'fold' ) . '"></textarea>
-				</div>
+				<textarea dir="auto" class="form-control" id="comment" name="comment" cols="45" rows="6" maxlength="65525" required="required" data-error="' . esc_attr__( 'Please enter your comment!', 'fold' ) . '"></textarea>
 				<span class="fas form-control-feedback" aria-hidden="true"></span>
 				<div class="help-block with-errors"></div>
 			</div>';
 		// The reply title follows the post's h1 (and the comments list h2), so it is an h2 (heading order, ADR-0093).
 		$args['title_reply_before'] = '<h2 id="reply-title" class="comment-reply-title">';
 		$args['title_reply_after']  = '</h2>';
+		// "Cancel reply" is a small button set apart from the "Reply to …" text (ADR-0115).
+		$args['cancel_reply_before'] = ' <small class="comment-reply-cancel">';
+		$args['cancel_reply_after']  = '</small>';
+		$args['cancel_reply_link']   = '<i class="fas fa-xmark" aria-hidden="true"></i> ' . esc_html__( 'Cancel reply', 'fold' );
 		// Preserve classes supplied by WordPress, plugins, or callers of comment_form().
 		$submit_classes = isset( $args['class_submit'] ) && is_string( $args['class_submit'] )
 			? preg_split( '/\s+/', trim( $args['class_submit'] ) )
@@ -322,8 +323,8 @@ final class Theme_Filters {
 	 * @return string Returning a modified version of the input
 	 */
 	public function comment_reply_link( string $comment_reply_link ): string {
-		$comment_reply_link = str_replace( 'class="', 'class="btn btn-outline-primary ', $comment_reply_link );
-		return $comment_reply_link;
+		// Only the link's own class attribute: the label may hold an icon with its own class.
+		return (string) preg_replace( '/class="/', 'class="btn btn-sm btn-outline-primary ', $comment_reply_link, 1 );
 	}
 
 	/**
@@ -333,8 +334,8 @@ final class Theme_Filters {
 	 * @return string The modified link is then returned.
 	 */
 	public function edit_comment_link( string $link ): string {
-		$link = str_replace( 'class="', 'class="btn btn-outline-primary ', $link );
-		return $link;
+		// Only the link's own class attribute; the icon inside the label keeps its classes (ADR-0115).
+		return (string) preg_replace( '/class="/', 'class="btn btn-sm btn-outline-primary ', $link, 1 );
 	}
 
 	/**

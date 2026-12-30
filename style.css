@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.60.5
+Version: 5.61.0
 */
 
 /*
@@ -1460,9 +1460,12 @@ a i {
 	border-right-color: #000;
 }
 
-/* Comments */
-#comment-list li {
-	clear: both;
+/* Comments (ADR-0115): each comment is a card with an avatar, author and date header, its text and
+   icon buttons; replies are indented on a thread line. Logical properties, so the same block works in
+   style.css and style-rtl.css. */
+.comments-title {
+	font-size: 1.3rem;
+	margin-bottom: 1rem;
 }
 
 #comment-list,
@@ -1470,97 +1473,252 @@ a i {
 	list-style: none;
 	margin: 0;
 	padding: 0;
-	display: flow-root;
 }
 
 #comment-list .children {
-	margin-left: 50px;
+	margin-inline-start: calc(1rem + 23px);
+	padding-inline-start: 1rem;
+	border-inline-start: 2px solid var(--bs-border-color);
 }
 
-.comment-author {
-	float: left;
-	margin-right: 20px;
+#comments .comment-body {
+	margin-bottom: 1rem;
+	padding: 1rem;
+	border: 1px solid var(--bs-border-color-translucent);
+	border-radius: var(--fold-radius-card, 0.75rem);
 }
 
-.comment-content {
-	display: flow-root;
+#comments .bypostauthor > .comment-body {
+	border-inline-start: 3px solid var(--bs-primary);
 }
 
-.comment-content p {
-	clear: both;
+#comments .comment-body-pending {
+	border-style: dashed;
 }
 
-.children .comment-author .avatar {
-	height: 70px;
-	width: 70px;
+#comments .comment-meta {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-bottom: 0.75rem;
 }
 
-.comment-form-author,
-.comment-form-email,
-.comment-form-url {
-	width: 32%;
-	float: left;
-	margin-right: 0.66%;
-	margin-left: 0.66%;
-	min-width: 170px;
+#comments .comment-avatar {
+	flex: none;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	object-fit: cover;
+	background-color: var(--bs-secondary-bg);
 }
 
-/* Content after the floated name/email/website fields starts below them (ADR-0117): otherwise the consent
-   paragraph lies over the fields (a transformed scroll-effect paragraph is painted above the floats and takes
-   their clicks) and its checkbox or the submit button wraps into a gap beside a taller field. */
-.comment-form :is(.comment-form-author, .comment-form-email, .comment-form-url) ~ :not(.comment-form-author, .comment-form-email, .comment-form-url) {
-	clear: both;
+#comments .comment-author {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.35;
+}
+
+#comments .comment-author-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 0.5rem;
+}
+
+#comments .comment-author .fn {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+#comments .comment-author .fn a {
+	color: var(--bs-emphasis-color);
+	text-decoration: none;
+}
+
+#comments .comment-author .fn a:hover,
+#comments .comment-date:hover {
+	text-decoration: underline;
+}
+
+.comment-author-badge {
+	padding: 0.1rem 0.5rem;
+	border-radius: 50rem;
+	background-color: var(--bs-primary-bg-subtle);
+	color: var(--bs-primary-text-emphasis);
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+#comments .comment-date {
+	color: var(--bs-secondary-color);
+	font-size: 0.875rem;
+	text-decoration: none;
+}
+
+#comments .comment-awaiting-moderation {
+	margin-bottom: 0.75rem;
+	padding: 0.5rem 0.75rem;
+	border-radius: var(--bs-border-radius);
+	background-color: var(--bs-warning-bg-subtle);
+	color: var(--bs-warning-text-emphasis);
+	font-size: 0.875rem;
+}
+
+#comments .comment-body > .comment-content {
+	overflow-wrap: break-word;
+}
+
+#comments .comment-body > .comment-content > :last-child {
+	margin-bottom: 0;
+}
+
+#comments .comment-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+}
+
+#comments .comment-actions .btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+#comments .comment-actions .comment-edit-link {
+	margin-inline-start: auto;
+}
+
+.rtl #comments .comment-actions .fa-reply {
+	transform: scaleX(-1);
+}
+
+/* The form: visible labels, name/email/website side by side from 576 px, primary submit. */
+#comments #respond {
+	margin-top: 1.5rem;
+}
+
+#comment-list #respond {
+	margin: 0 0 1rem;
+	padding: 1rem;
+	border: 1px solid var(--bs-border-color);
+	border-radius: var(--fold-radius-card, 0.75rem);
+}
+
+.comment-reply-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.75rem;
+	font-size: 1.3rem;
+}
+
+.comment-reply-title .comment-reply-cancel {
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+
+#cancel-comment-reply-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.2rem 0.65rem;
+	border: 1px solid var(--bs-border-color);
+	border-radius: 50rem;
+	color: var(--bs-body-color);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+#cancel-comment-reply-link:hover {
+	border-color: var(--bs-danger-border-subtle);
+	color: var(--bs-danger-text-emphasis);
+}
+
+#comments .comment-notes,
+#comments .logged-in-as {
+	color: var(--bs-secondary-color);
+	font-size: 0.875rem;
+}
+
+#comments .comment-form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	column-gap: 1rem;
+}
+
+#comments .comment-form > * {
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+@media (min-width: 576px) {
+
+	#comments .comment-form {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	#comments .comment-form > :is(.comment-form-author, .comment-form-email, .comment-form-url) {
+		grid-column: auto;
+	}
+
+}
+
+/* The empty validation-icon helper adds height under every field; the error text is in .help-block. */
+#comments .comment-form .form-control-feedback {
+	display: none;
+}
+
+#comments .comment-form-cookies-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+	font-size: 0.9375rem;
+}
+
+#comments .comment-form-cookies-consent input {
+	flex: none;
+	margin-top: 0.3em;
+	accent-color: var(--bs-primary);
+}
+
+#comments .form-submit {
+	margin-bottom: 0;
+}
+
+#comments .form-submit .btn {
+	padding: 0.5rem 1.5rem;
+	font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+
+	#comment-list .children {
+		margin-inline-start: 0.5rem;
+		padding-inline-start: 0.75rem;
+	}
+
+	#comment-list .children .children .children {
+		margin-inline-start: 0;
+		padding-inline-start: 0.5rem;
+	}
+
+	#comments .comment-body {
+		padding: 0.75rem;
+	}
+
+	#comments .children .comment-avatar {
+		width: 40px;
+		height: 40px;
+	}
+
 }
 
 .has-feedback .form-control {
 	padding-left: 6px;
-}
-
-@media screen and (min-width: 768px) {
-
-	.has-arrow-right {
-		position: relative;
-	}
-
-	.has-arrow-right:before {
-		content: '';
-		position: absolute;
-		top: 30px;
-		right: 101.1%;
-		border: 15px solid transparent;
-		border-right: 15px solid var(--bs-border-color);
-	}
-
-	#comments ol #respond {
-		padding-left: 130px;
-	}
-
-	#comments .children #respond {
-		padding-left: 100px;
-	}
-
-}
-
-@media (max-width: 767px) {
-
-	.comment-author {
-		display: none;
-	}
-
-	#comments .children #respond {
-		padding-left: 20px;
-	}
-
-}
-
-@media (max-width: 425px) {
-
-	.comment-form-author,
-	.comment-form-email,
-	.comment-form-url {
-		width: 100%;
-	}
-
 }
 
 .input-group-addon:not(.input-group-text) {
@@ -1725,15 +1883,6 @@ a i {
 /* For WordPress Theme Standard */
 .byline {
 	display: none;
-}
-
-.bypostauthor {
-	/* Require for validation */
-	background-color: var(--bs-secondary-bg);
-	border-right: 4px solid var(--bs-primary);
-	padding: 15px;
-	margin: 10px 0;
-	border-radius: 4px;
 }
 
 .wp-caption {
@@ -2700,16 +2849,6 @@ span a .fa {
 	--bs-modal-bg: var(--fold-surface);
 }
 
-/* Nested cards (comments inside the comments card) are outlined, not shadowed twice. */
-#comments .comment-content.shadow {
-	border: 1px solid var(--bs-border-color-translucent);
-	box-shadow: none !important;
-}
-
-#comments .comment-author.shadow {
-	box-shadow: none !important;
-}
-
 /* Post meta: quieter than the content. */
 .entry-footer {
 	color: var(--bs-secondary-color);
@@ -3022,11 +3161,6 @@ html:not(.fold-js) :is(.fold-bar-search, #search-item, .theme-toggle) {
 
 .comment-form .comment-form-label .required {
 	color: var(--bs-danger-text-emphasis, #b02a37);
-}
-
-/* The reply title is an h2 for heading order; it keeps its former size. */
-.comment-reply-title {
-	font-size: 1.3rem;
 }
 
 /* Design v2 (ADR-0087): light gray canvas with white cards (light mode, no custom background) and a

@@ -723,6 +723,9 @@ msgstr "دیدگاه"
 msgid "Please enter your comment!"
 msgstr "لطفاً دیدگاه خود را وارد کنید!"
 
+msgid "Cancel reply"
+msgstr "لغو پاسخ"
+
 #. translators: %s: number of items in the cart.
 #, php-format
 msgid "%s item in cart"
@@ -758,10 +761,17 @@ msgstr "دیدگاه شما در انتظار بررسی است."
 msgid "Your comment is awaiting moderation. This is a preview; your comment will be visible after it has been approved."
 msgstr "دیدگاه شما در انتظار بررسی است. این یک پیش‌نمایش است؛ دیدگاه شما پس از تأیید نمایش داده می‌شود."
 
+msgctxt "comment by the post author"
+msgid "Author"
+msgstr "نویسنده"
+
 #. translators: 1: comment date, 2: comment time
 #, php-format
 msgid "%1$s at %2$s"
 msgstr "%1$s ساعت %2$s"
+
+msgid "Reply"
+msgstr "پاسخ"
 
 msgid "Edit"
 msgstr "ویرایش"

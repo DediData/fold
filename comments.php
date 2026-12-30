@@ -18,12 +18,12 @@ if ( post_password_required() ) {
 	return;
 }
 ?>
-<div id="comments" class="shadow rounded mb-3 p-3">
+<div id="comments" class="shadow rounded mb-3 p-3 p-md-4">
 	<?php
 	// You can start editing here -- including this comment!
 	if ( have_comments() ) {
 		?>
-		<h2>
+		<h2 class="comments-title">
 			<?php
 			$comments_number = (string) get_comments_number();
 			if ( '1' === $comments_number ) {
@@ -61,7 +61,7 @@ if ( post_password_required() ) {
 					wp_list_comments(
 						array(
 							'walker'      => new \Fold\Walker_Bootstrap_Comment(),
-							'avatar_size' => 100,
+							'avatar_size' => 48,
 							'style'       => 'ol',
 							'short_ping'  => true,
 						)
@@ -83,7 +83,7 @@ if ( post_password_required() ) {
 	// If comments are closed and there are comments, let's leave a little note, shall we?
 	if ( ! comments_open() && (bool) get_comments_number() && post_type_supports( (string) get_post_type(), 'comments' ) ) {
 		?>
-		<p><?php esc_html_e( 'Comments are closed.', 'fold' ); ?></p>
+		<p class="no-comments"><?php esc_html_e( 'Comments are closed.', 'fold' ); ?></p>
 		<?php
 	}
 	?>

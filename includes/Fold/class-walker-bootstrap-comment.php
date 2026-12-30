@@ -23,44 +23,46 @@ final class Walker_Bootstrap_Comment extends \Walker_Comment {
 	 * @return void
 	 */
 	protected function html5_comment( $comment, $depth, $args ) {
-		$tag = isset( $args['style'] ) && 'div' === $args['style'] ? 'div' : 'li';
+		$tag                = isset( $args['style'] ) && 'div' === $args['style'] ? 'div' : 'li';
+		$commenter          = wp_get_current_commenter();
+		$show_pending_links = ! empty( $commenter['comment_author'] );
+		$is_pending         = '0' === $comment->comment_approved;
+		$comment_author     = get_comment_author_link( $comment );
+		if ( $is_pending && ! $show_pending_links ) {
+			$comment_author = get_comment_author( $comment );
+		}
+		$post            = get_post( (int) $comment->comment_post_ID );
+		$by_post_author  = $post && (int) $comment->user_id > 0 && (int) $comment->user_id === (int) $post->post_author;
+		$moderation_note = ! empty( $commenter['comment_author_email'] )
+			? __( 'Your comment is awaiting moderation.', 'fold' )
+			: __( 'Your comment is awaiting moderation. This is a preview; your comment will be visible after it has been approved.', 'fold' );
+		$body_classes    = 'comment-body' . ( $is_pending ? ' comment-body-pending' : '' );
 		?>
 		<<?php echo esc_html( $tag ); ?> id="comment-<?php comment_ID(); ?>" <?php comment_class( $this->has_children ? 'parent' : '', $comment ); ?>>
-			<div id="comment-author-<?php comment_ID(); ?>" class="comment-author shadow rounded mb-3">
-				<?php
-				if ( isset( $args['avatar_size'] ) && 0 !== $args['avatar_size'] ) {
-					$other_args          = array();
-					$other_args['class'] = 'rounded shadow';
-					// The author name is announced in the adjacent comment header; keep this avatar decorative.
-					echo get_avatar( $comment, intval( $args['avatar_size'] ), '', '', $other_args );
-				}
-				?>
-			</div>
-			<div id="div-comment-<?php comment_ID(); ?>" class="comment-content shadow rounded mb-3 p-2">
-				<header class="has-arrow-right">
+			<article id="div-comment-<?php comment_ID(); ?>" class="<?php echo esc_attr( $body_classes ); ?>">
+				<header class="comment-meta">
 					<?php
-					$commenter          = wp_get_current_commenter();
-					$show_pending_links = ! empty( $commenter['comment_author'] );
-					$moderation_note    = ! empty( $commenter['comment_author_email'] )
-						? __( 'Your comment is awaiting moderation.', 'fold' )
-						: __( 'Your comment is awaiting moderation. This is a preview; your comment will be visible after it has been approved.', 'fold' );
-					$comment_author     = get_comment_author_link( $comment );
-					if ( '0' === $comment->comment_approved && ! $show_pending_links ) {
-						$comment_author = get_comment_author( $comment );
+					if ( isset( $args['avatar_size'] ) && 0 !== $args['avatar_size'] ) {
+						// The author name follows the avatar; keep the avatar decorative.
+						echo get_avatar( $comment, intval( $args['avatar_size'] ), '', '', array( 'class' => 'comment-avatar' ) );
 					}
-					printf( '<i class="fas fa-user" aria-hidden="true"></i> <b class="fn">%s</b>', wp_kses_post( $comment_author ) );
 					?>
-					<div class="float-end">
-						<i class="fas fa-clock" aria-hidden="true"></i>
-						<a href="<?php echo esc_url( get_comment_link( $comment, $args ) ); ?>">
+					<div class="comment-author vcard">
+						<span class="comment-author-line">
+							<b class="fn"><?php echo wp_kses_post( $comment_author ); ?></b>
+							<?php if ( $by_post_author ) { ?>
+								<span class="comment-author-badge"><?php echo esc_html_x( 'Author', 'comment by the post author', 'fold' ); ?></span>
+							<?php } ?>
+						</span>
+						<a class="comment-date" href="<?php echo esc_url( get_comment_link( $comment, $args ) ); ?>">
 							<?php
-							$wpp_settings          = $GLOBALS['wpp_settings'] ?? array();
-							$active_plugins        = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
+							$wpp_settings           = $GLOBALS['wpp_settings'] ?? array();
+							$active_plugins         = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
 							$network_active_plugins = is_multisite() ? (array) get_site_option( 'active_sitewide_plugins', array() ) : array();
 							$parsidate_is_active    = (
 								is_array( $active_plugins ) && in_array( 'wp-parsidate/wp-parsidate.php', $active_plugins, true )
 							) || isset( $network_active_plugins['wp-parsidate/wp-parsidate.php'] );
-							$time_string = get_comment_time( 'c' );
+							$time_string            = get_comment_time( 'c' );
 							if (
 								$parsidate_is_active &&
 								is_array( $wpp_settings ) &&
@@ -79,31 +81,44 @@ final class Walker_Bootstrap_Comment extends \Walker_Comment {
 							</time>
 						</a>
 					</div>
-					<?php if ( '0' === $comment->comment_approved ) { ?>
-						<p><?php echo esc_html( $moderation_note ); ?></p>
-					<?php } ?>
-					</header>
-				<?php comment_text(); ?>
+				</header>
+				<?php if ( $is_pending ) { ?>
+					<p class="comment-awaiting-moderation"><i class="fas fa-hourglass-half" aria-hidden="true"></i> <?php echo esc_html( $moderation_note ); ?></p>
+				<?php } ?>
+				<div class="comment-content">
+					<?php comment_text(); ?>
+				</div>
 				<?php
-				if ( '1' === $comment->comment_approved || $show_pending_links ) {
-					comment_reply_link(
+				$reply_link = '';
+				if ( ! $is_pending || $show_pending_links ) {
+					$reply_link = get_comment_reply_link(
 						array_merge(
 							$args,
 							array(
-								'add_below' => 'div-comment',
-								'depth'     => $depth,
-								'max_depth' => $args['max_depth'] ?? 0,
-								'before'    => '',
-								'after'     => '',
+								'add_below'  => 'div-comment',
+								'depth'      => $depth,
+								'max_depth'  => $args['max_depth'] ?? 0,
+								'before'     => '',
+								'after'      => '',
+								'reply_text' => '<i class="fas fa-reply" aria-hidden="true"></i> <span>' . esc_html__( 'Reply', 'fold' ) . '</span>',
 							)
-						)
+						),
+						$comment
 					);
 				}
+				$can_edit = current_user_can( 'edit_comment', (int) $comment->comment_ID );
+				if ( $reply_link || $can_edit ) {
+					?>
+					<div class="comment-actions">
+						<?php
+						echo $reply_link; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built and escaped by get_comment_reply_link().
+						edit_comment_link( '<i class="fas fa-pen" aria-hidden="true"></i> <span>' . esc_html__( 'Edit', 'fold' ) . '</span>', '', '' );
+						?>
+					</div>
+					<?php
+				}
 				?>
-				<div class="float-end">
-					<?php edit_comment_link( '<i class="fas fa-pencil mt-1" aria-hidden="true"></i> ' . esc_html__( 'Edit', 'fold' ), '', '' ); ?>
-				</div>
-			</div>
+			</article>
 		<?php
 	}
 }

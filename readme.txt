@@ -83,6 +83,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.61.0 =
+* Comments redesign: each comment is a card with a round avatar, author, Author badge and date, replies on a thread line, Reply and Edit as icon+label buttons, "Cancel reply" as a separate small button in the reply title, and a tidier form (name/email/website in a grid, larger primary submit) (ADR-0115).
+
 = 5.60.5 =
 * Fix: comment form fields take clicks again and the consent checkbox/submit button no longer jump after a submit; menu links show a single underline on hover and on keyboard focus; without JavaScript the footer is no longer hidden behind the page on wide screens; inline code in light mode meets AA contrast (ADR-0117).
 

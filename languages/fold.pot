@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T22:39:49+00:00\n"
-"Project-Id-Version: Fold 5.60.3\n"
+"POT-Creation-Date: 2026-12-30T00:47:49+00:00\n"
+"Project-Id-Version: Fold 5.60.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -721,6 +721,9 @@ msgstr ""
 msgid "Please enter your comment!"
 msgstr ""
 
+msgid "Cancel reply"
+msgstr ""
+
 #. translators: %s: number of items in the cart.
 #, php-format
 msgid "%s item in cart"
@@ -756,9 +759,16 @@ msgstr ""
 msgid "Your comment is awaiting moderation. This is a preview; your comment will be visible after it has been approved."
 msgstr ""
 
+msgctxt "comment by the post author"
+msgid "Author"
+msgstr ""
+
 #. translators: 1: comment date, 2: comment time
 #, php-format
 msgid "%1$s at %2$s"
+msgstr ""
+
+msgid "Reply"
 msgstr ""
 
 msgid "Edit"

@@ -7,11 +7,11 @@ License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
 
-Fold is a fast, accessibility-ready classic theme for blogs, magazines, business sites and WooCommerce shops, built for both left-to-right and right-to-left languages.
+Fold is a lightweight, accessibility-ready classic theme for blogs, magazines, business sites and WooCommerce shops, built for both left-to-right and right-to-left languages.
 
 == Description ==
 
-Fold is a fast, accessibility-ready classic WordPress theme for blogs, magazines, business sites and WooCommerce shops. It is designed from the start for both left-to-right and right-to-left languages, with complete Persian support, and stays light: no jQuery on the front end, minified styles and scripts, and its own small icon set.
+Fold is a lightweight, accessibility-ready classic WordPress theme for blogs, magazines, business sites and WooCommerce shops. It is designed from the start for both left-to-right and right-to-left languages, with complete Persian support, and stays light: no jQuery on the front end, minified styles and scripts, and its own small icon set.
 
 Key features:
 
@@ -100,6 +100,9 @@ MIT License
 https://github.com/lokesh/lightbox2
 
 == Changelog ==
+
+= 5.61.4 =
+* Theme descriptions open with "lightweight" instead of "fast" (ADR-0120).
 
 = 5.61.3 =
 * Docs: rewritten theme description that properly introduces the theme and its features.

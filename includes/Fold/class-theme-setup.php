@@ -484,6 +484,11 @@ final class Theme_Setup {
 				--bs-btn-disabled-bg: <?php echo esc_html( $button['bg'] ); ?>;
 				--bs-btn-disabled-border-color: <?php echo esc_html( $button['bg'] ); ?>;
 			}
+			[data-bs-theme=<?php echo esc_html( $button_mode ); ?>] {
+				--fold-primary-btn-color: <?php echo esc_html( $button['text'] ); ?>;
+				--fold-primary-btn-hover-bg: <?php echo esc_html( $button['hover'] ); ?>;
+				--fold-primary-btn-active-bg: <?php echo esc_html( $button['active'] ); ?>;
+			}
 				<?php
 			}
 			?>

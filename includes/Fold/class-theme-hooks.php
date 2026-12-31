@@ -78,6 +78,8 @@ final class Theme_Hooks {
 		// This also supports WooCommerce activated network-wide on multisite.
 		if ( function_exists( 'WC' ) ) {
 			add_filter( 'woocommerce_add_to_cart_fragments', array( $this->filters, 'refresh_cart_count_corner' ) );
+			// Shop design: styles, script and presentational wrappers on WooCommerce hooks (ADR-0122).
+			WooCommerce::register_hooks();
 		}
 	}
 }

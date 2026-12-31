@@ -825,6 +825,15 @@ msgstr "زبانه %s"
 msgid "Sidebar tabs"
 msgstr "زبانه‌های ستون کناری"
 
+#. translators: 1: visible button text (e.g. "Read more"), 2: product name.
+#. translators: 1: content type (Posts or Products), 2: category name
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+msgid "Out of stock"
+msgstr "ناموجود"
+
 #. Template Name of the theme
 msgid "Full width"
 msgstr "تمام‌عرض"

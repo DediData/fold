@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T12:11:20+00:00\n"
-"Project-Id-Version: Fold 5.61.4\n"
+"POT-Creation-Date: 2026-12-31T21:57:30+00:00\n"
+"Project-Id-Version: Fold 5.62.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -821,6 +821,15 @@ msgid "Tab %s"
 msgstr ""
 
 msgid "Sidebar tabs"
+msgstr ""
+
+#. translators: 1: visible button text (e.g. "Read more"), 2: product name.
+#. translators: 1: content type (Posts or Products), 2: category name
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+msgid "Out of stock"
 msgstr ""
 
 #. Template Name of the theme

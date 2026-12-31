@@ -265,6 +265,8 @@ return array (
     'Each widget here becomes a tab at the top of the sidebar; the widget title (or its first heading) is the tab label.' => 'هر ابزارک این بخش یک زبانه در بالای ستون کناری می‌شود؛ عنوان ابزارک (یا نخستین سرتیتر آن) برچسب زبانه است.',
     'Tab %s' => 'زبانه %s',
     'Sidebar tabs' => 'زبانه‌های ستون کناری',
+    '%1$s: %2$s' => '%1$s: %2$s',
+    'Out of stock' => 'ناموجود',
     'Full width' => 'تمام‌عرض',
     'No results found for "%s". Try another search.' => 'نتیجه‌ای برای «%s» پیدا نشد. جستجوی دیگری امتحان کنید.',
     'Search' => 'جستجو',

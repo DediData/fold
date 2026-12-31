@@ -1653,21 +1653,7 @@
 				} );
 			})();
 
-			// add class to woocommerce product categories
-			addClasses( all( '.widget_product_categories .cat-item:not(.cat-parent)' ), 'shadow-sm rounded p-2 my-2' );
-			addClasses( all( '.widget_product_categories .cat-item.cat-parent' ), 'my-2' );
-			if ( document.getElementById( 'top-menu' ) ) {
-				all( '.woocommerce-store-notice.demo_store' ).forEach( function ( notice ) {
-					setStyle( notice, 'top', '53px' );
-					setStyle( notice, 'z-index', '1000' );
-				} );
-			}
-			if ( document.getElementById( 'no-header-top-menu' ) ) {
-				all( '.woocommerce-store-notice.demo_store' ).forEach( function ( notice ) {
-					setStyle( notice, 'position', 'unset' );
-					setStyle( notice, 'z-index', '1000' );
-				} );
-			}
+			// WooCommerce product category widgets and the store notice are styled by fold-woocommerce.css (ADR-0122).
 
 			let currentTop;
 			if ( body.classList.contains( 'admin-bar' ) ) {
@@ -1986,8 +1972,9 @@
 			// SHOW ON SCROLL
 			// Containers where effects should be applied
 			const INCLUDE_CONTAINERS = [ '#primary', '#secondary', '.content', '.article-body', '.feature', '.fade-item', '.content-wrapper', '.page-content', '.fade-area' ];
-			// Elements that must NOT receive effects, even if they are inside include containers
-			const EXCLUDE = [ '.widget_nav_menu', '#popup-login', '#searchModal', '#top-menu', '.main-slider', '#header-menu', '.frontend-content-bottom-sidebar', '.-content-bottom-sidebar', '.no-animation', '.no-anim', '.menu', '.comment-form', '#footer', '.banner', '#header', '.advertise' ];
+			// Elements that must NOT receive effects, even if they are inside include containers.
+			// WooCommerce UI (cards, forms, blocks) stays still (ADR-0122).
+			const EXCLUDE = [ '.widget_nav_menu', '#popup-login', '#searchModal', '#top-menu', '.main-slider', '#header-menu', '.frontend-content-bottom-sidebar', '.-content-bottom-sidebar', '.no-animation', '.no-anim', '.menu', '.comment-form', '#footer', '.banner', '#header', '.advertise', '.wc-content', 'div.woocommerce', '.products', '[class*="wp-block-woocommerce"]', '.wc-block-grid', '.widget_shopping_cart' ];
 			// Effect rules
 			const EFFECT_RULES = [
 				{ test: el => el.matches( 'img' ), effect: 'scale' },

@@ -1,0 +1,278 @@
+<?php
+/**
+ * WooCommerce design support (ADR-0122).
+ *
+ * @package Fold
+ */
+
+namespace Fold;
+
+/**
+ * Loads the theme's WooCommerce styles and script where WooCommerce is used and adds small presentational
+ * wrappers on WooCommerce's own action hooks. The theme never overrides WooCommerce templates.
+ */
+final class WooCommerce {
+
+	/**
+	 * WooCommerce classic widget ID bases whose output the theme styles.
+	 */
+	private const WIDGET_PREFIX = 'woocommerce_';
+
+	/**
+	 * Whether a product list widget is being printed (its thumbnails repeat the linked product name).
+	 *
+	 * @var bool
+	 */
+	private static $in_widget_list = false;
+
+	/**
+	 * Registers the hooks. Called only when WooCommerce is active.
+	 *
+	 * @return void
+	 */
+	public static function register_hooks(): void {
+		// After WooCommerce registers its own styles (priority 10), so the dependency can be checked.
+		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ), 20, 0 );
+
+		// Image frame for the sale flash, the product image and badges (WooCommerce prints both at 10).
+		add_action( 'woocommerce_before_shop_loop_item_title', array( self::class, 'media_open' ), 9, 0 );
+		add_action( 'woocommerce_before_shop_loop_item_title', array( self::class, 'stock_badge' ), 14, 0 );
+		add_action( 'woocommerce_before_shop_loop_item_title', array( self::class, 'media_close' ), 15, 0 );
+		add_action( 'woocommerce_before_subcategory_title', array( self::class, 'media_open' ), 9, 0 );
+		add_action( 'woocommerce_before_subcategory_title', array( self::class, 'media_close' ), 15, 0 );
+
+		// One row for the result count (20) and the ordering form (30).
+		add_action( 'woocommerce_before_shop_loop', array( self::class, 'toolbar_open' ), 19, 0 );
+		add_action( 'woocommerce_before_shop_loop', array( self::class, 'toolbar_close' ), 31, 0 );
+
+		// Accessibility: the store notice (a floating card) after the skip link, decorative widget thumbnails,
+		// add-to-cart names that contain the visible button text.
+		add_action( 'wp', array( self::class, 'move_store_notice' ), 10, 0 );
+		add_filter( 'woocommerce_before_widget_product_list', array( self::class, 'widget_list_open' ), 10, 1 );
+		add_filter( 'woocommerce_after_widget_product_list', array( self::class, 'widget_list_close' ), 10, 1 );
+		add_filter( 'woocommerce_loop_add_to_cart_args', array( self::class, 'add_to_cart_args' ), 10, 2 );
+	}
+
+	/**
+	 * Prints WooCommerce's store notice in the footer instead of right after `<body>`: the theme styles it
+	 * as a floating card, and the skip link stays the first focusable element of the page.
+	 *
+	 * @return void
+	 */
+	public static function move_store_notice(): void {
+		if ( false !== has_action( 'wp_body_open', 'woocommerce_demo_store' ) ) {
+			remove_action( 'wp_body_open', 'woocommerce_demo_store' );
+			add_action( 'wp_footer', 'woocommerce_demo_store', 5 );
+		}
+	}
+
+	/**
+	 * Starts a product list widget: its thumbnails sit in the same link as the product name, so they get an
+	 * empty alt text (the name is not read twice).
+	 *
+	 * @param string $html Opening list markup.
+	 * @return string
+	 */
+	public static function widget_list_open( $html ) {
+		self::$in_widget_list = true;
+		add_filter( 'wp_get_attachment_image_attributes', array( self::class, 'decorative_image' ), 20, 1 );
+		return $html;
+	}
+
+	/**
+	 * Ends a product list widget.
+	 *
+	 * @param string $html Closing list markup.
+	 * @return string
+	 */
+	public static function widget_list_close( $html ) {
+		self::$in_widget_list = false;
+		remove_filter( 'wp_get_attachment_image_attributes', array( self::class, 'decorative_image' ), 20 );
+		return $html;
+	}
+
+	/**
+	 * Empty alt text for thumbnails inside a product list widget.
+	 *
+	 * @param array $attributes Image attributes.
+	 * @return array
+	 */
+	public static function decorative_image( $attributes ) {
+		if ( self::$in_widget_list && is_array( $attributes ) ) {
+			$attributes['alt'] = '';
+		}
+		return $attributes;
+	}
+
+	/**
+	 * Makes the accessible name of a product card button start with its visible text (WCAG 2.5.3), for
+	 * translations whose description does not contain the button text.
+	 *
+	 * @param array       $args    Button arguments.
+	 * @param \WC_Product $product Product.
+	 * @return array
+	 */
+	public static function add_to_cart_args( $args, $product ) {
+		if ( ! is_array( $args ) || ! $product instanceof \WC_Product || empty( $args['attributes']['aria-label'] ) ) {
+			return $args;
+		}
+		$text  = trim( wp_strip_all_tags( (string) $product->add_to_cart_text() ) );
+		$label = (string) $args['attributes']['aria-label'];
+		if ( '' !== $text && false === stripos( $label, $text ) ) {
+			/* translators: 1: visible button text (e.g. "Read more"), 2: product name. */
+			$args['attributes']['aria-label'] = sprintf( __( '%1$s: %2$s', 'fold' ), $text, wp_strip_all_tags( $product->get_name() ) );
+		}
+		return $args;
+	}
+
+	/**
+	 * Enqueues `fold-woocommerce` CSS and JS on pages that show WooCommerce output.
+	 *
+	 * @return void
+	 */
+	public static function enqueue(): void {
+		if ( ! self::needed() ) {
+			return;
+		}
+		$version = wp_get_theme( get_template() )->get( 'Version' );
+		$version = is_string( $version ) ? $version : '';
+		// Load after WooCommerce's stylesheet when it is used; sites that turned it off still get ours.
+		$dependencies = wp_style_is( 'woocommerce-general', 'registered' ) ? array( 'fold-style', 'woocommerce-general' ) : array( 'fold-style' );
+		wp_enqueue_style( 'fold-woocommerce', Asset_Path::template_uri( '/assets/css/fold-woocommerce.css' ), $dependencies, $version, 'all' );
+		wp_enqueue_script(
+			'fold-woocommerce',
+			Asset_Path::template_uri( '/assets/js/fold-woocommerce.js' ),
+			array(),
+			$version,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
+
+	/**
+	 * Whether the current request shows WooCommerce output: a WooCommerce page, singular content with
+	 * WooCommerce blocks or shortcodes, or a WooCommerce widget in an active widget area.
+	 *
+	 * @return bool
+	 */
+	public static function needed(): bool {
+		if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
+			$needed = true;
+		} else {
+			$needed = self::content_has_woocommerce() || self::widgets_have_woocommerce();
+		}
+
+		/**
+		 * Filters whether the theme's WooCommerce stylesheet and script load on this request.
+		 *
+		 * @param bool $needed True on WooCommerce pages, content with WooCommerce blocks or shortcodes, and
+		 *                     pages with a WooCommerce widget.
+		 */
+		return (bool) apply_filters( 'fold_woocommerce_assets', $needed );
+	}
+
+	/**
+	 * Whether the queried singular post holds WooCommerce blocks or shortcodes.
+	 *
+	 * @return bool
+	 */
+	private static function content_has_woocommerce(): bool {
+		if ( ! is_singular() ) {
+			return false;
+		}
+		$post = get_queried_object();
+		if ( ! $post instanceof \WP_Post ) {
+			return false;
+		}
+		return false !== strpos( $post->post_content, '<!-- wp:woocommerce/' )
+			|| 1 === preg_match( '/\[(?:products|product|product_page|product_category|product_categories|recent_products|featured_products|sale_products|best_selling_products|top_rated_products|add_to_cart|woocommerce_[a-z_]+)[\s\]]/', $post->post_content );
+	}
+
+	/**
+	 * Whether an active widget area holds a WooCommerce classic widget or a block widget with a WooCommerce block.
+	 *
+	 * @return bool
+	 */
+	private static function widgets_have_woocommerce(): bool {
+		static $result = null;
+		if ( null !== $result ) {
+			return $result;
+		}
+		$result = false;
+		$blocks = null;
+		foreach ( wp_get_sidebars_widgets() as $sidebar => $widgets ) {
+			if ( 'wp_inactive_widgets' === $sidebar || ! is_array( $widgets ) ) {
+				continue;
+			}
+			foreach ( $widgets as $widget_id ) {
+				$widget_id = (string) $widget_id;
+				if ( 0 === strpos( $widget_id, self::WIDGET_PREFIX ) ) {
+					$result = true;
+					return $result;
+				}
+				if ( 1 === preg_match( '/^block-(\d+)$/', $widget_id, $match ) ) {
+					if ( null === $blocks ) {
+						$blocks = (array) get_option( 'widget_block', array() );
+					}
+					$content = isset( $blocks[ $match[1] ]['content'] ) ? (string) $blocks[ $match[1] ]['content'] : '';
+					if ( false !== strpos( $content, '<!-- wp:woocommerce/' ) ) {
+						$result = true;
+						return $result;
+					}
+				}
+			}
+		}
+		return $result;
+	}
+
+	/**
+	 * Opens the image frame of a product or category card.
+	 *
+	 * @return void
+	 */
+	public static function media_open(): void {
+		echo '<div class="fold-product-media">';
+	}
+
+	/**
+	 * Closes the image frame of a product or category card.
+	 *
+	 * @return void
+	 */
+	public static function media_close(): void {
+		echo '</div>';
+	}
+
+	/**
+	 * Prints an "Out of stock" badge in the image frame of a product that cannot be bought now.
+	 *
+	 * @return void
+	 */
+	public static function stock_badge(): void {
+		global $product;
+		if ( ! $product instanceof \WC_Product || $product->is_in_stock() ) {
+			return;
+		}
+		echo '<span class="fold-stock-badge">' . esc_html__( 'Out of stock', 'fold' ) . '</span>';
+	}
+
+	/**
+	 * Opens the shop toolbar (result count and ordering).
+	 *
+	 * @return void
+	 */
+	public static function toolbar_open(): void {
+		echo '<div class="fold-shop-toolbar">';
+	}
+
+	/**
+	 * Closes the shop toolbar.
+	 *
+	 * @return void
+	 */
+	public static function toolbar_close(): void {
+		echo '</div>';
+	}
+}

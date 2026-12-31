@@ -58,12 +58,17 @@ final class WooCommerce {
 		add_action( 'woocommerce_before_quantity_input_field', array( self::class, 'quantity_minus' ), 10, 0 );
 		add_action( 'woocommerce_after_quantity_input_field', array( self::class, 'quantity_plus' ), 10, 0 );
 
+		// Cart, checkout and order received use the full content width (owner decision, Q144).
+		add_filter( 'is_active_sidebar', array( self::class, 'hide_sidebar' ), 10, 2 );
+
 		// Accessibility: the store notice (a floating card) after the skip link, decorative widget thumbnails,
 		// add-to-cart names that contain the visible button text.
 		add_action( 'wp', array( self::class, 'move_store_notice' ), 10, 0 );
 		add_filter( 'woocommerce_before_widget_product_list', array( self::class, 'widget_list_open' ), 10, 1 );
 		add_filter( 'woocommerce_after_widget_product_list', array( self::class, 'widget_list_close' ), 10, 1 );
-		add_filter( 'woocommerce_loop_add_to_cart_args', array( self::class, 'add_to_cart_args' ), 10, 2 );
+		add_filter( 'woocommerce_product_add_to_cart_description', array( self::class, 'add_to_cart_description' ), 10, 2 );
+		add_filter( 'woocommerce_blocks_product_grid_item_html', array( self::class, 'grid_item_html' ), 10, 2 );
+		add_filter( 'woocommerce_checkout_coupon_message', array( self::class, 'coupon_message' ), 10, 1 );
 	}
 
 	/**
@@ -118,24 +123,55 @@ final class WooCommerce {
 	}
 
 	/**
-	 * Makes the accessible name of a product card button start with its visible text (WCAG 2.5.3), for
-	 * translations whose description does not contain the button text.
+	 * Product grid blocks (Newest, On Sale, Handpicked, the empty cart's "New in store", …) put the image in
+	 * the same link as the product name: the image gets an empty alt text so the name is not read twice.
 	 *
-	 * @param array       $args    Button arguments.
-	 * @param \WC_Product $product Product.
-	 * @return array
+	 * @param string $html Product grid item markup.
+	 * @param object $data Item parts (`image`, `title`, …).
+	 * @return string
 	 */
-	public static function add_to_cart_args( $args, $product ) {
-		if ( ! is_array( $args ) || ! $product instanceof \WC_Product || empty( $args['attributes']['aria-label'] ) ) {
-			return $args;
+	public static function grid_item_html( $html, $data ) {
+		if ( ! is_string( $html ) || ! is_object( $data ) || empty( $data->image ) || empty( $data->title ) || ! is_string( $data->image ) ) {
+			return $html;
 		}
-		$text  = trim( wp_strip_all_tags( (string) $product->add_to_cart_text() ) );
-		$label = (string) $args['attributes']['aria-label'];
-		if ( '' !== $text && false === stripos( $label, $text ) ) {
+		$image = preg_replace( '/(<img\b[^>]*?\salt=)"[^"]*"/i', '$1""', $data->image, 1 );
+		return is_string( $image ) ? str_replace( $data->image, $image, $html ) : $html;
+	}
+
+	/**
+	 * The classic checkout's "Have a coupon?" toggle: WooCommerce gives it an `aria-label` that does not
+	 * contain its visible text (WCAG 2.5.3); without it the visible text is the accessible name.
+	 *
+	 * @param string $message Notice markup.
+	 * @return string
+	 */
+	public static function coupon_message( $message ) {
+		if ( ! is_string( $message ) || false === strpos( $message, 'showcoupon' ) ) {
+			return $message;
+		}
+		$clean = preg_replace( '/(<a\b[^>]*?)\saria-label="[^"]*"/i', '$1', $message, 1 );
+		return is_string( $clean ) ? $clean : $message;
+	}
+
+	/**
+	 * Makes the accessible name of an add-to-cart button contain its visible text (WCAG 2.5.3), for
+	 * translations whose description does not contain the button text. WooCommerce uses the description as
+	 * the button's `aria-label` in shop loops, product grid blocks and the Store API (All Products block).
+	 *
+	 * @param string      $description Button description.
+	 * @param \WC_Product $product     Product.
+	 * @return string
+	 */
+	public static function add_to_cart_description( $description, $product ) {
+		if ( ! is_string( $description ) || '' === $description || ! $product instanceof \WC_Product ) {
+			return $description;
+		}
+		$text = trim( wp_strip_all_tags( (string) $product->add_to_cart_text() ) );
+		if ( '' !== $text && false === stripos( html_entity_decode( $description, ENT_QUOTES, 'UTF-8' ), html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ) ) ) {
 			/* translators: 1: visible button text (e.g. "Read more"), 2: product name. */
-			$args['attributes']['aria-label'] = sprintf( __( '%1$s: %2$s', 'fold' ), $text, wp_strip_all_tags( $product->get_name() ) );
+			$description = sprintf( __( '%1$s: %2$s', 'fold' ), $text, wp_strip_all_tags( $product->get_name() ) );
 		}
-		return $args;
+		return $description;
 	}
 
 	/**
@@ -337,5 +373,40 @@ final class WooCommerce {
 			esc_attr( $label ),
 			esc_attr( $icon )
 		);
+	}
+
+	/**
+	 * Reports the main sidebar as inactive on the cart and checkout pages (block or shortcode, order received
+	 * and order pay included), so the theme templates give them the full content width.
+	 *
+	 * @param bool       $is_active Whether the sidebar has widgets.
+	 * @param int|string $index     Sidebar ID.
+	 * @return bool
+	 */
+	public static function hide_sidebar( $is_active, $index ) {
+		if ( ! $is_active || 'sidebar-1' !== $index || is_admin() || ! did_action( 'wp' ) ) {
+			return $is_active;
+		}
+		return ! self::sidebar_hidden();
+	}
+
+	/**
+	 * Whether the main sidebar is hidden on the current request.
+	 *
+	 * @return bool
+	 */
+	private static function sidebar_hidden(): bool {
+		static $hidden = null;
+		if ( null === $hidden ) {
+			$default = function_exists( 'is_cart' ) && function_exists( 'is_checkout' ) && ( is_cart() || is_checkout() );
+
+			/**
+			 * Filters whether the main sidebar is hidden on this request.
+			 *
+			 * @param bool $hidden True on the cart and checkout pages (order received and order pay included).
+			 */
+			$hidden = (bool) apply_filters( 'fold_woocommerce_hide_sidebar', $default );
+		}
+		return $hidden;
 	}
 }

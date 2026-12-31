@@ -227,7 +227,7 @@ final class WooCommerce {
 	 *
 	 * @return bool
 	 */
-	private static function content_has_woocommerce(): bool {
+	public static function content_has_woocommerce(): bool {
 		if ( ! is_singular() ) {
 			return false;
 		}

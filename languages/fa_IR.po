@@ -834,6 +834,12 @@ msgstr "%1$s: %2$s"
 msgid "Out of stock"
 msgstr "ناموجود"
 
+msgid "Decrease quantity"
+msgstr "کاهش تعداد"
+
+msgid "Increase quantity"
+msgstr "افزایش تعداد"
+
 #. Template Name of the theme
 msgid "Full width"
 msgstr "تمام‌عرض"

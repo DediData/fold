@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T21:57:30+00:00\n"
-"Project-Id-Version: Fold 5.62.1\n"
+"POT-Creation-Date: 2026-12-31T22:18:41+00:00\n"
+"Project-Id-Version: Fold 5.63.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -830,6 +830,12 @@ msgid "%1$s: %2$s"
 msgstr ""
 
 msgid "Out of stock"
+msgstr ""
+
+msgid "Decrease quantity"
+msgstr ""
+
+msgid "Increase quantity"
 msgstr ""
 
 #. Template Name of the theme

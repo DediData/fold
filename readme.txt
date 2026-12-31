@@ -27,7 +27,7 @@ Key features:
 * Widgets: sidebar, content and footer areas (four footer columns), a Sidebar Tabs area that shows widgets as tabs, and a Popup Window area.
 * Customizer options for colors, header and background, breadcrumbs, post and page meta, popup search and login, the cart icon, smooth page transitions and more.
 * Block editor ready: editor styles, wide and full-width blocks, five block patterns and five block styles.
-* WooCommerce: a modern shop design that needs no template copies: product cards with sale and stock badges, a shop toolbar and pagination, styled shop widgets and notices, primary-color buttons with add-to-cart feedback, and a header cart badge that stays up to date.
+* WooCommerce: a modern shop design that needs no template copies: product cards with sale and stock badges, a shop toolbar and pagination, product pages with a gallery, a summary that stays in view and a − / + quantity control, styled shop widgets and notices, primary-color buttons with add-to-cart feedback, and a header cart badge that stays up to date.
 * Install as an app: an optional web app manifest and offline page so visitors can add the site to their home screen.
 * Translation-ready, with page templates for full width, no header and no sidebar.
 
@@ -100,6 +100,9 @@ MIT License
 https://github.com/lokesh/lightbox2
 
 == Changelog ==
+
+= 5.64.0 =
+* WooCommerce design, step 2 (ADR-0122): single product pages with gallery and summary side by side and a sticky summary when the content box is wide enough (container query), rounded gallery with a thumbnail grid (also without JavaScript), options with labels above full-width selects, stock pill, − / + quantity stepper on WooCommerce's quantity input (single, grouped, classic cart; plain input without JavaScript), grouped rows, underlined tabs, attributes table, review cards and review form panel, related products/upsells as cards; Add to cart before options are chosen is no longer faded (contrast AA) (#768).
 
 = 5.63.0 =
 * WooCommerce design, step 1 (ADR-0122): product and category cards (rounded, hairline border, sale pill and Out of stock badge, highlighted sale price, primary add-to-cart at the bottom, equal heights, 2 columns on phones), shop toolbar (result count + ordering), pagination, primary/secondary buttons from the theme color with add-to-cart spinner/check, card lift and image zoom on hover, cart badge pulse, notices, shop widgets and a floating store notice; no WooCommerce template overrides, styles only on pages with WooCommerce output (#767).

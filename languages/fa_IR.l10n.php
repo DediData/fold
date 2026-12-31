@@ -267,6 +267,8 @@ return array (
     'Sidebar tabs' => 'زبانه‌های ستون کناری',
     '%1$s: %2$s' => '%1$s: %2$s',
     'Out of stock' => 'ناموجود',
+    'Decrease quantity' => 'کاهش تعداد',
+    'Increase quantity' => 'افزایش تعداد',
     'Full width' => 'تمام‌عرض',
     'No results found for "%s". Try another search.' => 'نتیجه‌ای برای «%s» پیدا نشد. جستجوی دیگری امتحان کنید.',
     'Search' => 'جستجو',

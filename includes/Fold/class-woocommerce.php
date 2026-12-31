@@ -26,6 +26,13 @@ final class WooCommerce {
 	private static $in_widget_list = false;
 
 	/**
+	 * Type of the quantity input WooCommerce is printing (`number`, `hidden` or `text` for read-only).
+	 *
+	 * @var string
+	 */
+	private static $quantity_type = '';
+
+	/**
 	 * Registers the hooks. Called only when WooCommerce is active.
 	 *
 	 * @return void
@@ -44,6 +51,12 @@ final class WooCommerce {
 		// One row for the result count (20) and the ordering form (30).
 		add_action( 'woocommerce_before_shop_loop', array( self::class, 'toolbar_open' ), 19, 0 );
 		add_action( 'woocommerce_before_shop_loop', array( self::class, 'toolbar_close' ), 31, 0 );
+
+		// Quantity stepper (Q143): − and + buttons around WooCommerce's own number input, only for inputs
+		// a visitor can change; the buttons are hidden by CSS until the script runs.
+		add_filter( 'woocommerce_quantity_input_type', array( self::class, 'remember_quantity_type' ), PHP_INT_MAX, 1 );
+		add_action( 'woocommerce_before_quantity_input_field', array( self::class, 'quantity_minus' ), 10, 0 );
+		add_action( 'woocommerce_after_quantity_input_field', array( self::class, 'quantity_plus' ), 10, 0 );
 
 		// Accessibility: the store notice (a floating card) after the skip link, decorative widget thumbnails,
 		// add-to-cart names that contain the visible button text.
@@ -274,5 +287,55 @@ final class WooCommerce {
 	 */
 	public static function toolbar_close(): void {
 		echo '</div>';
+	}
+
+	/**
+	 * Remembers the type of the quantity input being printed, so the stepper skips fixed quantities.
+	 *
+	 * @param string $type Input type.
+	 * @return string
+	 */
+	public static function remember_quantity_type( $type ) {
+		self::$quantity_type = is_string( $type ) ? $type : '';
+		return $type;
+	}
+
+	/**
+	 * Prints the "decrease" button of the quantity stepper before the input.
+	 *
+	 * @return void
+	 */
+	public static function quantity_minus(): void {
+		self::quantity_button( 'minus', 'fas fa-minus', __( 'Decrease quantity', 'fold' ) );
+	}
+
+	/**
+	 * Prints the "increase" button of the quantity stepper after the input.
+	 *
+	 * @return void
+	 */
+	public static function quantity_plus(): void {
+		self::quantity_button( 'plus', 'fas fa-plus', __( 'Increase quantity', 'fold' ) );
+		self::$quantity_type = '';
+	}
+
+	/**
+	 * Prints one stepper button for a changeable quantity input.
+	 *
+	 * @param string $kind  `minus` or `plus`.
+	 * @param string $icon  Icon classes.
+	 * @param string $label Accessible name.
+	 * @return void
+	 */
+	private static function quantity_button( string $kind, string $icon, string $label ): void {
+		if ( 'number' !== self::$quantity_type ) {
+			return;
+		}
+		printf(
+			'<button type="button" class="fold-qty-btn fold-qty-%1$s" aria-label="%2$s"><i class="%3$s" aria-hidden="true"></i></button>',
+			esc_attr( $kind ),
+			esc_attr( $label ),
+			esc_attr( $icon )
+		);
 	}
 }

@@ -101,6 +101,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.62.1 =
+* Licence client: corrected a code comment on how the license server address can change (no behaviour change).
+
 = 5.61.4 =
 * Theme descriptions open with "lightweight" instead of "fast" (ADR-0120).
 

@@ -59,7 +59,7 @@ final class Template_Tags {
 	public static function print_title(): void {
 		if ( is_archive() ) {
 			$archive_title = get_the_archive_title();
-			$strpos_colon = strpos( $archive_title, ':' );
+			$strpos_colon  = strpos( $archive_title, ':' );
 			if ( false !== $strpos_colon ) {
 				$archive_title = substr( $archive_title, $strpos_colon + 1 );
 			}
@@ -73,11 +73,39 @@ final class Template_Tags {
 			?>
 			<h1 class="page-title"><?php echo esc_html( $tag_title ); ?></h1>
 			<?php
-		} elseif ( ! is_archive() && ! is_tag() ) {
+		} elseif ( is_search() || is_home() ) {
+			// The content prints the same heading as its h1; here it is the header caption.
+			?>
+			<div class="page-title"><?php echo esc_html( self::listing_heading() ); ?></div>
+			<?php
+		} elseif ( is_404() ) {
+			?>
+			<div class="page-title"><?php esc_html_e( 'Page not found', 'fold' ); ?></div>
+			<?php
+		} else {
 			?>
 			<div class="page-title"><?php echo esc_html( trim( get_the_title() ) ); ?></div>
 			<?php
 		}
+	}
+
+	/**
+	 * Heading of the blog index (the posts page title, or the site name when posts are the front page) and of
+	 * search results ("Search Results for: …").
+	 *
+	 * @return string Plain text, not escaped.
+	 */
+	public static function listing_heading(): string {
+		if ( is_search() ) {
+			return sprintf(
+				/* translators: %s: search query */
+				__( 'Search Results for: %s', 'fold' ),
+				get_search_query( false )
+			);
+		}
+		$posts_page_id = (int) get_option( 'page_for_posts' );
+		$heading       = $posts_page_id > 0 ? get_the_title( $posts_page_id ) : get_bloginfo( 'name' );
+		return is_string( $heading ) && '' !== trim( $heading ) ? $heading : get_bloginfo( 'name' );
 	}
 
 	/**
@@ -217,8 +245,8 @@ final class Template_Tags {
 	 * @return array<string, array<string, bool>>
 	 */
 	public static function media_allowed_html(): array {
-		$allowed          = wp_kses_allowed_html( 'post' );
-		$media_attributes = array(
+		$allowed           = wp_kses_allowed_html( 'post' );
+		$media_attributes  = array(
 			'class'       => true,
 			'id'          => true,
 			'preload'     => true,
@@ -353,9 +381,9 @@ final class Template_Tags {
 				$item       = preg_replace_callback(
 					'/\\bclass=(["\\x27])(.*?)\\1/i',
 					static function ( $class_matches ) use ( &$is_current ): string {
-						$classes = preg_split( '/\\s+/', trim( $class_matches[2] ) );
+						$classes    = preg_split( '/\\s+/', trim( $class_matches[2] ) );
 						$is_current = $is_current || in_array( 'current', $classes, true );
-						$classes = array_values(
+						$classes    = array_values(
 							array_filter(
 								array_map(
 									static function ( $class ): string {
@@ -613,18 +641,18 @@ final class Template_Tags {
 	 */
 	public static function posted_on(): void {
 		// Not modified on a later day: the published time is also the updated time (ADR-0099).
-		$time_class     = self::modified_later() ? 'entry-date published' : 'entry-date published updated';
-		$time_string    = '<time class="' . $time_class . '" title="' . esc_attr__( 'Posted on', 'fold' ) . '" datetime="%1$s">%2$s</time>';
+		$time_class             = self::modified_later() ? 'entry-date published' : 'entry-date published updated';
+		$time_string            = '<time class="' . $time_class . '" title="' . esc_attr__( 'Posted on', 'fold' ) . '" datetime="%1$s">%2$s</time>';
 		$active_plugins         = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
 		$network_active_plugins = is_multisite() ? (array) get_site_option( 'active_sitewide_plugins', array() ) : array();
 		$parsidate_is_active    = (
 			is_array( $active_plugins ) && in_array( 'wp-parsidate/wp-parsidate.php', $active_plugins, true )
 		) || isset( $network_active_plugins['wp-parsidate/wp-parsidate.php'] );
-		$date_w3c       = get_the_date( \DATE_W3C );
-		$date_w3c       = false !== $date_w3c ? $date_w3c : '';
-		$the_date       = get_the_date();
-		$the_date       = false !== $the_date ? $the_date : '';
-		$wpp_settings = $GLOBALS['wpp_settings'] ?? array();
+		$date_w3c               = get_the_date( \DATE_W3C );
+		$date_w3c               = false !== $date_w3c ? $date_w3c : '';
+		$the_date               = get_the_date();
+		$the_date               = false !== $the_date ? $the_date : '';
+		$wpp_settings           = $GLOBALS['wpp_settings'] ?? array();
 		if (
 			$parsidate_is_active &&
 			is_array( $wpp_settings ) &&

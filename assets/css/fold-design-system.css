@@ -52,6 +52,27 @@
 	--fold-focus-color: var(--bs-emphasis-color, #000);
 	--fold-duration: 0.18s;
 	--fold-ease: cubic-bezier(0.2, 0, 0, 1);
+
+	/* Design tokens, redesign phase 1 (ADR-0125). Type scale: fluid steps from a 1.2 ratio on phones to 1.25 on
+	   desktop (step 0 = 1rem). Defined for the coming phases; existing rules keep their sizes. */
+	--fold-step--1: clamp(0.8125rem, 0.8rem + 0.06vw, 0.85rem);
+	--fold-step-0: 1rem;
+	--fold-step-1: clamp(1.2rem, 1.16rem + 0.18vw, 1.25rem);
+	--fold-step-2: clamp(1.44rem, 1.35rem + 0.42vw, 1.5625rem);
+	--fold-step-3: clamp(1.728rem, 1.57rem + 0.72vw, 1.953rem);
+	--fold-step-4: clamp(2.074rem, 1.82rem + 1.16vw, 2.441rem);
+	--fold-step-5: clamp(2.488rem, 2.1rem + 1.78vw, 3.052rem);
+
+	/* Layout rhythm: the gap between page sections and between cards. */
+	--fold-space-section: var(--fold-space-6, 2rem);
+	--fold-gap-card: var(--fold-space-5, 1.5rem);
+}
+
+/* One token set (ADR-0125): the older foundation names above point at the design refresh tokens with the
+   same values, so both sets stay in step. Old names are kept for child themes and Additional CSS. */
+:root {
+	--fold-radius-md: var(--fold-radius-control);
+	--fold-motion-duration: var(--fold-duration);
 }
 
 /* Persian and Arabic scripts need taller lines for dots and descenders. */

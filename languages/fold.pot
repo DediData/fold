@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T16:31:47+00:00\n"
-"Project-Id-Version: Fold 5.66.0\n"
+"POT-Creation-Date: 2027-01-01T17:32:43+00:00\n"
+"Project-Id-Version: Fold 5.67.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -298,6 +298,12 @@ msgid "Primary Theme Color for Light Mode"
 msgstr ""
 
 msgid "Primary Theme Color for Dark Mode"
+msgstr ""
+
+msgid "Use exact primary color (may reduce contrast)"
+msgstr ""
+
+msgid "By default, links and buttons use the nearest shade of the primary color that is easy to read (WCAG AA contrast). Check this to use the exact color everywhere."
 msgstr ""
 
 msgid "Select Theme"

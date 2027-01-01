@@ -1859,26 +1859,18 @@
 			addClasses( all( 'figcaption' ), 'figure-caption' );
 
 			function setPageFooterHeight() {
-				// Fixed Footer
-				const pageFooter  = document.getElementById( 'page-footer' );
-				const pageWrapper = document.getElementById( 'wrapper' );
-				if ( viewportWidth() >= 1024 && pageFooter ) {
-					const footerHeight = contentHeight( pageFooter );
-					if ( viewportHeight() - 50 > footerHeight ) {
-						// Restore the stylesheet's fixed positioning after a previous short viewport.
-						setStyle( pageFooter, "position", "" );
-						setStyle( pageWrapper, "margin-bottom", footerHeight );
-					} else {
-						setStyle( pageFooter, "position", "unset" );
-						setStyle( pageWrapper, "margin-bottom", "unset" );
-					}
-				} else {
-					// The stylesheet only fixes the footer on wide screens.
-					setStyle( pageFooter, "position", "" );
-					setStyle( pageWrapper, "margin-bottom", "unset" );
+				// Curtain footer (ADR-0125): sticky behind the page on wide screens when it fits the viewport,
+				// otherwise in the flow. CSS keeps it in the flow until this class is set, so nothing shifts.
+				const pageFooter = document.getElementById( 'page-footer' );
+				if ( ! pageFooter ) {
+					return;
 				}
+				const curtain = viewportWidth() >= 1024 && viewportHeight() - 50 > contentHeight( pageFooter );
+				pageFooter.classList.toggle( 'fold-footer-curtain', curtain );
 			}
 			setPageFooterHeight();
+			// Fonts and images can change the footer's height after the first check.
+			window.addEventListener( 'load', setPageFooterHeight, { once: true } );
 
 			// Advanced Scroll Easing (Custom Cubic Bezier)
 			function ultraEase( t ) {

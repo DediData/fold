@@ -16,7 +16,7 @@
 	--fold-wc-sale-bg: #c4253a;
 	--fold-wc-sale-color: #fff;
 	--fold-wc-price-sale: var(--bs-danger-text-emphasis, #58151c);
-	--fold-wc-primary: var(--bs-primary, #0d6efd);
+	--fold-wc-primary: var(--fold-primary-btn-bg, var(--bs-primary, #0d6efd));
 	--fold-wc-on-primary: var(--fold-primary-btn-color, #fff);
 	--fold-wc-primary-hover: var(--fold-primary-btn-hover-bg, var(--bs-primary, #0b5ed7));
 	--fold-wc-primary-active: var(--fold-primary-btn-active-bg, var(--bs-primary, #0a58ca));
@@ -39,9 +39,9 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 0.5rem;
+	gap: var(--fold-space-2, 0.5rem);
 	min-height: 2.5rem;
-	padding: 0.5rem 1rem;
+	padding: var(--fold-space-2, 0.5rem) var(--fold-space-4, 1rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--bs-tertiary-bg, #f8f9fa);
@@ -95,7 +95,7 @@
 /* WooCommerce dims disabled buttons with its own colors; keep ours. */
 :is(.woocommerce, .woocommerce-page) :is(a.button, button.button, input.button):is(.disabled, :disabled, [disabled]),
 :is(.woocommerce, .woocommerce-page) :is(a.button, button.button, input.button):is(.disabled, :disabled, [disabled]):hover {
-	padding: 0.5rem 1rem;
+	padding: var(--fold-space-2, 0.5rem) var(--fold-space-4, 1rem);
 	opacity: 0.55;
 	cursor: not-allowed;
 }
@@ -110,7 +110,7 @@
 /* Add to cart in progress (WooCommerce adds .loading) and done (.added): spinner, then a check. */
 :is(.woocommerce, .woocommerce-page) :is(a.button, button.button).loading {
 	opacity: 0.8;
-	padding-inline-end: 1rem;
+	padding-inline-end: var(--fold-space-4, 1rem);
 }
 
 :is(.woocommerce, .woocommerce-page) :is(a.button, button.button).loading::after {
@@ -200,7 +200,7 @@
 	min-width: 0;
 	min-height: 0;
 	margin: 0;
-	padding: 0.25rem 0.625rem;
+	padding: var(--fold-space-1, 0.25rem) 0.625rem;
 	border-radius: var(--fold-radius-pill, 50rem);
 	background-color: var(--fold-wc-sale-bg);
 	color: var(--fold-wc-sale-color);
@@ -225,7 +225,7 @@
 	display: grid;
 	grid-template-columns: repeat(var(--fold-wc-columns), minmax(0, 1fr));
 	gap: var(--fold-wc-gap);
-	margin: 0 0 1.5rem;
+	margin: 0 0 var(--fold-space-5, 1.5rem);
 	padding: 0;
 	list-style: none;
 }
@@ -276,7 +276,7 @@
 	}
 
 	:is(.woocommerce, .woocommerce-page) ul.products li.product .button {
-		padding-inline: 0.5rem;
+		padding-inline: var(--fold-space-2, 0.5rem);
 		font-size: 0.875rem;
 	}
 
@@ -311,7 +311,7 @@
 .fold-product-media {
 	position: relative;
 	overflow: hidden;
-	margin-block-end: 0.75rem;
+	margin-block-end: var(--fold-space-3, 0.75rem);
 	border-start-start-radius: calc(var(--fold-wc-card-radius) - 1px);
 	border-start-end-radius: calc(var(--fold-wc-card-radius) - 1px);
 	background-color: var(--fold-wc-media-bg);
@@ -350,7 +350,7 @@
 
 :is(.woocommerce, .woocommerce-page) ul.products li.product .price {
 	display: block;
-	margin: 0 0 0.75rem;
+	margin: 0 0 var(--fold-space-3, 0.75rem);
 	padding: 0 var(--fold-wc-card-pad, 0.875rem);
 	font-size: 1rem;
 }
@@ -417,7 +417,7 @@
 }
 
 :is(.woocommerce, .woocommerce-page) ul.products li.product-category mark.count {
-	padding: 0.0625rem 0.5rem;
+	padding: 0.0625rem var(--fold-space-2, 0.5rem);
 	border-radius: var(--fold-radius-pill, 50rem);
 	background-color: var(--bs-secondary-bg, #e9ecef);
 	color: var(--bs-body-color, #212529);
@@ -433,8 +433,8 @@
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 0.5rem 1rem;
-	margin-block-end: 1rem;
+	gap: var(--fold-space-2, 0.5rem) var(--fold-space-4, 1rem);
+	margin-block-end: var(--fold-space-4, 1rem);
 }
 
 .fold-shop-toolbar::before,
@@ -458,7 +458,7 @@
 :is(.woocommerce, .woocommerce-page) div.product form.cart .variations select {
 	min-height: 2.5rem;
 	padding-block: 0.375rem;
-	padding-inline: 0.75rem 2.25rem;
+	padding-inline: var(--fold-space-3, 0.75rem) 2.25rem;
 	border: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--bs-body-bg, #fff);
@@ -485,7 +485,7 @@
 }
 
 :is(.woocommerce, .woocommerce-page) nav.woocommerce-pagination {
-	margin-block: 1.5rem 0.5rem;
+	margin-block: var(--fold-space-5, 1.5rem) var(--fold-space-2, 0.5rem);
 	text-align: center;
 }
 
@@ -511,7 +511,7 @@
 	justify-content: center;
 	min-width: 2.5rem;
 	min-height: 2.5rem;
-	padding: 0.375rem 0.75rem;
+	padding: 0.375rem var(--fold-space-3, 0.75rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--bs-body-bg, #fff);
@@ -539,10 +539,7 @@
 	color: var(--bs-secondary-color, #6c757d);
 }
 
-[dir="rtl"] :is(.woocommerce, .woocommerce-page) nav.woocommerce-pagination :is(.prev, .next) {
-	display: inline-block;
-	transform: scaleX(-1);
-}
+/* WooCommerce already prints the arrows for the text direction (← for next in RTL), so nothing is flipped. */
 
 /* ---------------------------------------------------------------------------------------------------
  * Single product (Q143): gallery and a sticky summary side by side when the content box is wide enough
@@ -571,11 +568,11 @@
 }
 
 :is(.woocommerce, .woocommerce-page) div.product div.images {
-	margin-block-end: 1.5rem;
+	margin-block-end: var(--fold-space-5, 1.5rem);
 }
 
 :is(.woocommerce, .woocommerce-page) div.product div.summary {
-	margin-block-end: 2rem;
+	margin-block-end: var(--fold-space-6, 2rem);
 }
 
 /* The gallery and summary row (`.fold-product-main`, printed on WooCommerce's single product hooks). The
@@ -587,7 +584,7 @@
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		column-gap: clamp(1.5rem, 4cqi, 3rem);
 		align-items: start;
-		margin-block-end: 2rem;
+		margin-block-end: var(--fold-space-6, 2rem);
 	}
 
 	:is(.woocommerce, .woocommerce-page) div.product .fold-product-main > * {
@@ -660,7 +657,7 @@
 :is(.woocommerce, .woocommerce-page) div.product div.images > .woocommerce-product-gallery__wrapper {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 0.5rem;
+	gap: var(--fold-space-2, 0.5rem);
 }
 
 :is(.woocommerce, .woocommerce-page) div.product div.images > .woocommerce-product-gallery__wrapper > .woocommerce-product-gallery__image {
@@ -680,8 +677,8 @@
 :is(.woocommerce, .woocommerce-page) div.product div.images .flex-control-thumbs {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 0.5rem;
-	margin: 0.5rem 0 0;
+	gap: var(--fold-space-2, 0.5rem);
+	margin: var(--fold-space-2, 0.5rem) 0 0;
 	padding: 0;
 	overflow: visible;
 }
@@ -754,7 +751,7 @@
 /* Summary. */
 #primary div.product .product_title,
 :is(.woocommerce, .woocommerce-page) div.product .product_title {
-	margin: 0 0 0.5rem;
+	margin: 0 0 var(--fold-space-2, 0.5rem);
 	padding: 0;
 	color: var(--bs-emphasis-color, #000);
 	font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
@@ -767,8 +764,8 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.25rem 0.5rem;
-	margin-block-end: 0.75rem;
+	gap: var(--fold-space-1, 0.25rem) var(--fold-space-2, 0.5rem);
+	margin-block-end: var(--fold-space-3, 0.75rem);
 	font-size: 0.875rem;
 }
 
@@ -782,7 +779,7 @@
 }
 
 :is(.woocommerce, .woocommerce-page) div.product :is(p.price, span.price) {
-	margin-block-end: 1rem;
+	margin-block-end: var(--fold-space-4, 1rem);
 	color: var(--bs-emphasis-color, #000);
 	font-size: 1.5rem;
 	line-height: 1.3;
@@ -813,9 +810,9 @@
 :is(.woocommerce, .woocommerce-page) div.product p.stock {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.5rem;
-	margin: 0 0 1rem;
-	padding: 0.25rem 0.75rem;
+	gap: var(--fold-space-2, 0.5rem);
+	margin: 0 0 var(--fold-space-4, 1rem);
+	padding: var(--fold-space-1, 0.25rem) var(--fold-space-3, 0.75rem);
 	border: 1px solid var(--bs-success-border-subtle, #a3cfbb);
 	border-radius: var(--fold-radius-pill, 50rem);
 	background-color: var(--bs-success-bg-subtle, #d1e7dd);
@@ -848,7 +845,7 @@
 
 /* Add to cart forms: simple, variable (options above), grouped (rows), external (one button). */
 :is(.woocommerce, .woocommerce-page) div.product form.cart {
-	margin-block-end: 1.5rem;
+	margin-block-end: var(--fold-space-5, 1.5rem);
 }
 
 :is(.woocommerce, .woocommerce-page) div.product form.cart::before,
@@ -864,7 +861,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: stretch;
-	gap: 0.75rem;
+	gap: var(--fold-space-3, 0.75rem);
 }
 
 :is(.woocommerce, .woocommerce-page) div.product form.cart div.quantity,
@@ -877,17 +874,17 @@
 :is(.woocommerce, .woocommerce-page) div.product form.cart .single_add_to_cart_button {
 	flex: 1 1 12rem;
 	min-height: 3rem;
-	padding-inline: 1.5rem;
+	padding-inline: var(--fold-space-5, 1.5rem);
 	font-size: 1rem;
 }
 
 :is(.woocommerce, .woocommerce-page) div.product form.cart .single_add_to_cart_button.disabled {
-	padding-inline: 1.5rem;
+	padding-inline: var(--fold-space-5, 1.5rem);
 }
 
 :is(.woocommerce, .woocommerce-page) div.product form.cart table.variations {
 	display: block;
-	margin: 0 0 1rem;
+	margin: 0 0 var(--fold-space-4, 1rem);
 	border: 0;
 }
 
@@ -939,16 +936,16 @@
 }
 
 :is(.woocommerce, .woocommerce-page) div.product form.cart .single_variation_wrap .woocommerce-variation:not(:empty) {
-	margin-block-end: 1rem;
+	margin-block-end: var(--fold-space-4, 1rem);
 }
 
 :is(.woocommerce, .woocommerce-page) div.product form.cart .woocommerce-variation-description > :last-child {
-	margin-block-end: 0.5rem;
+	margin-block-end: var(--fold-space-2, 0.5rem);
 }
 
 :is(.woocommerce, .woocommerce-page) div.product form.cart .woocommerce-variation-price .price {
 	display: block;
-	margin-block-end: 0.5rem;
+	margin-block-end: var(--fold-space-2, 0.5rem);
 	font-size: 1.25rem;
 }
 
@@ -964,8 +961,8 @@
 }
 
 :is(.woocommerce, .woocommerce-page) div.product form.grouped_form table.group_table td {
-	padding-block: 0.75rem;
-	padding-inline: 0 0.75rem;
+	padding-block: var(--fold-space-3, 0.75rem);
+	padding-inline: 0 var(--fold-space-3, 0.75rem);
 	border: 0;
 	border-block-end: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.1));
 	vertical-align: middle;
@@ -1011,8 +1008,8 @@
 }
 
 :is(.woocommerce, .woocommerce-page) div.product form.grouped_form table.group_table p.stock {
-	margin-block-start: 0.25rem;
-	padding: 0.125rem 0.5rem;
+	margin-block-start: var(--fold-space-1, 0.25rem);
+	padding: 0.125rem var(--fold-space-2, 0.5rem);
 	font-size: 0.75rem;
 	white-space: nowrap;
 }
@@ -1027,7 +1024,7 @@
 :is(.woocommerce, .woocommerce-page) .quantity .qty {
 	width: 4.5rem;
 	min-height: 2.5rem;
-	padding: 0.25rem 0.5rem;
+	padding: var(--fold-space-1, 0.25rem) var(--fold-space-2, 0.5rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--bs-body-bg, #fff);
@@ -1121,8 +1118,8 @@
 /* Product meta (SKU, categories, tags). */
 :is(.woocommerce, .woocommerce-page) div.product .product_meta {
 	display: grid;
-	gap: 0.25rem;
-	padding-block-start: 1rem;
+	gap: var(--fold-space-1, 0.25rem);
+	padding-block-start: var(--fold-space-4, 1rem);
 	border-block-start: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.1));
 	color: var(--bs-secondary-color, #6c757d);
 	font-size: 0.875rem;
@@ -1148,13 +1145,13 @@
 
 /* Tabs: an underlined tab row (scrolls sideways on narrow screens), panels without the grey box. */
 :is(.woocommerce, .woocommerce-page) div.product .woocommerce-tabs {
-	margin-block-end: 2rem;
+	margin-block-end: var(--fold-space-6, 2rem);
 }
 
 :is(.woocommerce, .woocommerce-page) div.product .woocommerce-tabs ul.tabs {
 	display: flex;
-	gap: 0.25rem;
-	margin: 0 0 1.5rem;
+	gap: var(--fold-space-1, 0.25rem);
+	margin: 0 0 var(--fold-space-5, 1.5rem);
 	padding: 0;
 	overflow-x: auto;
 	border-block-end: 1px solid var(--bs-border-color, #dee2e6);
@@ -1182,7 +1179,7 @@
 :is(.woocommerce, .woocommerce-page) div.product .woocommerce-tabs ul.tabs li a {
 	position: relative;
 	display: block;
-	padding: 0.75rem 1rem;
+	padding: var(--fold-space-3, 0.75rem) var(--fold-space-4, 1rem);
 	color: var(--bs-secondary-color, #6c757d);
 	font-weight: 600;
 	text-decoration: none;
@@ -1223,21 +1220,21 @@
 }
 
 :is(.woocommerce, .woocommerce-page) div.product .woocommerce-tabs .panel {
-	margin: 0 0 1.5rem;
+	margin: 0 0 var(--fold-space-5, 1.5rem);
 	padding: 0;
 	border: 0;
 	background: none;
 }
 
 :is(.woocommerce, .woocommerce-page) div.product .woocommerce-tabs .panel > h2:first-child {
-	margin-block-end: 1rem;
+	margin-block-end: var(--fold-space-4, 1rem);
 	font-size: 1.25rem;
 }
 
 /* Additional information: a rounded key/value table. */
 :is(.woocommerce, .woocommerce-page) table.shop_attributes {
 	width: 100%;
-	margin-block-end: 1rem;
+	margin-block-end: var(--fold-space-4, 1rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-collapse: separate;
 	border-spacing: 0;
@@ -1246,7 +1243,7 @@
 }
 
 :is(.woocommerce, .woocommerce-page) table.shop_attributes :is(th, td) {
-	padding: 0.625rem 1rem;
+	padding: 0.625rem var(--fold-space-4, 1rem);
 	border: 0;
 	border-block-end: 1px solid var(--bs-border-color, #dee2e6);
 	background: none;
@@ -1282,24 +1279,24 @@
 
 /* Reviews: one card per review, the form in a soft panel. */
 :is(.woocommerce, .woocommerce-page) #reviews .woocommerce-noreviews {
-	padding-inline-start: 1rem;
+	padding-inline-start: var(--fold-space-4, 1rem);
 }
 
 :is(.woocommerce, .woocommerce-page) #reviews h2.woocommerce-Reviews-title {
-	margin-block-end: 1rem;
+	margin-block-end: var(--fold-space-4, 1rem);
 	font-size: 1.25rem;
 }
 
 :is(.woocommerce, .woocommerce-page) #reviews #comments ol.commentlist {
 	display: grid;
-	gap: 0.75rem;
-	margin: 0 0 1.5rem;
+	gap: var(--fold-space-3, 0.75rem);
+	margin: 0 0 var(--fold-space-5, 1.5rem);
 	padding: 0;
 }
 
 :is(.woocommerce, .woocommerce-page) #reviews #comments ol.commentlist li {
 	margin: 0;
-	padding: 1rem;
+	padding: var(--fold-space-4, 1rem);
 	border: 1px solid var(--fold-wc-card-border);
 	border-radius: var(--fold-wc-card-radius);
 	background-color: var(--fold-wc-card-bg);
@@ -1335,7 +1332,7 @@
 
 :is(.woocommerce, .woocommerce-page) #reviews #comments ol.commentlist li .comment-text .star-rating {
 	float: right;
-	margin-block: 0.25rem 0;
+	margin-block: var(--fold-space-1, 0.25rem) 0;
 	font-size: 0.8125rem;
 }
 
@@ -1366,9 +1363,9 @@
 
 :is(.woocommerce, .woocommerce-page) #reviews #comments ol.commentlist ul.children {
 	display: grid;
-	gap: 0.75rem;
-	margin: 0.75rem 0 0;
-	padding-inline-start: 1.5rem;
+	gap: var(--fold-space-3, 0.75rem);
+	margin: var(--fold-space-3, 0.75rem) 0 0;
+	padding-inline-start: var(--fold-space-5, 1.5rem);
 }
 
 :is(.woocommerce, .woocommerce-page) #review_form #respond {
@@ -1380,7 +1377,7 @@
 }
 
 :is(.woocommerce, .woocommerce-page) #review_form #respond .comment-reply-title {
-	margin-block-end: 0.5rem;
+	margin-block-end: var(--fold-space-2, 0.5rem);
 	color: var(--bs-emphasis-color, #000);
 	font-size: 1.125rem;
 	font-weight: 700;
@@ -1389,7 +1386,7 @@
 :is(.woocommerce, .woocommerce-page) #review_form #respond .comment-form {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	column-gap: 1rem;
+	column-gap: var(--fold-space-4, 1rem);
 }
 
 :is(.woocommerce, .woocommerce-page) #review_form #respond .comment-form > * {
@@ -1431,7 +1428,7 @@
 	width: 100%;
 	min-height: 2.5rem;
 	margin: 0;
-	padding: 0.5rem 0.75rem;
+	padding: var(--fold-space-2, 0.5rem) var(--fold-space-3, 0.75rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--bs-body-bg, #fff);
@@ -1455,7 +1452,7 @@
 :is(.woocommerce, .woocommerce-page) #review_form #respond .comment-form-cookies-consent {
 	display: flex;
 	align-items: flex-start;
-	gap: 0.5rem;
+	gap: var(--fold-space-2, 0.5rem);
 	font-size: 0.9375rem;
 }
 
@@ -1476,7 +1473,7 @@
 
 :is(.woocommerce, .woocommerce-page) #review_form #respond .form-submit input {
 	min-height: 2.75rem;
-	padding: 0.5rem 1.5rem;
+	padding: var(--fold-space-2, 0.5rem) var(--fold-space-5, 1.5rem);
 	border-color: var(--fold-wc-primary);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--fold-wc-primary);
@@ -1509,12 +1506,12 @@
 
 /* Related products and upsells: section headings. */
 :is(.woocommerce, .woocommerce-page) div.product :is(section.related, section.up-sells) {
-	padding-block-start: 1.5rem;
+	padding-block-start: var(--fold-space-5, 1.5rem);
 	border-block-start: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.1));
 }
 
 :is(.woocommerce, .woocommerce-page) div.product :is(section.related, section.up-sells) > h2 {
-	margin-block-end: 1rem;
+	margin-block-end: var(--fold-space-4, 1rem);
 	font-size: 1.375rem;
 	font-weight: 700;
 }
@@ -1540,7 +1537,7 @@
  * selects (also WooCommerce's enhanced selects) and text areas.
  * ------------------------------------------------------------------------------------------------- */
 :is(.woocommerce, .woocommerce-page) form .form-row {
-	margin: 0 0 1rem;
+	margin: 0 0 var(--fold-space-4, 1rem);
 	padding: 0;
 }
 
@@ -1555,7 +1552,7 @@
 :is(.woocommerce, .woocommerce-page) form .form-row :is(label.checkbox, .woocommerce-form__label-for-checkbox) {
 	display: inline-flex;
 	align-items: flex-start;
-	gap: 0.5rem;
+	gap: var(--fold-space-2, 0.5rem);
 	font-weight: 400;
 }
 
@@ -1568,7 +1565,7 @@
 :is(.woocommerce, .woocommerce-page) .coupon .input-text,
 :is(.woocommerce, .woocommerce-page) :where(form.login, form.register, form.lost_reset_password, form.checkout_coupon, .woocommerce-EditAccountForm) :is(input[type="text"], input[type="email"], input[type="password"], input[type="tel"]) {
 	min-height: 2.75rem;
-	padding: 0.5rem 0.75rem;
+	padding: var(--fold-space-2, 0.5rem) var(--fold-space-3, 0.75rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--bs-body-bg, #fff);
@@ -1613,7 +1610,7 @@
 
 :where(.woocommerce, .woocommerce-page) .select2-container .select2-selection--single .select2-selection__rendered,
 .select2-container--default .select2-selection--single .select2-selection__rendered {
-	padding: 0.5rem 0.75rem;
+	padding: var(--fold-space-2, 0.5rem) var(--fold-space-3, 0.75rem);
 	color: var(--bs-body-color, #212529);
 	line-height: 1.6;
 }
@@ -1655,7 +1652,7 @@
  * Tables (classic cart, order review, orders, order details): rounded card tables.
  * ------------------------------------------------------------------------------------------------- */
 :is(.woocommerce, .woocommerce-page) table.shop_table {
-	margin: 0 0 1.5rem;
+	margin: 0 0 var(--fold-space-5, 1.5rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-collapse: separate;
 	border-spacing: 0;
@@ -1665,7 +1662,7 @@
 }
 
 :is(.woocommerce, .woocommerce-page) table.shop_table :is(th, td) {
-	padding: 0.75rem 1rem;
+	padding: var(--fold-space-3, 0.75rem) var(--fold-space-4, 1rem);
 	text-align: start;
 	border: 0;
 	border-block-start: 1px solid var(--bs-border-color, #dee2e6);
@@ -1710,7 +1707,7 @@
 
 :is(.woocommerce, .woocommerce-page) table.shop_table .product-name .variation,
 :is(.woocommerce, .woocommerce-page) table.shop_table .wc-item-meta {
-	margin-block: 0.25rem 0;
+	margin-block: var(--fold-space-1, 0.25rem) 0;
 	color: var(--bs-secondary-color, #6c757d);
 	font-size: 0.8125rem;
 }
@@ -1752,7 +1749,7 @@
 	:is(.woocommerce, .woocommerce-page) table.cart td.actions .coupon {
 		display: flex;
 		flex-wrap: nowrap;
-		margin-block-end: 0.5rem;
+		margin-block-end: var(--fold-space-2, 0.5rem);
 	}
 
 	:is(.woocommerce, .woocommerce-page) table.cart td.actions .coupon .input-text {
@@ -1809,7 +1806,7 @@
 }
 
 :is(.woocommerce, .woocommerce-page) table.cart td.actions {
-	padding: 0.75rem 1rem;
+	padding: var(--fold-space-3, 0.75rem) var(--fold-space-4, 1rem);
 	background-color: var(--bs-tertiary-bg, #f8f9fa);
 }
 
@@ -1824,7 +1821,7 @@
 	display: inline-flex;
 	flex-wrap: wrap;
 	align-items: stretch;
-	gap: 0.5rem;
+	gap: var(--fold-space-2, 0.5rem);
 }
 
 :is(.woocommerce, .woocommerce-page) table.cart td.actions .coupon .input-text {
@@ -1832,7 +1829,7 @@
 	width: 12rem;
 	min-height: 2.5rem;
 	margin: 0;
-	padding: 0.375rem 0.75rem;
+	padding: 0.375rem var(--fold-space-3, 0.75rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	font-size: 0.9375rem;
 }
@@ -1845,7 +1842,7 @@
 /* Cart totals beside cross-sells. */
 :is(.woocommerce, .woocommerce-page) .cart-collaterals {
 	display: grid;
-	gap: 1.5rem;
+	gap: var(--fold-space-5, 1.5rem);
 }
 
 :is(.woocommerce, .woocommerce-page) .cart-collaterals::before,
@@ -1889,13 +1886,13 @@
 :is(.woocommerce, .woocommerce-page) .cart_totals > h2,
 :is(.woocommerce, .woocommerce-page) .cross-sells > h2,
 :is(.woocommerce, .woocommerce-page) #order_review_heading {
-	margin-block-end: 1rem;
+	margin-block-end: var(--fold-space-4, 1rem);
 	font-size: 1.25rem;
 	font-weight: 700;
 }
 
 :is(.woocommerce, .woocommerce-page) :is(.cart_totals, #order_review) table.shop_table {
-	margin-block-end: 1rem;
+	margin-block-end: var(--fold-space-4, 1rem);
 	border: 0;
 	border-radius: 0;
 	background: none;
@@ -1930,7 +1927,7 @@
 }
 
 :is(.woocommerce, .woocommerce-page) ul#shipping_method li {
-	margin: 0 0 0.25rem;
+	margin: 0 0 var(--fold-space-1, 0.25rem);
 	padding: 0;
 	text-indent: 0;
 }
@@ -1946,7 +1943,7 @@
 
 /* Empty cart (classic): a centered message and the way back to the shop. */
 :is(.woocommerce, .woocommerce-page) .cart-empty.woocommerce-info {
-	padding: 2.5rem 1rem 1rem;
+	padding: 2.5rem var(--fold-space-4, 1rem) var(--fold-space-4, 1rem);
 	border: 0;
 	background: none;
 	color: var(--bs-emphasis-color, #000);
@@ -1958,13 +1955,13 @@
 :is(.woocommerce, .woocommerce-page) .cart-empty.woocommerce-info::before {
 	position: static;
 	display: block;
-	margin: 0 auto 0.75rem;
+	margin: 0 auto var(--fold-space-3, 0.75rem);
 	color: var(--bs-secondary-color, #6c757d);
 	font-size: 2.5rem;
 }
 
 :is(.woocommerce, .woocommerce-page) .return-to-shop {
-	margin-block-end: 2rem;
+	margin-block-end: var(--fold-space-6, 2rem);
 	text-align: center;
 }
 
@@ -1987,7 +1984,7 @@
 :is(.woocommerce, .woocommerce-page) form.login,
 :is(.woocommerce, .woocommerce-page) form.register,
 :is(.woocommerce, .woocommerce-page) form.lost_reset_password {
-	margin: 0 0 1.5rem;
+	margin: 0 0 var(--fold-space-5, 1.5rem);
 	padding: 1.25rem;
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-radius: var(--fold-wc-card-radius);
@@ -1998,7 +1995,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: flex-end;
-	gap: 0.75rem;
+	gap: var(--fold-space-3, 0.75rem);
 }
 
 :is(.woocommerce, .woocommerce-page) form.checkout_coupon > p:not(.form-row) {
@@ -2026,7 +2023,7 @@
 }
 
 :is(.woocommerce, .woocommerce-page) form.checkout h3 {
-	margin-block: 0.5rem 1rem;
+	margin-block: var(--fold-space-2, 0.5rem) var(--fold-space-4, 1rem);
 	font-size: 1.25rem;
 	font-weight: 700;
 }
@@ -2038,7 +2035,7 @@
 		grid-template-areas: "notices notices" "details heading" "details review";
 		grid-template-rows: auto auto 1fr;
 		grid-template-columns: minmax(0, 1fr) minmax(19rem, 26rem);
-		column-gap: 2rem;
+		column-gap: var(--fold-space-6, 2rem);
 		align-items: start;
 	}
 
@@ -2096,8 +2093,8 @@
 
 :is(.woocommerce, .woocommerce-page) #payment ul.payment_methods {
 	display: grid;
-	gap: 0.5rem;
-	margin: 0 0 1rem;
+	gap: var(--fold-space-2, 0.5rem);
+	margin: 0 0 var(--fold-space-4, 1rem);
 	padding: 0;
 	border: 0;
 }
@@ -2109,7 +2106,7 @@
 
 :is(.woocommerce, .woocommerce-page) #payment ul.payment_methods li {
 	margin: 0;
-	padding: 0.75rem 1rem;
+	padding: var(--fold-space-3, 0.75rem) var(--fold-space-4, 1rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--fold-wc-card-bg);
@@ -2122,7 +2119,7 @@
 }
 
 :is(.woocommerce, .woocommerce-page) #payment ul.payment_methods li > input {
-	margin-inline-end: 0.5rem;
+	margin-inline-end: var(--fold-space-2, 0.5rem);
 	accent-color: var(--fold-wc-primary);
 }
 
@@ -2131,8 +2128,8 @@
 }
 
 :is(.woocommerce, .woocommerce-page) #payment div.payment_box {
-	margin: 0.75rem 0 0;
-	padding: 0.75rem;
+	margin: var(--fold-space-3, 0.75rem) 0 0;
+	padding: var(--fold-space-3, 0.75rem);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--bs-tertiary-bg, #f8f9fa);
 	color: var(--bs-body-color, #212529);
@@ -2177,7 +2174,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: flex-start;
-	column-gap: 2rem;
+	column-gap: var(--fold-space-6, 2rem);
 }
 
 :is(.woocommerce, .woocommerce-page) div.woocommerce:has(> .woocommerce-MyAccount-navigation)::before,
@@ -2207,14 +2204,14 @@
 }
 
 :is(.woocommerce, .woocommerce-page) .woocommerce-MyAccount-navigation {
-	margin-block-end: 1.5rem;
+	margin-block-end: var(--fold-space-5, 1.5rem);
 }
 
 :is(.woocommerce, .woocommerce-page) .woocommerce-MyAccount-navigation ul {
 	display: flex;
 	gap: 0.375rem;
 	margin: 0;
-	padding: 0 0 0.25rem;
+	padding: 0 0 var(--fold-space-1, 0.25rem);
 	overflow-x: auto;
 	list-style: none;
 	scrollbar-width: thin;
@@ -2228,7 +2225,7 @@
 
 :is(.woocommerce, .woocommerce-page) .woocommerce-MyAccount-navigation li a {
 	display: block;
-	padding: 0.5rem 0.875rem;
+	padding: var(--fold-space-2, 0.5rem) 0.875rem;
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-radius: var(--fold-radius-pill, 50rem);
 	color: var(--bs-body-color, #212529);
@@ -2260,7 +2257,7 @@
 	:is(.woocommerce, .woocommerce-page) .woocommerce-MyAccount-navigation ul {
 		flex-direction: column;
 		gap: 0.125rem;
-		padding: 0.5rem;
+		padding: var(--fold-space-2, 0.5rem);
 		overflow: visible;
 		border: 1px solid var(--bs-border-color, #dee2e6);
 		border-radius: var(--fold-wc-card-radius);
@@ -2269,7 +2266,7 @@
 
 	:is(.woocommerce, .woocommerce-page) .woocommerce-MyAccount-navigation li a {
 		position: relative;
-		padding: 0.5rem 0.75rem;
+		padding: var(--fold-space-2, 0.5rem) var(--fold-space-3, 0.75rem);
 		border: 0;
 		border-radius: var(--fold-wc-control-radius);
 		white-space: normal;
@@ -2319,7 +2316,7 @@
 
 :is(.woocommerce, .woocommerce-page) :is(#customer_login, .woocommerce-Addresses, .woocommerce-customer-details .col2-set) {
 	display: grid;
-	gap: 1.5rem;
+	gap: var(--fold-space-5, 1.5rem);
 }
 
 @container fold-wc (min-width: 640px) {
@@ -2351,7 +2348,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
-	margin-inline-start: 0.75rem;
+	margin-inline-start: var(--fold-space-3, 0.75rem);
 	font-weight: 400;
 }
 
@@ -2372,8 +2369,8 @@
 	flex-wrap: wrap;
 	align-items: baseline;
 	justify-content: space-between;
-	gap: 0.5rem;
-	margin-block-end: 0.75rem;
+	gap: var(--fold-space-2, 0.5rem);
+	margin-block-end: var(--fold-space-3, 0.75rem);
 }
 
 :is(.woocommerce, .woocommerce-page) .woocommerce-Address-title::before,
@@ -2395,7 +2392,7 @@
 }
 
 :is(.woocommerce, .woocommerce-page) .woocommerce-customer-details address p {
-	margin: 0.25rem 0 0;
+	margin: var(--fold-space-1, 0.25rem) 0 0;
 }
 
 /* ---------------------------------------------------------------------------------------------------
@@ -2403,7 +2400,7 @@
  * ------------------------------------------------------------------------------------------------- */
 :is(.woocommerce, .woocommerce-page) .woocommerce-thankyou-order-received {
 	margin: 0 0 1.25rem;
-	padding: 1rem 1.25rem;
+	padding: var(--fold-space-4, 1rem) 1.25rem;
 	border: 1px solid var(--bs-success-border-subtle, #a3cfbb);
 	border-inline-start: 4px solid var(--bs-success, #198754);
 	border-radius: var(--fold-wc-control-radius);
@@ -2417,8 +2414,8 @@
 :is(.woocommerce, .woocommerce-page) ul.woocommerce-order-overview {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-	gap: 0.75rem;
-	margin: 0 0 1.5rem;
+	gap: var(--fold-space-3, 0.75rem);
+	margin: 0 0 var(--fold-space-5, 1.5rem);
 	padding: 0;
 	list-style: none;
 }
@@ -2431,7 +2428,7 @@
 :is(.woocommerce, .woocommerce-page) ul.order_details li {
 	float: none;
 	margin: 0;
-	padding: 0.75rem 1rem;
+	padding: var(--fold-space-3, 0.75rem) var(--fold-space-4, 1rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--bs-tertiary-bg, #f8f9fa);
@@ -2444,7 +2441,7 @@
 
 :is(.woocommerce, .woocommerce-page) ul.order_details li strong {
 	display: block;
-	margin-block-start: 0.25rem;
+	margin-block-start: var(--fold-space-1, 0.25rem);
 	color: var(--bs-emphasis-color, #000);
 	font-size: 0.9375rem;
 	text-transform: none;
@@ -2453,7 +2450,7 @@
 :is(.woocommerce, .woocommerce-page) .woocommerce-order-details__title,
 :is(.woocommerce, .woocommerce-page) .woocommerce-column__title,
 :is(.woocommerce, .woocommerce-page) .woocommerce-customer-details > h2 {
-	margin-block: 1.5rem 1rem;
+	margin-block: var(--fold-space-5, 1.5rem) var(--fold-space-4, 1rem);
 	font-size: 1.25rem;
 	font-weight: 700;
 }
@@ -2478,7 +2475,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item,
 	position: relative;
 	display: flow-root;
 	margin: 0;
-	padding-block: 0.75rem;
+	padding-block: var(--fold-space-3, 0.75rem);
 	padding-inline: 0 2.5rem;
 	border-block-end: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.1));
 	line-height: 1.5;
@@ -2496,7 +2493,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item img {
 	width: 3.5rem;
 	height: auto;
 	margin-block: 0;
-	margin-inline: 0 0.75rem;
+	margin-inline: 0 var(--fold-space-3, 0.75rem);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--fold-wc-media-bg);
 	box-shadow: none;
@@ -2533,7 +2530,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 .woocommerce.widget_shopping_cart .total {
 	display: flex;
 	justify-content: space-between;
-	gap: 1rem;
+	gap: var(--fold-space-4, 1rem);
 	margin: 0;
 	padding-block: 0.875rem;
 	border-block-start: 0;
@@ -2546,7 +2543,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 .woocommerce.widget_shopping_cart .buttons {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-	gap: 0.5rem;
+	gap: var(--fold-space-2, 0.5rem);
 	margin: 0;
 }
 
@@ -2575,7 +2572,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 
 .woocommerce-mini-cart__empty-message {
 	margin: 0;
-	padding-block: 1.5rem;
+	padding-block: var(--fold-space-5, 1.5rem);
 	color: var(--bs-secondary-color, #6c757d);
 	text-align: center;
 }
@@ -2590,7 +2587,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 	--fold-wc-notice: var(--bs-info, #0dcaf0);
 	align-items: center;
 	margin: 0 0 1.25rem;
-	padding: 0.875rem 1rem !important;
+	padding: 0.875rem var(--fold-space-4, 1rem) !important;
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-inline-start: 4px solid var(--fold-wc-notice);
 	border-radius: var(--fold-wc-control-radius);
@@ -2912,7 +2909,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 
 .wc-block-grid__product .wc-block-grid__product-image.wc-block-grid__product-image,
 .wc-block-product .wc-block-components-product-image.wc-block-components-product-image {
-	margin: 0 0 0.75rem;
+	margin: 0 0 var(--fold-space-3, 0.75rem);
 	overflow: hidden;
 	background-color: var(--fold-wc-media-bg);
 }
@@ -2942,7 +2939,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 
 .wc-block-grid__product :is(.wc-block-grid__product-price, .wc-block-grid__product-rating),
 .wc-block-product :is(.wc-block-components-product-price, .wc-block-components-product-rating) {
-	margin: 0 0 0.75rem;
+	margin: 0 0 var(--fold-space-3, 0.75rem);
 	padding: 0 0.875rem;
 	color: var(--bs-emphasis-color, #000);
 	font-weight: 700;
@@ -2982,7 +2979,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 	width: 100%;
 	min-height: 2.5rem;
 	margin: 0;
-	padding: 0.5rem 1rem;
+	padding: var(--fold-space-2, 0.5rem) var(--fold-space-4, 1rem);
 	border: 1px solid var(--fold-wc-primary);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--fold-wc-primary);
@@ -3006,7 +3003,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 	inset-inline: 0.625rem auto;
 	z-index: 2;
 	margin: 0;
-	padding: 0.25rem 0.625rem;
+	padding: var(--fold-space-1, 0.25rem) 0.625rem;
 	border: 0;
 	border-radius: var(--fold-radius-pill, 50rem);
 	background-color: var(--fold-wc-sale-bg);
@@ -3041,13 +3038,13 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 }
 
 .wc-block-components-product-sort-select.wc-block-components-product-sort-select {
-	margin-block-end: 1rem;
+	margin-block-end: var(--fold-space-4, 1rem);
 }
 
 .wc-block-components-sort-select__select.wc-block-components-sort-select__select {
 	min-height: 2.5rem;
 	padding-block: 0.375rem;
-	padding-inline: 0.75rem 2rem;
+	padding-inline: var(--fold-space-3, 0.75rem) var(--fold-space-6, 2rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-radius: var(--fold-wc-control-radius);
 	background-color: var(--bs-body-bg, #fff);
@@ -3068,7 +3065,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 }
 
 .wc-block-product-categories-list-item-count.wc-block-product-categories-list-item-count {
-	margin-inline-start: 0.25rem;
+	margin-inline-start: var(--fold-space-1, 0.25rem);
 	padding: 0 0.4375rem;
 	border-radius: var(--fold-radius-pill, 50rem);
 	background-color: var(--bs-secondary-bg, #e9ecef);
@@ -3089,7 +3086,7 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 	display: flow-root;
 	margin: 0 0 1.25rem;
 	padding-block: 0.875rem;
-	padding-inline: 3rem 1rem;
+	padding-inline: var(--fold-space-7, 3rem) var(--fold-space-4, 1rem);
 	border: 1px solid var(--bs-border-color, #dee2e6);
 	border-inline-start: 4px solid var(--fold-wc-notice);
 	border-radius: var(--fold-wc-control-radius);
@@ -3124,8 +3121,8 @@ ul.woocommerce-mini-cart li.woocommerce-mini-cart-item .variation {
 :is(.woocommerce, .woocommerce-page) :is(.woocommerce-message, .woocommerce-info, .woocommerce-error) .button {
 	min-height: 2rem;
 	margin-block: -0.25rem;
-	margin-inline-start: 1rem;
-	padding: 0.25rem 0.75rem;
+	margin-inline-start: var(--fold-space-4, 1rem);
+	padding: var(--fold-space-1, 0.25rem) var(--fold-space-3, 0.75rem);
 	font-size: 0.875rem;
 }
 
@@ -3159,7 +3156,7 @@ ul.product_list_widget li img {
 	width: 3.5rem;
 	height: auto;
 	margin-block: 0;
-	margin-inline: 0 0.75rem;
+	margin-inline: 0 var(--fold-space-3, 0.75rem);
 	border-radius: var(--fold-wc-control-radius);
 	box-shadow: none;
 }
@@ -3176,7 +3173,7 @@ ul.product_list_widget li a {
 }
 
 ul.product_list_widget li .star-rating {
-	margin-block: 0.25rem;
+	margin-block: var(--fold-space-1, 0.25rem);
 	color: var(--fold-wc-star);
 	font-size: 0.75rem;
 }
@@ -3221,7 +3218,7 @@ ul.product_list_widget li ins {
 }
 
 .widget_product_categories ul.children {
-	padding-inline-start: 1rem;
+	padding-inline-start: var(--fold-space-4, 1rem);
 	padding-block-start: 0.375rem;
 }
 
@@ -3231,7 +3228,7 @@ ul.product_list_widget li ins {
 
 .widget_product_categories .count,
 .woocommerce-widget-layered-nav-list .count {
-	margin-inline-start: 0.25rem;
+	margin-inline-start: var(--fold-space-1, 0.25rem);
 	padding: 0 0.4375rem;
 	border-radius: var(--fold-radius-pill, 50rem);
 	background-color: var(--bs-secondary-bg, #e9ecef);
@@ -3268,7 +3265,7 @@ ul.product_list_widget li ins {
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 0.5rem;
+	gap: var(--fold-space-2, 0.5rem);
 	font-size: 0.875rem;
 }
 
@@ -3295,8 +3292,8 @@ p.demo_store {
 	width: auto;
 	max-width: 40rem;
 	margin: 0 auto;
-	padding-block: 0.75rem;
-	padding-inline: 1rem 3.5rem;
+	padding-block: var(--fold-space-3, 0.75rem);
+	padding-inline: var(--fold-space-4, 1rem) 3.5rem;
 	border-radius: var(--fold-wc-card-radius);
 	background-color: var(--fold-wc-primary);
 	box-shadow: var(--fold-shadow-3);
@@ -3317,7 +3314,7 @@ p.demo_store a {
 	inset-inline-end: 0.75rem;
 	float: none;
 	margin: 0;
-	padding: 0.25rem 0.5rem;
+	padding: var(--fold-space-1, 0.25rem) var(--fold-space-2, 0.5rem);
 	transform: translateY(-50%);
 }
 
@@ -3370,4 +3367,60 @@ p.demo_store a {
 		transition: none;
 	}
 
+}
+
+/* ---------------------------------------------------------------------------------------------------
+ * Redesign phase 1 fixes (ADR-0125).
+ * ------------------------------------------------------------------------------------------------- */
+
+/* Prices in the colored footer: old and sale prices take the footer's own text color (the sale red and the
+   muted gray were unreadable on the primary background), with a small gap between them. */
+#page-footer :is(.price, ul.product_list_widget li, .wc-block-components-product-price, .wc-block-grid__product-price) :is(del, ins) {
+	color: inherit;
+}
+
+#page-footer :is(.price, ul.product_list_widget li, .wc-block-components-product-price, .wc-block-grid__product-price) del {
+	margin-inline-end: 0.35em;
+}
+
+/* The floating store notice stays under the open phone menu drawer. */
+html.fold-drawer-open .woocommerce-store-notice {
+	visibility: hidden;
+}
+
+/* The Description and Additional information panels repeat their tab's label as an h2: kept for screen
+   readers and the heading outline, hidden on screen. */
+:is(.woocommerce, .woocommerce-page) div.product .woocommerce-tabs :is(.woocommerce-Tabs-panel--description, .woocommerce-Tabs-panel--additional_information) > h2:first-child {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+/* Price filter widget: with JavaScript, WooCommerce hides the two price inputs and shows the slider after the
+   page has painted; doing the same from the first paint keeps the widget's height, so nothing shifts. If the
+   slider never starts (its script failed or was blocked), the inputs come back after a few seconds so the
+   filter still works; once the slider has started (.ui-slider) WooCommerce keeps them hidden itself. */
+.fold-js .widget_price_filter .price_slider:not(.ui-slider) + .price_slider_amount :is(input#min_price, input#max_price) {
+	animation: fold-price-input-wait 6s step-end;
+}
+
+/* An animation hides them, not a display rule: an element that is display: none runs no animation, so it could
+   never come back. Browsers without animatable display show the inputs until WooCommerce hides them. */
+@keyframes fold-price-input-wait {
+	from,
+	to {
+		display: none;
+	}
+}
+
+.fold-js .widget_price_filter .price_slider[style*="display:none"],
+.fold-js .widget_price_filter .price_slider[style*="display: none"] {
+	display: block !important;
+	height: 0.5em;
 }

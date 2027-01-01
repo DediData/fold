@@ -302,6 +302,12 @@ msgstr "رنگ اصلی قالب در حالت روشن"
 msgid "Primary Theme Color for Dark Mode"
 msgstr "رنگ اصلی قالب در حالت تیره"
 
+msgid "Use exact primary color (may reduce contrast)"
+msgstr "استفاده از رنگ اصلی دقیق (ممکن است خوانایی را کم کند)"
+
+msgid "By default, links and buttons use the nearest shade of the primary color that is easy to read (WCAG AA contrast). Check this to use the exact color everywhere."
+msgstr "به طور پیش‌فرض، پیوندها و دکمه‌ها نزدیک‌ترین طیف رنگ اصلی را به کار می‌برند که به آسانی خوانده می‌شود (کنتراست WCAG AA). با زدن این گزینه، رنگ دقیق همه‌جا به کار می‌رود."
+
 msgid "Select Theme"
 msgstr "انتخاب حالت رنگ"
 

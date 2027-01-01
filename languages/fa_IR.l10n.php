@@ -97,6 +97,8 @@ return array (
     'Search Results for: %s' => 'نتایج جستجو برای: %s',
     'Primary Theme Color for Light Mode' => 'رنگ اصلی قالب در حالت روشن',
     'Primary Theme Color for Dark Mode' => 'رنگ اصلی قالب در حالت تیره',
+    'Use exact primary color (may reduce contrast)' => 'استفاده از رنگ اصلی دقیق (ممکن است خوانایی را کم کند)',
+    'By default, links and buttons use the nearest shade of the primary color that is easy to read (WCAG AA contrast). Check this to use the exact color everywhere.' => 'به طور پیش‌فرض، پیوندها و دکمه‌ها نزدیک‌ترین طیف رنگ اصلی را به کار می‌برند که به آسانی خوانده می‌شود (کنتراست WCAG AA). با زدن این گزینه، رنگ دقیق همه‌جا به کار می‌رود.',
     'Select Theme' => 'انتخاب حالت رنگ',
     'Using this option you can change the theme colors' => 'با این گزینه رنگ‌های قالب را تغییر دهید',
     'Default Light - User Switchable' => 'پیش‌فرض روشن، قابل تغییر توسط کاربر',

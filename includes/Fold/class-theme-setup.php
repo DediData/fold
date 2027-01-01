@@ -211,7 +211,7 @@ final class Theme_Setup {
 
 		// Add theme support for Custom Logo.
 		// https://make.wordpress.org/core/2016/03/10/custom-logo/
-		// https://codex.wordpress.org/Theme_Logo
+		// https://codex.wordpress.org/Theme_Logo.
 		add_theme_support(
 			'custom-logo',
 			array(
@@ -221,7 +221,6 @@ final class Theme_Setup {
 				'flex-height' => false,
 				// Classes(s) of elements to hide.
 				// It can pass an array of class names here for all elements constituting header text that could be replaced by a logo.
-				// 'header-text' => array( 'site-title', 'site-description' ),
 			)
 		);
 
@@ -284,65 +283,78 @@ final class Theme_Setup {
 	/**
 	 * Solid primary button colors for one color mode (ADR-0088): the primary as background, hover and
 	 * active shades (darker in light mode, lighter in dark mode) and the text color, white or near-black,
-	 * whichever keeps the higher contrast on all three backgrounds.
+	 * whichever keeps the higher contrast on all three backgrounds. With `$accessible` (ADR-0125), when that text
+	 * color stays below WCAG AA (4.5:1) on any of them, the background moves to the nearest shade that reaches it
+	 * (darker under white text, lighter under dark text) and the hover/active shades continue in that direction.
 	 *
-	 * @param string $hex  Sanitized six-digit primary color (`#rrggbb`).
-	 * @param bool   $dark Whether the colors are for dark mode.
+	 * @param string $hex        Sanitized six-digit primary color (`#rrggbb`).
+	 * @param bool   $dark       Whether the colors are for dark mode.
+	 * @param bool   $accessible Whether the background may move to an accessible shade.
 	 * @return array<string, string> Keys bg, hover, active (hex), text (hex), rgb (`r, g, b` of the background).
 	 */
-	public static function primary_button_colors( string $hex, bool $dark ): array {
-		$rgb    = array_map( 'hexdec', str_split( ltrim( $hex, '#' ), 2 ) );
+	public static function primary_button_colors( string $hex, bool $dark, bool $accessible = false ): array {
+		$rgb    = Color::rgb( $hex );
 		$target = $dark ? 255 : 0;
-		$mix    = static function ( float $amount ) use ( $rgb, $target ): array {
-			return array_map(
-				static function ( $channel ) use ( $amount, $target ): int {
-					return (int) round( $channel + ( $target - $channel ) * $amount );
-				},
-				$rgb
-			);
-		};
 		$shades = array(
 			'bg'     => $rgb,
-			'hover'  => $mix( 0.15 ),
-			'active' => $mix( 0.25 ),
+			'hover'  => Color::mix( $rgb, $target, 0.15 ),
+			'active' => Color::mix( $rgb, $target, 0.25 ),
 		);
-		$luminance = static function ( array $color ): float {
-			$linear = array_map(
-				static function ( $channel ): float {
-					$channel /= 255;
-					return $channel <= 0.04045 ? $channel / 12.92 : ( ( $channel + 0.055 ) / 1.055 ) ** 2.4;
-				},
-				$color
-			);
-			return 0.2126 * $linear[0] + 0.7152 * $linear[1] + 0.0722 * $linear[2];
-		};
-		$worst = static function ( array $text ) use ( $shades, $luminance ): float {
-			$text_l = $luminance( $text );
+		$worst  = static function ( array $text ) use ( &$shades ): float {
 			$ratios = array_map(
-				static function ( $shade ) use ( $luminance, $text_l ): float {
-					$shade_l = $luminance( $shade );
-					return ( max( $shade_l, $text_l ) + 0.05 ) / ( min( $shade_l, $text_l ) + 0.05 );
+				static function ( $shade ) use ( $text ): float {
+					return Color::contrast( $shade, $text );
 				},
 				$shades
 			);
 			return (float) min( $ratios );
 		};
-		$white = array( 255, 255, 255 );
-		$ink   = array( 17, 20, 24 );
-		$text  = $worst( $white ) >= $worst( $ink ) ? $white : $ink;
-		$hexes = array_map(
-			static function ( array $color ): string {
-				return vsprintf( '#%02x%02x%02x', $color );
-			},
-			$shades
-		);
+		$white  = array( 255, 255, 255 );
+		$ink    = array( 17, 20, 24 );
+		$text   = $worst( $white ) >= $worst( $ink ) ? $white : $ink;
+		if ( $accessible && $worst( $text ) < Color::AA ) {
+			$away   = $white === $text ? 0 : 255;
+			$bg     = Color::shade_for_contrast( $rgb, array( $text ), $away );
+			$shades = array(
+				'bg'     => $bg,
+				'hover'  => Color::mix( $bg, $away, 0.15 ),
+				'active' => Color::mix( $bg, $away, 0.25 ),
+			);
+		}
 		return array(
-			'bg'     => $hexes['bg'],
-			'hover'  => $hexes['hover'],
-			'active' => $hexes['active'],
-			'text'   => vsprintf( '#%02x%02x%02x', $text ),
-			'rgb'    => implode( ', ', $rgb ),
+			'bg'     => Color::hex( $shades['bg'] ),
+			'hover'  => Color::hex( $shades['hover'] ),
+			'active' => Color::hex( $shades['active'] ),
+			'text'   => Color::hex( $text ),
+			'rgb'    => implode( ', ', $shades['bg'] ),
 		);
+	}
+
+	/**
+	 * Primary color for links and other text of one color mode (ADR-0125): the nearest shade (darker in light
+	 * mode, lighter in dark mode) with WCAG AA contrast on the page surface (white, or the dark body color),
+	 * or the exact color when the owner chose it or it already passes.
+	 *
+	 * @param string $hex  Sanitized six-digit primary color (`#rrggbb`).
+	 * @param bool   $dark Whether the color is for dark mode.
+	 * @param string $on   Surface color (`#rrggbb`); defaults to white (light) or #212529 (dark).
+	 * @return string `#rrggbb`.
+	 */
+	public static function primary_text_color( string $hex, bool $dark, string $on = '' ): string {
+		if ( self::exact_primary_color() ) {
+			return $hex;
+		}
+		$surface = '' !== $on ? $on : ( $dark ? '#212529' : '#ffffff' );
+		return Color::hex( Color::shade_for_contrast( Color::rgb( $hex ), array( Color::rgb( $surface ) ), $dark ? 255 : 0 ) );
+	}
+
+	/**
+	 * Whether the owner asked for the exact primary color everywhere (Customizer → Colors, ADR-0125).
+	 *
+	 * @return bool
+	 */
+	public static function exact_primary_color(): bool {
+		return (bool) get_theme_mod( 'fold_exact_primary_color', false );
 	}
 
 	/**
@@ -372,6 +384,18 @@ final class Theme_Setup {
 
 		$dark_primary_hex = self::primary_color( 'dark' );
 		list( $dark_primary_r, $dark_primary_g, $dark_primary_b ) = sscanf( $dark_primary_hex, '#%02x%02x%02x' );
+
+		// Accessible shades for text and solid backgrounds (ADR-0125); the exact colors stay for fills and borders.
+		$accessible     = ! self::exact_primary_color();
+		$light_text_hex = self::primary_text_color( $light_primary_hex, false );
+		$dark_text_hex  = self::primary_text_color( $dark_primary_hex, true );
+		$buttons        = array(
+			'light' => self::primary_button_colors( $light_primary_hex, false, $accessible ),
+			'dark'  => self::primary_button_colors( $dark_primary_hex, true, $accessible ),
+		);
+		// Links on the light menu bars (#f8f9fa): the darker shade #0a58ca for the default color (ADR-0023),
+		// otherwise the nearest accessible shade when it differs from the link color.
+		$menu_link_hex = '#0d6efd' === strtolower( $light_primary_hex ) ? '#0a58ca' : ( $accessible ? self::primary_text_color( $light_primary_hex, false, '#f8f9fa' ) : '' );
 
 		// $style = isset( $color ) ? "background-color: #$color !important;" : '';
 		$style = '';
@@ -412,11 +436,15 @@ final class Theme_Setup {
 				--fold-light-primary-rgb: <?php echo esc_html( strval( $light_primary_r ) ); ?>, <?php echo esc_html( strval( $light_primary_g ) ); ?>, <?php echo esc_html( strval( $light_primary_b ) ); ?>;
 				--fold-dark-primary-hex: <?php echo esc_html( trim( $dark_primary_hex ) ); ?>;
 				--fold-dark-primary-rgb: <?php echo esc_html( strval( $dark_primary_r ) ); ?>, <?php echo esc_html( strval( $dark_primary_g ) ); ?>, <?php echo esc_html( strval( $dark_primary_b ) ); ?>;
+				--fold-light-primary-text: <?php echo esc_html( $light_text_hex ); ?>;
+				--fold-light-primary-text-rgb: <?php echo esc_html( implode( ', ', Color::rgb( $light_text_hex ) ) ); ?>;
+				--fold-dark-primary-text: <?php echo esc_html( $dark_text_hex ); ?>;
+				--fold-dark-primary-text-rgb: <?php echo esc_html( implode( ', ', Color::rgb( $dark_text_hex ) ) ); ?>;
 			}
 			:root, [data-bs-theme=light],[data-bs-theme=dark] {
 				<?php
 				if ( '#ffffff' !== $color ) {
-					// Body Background Color
+					// Body Background Color.
 					?>
 				--bs-body-bg: <?php echo esc_html( $color ); ?> !important;
 					<?php
@@ -425,49 +453,50 @@ final class Theme_Setup {
 			}
 
 			[data-bs-theme=light] {
+				--fold-primary-text: var(--fold-light-primary-text);
 				--bs-primary: var(--fold-light-primary-hex) !important;
-				--bs-link-color:var(--fold-light-primary-hex) !important;
-				--bs-link-hover-color: var(--fold-light-primary-hex) !important;
-				--bs-nav-link-hover-color: var(--fold-light-primary-hex) !important;
+				--bs-link-color: var(--fold-light-primary-text) !important;
+				--bs-link-hover-color: var(--fold-light-primary-text) !important;
+				--bs-nav-link-hover-color: var(--fold-light-primary-text) !important;
 				--bs-pagination-active-bg: var(--fold-light-primary-hex) !important;
 
 				--bs-primary-rgb: var(--fold-light-primary-rgb) !important;
-				--bs-link-color-rgb: var(--fold-light-primary-rgb) !important;
-				--bs-link-hover-color-rgb: var(--fold-light-primary-rgb) !important;
+				--bs-link-color-rgb: var(--fold-light-primary-text-rgb) !important;
+				--bs-link-hover-color-rgb: var(--fold-light-primary-text-rgb) !important;
 			}
 			[data-bs-theme=dark] {
+				--fold-primary-text: var(--fold-dark-primary-text);
 				--bs-primary: var(--fold-dark-primary-hex) !important;
-				--bs-link-color: var(--fold-dark-primary-hex) !important;
-				--bs-link-hover-color: var(--fold-dark-primary-hex) !important;
-				--bs-nav-link-hover-color: var(--fold-dark-primary-hex) !important;
+				--bs-link-color: var(--fold-dark-primary-text) !important;
+				--bs-link-hover-color: var(--fold-dark-primary-text) !important;
+				--bs-nav-link-hover-color: var(--fold-dark-primary-text) !important;
 				--bs-pagination-active-bg: var(--fold-dark-primary-hex) !important;
 
 				--bs-primary-rgb: var(--fold-dark-primary-rgb) !important;
-				--bs-link-color-rgb: var(--fold-dark-primary-rgb) !important;
-				--bs-link-hover-color-rgb: var(--fold-dark-primary-rgb) !important;
+				--bs-link-color-rgb: var(--fold-dark-primary-text-rgb) !important;
+				--bs-link-hover-color-rgb: var(--fold-dark-primary-text-rgb) !important;
 			}
 			[data-bs-theme=light] .btn-outline-primary {
 				--bs-btn-border-color: var(--fold-light-primary-hex) !important;
-				--bs-btn-color: var(--fold-light-primary-hex) !important;
+				--bs-btn-color: var(--fold-light-primary-text) !important;
 				--bs-btn-hover-bg: var(--fold-light-primary-hex) !important;
 				--bs-btn-hover-border-color: var(--fold-light-primary-hex) !important;
 				--bs-btn-active-border-color: var(--fold-light-primary-hex) !important;
-				--bs-btn-disabled-color: var(--fold-light-primary-hex) !important;
+				--bs-btn-disabled-color: var(--fold-light-primary-text) !important;
 				--bs-btn-disabled-border-color: var(--fold-light-primary-hex) !important;
 			}
 			[data-bs-theme=dark] .btn-outline-primary {
 				--bs-btn-border-color: var(--fold-dark-primary-hex) !important;
-				--bs-btn-color: var(--fold-dark-primary-hex) !important;
+				--bs-btn-color: var(--fold-dark-primary-text) !important;
 				--bs-btn-hover-bg: var(--fold-dark-primary-hex) !important;
 				--bs-btn-hover-border-color: var(--fold-dark-primary-hex) !important;
 				--bs-btn-active-border-color: var(--fold-dark-primary-hex) !important;
-				--bs-btn-disabled-color: var(--fold-dark-primary-hex) !important;
+				--bs-btn-disabled-color: var(--fold-dark-primary-text) !important;
 				--bs-btn-disabled-border-color: var(--fold-dark-primary-hex) !important;
 			}
 			<?php
 			// Solid primary buttons follow the primary color (ADR-0088); no !important, so later child theme or Additional CSS rules win.
-			foreach ( array( 'light' => $light_primary_hex, 'dark' => $dark_primary_hex ) as $button_mode => $button_hex ) {
-				$button = self::primary_button_colors( $button_hex, 'dark' === $button_mode );
+			foreach ( $buttons as $button_mode => $button ) {
 				?>
 			[data-bs-theme=<?php echo esc_html( $button_mode ); ?>] .btn-primary {
 				--bs-btn-color: <?php echo esc_html( $button['text'] ); ?>;
@@ -485,20 +514,46 @@ final class Theme_Setup {
 				--bs-btn-disabled-border-color: <?php echo esc_html( $button['bg'] ); ?>;
 			}
 			[data-bs-theme=<?php echo esc_html( $button_mode ); ?>] {
+				--fold-primary-btn-bg: <?php echo esc_html( $button['bg'] ); ?>;
 				--fold-primary-btn-color: <?php echo esc_html( $button['text'] ); ?>;
 				--fold-primary-btn-hover-bg: <?php echo esc_html( $button['hover'] ); ?>;
 				--fold-primary-btn-active-bg: <?php echo esc_html( $button['active'] ); ?>;
 			}
 				<?php
+				if ( $accessible ) {
+					// Filled states of outline buttons use the accessible button colors.
+					?>
+			[data-bs-theme=<?php echo esc_html( $button_mode ); ?>] .btn-outline-primary {
+				--bs-btn-hover-color: <?php echo esc_html( $button['text'] ); ?> !important;
+				--bs-btn-hover-bg: <?php echo esc_html( $button['bg'] ); ?> !important;
+				--bs-btn-hover-border-color: <?php echo esc_html( $button['bg'] ); ?> !important;
+				--bs-btn-active-color: <?php echo esc_html( $button['text'] ); ?> !important;
+				--bs-btn-active-bg: <?php echo esc_html( $button['bg'] ); ?> !important;
+				--bs-btn-active-border-color: <?php echo esc_html( $button['bg'] ); ?> !important;
+			}
+					<?php
+				}
 			}
 			?>
 			[data-bs-theme=light] .pagination {
+				<?php if ( $accessible ) : ?>
+				--bs-pagination-active-color: <?php echo esc_html( $buttons['light']['text'] ); ?> !important;
+				--bs-pagination-active-border-color: <?php echo esc_html( $buttons['light']['bg'] ); ?> !important;
+				--bs-pagination-active-bg: <?php echo esc_html( $buttons['light']['bg'] ); ?> !important;
+				<?php else : ?>
 				--bs-pagination-active-border-color: var(--fold-light-primary-hex) !important;
 				--bs-pagination-active-bg: var(--fold-light-primary-hex) !important;
+				<?php endif; ?>
 			}
 			[data-bs-theme=dark] .pagination {
+				<?php if ( $accessible ) : ?>
+				--bs-pagination-active-color: <?php echo esc_html( $buttons['dark']['text'] ); ?> !important;
+				--bs-pagination-active-border-color: <?php echo esc_html( $buttons['dark']['bg'] ); ?> !important;
+				--bs-pagination-active-bg: <?php echo esc_html( $buttons['dark']['bg'] ); ?> !important;
+				<?php else : ?>
 				--bs-pagination-active-border-color: var(--fold-dark-primary-hex) !important;
 				--bs-pagination-active-bg: var(--fold-dark-primary-hex) !important;
+				<?php endif; ?>
 			}
 			[data-bs-theme=light] .form-control:focus {
 				border-color: var(--fold-light-primary-hex) !important;
@@ -507,14 +562,14 @@ final class Theme_Setup {
 				border-color: var(--fold-dark-primary-hex) !important;
 			}
 			<?php
-			if ( '#0d6efd' === strtolower( $light_primary_hex ) ) {
-				// The default link color has 4.27:1 contrast on the light menu bars (#f8f9fa); use the darker shade there (WCAG AA 4.5:1).
+			if ( '' !== $menu_link_hex && strtolower( $menu_link_hex ) !== strtolower( $light_text_hex ) ) {
+				// Links on the light menu bars (#f8f9fa) reach WCAG AA 4.5:1 (ADR-0023, ADR-0125).
 				?>
 			[data-bs-theme=light] #top-menu,
 			[data-bs-theme=light] #no-header-top-menu,
 			[data-bs-theme=light] #header-menu {
-				--bs-link-color: #0a58ca;
-				--bs-link-color-rgb: 10, 88, 202;
+				--bs-link-color: <?php echo esc_html( $menu_link_hex ); ?>;
+				--bs-link-color-rgb: <?php echo esc_html( implode( ', ', Color::rgb( $menu_link_hex ) ) ); ?>;
 			}
 				<?php
 			}
@@ -592,58 +647,25 @@ final class Theme_Setup {
 	}
 
 	/**
-	 * Prints title
+	 * Prints the header caption title. Kept for backward compatibility; the implementation is
+	 * `Template_Tags::print_title()`.
 	 *
-	 * @return void Return
+	 * @deprecated 5.68.0 Use \Fold\Template_Tags::print_title().
+	 * @return void
 	 */
 	public static function print_title(): void {
-		if ( is_archive() ) {
-			$archive_title = get_the_archive_title();
-			$strpos_colon  = strpos( $archive_title, ':' );
-			$strpos_colon  = false !== $strpos_colon ? $strpos_colon : 0;
-			$archive_title = wp_strip_all_tags( str_replace( substr( $archive_title, 0, $strpos_colon + 1 ), '', $archive_title ) );
-			?>
-			<h1 class="page-title"><?php echo esc_html( $archive_title ); ?></h1>
-			<?php
-		} elseif ( is_tag() ) {
-			?>
-			<h1 class="page-title"><?php single_tag_title(); ?></h1>
-			<?php
-		} elseif ( ! is_archive() && ! is_tag() ) {
-			?>
-			<h1 class="page-title"><?php echo esc_html( trim( get_the_title() ) ); ?></h1>
-			<?php
-		}
+		Template_Tags::print_title();
 	}
 
 	/**
-	 * Get the post icon
+	 * Post format and sticky icons. Kept for backward compatibility; the implementation is
+	 * `Template_Tags::get_post_icon()`.
 	 *
-	 * @return string Return
+	 * @deprecated 5.68.0 Use \Fold\Template_Tags::get_post_icon().
+	 * @return string
 	 */
 	public static function get_post_icon(): string {
-		$sticky         = is_sticky() ? '<i class="sticky-icon me-1 fas fa-thumb-tack"></i>' : '';
-		$post_type_icon = '';
-		if ( 'image' === get_post_format() ) {
-			$post_type_icon = '<i class="fas fa-image fa-fw me-1" aria-hidden="true"></i>';
-		} elseif ( 'gallery' === get_post_format() ) {
-			$post_type_icon = '<i class="fas fa-images fa-fw me-1" aria-hidden="true"></i>';
-		} elseif ( 'video' === get_post_format() ) {
-			$post_type_icon = '<i class="fas fa-video fa-fw me-1" aria-hidden="true"></i>';
-		} elseif ( 'audio' === get_post_format() ) {
-			$post_type_icon = '<i class="fas fa-file-audio fa-fw me-1" aria-hidden="true"></i>';
-		} elseif ( 'chat' === get_post_format() ) {
-			$post_type_icon = '<i class="fas fa-comment fa-fw me-1" aria-hidden="true"></i>';
-		} elseif ( 'status' === get_post_format() ) {
-			$post_type_icon = '<i class="fas fa-info-circle fa-fw me-1" aria-hidden="true"></i>';
-		} elseif ( 'link' === get_post_format() ) {
-			$post_type_icon = '<i class="fas fa-link fa-fw me-1" aria-hidden="true"></i>';
-		} elseif ( 'quote' === get_post_format() ) {
-			$post_type_icon = '<i class="fas fa-quote-right fa-fw me-1" aria-hidden="true"></i>';
-		} elseif ( 'aside' === get_post_format() ) {
-			$post_type_icon = '<i class="fas fa-sticky-note fa-fw me-1" aria-hidden="true"></i>';
-		}
-		return $sticky . $post_type_icon;
+		return Template_Tags::get_post_icon();
 	}
 
 	/**
@@ -670,7 +692,7 @@ final class Theme_Setup {
 	public static function comments_pagination( $args = array() ): void {
 		$navigation   = '';
 		$args['echo'] = false;
-		$links = paginate_comments_links( $args );
+		$links        = paginate_comments_links( $args );
 		if ( isset( $links ) && is_string( $links ) ) {
 			$navigation = _navigation_markup( $links, 'comments-pagination', '' );
 		}
@@ -679,7 +701,6 @@ final class Theme_Setup {
 		$navigation = str_replace( '<li>', '<li class="page-item">', $navigation );
 		$navigation = str_replace( 'page-numbers', 'page-link', $navigation );
 		$navigation = str_replace( ' current', ' active', $navigation );
-		// var_dump($navigation); die();
 		echo wp_kses_post( $navigation );
 	}
 
@@ -768,7 +789,7 @@ final class Theme_Setup {
 			$date_w3c,
 			$the_date
 		);
-		$wpp_settings = $GLOBALS['wpp_settings'] ?? array();
+		$wpp_settings   = $GLOBALS['wpp_settings'] ?? array();
 		if (
 			is_array( $active_plugins ) &&
 			in_array( 'wp-parsidate/wp-parsidate.php', $active_plugins, true ) &&

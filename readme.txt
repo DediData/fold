@@ -17,7 +17,7 @@ Key features:
 
 * Light and dark modes with a switch your visitors can use, plus a primary color for each mode.
 * RTL and Persian ready: mirrored layouts, the bundled Vazirmatn font for Persian and Arabic text, fonts chosen by the site language, Persian dates with the WP-Parsidate plugin, and a complete Persian (fa_IR) translation.
-* Accessibility-ready: a skip link, visible keyboard focus, menus and popups that work with the keyboard, and motion effects that respect the visitor's reduced-motion setting.
+* Accessibility-ready: a skip link, visible keyboard focus, menus and popups that work with the keyboard, links and buttons that keep your primary color readable (WCAG AA contrast), and motion effects that respect the visitor's reduced-motion setting.
 * Lightweight: styles and scripts load only where they are used, the full Font Awesome only on pages that need it, and the first image loads early while the rest load lazily.
 * Clean, semantic HTML5 with one main heading per page, responsive images and a breadcrumb trail above or below the content.
 * Comfortable reading: type sized for Persian and Latin scripts, styled tables, code and quotes, and an image lightbox with captions, keyboard and touch support.
@@ -100,6 +100,9 @@ MIT License
 https://github.com/lokesh/lightbox2
 
 == Changelog ==
+
+= 5.68.0 =
+* Redesign phase 1: no layout shift from the footer on wide screens, the right header title on search, blog and 404 pages, RTL pagination arrow fixed, links and buttons keep the primary color readable (WCAG AA) by default with a Customizer switch for the exact color, phone slider controls, readable footer prices, nothing over the open phone menu, shorter listing images, price filter fallback, design tokens (ADR-0125) (#773).
 
 = 5.67.1 =
 * Fixed: on product pages the summary that stays in view beside the gallery no longer slides over the description tabs, upsells and related products while scrolling; the gallery and summary now share one row wrapper printed on WooCommerce hooks (no template override) (#772).

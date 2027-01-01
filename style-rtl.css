@@ -1382,6 +1382,14 @@ a i {
 	object-fit: cover;
 }
 
+/* Listing images (blog, archives, search) keep their shape but never grow taller than most of the screen:
+   a portrait image no longer fills a phone screen (ADR-0125). */
+:is(.blog, .archive, .search) .featured-image .entry-header-image {
+	width: auto;
+	height: auto;
+	max-height: min(28rem, 70vh);
+}
+
 .thumbnails-mode .entry-header-image {
 	border-radius: 6px;
 	max-width: 100%;
@@ -1749,16 +1757,17 @@ a i {
 	background-position: top;
 }
 
-/* The fixed "curtain" footer needs dedidata.js to give #wrapper a bottom margin of the footer's height;
-   without JavaScript it stays in the flow, else it is hidden behind the page (ADR-0117). */
+/* The "curtain" footer (ADR-0117, ADR-0125): the footer stays in the flow until dedidata.js has measured it and
+   adds `.fold-footer-curtain` when it fits the viewport; it then sticks to the bottom behind the page, which
+   slides away to reveal it. Sticky (not fixed) keeps its place in the flow, so turning the curtain on or off and
+   later footer height changes cause no layout shift and #wrapper needs no bottom margin. */
 @media screen and (min-width: 1024px) {
 
-	.fold-js #page-footer {
-		position: fixed;
+	.fold-js #page-footer.fold-footer-curtain {
+		position: sticky;
 		bottom: 0;
 		z-index: -1;
-		right: 0;
-		left: 0;
+		margin-top: 0;
 	}
 
 }
@@ -2395,6 +2404,30 @@ textarea[dir="auto"]:placeholder-shown {
 #HeaderCarousel .carousel-rotation-control:hover,
 #HeaderCarousel .carousel-rotation-control:focus-visible {
 	opacity: 1;
+}
+
+/* Phones (ADR-0125): the previous/next buttons become two small round buttons at the bottom corners and the
+   pause button sits between them, so none of them lies under the header bar's buttons; swiping still works. */
+@media screen and (max-width: 767.98px) {
+
+	#HeaderCarousel :is(.carousel-control-prev, .carousel-control-next) {
+		top: auto;
+		bottom: 0;
+		width: 2.75rem;
+		height: 2.75rem;
+		margin: 0.25rem;
+	}
+
+	#HeaderCarousel :is(.carousel-control-prev-icon, .carousel-control-next-icon) {
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+
+	#HeaderCarousel .carousel-rotation-control {
+		left: 50%;
+		transform: translateX(-50%);
+	}
+
 }
 
 /* Dark mode: Bootstrap's secondary outline text (#6c757d) is 3.3:1 on the dark body; use the

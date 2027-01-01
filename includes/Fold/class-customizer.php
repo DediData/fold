@@ -57,7 +57,7 @@ final class Customizer {
 		$wp_customize->add_setting(
 			'light_primary_color',
 			array(
-				// Default setting/value to save
+				// Default setting/value to save.
 				'default'           => '#0d6efd',
 				// Is this an 'option' or a 'theme_mod'?
 				'type'              => 'theme_mod',
@@ -66,7 +66,6 @@ final class Customizer {
 				'transport'         => 'refresh',
 				'sanitize_callback' => 'sanitize_hex_color',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
-				// 'transport'      => 'postMessage',
 			)
 		);
 
@@ -86,7 +85,7 @@ final class Customizer {
 		$wp_customize->add_setting(
 			'dark_primary_color',
 			array(
-				// Default setting/value to save
+				// Default setting/value to save.
 				'default'           => '#3090ff',
 				// Is this an 'option' or a 'theme_mod'?
 				'type'              => 'theme_mod',
@@ -95,7 +94,6 @@ final class Customizer {
 				'transport'         => 'refresh',
 				'sanitize_callback' => 'sanitize_hex_color',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
-				// 'transport'      => 'postMessage',
 			)
 		);
 
@@ -112,11 +110,35 @@ final class Customizer {
 			)
 		);
 
+		// Accessible primary shades (ADR-0125): links, outline buttons and solid button backgrounds use the nearest
+		// shade of the primary color with WCAG AA contrast unless the owner asks for the exact color.
 		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			'fold_exact_primary_color',
+			array(
+				'default'           => false,
+				'type'              => 'theme_mod',
+				'capability'        => 'edit_theme_options',
+				'transport'         => 'refresh',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_checkbox',
+			)
+		);
+
+		$wp_customize->add_control(
+			'fold_exact_primary_color',
+			array(
+				'section'     => 'colors',
+				'priority'    => 11,
+				'type'        => 'checkbox',
+				'label'       => esc_html__( 'Use exact primary color (may reduce contrast)', 'fold' ),
+				'description' => esc_html__( 'By default, links and buttons use the nearest shade of the primary color that is easy to read (WCAG AA contrast). Check this to use the exact color everywhere.', 'fold' ),
+			)
+		);
+
+		$wp_customize->add_setting(
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'bootstrap_theme',
 			array(
-				// Default setting/value to save
+				// Default setting/value to save.
 				'default'           => 'light',
 				// Is this an 'option' or a 'theme_mod'?
 				'type'              => 'theme_mod',
@@ -124,7 +146,6 @@ final class Customizer {
 				'capability'        => 'edit_theme_options',
 				'sanitize_callback' => '\Fold\Customizer::sanitize_bootstrap_theme',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
-				// 'transport'      => 'postMessage',
 			)
 		);
 
@@ -134,19 +155,19 @@ final class Customizer {
 		*/
 		$wp_customize->add_control(
 			new \WP_Customize_Control(
-				// Pass the $wp_customize object (required)
+				// Pass the $wp_customize object (required).
 				$wp_customize,
-				// Set a unique ID for the control
+				// Set a unique ID for the control.
 				'bootstrap_theme',
 				array(
-					// Admin-visible name of the control
+					// Admin-visible name of the control.
 					'label'       => esc_html__( 'Select Theme', 'fold' ),
 					'description' => esc_html__( 'Using this option you can change the theme colors', 'fold' ),
-					// Which setting to load and manipulate (serialized is okay)
+					// Which setting to load and manipulate (serialized is okay).
 					'setting'     => 'bootstrap_theme',
-					// Determines the order this control appears in for the specified section
+					// Determines the order this control appears in for the specified section.
 					'priority'    => 9,
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 					'section'     => 'colors',
 					'type'        => 'select',
 					'choices'     => array(
@@ -162,22 +183,22 @@ final class Customizer {
 		$wp_customize->add_section(
 			'fold-options',
 			array(
-				// Visible title of section
+				// Visible title of section.
 				'title'       => esc_html__( 'Theme Options', 'fold' ),
-				// Determines what order this appears in
+				// Determines what order this appears in.
 				'priority'    => 20,
-				// Capability needed to tweak
+				// Capability needed to tweak.
 				'capability'  => 'edit_theme_options',
-				// Descriptive tooltip
+				// Descriptive tooltip.
 				'description' => esc_html__( 'Allows you to customize settings for Theme.', 'fold' ),
 			)
 		);
 
 		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'menu_mode',
 			array(
-				// Default setting/value to save
+				// Default setting/value to save.
 				'default'           => 'mega-menu',
 				// Is this an 'option' or a 'theme_mod'?
 				'type'              => 'theme_mod',
@@ -185,7 +206,6 @@ final class Customizer {
 				'capability'        => 'edit_theme_options',
 				'sanitize_callback' => '\Fold\Customizer::sanitize_menu_mode',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
-				// 'transport'      => 'postMessage',
 			)
 		);
 
@@ -195,19 +215,19 @@ final class Customizer {
 		*/
 		$wp_customize->add_control(
 			new \WP_Customize_Control(
-				// Pass the $wp_customize object (required)
+				// Pass the $wp_customize object (required).
 				$wp_customize,
-				// Set a unique ID for the control
+				// Set a unique ID for the control.
 				'menu_mode',
 				array(
-					// Admin-visible name of the control
+					// Admin-visible name of the control.
 					'label'       => esc_html__( 'Select Menu Mode', 'fold' ),
 					'description' => esc_html__( 'Using this option you can change the menu mode', 'fold' ),
-					// Which setting to load and manipulate (serialized is okay)
+					// Which setting to load and manipulate (serialized is okay).
 					'setting'     => 'menu_mode',
-					// Determines the order this control appears in for the specified section
+					// Determines the order this control appears in for the specified section.
 					'priority'    => 10,
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 					'section'     => 'fold-options',
 					'type'        => 'select',
 					'choices'     => array(
@@ -221,10 +241,10 @@ final class Customizer {
 		// Shows the count a statistics plugin records; the theme tracks nothing (ADR-0065).
 		if ( Template_Tags::visit_count_available() ) {
 			$wp_customize->add_setting(
-				// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+				// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 				'display_visits',
 				array(
-					// Default setting/value to save
+					// Default setting/value to save.
 					'default'           => true,
 					// Is this an 'option' or a 'theme_mod'?
 					'type'              => 'theme_mod',
@@ -246,20 +266,20 @@ final class Customizer {
 			*/
 			$wp_customize->add_control(
 				new \WP_Customize_Control(
-					// Pass the $wp_customize object (required)
+					// Pass the $wp_customize object (required).
 					$wp_customize,
-					// Set a unique ID for the control
+					// Set a unique ID for the control.
 					'display_visits',
 					array(
-						// Which setting to load and manipulate (serialized is okay)
+						// Which setting to load and manipulate (serialized is okay).
 						'setting'        => 'display_visits',
 						// Optional. Special permissions for accessing this setting.
 						'capability'     => 'edit_theme_options',
-						// Determines the order this control appears in for the specified section , Default: 10
+						// Determines the order this control appears in for the specified section , Default: 10.
 						'priority'       => 13,
-						// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+						// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 						'section'        => 'fold-options',
-						// Admin-visible name of the control
+						// Admin-visible name of the control.
 						'label'          => esc_html__( 'Display visits?', 'fold' ),
 						'description'    => esc_html__( 'Display number of visits in pages and posts', 'fold' ),
 						// List of custom input attributes for control output, where attribute names are the keys and values are the values.
@@ -272,10 +292,10 @@ final class Customizer {
 						// Additional input types such as 'email', 'url', 'number', 'hidden', and 'date' are supported implicitly. Default 'text'.
 
 						/*
-						'choices'		 => array(
+						'choices'        => array(
 							// List of choices for 'radio' or 'select' type controls
-							'yes'	=> esc_html__( 'Yes', 'fold' ),
-							'no'	=> esc_html__( 'No', 'fold' ),
+							'yes'   => esc_html__( 'Yes', 'fold' ),
+							'no'    => esc_html__( 'No', 'fold' ),
 						),
 						*/
 					)
@@ -284,17 +304,16 @@ final class Customizer {
 		}//end if
 
 		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'popup_window',
 			array(
-				// Default setting/value to save
+				// Default setting/value to save.
 				'default'           => 'no',
 				// Is this an 'option' or a 'theme_mod'?
 				'type'              => 'theme_mod',
 				// Optional. Special permissions for accessing this setting.
 				'capability'        => 'edit_theme_options',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
-				// 'transport'      => 'postMessage',
 				'sanitize_callback' => '\Fold\Customizer::sanitize_popup_window',
 			)
 		);
@@ -305,19 +324,19 @@ final class Customizer {
 		*/
 		$wp_customize->add_control(
 			new \WP_Customize_Control(
-				// Pass the $wp_customize object (required)
+				// Pass the $wp_customize object (required).
 				$wp_customize,
-				// Set a unique ID for the control
+				// Set a unique ID for the control.
 				'popup_window',
 				array(
-					// Admin visible name of the control
+					// Admin visible name of the control.
 					'label'       => esc_html__( 'Open popup window for admin', 'fold' ),
 					'description' => esc_html__( 'Temporary Open popup window for admin, This is suitable when you are designing something in popup window. Note: You should have a widget in the popup window widget area to appear it in popup window.', 'fold' ),
-					// Which setting to load and manipulate (serialized is okay)
+					// Which setting to load and manipulate (serialized is okay).
 					'setting'     => 'popup_window',
-					// Determines the order this control appears in for the specified section
+					// Determines the order this control appears in for the specified section.
 					'priority'    => 11,
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 					'section'     => 'fold-options',
 					'type'        => 'select',
 					'choices'     => array(
@@ -331,19 +350,19 @@ final class Customizer {
 		$wp_customize->add_section(
 			'fold-login-form-options',
 			array(
-				// Visible title of section
+				// Visible title of section.
 				'title'       => esc_html__( 'Popup Login Form', 'fold' ),
-				// Determines what order this appears in
+				// Determines what order this appears in.
 				'priority'    => 22,
-				// Capability needed to tweak
+				// Capability needed to tweak.
 				'capability'  => 'edit_theme_options',
-				// Descriptive tooltip
+				// Descriptive tooltip.
 				'description' => esc_html__( 'Allows you to customize login link and login form.', 'fold' ),
 			)
 		);
 
 		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'display_login_link',
 			array(
 				// Is this an 'option' or a 'theme_mod'?
@@ -363,20 +382,20 @@ final class Customizer {
 
 		$wp_customize->add_control(
 			new \WP_Customize_Control(
-				// Pass the $wp_customize object (required)
+				// Pass the $wp_customize object (required).
 				$wp_customize,
-				// Set a unique ID for the control
+				// Set a unique ID for the control.
 				'display_login_link',
 				array(
-					// Which setting to load and manipulate (serialized is okay)
+					// Which setting to load and manipulate (serialized is okay).
 					'setting'        => 'display_login_link',
 					// Optional. Special permissions for accessing this setting.
 					'capability'     => 'edit_theme_options',
-					// Determines the order this control appears in for the specified section , Default: 10
+					// Determines the order this control appears in for the specified section , Default: 10.
 					'priority'       => 11,
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 					'section'        => 'fold-login-form-options',
-					// Admin-visible name of the control
+					// Admin-visible name of the control.
 					'label'          => esc_html__( 'Display login link?', 'fold' ),
 					'description'    => esc_html__( 'Display a link on top menu for login user', 'fold' ),
 					// List of custom input attributes for control output, where attribute names are the keys and values are the values.
@@ -389,10 +408,10 @@ final class Customizer {
 					// Additional input types such as 'email', 'url', 'number', 'hidden', and 'date' are supported implicitly. Default 'text'.
 
 					/*
-					'choices'			=> array(
+					'choices'           => array(
 						// List of choices for 'radio' or 'select' type controls
-						'yes'	=> esc_html__( 'Yes', 'fold' ),
-						'no'	=> esc_html__( 'No', 'fold' ),
+						'yes'   => esc_html__( 'Yes', 'fold' ),
+						'no'    => esc_html__( 'No', 'fold' ),
 					),
 					*/
 				)
@@ -400,7 +419,7 @@ final class Customizer {
 		);
 
 		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'login_link_text',
 			array(
 				// Is this an 'option' or a 'theme_mod'?
@@ -421,20 +440,20 @@ final class Customizer {
 
 		$wp_customize->add_control(
 			new \WP_Customize_Control(
-				// Pass the $wp_customize object (required)
+				// Pass the $wp_customize object (required).
 				$wp_customize,
-				// Set a unique ID for the control
+				// Set a unique ID for the control.
 				'login_link_text',
 				array(
-					// Which setting to load and manipulate (serialized is okay)
+					// Which setting to load and manipulate (serialized is okay).
 					'setting'        => 'login_link_text',
 					// Optional. Special permissions for accessing this setting.
 					'capability'     => 'edit_theme_options',
-					// Determines the order this control appears in for the specified section , Default: 10
+					// Determines the order this control appears in for the specified section , Default: 10.
 					'priority'       => 12,
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 					'section'        => 'fold-login-form-options',
-					// Admin-visible name of the control
+					// Admin-visible name of the control.
 					'label'          => esc_html__( 'Login link text', 'fold' ),
 					'description'    => esc_html__( 'Please select the login link text', 'fold' ),
 					// List of custom input attributes for control output, where attribute names are the keys and values are the values.
@@ -445,14 +464,14 @@ final class Customizer {
 					// Control type. Core controls include 'text', 'checkbox', 'textarea', 'radio', 'select', and 'dropdown-pages'.
 					'type'           => 'select',
 					// Additional input types such as 'email', 'url', 'number', 'hidden', and 'date' are supported implicitly. Default 'text'.
-					// List of choices for 'radio' or 'select' type controls
+					// List of choices for 'radio' or 'select' type controls.
 					'choices'        => FOLD()::login_link_texts(),
 				)
 			)
 		);
 
 		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'login_form_system',
 			array(
 				// Is this an 'option' or a 'theme_mod'?
@@ -473,20 +492,20 @@ final class Customizer {
 
 		$wp_customize->add_control(
 			new \WP_Customize_Control(
-				// Pass the $wp_customize object (required)
+				// Pass the $wp_customize object (required).
 				$wp_customize,
-				// Set a unique ID for the control
+				// Set a unique ID for the control.
 				'login_form_system',
 				array(
-					// Which setting to load and manipulate (serialized is okay)
+					// Which setting to load and manipulate (serialized is okay).
 					'setting'        => 'login_form_system',
 					// Optional. Special permissions for accessing this setting.
 					'capability'     => 'edit_theme_options',
-					// Determines the order this control appears in for the specified section , Default: 10
+					// Determines the order this control appears in for the specified section , Default: 10.
 					'priority'       => 13,
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 					'section'        => 'fold-login-form-options',
-					// Admin-visible name of the control
+					// Admin-visible name of the control.
 					'label'          => esc_html__( 'Login form system', 'fold' ),
 					'description'    => esc_html__( 'Please select the login form system', 'fold' ),
 					// Not used for 'checkbox', 'radio', 'select', 'textarea', or 'dropdown-pages' control types. Default empty array.
@@ -496,24 +515,23 @@ final class Customizer {
 					// Control type. Core controls include 'text', 'checkbox', 'textarea', 'radio', 'select', and 'dropdown-pages'.
 					'type'           => 'select',
 					// Additional input types such as 'email', 'url', 'number', 'hidden', and 'date' are supported implicitly. Default 'text'.
-					// List of choices for 'radio' or 'select' type controls
+					// List of choices for 'radio' or 'select' type controls.
 					'choices'        => self::login_form_systems(),
 				)
 			)
 		);
 
 		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'display_search_icon',
 			array(
-				// Default setting/value to save
+				// Default setting/value to save.
 				'default'           => 'yes',
 				// Is this an 'option' or a 'theme_mod'?
 				'type'              => 'theme_mod',
 				// Optional. Special permissions for accessing this setting.
 				'capability'        => 'edit_theme_options',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
-				// 'transport'      => 'postMessage',
 				'sanitize_callback' => '\Fold\Customizer::sanitize_yes_no',
 			)
 		);
@@ -524,19 +542,19 @@ final class Customizer {
 		*/
 		$wp_customize->add_control(
 			new \WP_Customize_Control(
-				// Pass the $wp_customize object (required)
+				// Pass the $wp_customize object (required).
 				$wp_customize,
-				// Set a unique ID for the control
+				// Set a unique ID for the control.
 				'display_search_icon',
 				array(
-					// Admin visible name of the control
+					// Admin visible name of the control.
 					'label'       => esc_html__( 'Display search icon', 'fold' ),
 					'description' => esc_html__( 'Display search icon on top menu bar', 'fold' ),
-					// Which setting to load and manipulate (serialized is okay)
+					// Which setting to load and manipulate (serialized is okay).
 					'setting'     => 'display_search_icon',
-					// Determines the order this control appears in for the specified section
+					// Determines the order this control appears in for the specified section.
 					'priority'    => 15,
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 					'section'     => 'fold-login-form-options',
 					'type'        => 'select',
 					'choices'     => array(
@@ -549,17 +567,16 @@ final class Customizer {
 
 		if ( class_exists( 'WooCommerce' ) ) {
 			$wp_customize->add_setting(
-				// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+				// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 				'display_cart_icon',
 				array(
-					// Default setting/value to save
+					// Default setting/value to save.
 					'default'           => 'yes',
 					// Is this an 'option' or a 'theme_mod'?
 					'type'              => 'theme_mod',
 					// Optional. Special permissions for accessing this setting.
 					'capability'        => 'edit_theme_options',
 					// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
-					// 'transport'      => 'postMessage',
 					'sanitize_callback' => '\Fold\Customizer::sanitize_yes_no',
 				)
 			);
@@ -570,19 +587,19 @@ final class Customizer {
 			*/
 			$wp_customize->add_control(
 				new \WP_Customize_Control(
-					// Pass the $wp_customize object (required)
+					// Pass the $wp_customize object (required).
 					$wp_customize,
-					// Set a unique ID for the control
+					// Set a unique ID for the control.
 					'display_cart_icon',
 					array(
-						// Admin visible name of the control
+						// Admin visible name of the control.
 						'label'       => esc_html__( 'Display cart icon', 'fold' ),
 						'description' => esc_html__( 'Display WooCommerce Cart icon on top menu bar', 'fold' ),
-						// Which setting to load and manipulate (serialized is okay)
+						// Which setting to load and manipulate (serialized is okay).
 						'setting'     => 'display_cart_icon',
-						// Determines the order this control appears in for the specified section
+						// Determines the order this control appears in for the specified section.
 						'priority'    => 16,
-						// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+						// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 						'section'     => 'fold-login-form-options',
 						'type'        => 'select',
 						'choices'     => array(
@@ -595,7 +612,7 @@ final class Customizer {
 		}//end if
 
 		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'header_text_change_content',
 			array(
 				// Is this an 'option' or a 'theme_mod'?
@@ -619,15 +636,15 @@ final class Customizer {
 				$wp_customize,
 				'header_text_change_content',
 				array(
-					// Which setting to load and manipulate (serialized is okay)
+					// Which setting to load and manipulate (serialized is okay).
 					'setting'     => 'header_text_change_content',
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 					'section'     => 'header_image',
 					// Optional. Special permissions for accessing this setting.
 					'capability'  => 'edit_theme_options',
-					// Determines the order this control appears in for the specified section , Default: 10
+					// Determines the order this control appears in for the specified section , Default: 10.
 					'priority'    => 10,
-					// Admin visible name of the control
+					// Admin visible name of the control.
 					'label'       => sprintf(
 						'<span style="color: red">%s</span>',
 						esc_html__( 'How to modify frontpage header texts?', 'fold' )
@@ -640,17 +657,16 @@ final class Customizer {
 		);
 
 		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'display_featured_in_header',
 			array(
-				// Default setting/value to save
+				// Default setting/value to save.
 				'default'           => 'no',
 				// Is this an 'option' or a 'theme_mod'?
 				'type'              => 'theme_mod',
 				// Optional. Special permissions for accessing this setting.
 				'capability'        => 'edit_theme_options',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
-				// 'transport'      => 'postMessage',
 				'sanitize_callback' => '\Fold\Customizer::sanitize_yes_no',
 			)
 		);
@@ -661,19 +677,19 @@ final class Customizer {
 		*/
 		$wp_customize->add_control(
 			new \WP_Customize_Control(
-				// Pass the $wp_customize object (required)
+				// Pass the $wp_customize object (required).
 				$wp_customize,
-				// Set a unique ID for the control
+				// Set a unique ID for the control.
 				'display_featured_in_header',
 				array(
-					// Admin-visible name of the control
+					// Admin-visible name of the control.
 					'label'       => esc_html__( 'Display featured image in header', 'fold' ),
 					'description' => esc_html__( 'To display the featured image of the post/page in header area, Select this option to Yes! So your selected image will be display in header area as background for that post/page', 'fold' ),
-					// Which setting to load and manipulate (serialized is okay)
+					// Which setting to load and manipulate (serialized is okay).
 					'setting'     => 'display_featured_in_header',
-					// Determines the order this control appears in for the specified section
+					// Determines the order this control appears in for the specified section.
 					'priority'    => 11,
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 					'section'     => 'header_image',
 					'type'        => 'select',
 					'choices'     => array(
@@ -685,35 +701,34 @@ final class Customizer {
 		);
 
 		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'default_header_background',
 			array(
-				// Default setting/value to save
+				// Default setting/value to save.
 				'default'           => get_theme_file_uri( '/assets/images/header-bg.webp' ),
 				// Is this an 'option' or a 'theme_mod'?
 				'type'              => 'theme_mod',
 				// Optional. Special permissions for accessing this setting.
 				'capability'        => 'edit_theme_options',
 				// What triggers a refresh of the setting? 'refresh' or 'postMessage' (instant)?
-				// 'transport'      => 'postMessage',
 				'sanitize_callback' => '\Fold\Customizer::sanitize_image',
 			)
 		);
 		$wp_customize->add_control(
 			new \WP_Customize_Upload_Control(
-				// Pass the $wp_customize object (required)
+				// Pass the $wp_customize object (required).
 				$wp_customize,
-				// Set a unique ID for the control
+				// Set a unique ID for the control.
 				'default_header_background',
 				array(
-					// Admin-visible name of the control
+					// Admin-visible name of the control.
 					'label'       => esc_html__( 'Default header background image', 'fold' ),
 					'description' => '<p style="text-align: justify">' . esc_html__( 'if you like to change default header background image for all pages, you can select an image here.', 'fold' ) . '</p>',
-					// Which setting to load and manipulate (serialized is okay)
+					// Which setting to load and manipulate (serialized is okay).
 					'setting'     => 'default_header_background',
-					// Determines the order this control appears in for the specified section
+					// Determines the order this control appears in for the specified section.
 					'priority'    => 12,
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 					'section'     => 'header_image',
 				)
 			)
@@ -722,19 +737,19 @@ final class Customizer {
 		$wp_customize->add_section(
 			'fold-site-settings',
 			array(
-				// Visible title of section
+				// Visible title of section.
 				'title'       => esc_html__( 'Site Settings', 'fold' ),
-				// Determines what order this appears in
+				// Determines what order this appears in.
 				'priority'    => 21,
-				// Capability needed to tweak
+				// Capability needed to tweak.
 				'capability'  => 'edit_theme_options',
-				// Descriptive tooltip
+				// Descriptive tooltip.
 				'description' => esc_html__( 'Allows you to customize site settings.', 'fold' ),
 			)
 		);
 
 		$wp_customize->add_setting(
-			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record
+			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'enable_pwa',
 			array(
 				// Is this an 'option' or a 'theme_mod'?
@@ -756,20 +771,20 @@ final class Customizer {
 
 		$wp_customize->add_control(
 			new \WP_Customize_Control(
-				// Pass the $wp_customize object (required)
+				// Pass the $wp_customize object (required).
 				$wp_customize,
-				// Set a unique ID for the control
+				// Set a unique ID for the control.
 				'enable_pwa',
 				array(
-					// Which setting to load and manipulate (serialized is okay)
+					// Which setting to load and manipulate (serialized is okay).
 					'setting'        => 'enable_pwa',
 					// Optional. Special permissions for accessing this setting.
 					'capability'     => 'edit_theme_options',
-					// Determines the order this control appears in for the specified section , Default: 10
+					// Determines the order this control appears in for the specified section , Default: 10.
 					'priority'       => 11,
-					// ID of the section this control should render in (can be one of yours, or a WordPress default section)
+					// ID of the section this control should render in (can be one of yours, or a WordPress default section).
 					'section'        => 'fold-site-settings',
-					// Admin-visible name of the control
+					// Admin-visible name of the control.
 					'label'          => esc_html__( 'Enable PWA (Install APP)', 'fold' ),
 					'description'    => esc_html__( 'Enable PWA (Progressive Web Application) installation. Uses the Site Icon when available, with a theme icon fallback.', 'fold' ),
 					// List of custom input attributes for control output, where attribute names are the keys and values are the values.
@@ -785,8 +800,8 @@ final class Customizer {
 					/*
 					'choices'         => array(
 						// List of choices for 'radio' or 'select' type controls
-						'yes'	=> esc_html__( 'Yes', 'fold' ),
-						'no'	=> esc_html__( 'No', 'fold' ),
+						'yes'   => esc_html__( 'Yes', 'fold' ),
+						'no'    => esc_html__( 'No', 'fold' ),
 					),
 					*/
 				)
@@ -1016,7 +1031,7 @@ final class Customizer {
 	 * @param mixed $input Checkbox value.
 	 * @return bool Sanitized boolean value.
 	 */
-	static public function sanitize_checkbox( $input ): bool {
+	public static function sanitize_checkbox( $input ): bool {
 		return rest_sanitize_boolean( $input );
 	}
 
@@ -1026,7 +1041,7 @@ final class Customizer {
 	 * @param mixed $input Input value.
 	 * @return string Return
 	 */
-	static public function sanitize_login_link_texts( $input ): string {
+	public static function sanitize_login_link_texts( $input ): string {
 		if ( ! is_string( $input ) ) {
 			return 'Login';
 		}
@@ -1042,7 +1057,7 @@ final class Customizer {
 	 * @param mixed $input The text input to be sanitized.
 	 * @return string The sanitized text.
 	 */
-	static public function sanitize_text( $input ): string {
+	public static function sanitize_text( $input ): string {
 		if ( ! is_scalar( $input ) ) {
 			return '';
 		}
@@ -1056,7 +1071,7 @@ final class Customizer {
 	 * @param mixed $input Input value.
 	 * @return string
 	 */
-	static public function sanitize_menu_mode( $input ): string {
+	public static function sanitize_menu_mode( $input ): string {
 		return is_string( $input ) && in_array( $input, array( 'mega-menu', 'normal-menu' ), true ) ? $input : 'mega-menu';
 	}
 
@@ -1066,7 +1081,7 @@ final class Customizer {
 	 * @param mixed $input Input value.
 	 * @return string
 	 */
-	static public function sanitize_yes_no( $input ): string {
+	public static function sanitize_yes_no( $input ): string {
 		return is_string( $input ) && in_array( $input, array( 'yes', 'no' ), true ) ? $input : 'no';
 	}
 
@@ -1076,7 +1091,7 @@ final class Customizer {
 	 * @param mixed $input Input value.
 	 * @return string
 	 */
-	static public function sanitize_bootstrap_theme( $input ): string {
+	public static function sanitize_bootstrap_theme( $input ): string {
 		$allowed_modes = array( 'light', 'dark', 'light-only', 'dark-only' );
 
 		return is_string( $input ) && in_array( $input, $allowed_modes, true ) ? $input : 'light';
@@ -1088,7 +1103,7 @@ final class Customizer {
 	 * @param mixed $input Input value.
 	 * @return string
 	 */
-	static public function sanitize_font_awesome( $input ): string {
+	public static function sanitize_font_awesome( $input ): string {
 		return is_string( $input ) && in_array( $input, array( 'auto', 'always', 'never' ), true ) ? $input : 'auto';
 	}
 
@@ -1122,7 +1137,7 @@ final class Customizer {
 	 * @param mixed $input Input value.
 	 * @return string
 	 */
-	static public function sanitize_popup_window( $input ): string {
+	public static function sanitize_popup_window( $input ): string {
 		return is_string( $input ) && in_array( $input, array( 'yes', 'no' ), true ) ? $input : 'no';
 	}
 
@@ -1132,7 +1147,7 @@ final class Customizer {
 	 * @param mixed $input Input value.
 	 * @return string
 	 */
-	static public function sanitize_category_display_mode( $input ): string {
+	public static function sanitize_category_display_mode( $input ): string {
 		$allowed_modes = array( 'list', 'brief', 'thumbnails', 'blog' );
 
 		return is_string( $input ) && in_array( $input, $allowed_modes, true ) ? $input : 'thumbnails';
@@ -1148,7 +1163,7 @@ final class Customizer {
 	 * @param mixed $input The login form system to be sanitized.
 	 * @return string The sanitized login form system.
 	 */
-	static public function sanitize_login_form_systems( $input ): string {
+	public static function sanitize_login_form_systems( $input ): string {
 		if ( ! is_string( $input ) ) {
 			return 'WordPress';
 		}
@@ -1169,7 +1184,7 @@ final class Customizer {
 	 * @param mixed $image Image filename.
 	 * @return string The image filename if the extension is allowed; otherwise, the setting default.
 	 */
-	static public function sanitize_image( $image ): string {
+	public static function sanitize_image( $image ): string {
 		if ( ! is_string( $image ) ) {
 			return '';
 		}
@@ -1211,15 +1226,15 @@ final class Customizer {
 	public static function live_preview(): void {
 		$theme_version = wp_get_theme( get_template() )->get( 'Version' );
 		wp_enqueue_script(
-			// Give the script a unique ID
+			// Give the script a unique ID.
 			'fold-theme-customizer',
-			// Define the path to the JS file
+			// Define the path to the JS file.
 			Asset_Path::template_uri( '/assets/js/theme-customizer.js' ),
-			// Define dependencies
+			// Define dependencies.
 			array( 'jquery', 'customize-preview' ),
-			// Define a version (optional)
+			// Define a version (optional).
 			$theme_version,
-			// Specify whether to put in footer (leave this true)
+			// Specify whether to put in footer (leave this true).
 			array(
 				'strategy'  => 'defer',
 				'in_footer' => true,

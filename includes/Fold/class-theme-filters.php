@@ -79,7 +79,14 @@ final class Theme_Filters {
 			static function ( $matches ) use ( &$is_current ): string {
 				$classes    = preg_split( '/\\s+/', trim( $matches[1] ) );
 				$is_current = in_array( 'current', $classes, true );
-				$classes    = array_values( array_filter( $classes, static function ( $class ): bool { return 'current' !== $class; } ) );
+				$classes    = array_values(
+					array_filter(
+						$classes,
+						static function ( $class ): bool {
+							return 'current' !== $class;
+						}
+					)
+				);
 				if ( ! in_array( 'page-link', $classes, true ) ) {
 					$classes[] = 'page-link';
 				}
@@ -106,8 +113,10 @@ final class Theme_Filters {
 		$req           = intval( get_option( 'require_name_email' ) );
 		$aria_req      = $req ? " aria-required='true'" : '';
 		$required_attr = $req ? ' required="required"' : '';
-		$fields = array_replace( $fields, array(
-			'author' => '<div class="form-group has-feedback mb-3 comment-form-author">
+		$fields        = array_replace(
+			$fields,
+			array(
+				'author' => '<div class="form-group has-feedback mb-3 comment-form-author">
 							<label class="form-label comment-form-label" for="author">' . esc_html__( 'Name', 'fold' ) . ( $req ? ' <span class="required" aria-hidden="true">*</span>' : '' ) . '</label>
 							<div class="input-group">
 								<span class="input-group-text input-group-addon" aria-hidden="true"><i class="fas fa-user fa-lg"></i></span>
@@ -116,7 +125,7 @@ final class Theme_Filters {
 							<span class="fas form-control-feedback" aria-hidden="true"></span>
 							<div class="help-block with-errors"></div>
 						</div>',
-			'email'  => '<div class="form-group has-feedback mb-3 comment-form-email">
+				'email'  => '<div class="form-group has-feedback mb-3 comment-form-email">
 								<label class="form-label comment-form-label" for="email">' . esc_html__( 'Email', 'fold' ) . ( $req ? ' <span class="required" aria-hidden="true">*</span>' : '' ) . '</label>
 								<div class="input-group">
 									<span class="input-group-text input-group-addon" aria-hidden="true"><i class="fas fa-at fa-lg"></i></span>
@@ -125,7 +134,7 @@ final class Theme_Filters {
 								<span class="fas form-control-feedback" aria-hidden="true"></span>
 								<div class="help-block with-errors"></div>
 							</div>',
-			'url'    => '<div class="form-group has-feedback mb-3 comment-form-url">
+				'url'    => '<div class="form-group has-feedback mb-3 comment-form-url">
 								<label class="form-label comment-form-label" for="url">' . esc_html__( 'Website', 'fold' ) . '</label>
 								<div class="input-group">
 									<span class="input-group-text input-group-addon" aria-hidden="true"><i class="fas fa-globe fa-lg"></i></span>
@@ -134,7 +143,8 @@ final class Theme_Filters {
 								<span class="fas form-control-feedback" aria-hidden="true"></span>
 								<div class="help-block with-errors"></div>
 							</div>',
-		) );
+			)
+		);
 
 		return $fields;
 	}
@@ -161,7 +171,7 @@ final class Theme_Filters {
 		$args['cancel_reply_after']  = '</small>';
 		$args['cancel_reply_link']   = '<i class="fas fa-xmark" aria-hidden="true"></i> ' . esc_html__( 'Cancel reply', 'fold' );
 		// Preserve classes supplied by WordPress, plugins, or callers of comment_form().
-		$submit_classes = isset( $args['class_submit'] ) && is_string( $args['class_submit'] )
+		$submit_classes       = isset( $args['class_submit'] ) && is_string( $args['class_submit'] )
 			? preg_split( '/\s+/', trim( $args['class_submit'] ) )
 			: array();
 		$submit_classes       = is_array( $submit_classes ) ? array_filter( $submit_classes ) : array();
@@ -177,7 +187,7 @@ final class Theme_Filters {
 	 * @return array<mixed>
 	 */
 	public function add_div_nav_widget( array $args ): array {
-		$menu_classes = isset( $args['menu_class'] ) && is_string( $args['menu_class'] )
+		$menu_classes       = isset( $args['menu_class'] ) && is_string( $args['menu_class'] )
 			? preg_split( '/\s+/', trim( $args['menu_class'] ) )
 			: array();
 		$menu_classes       = is_array( $menu_classes ) ? array_filter( $menu_classes ) : array();
@@ -217,6 +227,13 @@ final class Theme_Filters {
 		}
 		if ( rest_sanitize_boolean( get_theme_mod( 'fold_reading_width', false ) ) ) {
 			$classes[] = 'fold-reading-width';
+		}
+		// Redesign phase 2 (ADR-0126): card grid listings and body-colored titles and sidebar links.
+		if ( Template_Tags::is_card_listing() ) {
+			$classes[] = 'fold-listing-cards';
+		}
+		if ( Template_Tags::calm_links() ) {
+			$classes[] = 'fold-calm-links';
 		}
 
 		$mod_bs_theme = get_theme_mod( 'bootstrap_theme', 'light' );
@@ -309,7 +326,11 @@ final class Theme_Filters {
 		ob_start();
 		?>
 		<span class="position-absolute translate-middle badge rounded-pill bg-danger cart-count<?php echo $cart_count > 0 ? '' : ' d-none'; ?>" data-cart-count="<?php echo esc_attr( (string) $cart_count ); ?>" data-cart-announcement="<?php echo esc_attr( $cart_count > 0 ? sprintf( /* translators: %s: number of items in the cart. */ _n( '%s item in cart', '%s items in cart', $cart_count, 'fold' ), number_format_i18n( $cart_count ) ) : __( 'Your cart is empty', 'fold' ) ); ?>">
-			<?php if ( $cart_count > 0 ) { echo esc_html( (string) $cart_count ); } ?>
+			<?php
+			if ( $cart_count > 0 ) {
+				echo esc_html( (string) $cart_count );
+			}
+			?>
 		</span>
 		<?php
 		$fragments['.cart-count'] = ob_get_clean();

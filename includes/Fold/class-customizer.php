@@ -134,6 +134,29 @@ final class Customizer {
 			)
 		);
 
+		// Redesign phase 2 (ADR-0126): body-colored titles and sidebar links by default; this brings back the primary color.
+		$wp_customize->add_setting(
+			'fold_primary_titles',
+			array(
+				'default'           => false,
+				'type'              => 'theme_mod',
+				'capability'        => 'edit_theme_options',
+				'transport'         => 'refresh',
+				'sanitize_callback' => '\Fold\Customizer::sanitize_checkbox',
+			)
+		);
+
+		$wp_customize->add_control(
+			'fold_primary_titles',
+			array(
+				'section'     => 'colors',
+				'priority'    => 12,
+				'type'        => 'checkbox',
+				'label'       => esc_html__( 'Color titles and sidebar links with the primary color', 'fold' ),
+				'description' => esc_html__( 'By default, post titles in listings, sidebar links and tags use the text color and turn to the primary color on hover. Check this for the earlier look.', 'fold' ),
+			)
+		);
+
 		$wp_customize->add_setting(
 			// No need to use a SERIALIZED name, as `theme_mod` settings already live under one db record.
 			'bootstrap_theme',
@@ -947,6 +970,12 @@ final class Customizer {
 			'fold_reading_width' => array(
 				'label'       => esc_html__( 'Limit the reading width', 'fold' ),
 				'description' => esc_html__( 'Keeps lines of text at a comfortable length (about 70 characters); wide and full-width blocks keep their width.', 'fold' ),
+				'default'     => false,
+			),
+			// Redesign phase 2 (ADR-0126): listings use the card grid unless the owner keeps the earlier listings.
+			'fold_classic_listing' => array(
+				'label'       => esc_html__( 'Classic post listings', 'fold' ),
+				'description' => esc_html__( 'By default, the blog, archives and search results show posts as cards with an image, title, excerpt and date. Check this for the earlier listings.', 'fold' ),
 				'default'     => false,
 			),
 		);

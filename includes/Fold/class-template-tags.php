@@ -515,6 +515,58 @@ final class Template_Tags {
 	}
 
 	/**
+	 * Whether blog, archive and search listings use the card grid (redesign phase 2, ADR-0126). On by default;
+	 * Customizer → Theme Options → "Classic post listings" keeps the listings of 5.68.0.
+	 *
+	 * @return bool
+	 */
+	public static function listing_cards(): bool {
+		/**
+		 * Filters whether listings use the card grid.
+		 *
+		 * @param bool $cards True for the card grid, false for the classic listings.
+		 */
+		return (bool) apply_filters( 'fold_listing_cards', ! get_theme_mod( 'fold_classic_listing', false ) );
+	}
+
+	/**
+	 * Whether the current page is a listing shown as cards: blog index, archives and search results (not
+	 * WooCommerce shop pages, which have their own cards) while listing cards are on.
+	 *
+	 * @return bool
+	 */
+	public static function is_card_listing(): bool {
+		return ! is_singular() && ! is_404() && ! ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) && self::listing_cards();
+	}
+
+	/**
+	 * Whether titles and sidebar links use the body color with the primary color on hover and for the current
+	 * item (ADR-0126). On by default; Customizer → Colors → "Color titles and sidebar links with the primary
+	 * color" keeps the primary color of 5.68.0.
+	 *
+	 * @return bool
+	 */
+	public static function calm_links(): bool {
+		return ! get_theme_mod( 'fold_primary_titles', false );
+	}
+
+	/**
+	 * Plain-text excerpt of the current post for a listing card, without the "Continue reading" button the
+	 * theme adds to automatic excerpts (the whole card is the link).
+	 *
+	 * @return string Plain text, not escaped.
+	 */
+	public static function card_excerpt(): string {
+		$ellipsis = static function (): string {
+			return '&hellip;';
+		};
+		add_filter( 'excerpt_more', $ellipsis, 100 );
+		$excerpt = get_the_excerpt();
+		remove_filter( 'excerpt_more', $ellipsis, 100 );
+		return trim( html_entity_decode( wp_strip_all_tags( $excerpt ), ENT_QUOTES, 'UTF-8' ) );
+	}
+
+	/**
 	 * Whether the header shows the featured image of the current post or page instead of the default
 	 * header image (option "Display featured image in header" and an image at least 1000px wide whose
 	 * height is at most 55% of its width). The content then does not repeat it.
@@ -635,23 +687,19 @@ final class Template_Tags {
 	}
 
 	/**
-	 * Prints HTML with meta information for the current post-date/time and author.
+	 * Publish date of the current post in W3C format for a `datetime` attribute, in Gregorian digits also when
+	 * WP-Parsidate shows Persian dates.
 	 *
-	 * @return void Return
+	 * @return string
 	 */
-	public static function posted_on(): void {
-		// Not modified on a later day: the published time is also the updated time (ADR-0099).
-		$time_class             = self::modified_later() ? 'entry-date published' : 'entry-date published updated';
-		$time_string            = '<time class="' . $time_class . '" title="' . esc_attr__( 'Posted on', 'fold' ) . '" datetime="%1$s">%2$s</time>';
+	public static function date_w3c(): string {
+		$date_w3c = get_the_date( \DATE_W3C );
+		$date_w3c = is_string( $date_w3c ) ? $date_w3c : '';
 		$active_plugins         = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
 		$network_active_plugins = is_multisite() ? (array) get_site_option( 'active_sitewide_plugins', array() ) : array();
 		$parsidate_is_active    = (
 			is_array( $active_plugins ) && in_array( 'wp-parsidate/wp-parsidate.php', $active_plugins, true )
 		) || isset( $network_active_plugins['wp-parsidate/wp-parsidate.php'] );
-		$date_w3c               = get_the_date( \DATE_W3C );
-		$date_w3c               = false !== $date_w3c ? $date_w3c : '';
-		$the_date               = get_the_date();
-		$the_date               = false !== $the_date ? $the_date : '';
 		$wpp_settings           = $GLOBALS['wpp_settings'] ?? array();
 		if (
 			$parsidate_is_active &&
@@ -661,6 +709,21 @@ final class Template_Tags {
 		) {
 			$date_w3c = \gregdate( \DATE_W3C, \eng_number( $date_w3c ) );
 		}
+		return is_string( $date_w3c ) ? $date_w3c : '';
+	}
+
+	/**
+	 * Prints HTML with meta information for the current post-date/time and author.
+	 *
+	 * @return void Return
+	 */
+	public static function posted_on(): void {
+		// Not modified on a later day: the published time is also the updated time (ADR-0099).
+		$time_class             = self::modified_later() ? 'entry-date published' : 'entry-date published updated';
+		$time_string = '<time class="' . $time_class . '" title="' . esc_attr__( 'Posted on', 'fold' ) . '" datetime="%1$s">%2$s</time>';
+		$date_w3c    = self::date_w3c();
+		$the_date    = get_the_date();
+		$the_date    = false !== $the_date ? $the_date : '';
 
 		$time_string = sprintf(
 			$time_string,

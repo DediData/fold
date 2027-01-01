@@ -308,6 +308,12 @@ msgstr "استفاده از رنگ اصلی دقیق (ممکن است خوانا
 msgid "By default, links and buttons use the nearest shade of the primary color that is easy to read (WCAG AA contrast). Check this to use the exact color everywhere."
 msgstr "به طور پیش‌فرض، پیوندها و دکمه‌ها نزدیک‌ترین طیف رنگ اصلی را به کار می‌برند که به آسانی خوانده می‌شود (کنتراست WCAG AA). با زدن این گزینه، رنگ دقیق همه‌جا به کار می‌رود."
 
+msgid "Color titles and sidebar links with the primary color"
+msgstr "رنگ اصلی برای عنوان‌ها و پیوندهای ستون کناری"
+
+msgid "By default, post titles in listings, sidebar links and tags use the text color and turn to the primary color on hover. Check this for the earlier look."
+msgstr "به‌طور پیش‌فرض، عنوان نوشته‌ها در فهرست‌ها، پیوندهای ستون کناری و برچسب‌ها به رنگ متن هستند و با رفتن نشانگر روی آن‌ها به رنگ اصلی درمی‌آیند. برای ظاهر قبلی این گزینه را علامت بزنید."
+
 msgid "Select Theme"
 msgstr "انتخاب حالت رنگ"
 
@@ -469,6 +475,12 @@ msgstr "محدود کردن پهنای متن"
 
 msgid "Keeps lines of text at a comfortable length (about 70 characters); wide and full-width blocks keep their width."
 msgstr "طول سطرهای متن را در اندازه‌ای راحت برای خواندن نگه می‌دارد (حدود ۷۰ نویسه)؛ بلوک‌های عریض و تمام‌عرض پهنای خود را حفظ می‌کنند."
+
+msgid "Classic post listings"
+msgstr "فهرست کلاسیک نوشته‌ها"
+
+msgid "By default, the blog, archives and search results show posts as cards with an image, title, excerpt and date. Check this for the earlier listings."
+msgstr "به‌طور پیش‌فرض، وبلاگ، بایگانی‌ها و نتایج جستجو نوشته‌ها را به شکل کارت با تصویر، عنوان، خلاصه و تاریخ نشان می‌دهند. برای فهرست‌های قبلی این گزینه را علامت بزنید."
 
 msgid "Smooth page transitions"
 msgstr "گذار نرم بین صفحه‌ها"

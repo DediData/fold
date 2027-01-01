@@ -35,7 +35,13 @@ if ( is_active_sidebar( 'sidebar-1' ) ) {
 				 */
 				do_action( 'fold_archive_before_loop' );
 				?>
-				<div class="panel-group" id="archive-posts">
+				<?php
+				// Card grid (ADR-0126): the default post template is the listing card; the Pro display modes keep
+				// their own templates and are styled by the same grid.
+				$listing_cards = \Fold\Template_Tags::listing_cards();
+				$default_post_template = $listing_cards ? 'template-parts/post/card' : 'template-parts/post/content';
+				?>
+				<div class="panel-group<?php echo $listing_cards ? ' fold-cards' : ''; ?>" id="archive-posts">
 					<?php
 					/* Start the Loop */
 					while ( have_posts() ) {
@@ -51,10 +57,11 @@ if ( is_active_sidebar( 'sidebar-1' ) ) {
 						/**
 						 * Filters the template used for each post in an archive.
 						 *
-						 * @param string $template Template slug, default `template-parts/post/content`.
+						 * @param string $template Template slug, default `template-parts/post/card` (card grid) or
+						 *                         `template-parts/post/content` (classic listings).
 						 */
-						$post_template = apply_filters( 'fold_archive_post_template', 'template-parts/post/content' );
-						$post_template = is_string( $post_template ) && '' !== $post_template ? $post_template : 'template-parts/post/content';
+						$post_template = apply_filters( 'fold_archive_post_template', $default_post_template );
+						$post_template = is_string( $post_template ) && '' !== $post_template ? $post_template : $default_post_template;
 						get_template_part( $post_template, $get_post_format );
 					}
 					?>

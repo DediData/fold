@@ -19,6 +19,7 @@ Key features:
 * RTL and Persian ready: mirrored layouts, the bundled Vazirmatn font for Persian and Arabic text, fonts chosen by the site language, Persian dates with the WP-Parsidate plugin, and a complete Persian (fa_IR) translation.
 * Accessibility-ready: a skip link, visible keyboard focus, menus and popups that work with the keyboard, links and buttons that keep your primary color readable (WCAG AA contrast), and motion effects that respect the visitor's reduced-motion setting.
 * Lightweight: styles and scripts load only where they are used, the full Font Awesome only on pages that need it, and the first image loads early while the rest load lazily.
+* Post listings as cards: the blog, archives and search results show each post with a same-shape image, category, title, short excerpt and date, with tidy archive headings and pagination (the earlier listings are one Customizer switch away).
 * Clean, semantic HTML5 with one main heading per page, responsive images and a breadcrumb trail above or below the content.
 * Comfortable reading: type sized for Persian and Latin scripts, styled tables, code and quotes, and an image lightbox with captions, keyboard and touch support.
 * Comments: card-style threaded comments with avatars, an Author badge, clear reply lines and a tidy form; each comment takes its text direction from its own words.

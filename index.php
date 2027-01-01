@@ -28,6 +28,11 @@ get_header(); ?>
 		}
 
 		if ( have_posts() ) {
+			// Blog index and search results as a card grid (ADR-0126); single posts and pages keep the content template.
+			$listing_cards = ! is_singular() && \Fold\Template_Tags::listing_cards();
+			if ( $listing_cards ) {
+				echo '<div class="fold-cards" id="listing-posts">';
+			}
 			/* Start the Loop */
 			while ( have_posts() ) {
 				the_post();
@@ -35,9 +40,13 @@ get_header(); ?>
 				/*
 				* Include the Post-Format-specific template for the content.
 				* If you want to override this in a child theme, then include a file
-				* called content-___.php (where ___ is the Post Format name) and that will be used instead.
+				* called content-___.php (or card-___.php in the card grid, where ___ is the Post Format name)
+				* and that will be used instead.
 				*/
-				get_template_part( 'template-parts/post/content', (string) get_post_format() );
+				get_template_part( $listing_cards ? 'template-parts/post/card' : 'template-parts/post/content', (string) get_post_format() );
+			}
+			if ( $listing_cards ) {
+				echo '</div>';
 			}
 			\FOLD()::posts_pagination(
 				array(

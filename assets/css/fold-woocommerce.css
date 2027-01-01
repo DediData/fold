@@ -10,8 +10,8 @@
 	--fold-wc-card-radius: var(--fold-radius-card, 0.75rem);
 	--fold-wc-control-radius: var(--fold-radius-control, 0.5rem);
 	--fold-wc-card-border: var(--bs-border-color-translucent, rgba(0, 0, 0, 0.175));
-	--fold-wc-card-bg: var(--bs-body-bg, #fff);
-	--fold-wc-media-bg: var(--bs-tertiary-bg, #f8f9fa);
+	--fold-wc-card-bg: var(--fold-surface-1, var(--bs-body-bg, #fff));
+	--fold-wc-media-bg: var(--fold-surface-2, var(--bs-tertiary-bg, #f8f9fa));
 	--fold-wc-star: #b45309;
 	--fold-wc-sale-bg: #c4253a;
 	--fold-wc-sale-color: #fff;
@@ -315,6 +315,13 @@
 	border-start-start-radius: calc(var(--fold-wc-card-radius) - 1px);
 	border-start-end-radius: calc(var(--fold-wc-card-radius) - 1px);
 	background-color: var(--fold-wc-media-bg);
+}
+
+/* Dark mode (ADR-0126): a hairline drawn over the frame's edge keeps white product photos from glowing; an
+   outline, so no size changes. */
+[data-bs-theme="dark"] .fold-product-media {
+	outline: 1px solid var(--fold-border-subtle, rgba(255, 255, 255, 0.12));
+	outline-offset: -1px;
 }
 
 :is(.woocommerce, .woocommerce-page) ul.products li.product .fold-product-media img,

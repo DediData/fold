@@ -75,6 +75,74 @@
 	--fold-motion-duration: var(--fold-duration);
 }
 
+/* Surfaces (redesign phase 2, ADR-0126): the page canvas, raised surfaces (cards) and their hairline, for light
+   and dark. Declared again on every [data-bs-theme] scope so nested color modes get their own values. */
+:where(:root, [data-bs-theme]) {
+	--fold-canvas: var(--bs-body-bg, #fff);
+	--fold-surface-1: var(--bs-body-bg, #fff);
+	--fold-surface-2: var(--bs-tertiary-bg, #f8f9fa);
+	--fold-border-subtle: rgba(16, 24, 40, 0.1);
+}
+
+:where([data-bs-theme="dark"]) {
+	--fold-surface-1: var(--bs-tertiary-bg, #2b3035);
+	--fold-surface-2: var(--bs-secondary-bg, #343a40);
+	--fold-border-subtle: rgba(255, 255, 255, 0.12);
+}
+
+:where([data-bs-theme="light"]) body.fold-light-canvas {
+	--fold-canvas: var(--fold-canvas-bg, #eef1f5);
+	--fold-surface-1: var(--fold-surface-bg, #fff);
+}
+
+/* Calm links (ADR-0126, opt-out Customizer → Colors): sidebar lists in the text color, the primary color on
+   hover and for the current item; the tag cloud as even chips. */
+.fold-calm-links #secondary :is(.widget_recent_entries, .widget_categories, .widget_archive, .widget_pages, .widget_meta, .widget_product_categories, .wp-block-latest-posts, .wp-block-categories, .wp-block-archives, .wp-block-page-list) a:not(.btn, .wp-element-button) {
+	color: var(--bs-body-color);
+	text-decoration: none;
+}
+
+.fold-calm-links #secondary :is(.widget_recent_entries, .widget_categories, .widget_archive, .widget_pages, .widget_meta, .widget_product_categories, .wp-block-latest-posts, .wp-block-categories, .wp-block-archives, .wp-block-page-list) a:not(.btn, .wp-element-button):is(:hover, :focus-visible),
+.fold-calm-links #secondary :is(.current-cat, .current-cat-parent, .current_page_item, .current-menu-item) > a:not(.btn),
+.fold-calm-links #secondary .widget a[aria-current]:not(.btn) {
+	color: var(--fold-primary-text, var(--bs-link-color));
+}
+
+.fold-calm-links #secondary :is(.widget_recent_entries, .widget_categories, .widget_archive, .widget_pages, .widget_meta, .widget_product_categories, .wp-block-latest-posts, .wp-block-categories, .wp-block-archives, .wp-block-page-list) a:not(.btn, .wp-element-button):hover {
+	text-decoration: underline;
+	text-underline-offset: var(--fold-underline-offset, 0.25em);
+}
+
+.fold-calm-links #secondary :is(.current-cat, .current_page_item, .current-menu-item) > a:not(.btn),
+.fold-calm-links #secondary .widget a[aria-current]:not(.btn) {
+	font-weight: 600;
+}
+
+.fold-calm-links :is(#secondary, #primary) :is(.tagcloud, .wp-block-tag-cloud) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--fold-space-2, 0.5rem);
+}
+
+.fold-calm-links :is(#secondary, #primary) a.tag-cloud-link {
+	display: inline-block;
+	margin: 0;
+	padding: 0.2em 0.75em;
+	border: 1px solid var(--fold-border-subtle);
+	border-radius: var(--fold-radius-pill, 50rem);
+	background-color: var(--fold-surface-2);
+	color: var(--bs-body-color);
+	font-size: var(--fold-step--1, 0.85rem) !important; /* Overrides the size WordPress writes in a style attribute. */
+	line-height: 1.6;
+	text-decoration: none;
+	transition: color var(--fold-duration, 0.18s) ease, border-color var(--fold-duration, 0.18s) ease;
+}
+
+.fold-calm-links :is(#secondary, #primary) a.tag-cloud-link:is(:hover, :focus-visible) {
+	border-color: currentColor;
+	color: var(--fold-primary-text, var(--bs-link-color));
+}
+
 /* Persian and Arabic scripts need taller lines for dots and descenders. */
 :where([dir="rtl"]) {
 	--fold-content-line-height: 1.95;

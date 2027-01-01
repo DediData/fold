@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T17:32:43+00:00\n"
-"Project-Id-Version: Fold 5.67.1\n"
+"POT-Creation-Date: 2027-01-01T20:55:45+00:00\n"
+"Project-Id-Version: Fold 5.68.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fold\n"
 "X-Domain: fold\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -306,6 +306,12 @@ msgstr ""
 msgid "By default, links and buttons use the nearest shade of the primary color that is easy to read (WCAG AA contrast). Check this to use the exact color everywhere."
 msgstr ""
 
+msgid "Color titles and sidebar links with the primary color"
+msgstr ""
+
+msgid "By default, post titles in listings, sidebar links and tags use the text color and turn to the primary color on hover. Check this for the earlier look."
+msgstr ""
+
 msgid "Select Theme"
 msgstr ""
 
@@ -466,6 +472,12 @@ msgid "Limit the reading width"
 msgstr ""
 
 msgid "Keeps lines of text at a comfortable length (about 70 characters); wide and full-width blocks keep their width."
+msgstr ""
+
+msgid "Classic post listings"
+msgstr ""
+
+msgid "By default, the blog, archives and search results show posts as cards with an image, title, excerpt and date. Check this for the earlier listings."
 msgstr ""
 
 msgid "Smooth page transitions"

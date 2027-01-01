@@ -1965,8 +1965,8 @@
 			// Containers where effects should be applied
 			const INCLUDE_CONTAINERS = [ '#primary', '#secondary', '.content', '.article-body', '.feature', '.fade-item', '.content-wrapper', '.page-content', '.fade-area' ];
 			// Elements that must NOT receive effects, even if they are inside include containers.
-			// WooCommerce UI (cards, forms, blocks) stays still (ADR-0122).
-			const EXCLUDE = [ '.widget_nav_menu', '#popup-login', '#searchModal', '#top-menu', '.main-slider', '#header-menu', '.frontend-content-bottom-sidebar', '.-content-bottom-sidebar', '.no-animation', '.no-anim', '.menu', '.comment-form', '#footer', '.banner', '#header', '.advertise', '.wc-content', 'div.woocommerce', '.products', '[class*="wp-block-woocommerce"]', '.wc-block-grid', '.widget_shopping_cart' ];
+			// WooCommerce UI (cards, forms, blocks) and the listing cards stay still (ADR-0122, ADR-0126).
+			const EXCLUDE = [ '.widget_nav_menu', '#popup-login', '#searchModal', '#top-menu', '.main-slider', '#header-menu', '.frontend-content-bottom-sidebar', '.-content-bottom-sidebar', '.no-animation', '.no-anim', '.menu', '.comment-form', '#footer', '.banner', '#header', '.advertise', '.wc-content', 'div.woocommerce', '.products', '[class*="wp-block-woocommerce"]', '.wc-block-grid', '.widget_shopping_cart', '.fold-card' ];
 			// Effect rules
 			const EFFECT_RULES = [
 				{ test: el => el.matches( 'img' ), effect: 'scale' },

@@ -7,7 +7,7 @@
 
 if ( is_active_sidebar( 'content-top' ) ) {
 	?>
-	<section id="content-top-sidebar" style="height: fit-content;" class="shadow rounded p-3 mb-3">
+	<section id="content-top-sidebar" style="height: fit-content;" class="<?php echo esc_attr( \Fold\Template_Tags::box_class( 'shadow rounded p-3 mb-3', 'fold-entry-plain mb-4' ) ); ?>">
 		<?php dynamic_sidebar( 'content-top' ); ?>
 	</section>
 	<?php

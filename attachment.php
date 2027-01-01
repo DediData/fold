@@ -28,7 +28,7 @@ get_header();
 				$attachment_url = wp_get_attachment_url( $attachment_id );
 				$mime_type      = get_post_mime_type( $attachment_id );
 				?>
-				<article id="post-<?php the_ID(); ?>" <?php post_class( 'shadow rounded mb-3 p-3' ); ?>>
+				<article id="post-<?php the_ID(); ?>" <?php post_class( \Fold\Template_Tags::box_class( 'shadow rounded mb-3 p-3', 'fold-entry-plain mb-4' ) ); ?>>
 					<header class="entry-header">
 						<h1 class="entry-title"><?php echo esc_html( get_the_title() ); ?></h1>
 					</header>

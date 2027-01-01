@@ -18,7 +18,7 @@ if ( $sidebar_condition ) {
 }
 ?>
 		<div id="primary" class="col-12<?php echo esc_attr( $extra_class ); ?>">
-			<section class="shadow rounded mb-3 p-3">
+			<section class="<?php echo esc_attr( \Fold\Template_Tags::box_class( 'shadow rounded mb-3 p-3', 'fold-entry-plain mb-4' ) ); ?>">
 				<h1 class="page-title"><?php esc_html_e( 'Page not found', 'fold' ); ?></h1>
 				<p><?php esc_html_e( 'It looks like nothing was found at this location. Maybe try a search?', 'fold' ); ?></p>
 				<?php get_search_form( array( 'aria_label' => __( 'Search the site', 'fold' ) ) ); ?>

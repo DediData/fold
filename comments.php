@@ -18,7 +18,7 @@ if ( post_password_required() ) {
 	return;
 }
 ?>
-<div id="comments" class="shadow rounded mb-3 p-3 p-md-4">
+<div id="comments" class="<?php echo esc_attr( \Fold\Template_Tags::box_class( 'shadow rounded mb-3 p-3 p-md-4', 'fold-entry-plain mb-4' ) ); ?>">
 	<?php
 	// You can start editing here -- including this comment!
 	if ( have_comments() ) {

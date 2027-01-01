@@ -19,6 +19,7 @@ Key features:
 * RTL and Persian ready: mirrored layouts, the bundled Vazirmatn font for Persian and Arabic text, fonts chosen by the site language, Persian dates with the WP-Parsidate plugin, and a complete Persian (fa_IR) translation.
 * Accessibility-ready: a skip link, visible keyboard focus, menus and popups that work with the keyboard, links and buttons that keep your primary color readable (WCAG AA contrast), and motion effects that respect the visitor's reduced-motion setting.
 * Lightweight: styles and scripts load only where they are used, the full Font Awesome only on pages that need it, and the first image loads early while the rest load lazily.
+* Open layout: content, breadcrumbs and sidebar sit on a white page without boxes, text keeps a comfortable reading width (about 70 characters), and wide and full-width blocks use the width you choose in the block editor, up to the screen edges (a boxed look is one Customizer switch away).
 * Post listings as cards: the blog, archives and search results show each post with a same-shape image, category, title, short excerpt and date, with tidy archive headings and pagination (the earlier listings are one Customizer switch away).
 * Clean, semantic HTML5 with one main heading per page, responsive images and a breadcrumb trail above or below the content.
 * Comfortable reading: type sized for Persian and Latin scripts, styled tables, code and quotes, and an image lightbox with captions, keyboard and touch support.
@@ -101,6 +102,9 @@ MIT License
 https://github.com/lokesh/lightbox2
 
 == Changelog ==
+
+= 5.70.0 =
+* Open layout by default: the breadcrumbs, content, comments and sidebar sit on the page without boxes, the page is white (light gray background off by default) and text keeps a comfortable reading width of about 70 characters (on by default, free), while wide and full-width blocks use the width set in the block editor, full width up to the screen edges without a sidebar; Customizer "Boxed content (classic look)" restores the boxes. Fixed: footer links not clickable on wide screens (since 5.68.0); table column alignment from the editor ignored (seen in Persian); a light custom background color used in dark mode. Top menu hover line with a soft glow; the top bar over the header image is more transparent (ADR-0127).
 
 = 5.68.0 =
 * Redesign phase 1: no layout shift from the footer on wide screens, the right header title on search, blog and 404 pages, RTL pagination arrow fixed, links and buttons keep the primary color readable (WCAG AA) by default with a Customizer switch for the exact color, phone slider controls, readable footer prices, nothing over the open phone menu, shorter listing images, price filter fallback, design tokens (ADR-0125) (#773).

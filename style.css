@@ -3,7 +3,7 @@ Theme Name: Fold
 Theme URI: https://dedidata.com/fold
 Author: DediData
 Author URI: https://dedidata.com
-Description: Fold is a lightweight, accessibility-ready classic theme for blogs, magazines, business sites and WooCommerce shops, built for both left-to-right and right-to-left languages. It offers light and dark modes, card-style post listings, a modern WooCommerce shop design, a header image slider, a phone menu drawer, modern threaded comments, flexible widget areas and many Customizer options.
+Description: Fold is a lightweight, accessibility-ready classic theme for blogs, magazines, business sites and WooCommerce shops, built for both left-to-right and right-to-left languages. It offers light and dark modes, an open layout with a comfortable reading width and full-width blocks, card-style post listings, a modern WooCommerce shop design, a header image slider, a phone menu drawer, modern threaded comments, flexible widget areas and many Customizer options.
 Requires at least: 5.5
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -11,7 +11,7 @@ License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: fold
 Tags: blog, e-commerce, news, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, accessibility-ready, custom-background, flexible-header, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-image-header, featured-images, full-width-template, footer-widgets, post-formats, rtl-language-support, sticky-post, translation-ready, theme-options, threaded-comments
-Version: 5.69.0
+Version: 5.70.0
 */
 
 /*
@@ -236,6 +236,8 @@ body > header a {
 #no-header-top-menu .navbar-nav > li::after,
 #no-header-top-menu .navbar-nav > a::after {
 	border-color: rgba(var(--bs-link-color-rgb), var(--bs-link-opacity, 1));
+	/* A soft glow around the top menu's hover line (Q155); it fades in and out with the line. */
+	box-shadow: 0 0 6px 1px rgba(var(--bs-link-color-rgb), 0.6);
 }
 
 #bottom-menu .navbar-nav > li > a::after,
@@ -1765,6 +1767,13 @@ a i {
    later footer height changes cause no layout shift and #wrapper needs no bottom margin. */
 @media screen and (min-width: 1024px) {
 
+	/* The body is the stacking context of the curtain (isolation creates one without positioning the body), so
+	   the footer's negative z-index puts it under the page content only, never under the body box itself:
+	   once revealed, its links take clicks (Q152). */
+	.fold-js body {
+		isolation: isolate;
+	}
+
 	.fold-js #page-footer.fold-footer-curtain {
 		position: sticky;
 		bottom: 0;
@@ -2772,6 +2781,20 @@ span a .fa {
 	vertical-align: top;
 }
 
+/* Column alignment set in the block editor (class has-text-align-* and data-align on the cells) wins over the
+   start alignment above, in both directions (Q153). */
+:is(.entry-content, .comment-content) :is(table:not([class]), .wp-block-table table) :is(th, td):is(.has-text-align-center, [data-align="center"]) {
+	text-align: center;
+}
+
+:is(.entry-content, .comment-content) :is(table:not([class]), .wp-block-table table) :is(th, td):is(.has-text-align-left, [data-align="left"]) {
+	text-align: left;
+}
+
+:is(.entry-content, .comment-content) :is(table:not([class]), .wp-block-table table) :is(th, td):is(.has-text-align-right, [data-align="right"]) {
+	text-align: right;
+}
+
 :is(.entry-content, .comment-content) :is(table:not([class]), .wp-block-table table) :is(thead th, tfoot td, tfoot th) {
 	background-color: var(--bs-tertiary-bg);
 	font-weight: 700;
@@ -2875,7 +2898,7 @@ span a .fa {
 	--fold-surface: #212529;
 }
 
-[data-bs-theme=dark] body:not(.custom-background) :is(#primary :is(.shadow, .shadow-sm):not(img), #secondary.shadow, #comments, .fold-breadcrumbs),
+[data-bs-theme=dark] body:not(.custom-background) :is(#primary :is(.shadow, .shadow-sm):not(img), #secondary.shadow, #comments.shadow, .fold-boxed .fold-breadcrumbs),
 [data-bs-theme=dark] :is(.dropdown-menu, .modal-content) {
 	background-color: var(--fold-surface);
 }
@@ -3081,11 +3104,19 @@ html:not(.fold-js) :is(.fold-bar-search, #search-item, .theme-toggle) {
 
 @media (min-width: 768px) {
 
+	/* Over the header image the bar is a light tint, so the image shows through (Q156); the light links keep
+	   their contrast with a dark halo instead of an opaque bar. */
 	.in-top .header-bar {
-		background-color: rgba(16, 18, 20, 0.55);
+		background-color: rgba(16, 18, 20, 0.18);
 		background-image: none;
-		-webkit-backdrop-filter: blur(8px) saturate(1.2);
-		backdrop-filter: blur(8px) saturate(1.2);
+		-webkit-backdrop-filter: blur(2px);
+		backdrop-filter: blur(2px);
+	}
+
+	#top-menu.in-top .header-bar > a,
+	#top-menu.in-top .header-bar > button,
+	#top-menu.in-top .header-bar > ul > li > a {
+		text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.75), 0 0 12px rgba(0, 0, 0, 0.5);
 	}
 
 	#top-menu.in-top .header-bar > a,
@@ -3217,7 +3248,7 @@ html:not(.fold-js) :is(.fold-bar-search, #search-item, .theme-toggle) {
 	background-color: var(--fold-canvas-bg);
 }
 
-[data-bs-theme=light] body.fold-light-canvas :is(#primary :is(.shadow, .shadow-sm):not(img), #secondary.shadow, #comments, .fold-breadcrumbs, #header-menu) {
+[data-bs-theme=light] body.fold-light-canvas :is(#primary :is(.shadow, .shadow-sm):not(img), #secondary.shadow, #comments.shadow, .fold-boxed .fold-breadcrumbs, #header-menu) {
 	background-color: var(--fold-surface-bg) !important;
 }
 
@@ -3227,7 +3258,7 @@ body.fold-reading-width .entry-content {
 	--fold-reading-measure: var(--fold-reading-width);
 }
 
-body.fold-reading-width .entry-content > :is(p, h2, h3, h4, h5, h6, ul, ol, dl, blockquote, pre, table, figure, hr, address, details, .fold-table-scroll, [class*="wp-block-"]):not(.alignwide, .alignfull, .alignleft, .alignright, .featured-image) {
+body.fold-reading-width:not(.woocommerce-page) .entry-content > :is(p, h2, h3, h4, h5, h6, ul, ol, dl, blockquote, pre, table, figure, hr, address, details, .fold-table-scroll, .fold-toc, [class*="wp-block-"]):not(.alignwide, .alignfull, .alignleft, .alignright, .featured-image, [class*="wp-block-woocommerce"], .woocommerce) {
 	/* Same start edge for every block, also for tables and other blocks narrower than the measure. */
 	margin-inline: max(0px, calc((100% - var(--fold-reading-measure, 70ch)) / 2));
 }
@@ -3266,6 +3297,92 @@ body:is(.blog, .archive, .search) #primary article.hentry > .entry-header .entry
 
 body.fold-reading-width:is(.blog, .archive, .search) .entry-content > :is(p, h2, h3, h4, h5, h6, ul, ol, dl, blockquote, pre, table, figure, hr, address, details, .fold-table-scroll, [class*="wp-block-"]):not(.alignwide, .alignfull, .alignleft, .alignright, .featured-image) {
 	margin-inline: 0 max(0px, calc(100% - var(--fold-reading-measure, 70ch)));
+}
+
+/* Boxless content (ADR-0127, default; Customizer "Boxed content (classic look)" restores the boxes): the
+   breadcrumbs, the content, the comments and the sidebar sit on the page without a card or side padding.
+   Listing and product cards keep their own card. The sidebar is set apart by space and a hairline. */
+body.fold-boxless .fold-breadcrumbs {
+	background-color: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	padding: 0.25rem 0;
+}
+
+body.fold-boxless :is(#comments, .fold-related-posts).fold-entry-plain {
+	border-top: 1px solid var(--fold-border-subtle, var(--bs-border-color-translucent));
+	padding-top: 1.5rem;
+}
+
+body.fold-boxless #secondary.fold-sidebar-plain .widget {
+	padding-inline: 0;
+}
+
+@media (min-width: 768px) {
+	body.fold-boxless #primary.fold-with-sidebar {
+		padding-inline-start: 2rem;
+	}
+
+	body.fold-boxless #secondary.fold-sidebar-plain {
+		padding-inline: 0 1.5rem;
+		border-inline-end: 1px solid var(--fold-border-subtle, var(--bs-border-color-translucent));
+	}
+}
+
+@media (max-width: 767.98px) {
+	body.fold-boxless #primary.fold-with-sidebar {
+		padding-inline: 0.75rem;
+	}
+
+	body.fold-boxless #primary.fold-with-sidebar ~ #secondary.fold-sidebar-plain {
+		width: calc(100% - 1.5rem);
+		margin-inline: 0.75rem;
+	}
+
+	body.fold-boxless #secondary.fold-sidebar-plain {
+		padding-inline: 0;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--fold-border-subtle, var(--bs-border-color-translucent));
+	}
+}
+
+/* Wide and full-width blocks (ADR-0127): wide blocks take the content column (at most the container width in
+   the full-width template); full-width blocks reach the viewport edges when the content column is centred
+   (no sidebar, or phones), and the column width beside a sidebar. #wrapper clips the scrollbar-wide rest of
+   100vw, so the page never scrolls sideways (clip keeps sticky elements working). */
+:where(:root) {
+	--fold-wide-width: 1296px;
+}
+
+#wrapper {
+	overflow-x: clip;
+}
+
+body:is(.single, .page) .entry-content > .alignwide {
+	max-width: min(100%, var(--fold-wide-width));
+	margin-inline: auto;
+}
+
+body.fold-boxless:is(.single, .page) #primary:not(.fold-with-sidebar) .entry-content > .alignfull {
+	width: 100vw;
+	max-width: 100vw;
+	margin-inline: calc(50% - 50vw);
+}
+
+@media (max-width: 767.98px) {
+	body.fold-boxless:is(.single, .page) #primary.fold-with-sidebar .entry-content > .alignfull {
+		width: 100vw;
+		max-width: 100vw;
+		margin-inline: calc(50% - 50vw);
+	}
+}
+
+/* Without a box, the title block and the comments of a post or page follow the reading measure too. */
+body.fold-boxless.fold-reading-width:is(.single, .page):not(.woocommerce-page) #primary article.hentry > .entry-header,
+body.fold-boxless.fold-reading-width:is(.single, .page):not(.woocommerce-page) #comments {
+	max-width: var(--fold-reading-width);
+	margin-inline: auto;
 }
 
 /* Design v2 (ADR-0089): compact color-mode toggle in the header bar; phones get one bar (brand, search,

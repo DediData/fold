@@ -961,16 +961,23 @@ final class Customizer {
 			);
 		}
 
-		// Design v2 (ADR-0087): light gray canvas with white cards (on by default) and a limited reading width (off by default, ADR-0106).
+		// Design v2 (ADR-0087): light gray canvas and a limited reading width. Since 5.70.0 (ADR-0127) the content has
+		// no boxes by default, the canvas is off (white page) and the reading width is on; the boxes are opt-in.
 		$design_switches = array(
+			'fold_boxed_content' => array(
+				'label'       => esc_html__( 'Boxed content (classic look)', 'fold' ),
+				'description' => esc_html__( 'By default, the breadcrumbs, the content, the comments and the sidebar sit on the page without boxes, and wide and full-width blocks use the width set in the editor. Check this to show them in boxes with a shadow, as before.', 'fold' ),
+				'default'     => false,
+			),
 			'fold_light_canvas'  => array(
-				'label'       => esc_html__( 'Light gray page background with white cards', 'fold' ),
-				'description' => esc_html__( 'Light mode only. Not used when the site has its own background color or image (Colors, Background image).', 'fold' ),
+				'label'       => esc_html__( 'Light gray page background', 'fold' ),
+				'description' => esc_html__( 'Light mode only. Not used when the site has its own background color or image (Colors, Background image). Looks best with boxed content.', 'fold' ),
+				'default'     => false,
 			),
 			'fold_reading_width' => array(
 				'label'       => esc_html__( 'Limit the reading width', 'fold' ),
 				'description' => esc_html__( 'Keeps lines of text at a comfortable length (about 70 characters); wide and full-width blocks keep their width.', 'fold' ),
-				'default'     => false,
+				'default'     => true,
 			),
 			// Redesign phase 2 (ADR-0126): listings use the card grid unless the owner keeps the earlier listings.
 			'fold_classic_listing' => array(

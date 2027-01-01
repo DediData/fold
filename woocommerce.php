@@ -20,7 +20,7 @@ get_header(); ?>
 		get_template_part( 'template-parts/sidebars/content-top-frontend' );
 		get_template_part( 'template-parts/sidebars/content-top' );
 		?>
-		<div class="wc-content shadow rounded p-3">
+		<div class="wc-content <?php echo esc_attr( \Fold\Template_Tags::box_class( 'shadow rounded p-3', 'fold-entry-plain' ) ); ?>">
 			<?php woocommerce_content(); ?>
 		</div>
 		<?php

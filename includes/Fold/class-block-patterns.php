@@ -33,6 +33,7 @@ final class Block_Patterns {
 		add_action( 'init', array( self::class, 'register_block_styles' ), 20, 0 );
 		add_action( 'init', array( self::class, 'register_patterns' ), 20, 0 );
 		add_action( 'after_setup_theme', array( self::class, 'add_editor_style' ), 20, 0 );
+		add_filter( 'block_editor_settings_all', array( self::class, 'editor_layout_styles' ), 10, 1 );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ), 20, 0 );
 		add_filter( 'render_block', array( self::class, 'render_block' ), 10, 2 );
 	}
@@ -127,6 +128,27 @@ final class Block_Patterns {
 	 */
 	public static function add_editor_style(): void {
 		add_editor_style( Asset_Path::template_uri( '/assets/css/fold-blocks.css' ) );
+	}
+
+	/**
+	 * Block widths in the editor like the front end (ADR-0127): text blocks at the reading measure while the
+	 * reading width is on, wide blocks up to the container width, full-width blocks unlimited.
+	 *
+	 * @param array<string, mixed> $settings Block editor settings.
+	 * @return array<string, mixed>
+	 */
+	public static function editor_layout_styles( $settings ) {
+		if ( ! is_array( $settings ) ) {
+			return $settings;
+		}
+		$css = '';
+		if ( rest_sanitize_boolean( get_theme_mod( 'fold_reading_width', true ) ) ) {
+			$css .= '.wp-block{max-width:70ch}';
+		}
+		$css                 .= '.wp-block[data-align="wide"]{max-width:1296px}.wp-block[data-align="full"]{max-width:none}';
+		$settings['styles']   = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
+		$settings['styles'][] = array( 'css' => $css );
+		return $settings;
 	}
 
 	/**

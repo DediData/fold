@@ -441,16 +441,15 @@ final class Theme_Setup {
 				--fold-dark-primary-text: <?php echo esc_html( $dark_text_hex ); ?>;
 				--fold-dark-primary-text-rgb: <?php echo esc_html( implode( ', ', Color::rgb( $dark_text_hex ) ) ); ?>;
 			}
-			:root, [data-bs-theme=light],[data-bs-theme=dark] {
-				<?php
-				if ( '#ffffff' !== $color ) {
-					// Body Background Color.
-					?>
-				--bs-body-bg: <?php echo esc_html( $color ); ?> !important;
-					<?php
-				}
-				?>
+			<?php
+			// Body background color (Customizer → Colors). It is the light-mode page color; dark mode keeps its own
+			// dark page unless the chosen color is dark enough for the dark-mode text (AA), so light text never
+			// lands on a light custom background (Q154).
+			if ( '#ffffff' !== $color && preg_match( '/\\A#[0-9a-fA-F]{6}\\z/', $color ) ) {
+				$bg_scopes = Color::contrast( Color::rgb( $color ), Color::rgb( '#dee2e6' ) ) >= Color::AA ? ':root, [data-bs-theme=light], [data-bs-theme=dark]' : '[data-bs-theme=light]';
+				echo esc_html( $bg_scopes ) . ' { --bs-body-bg: ' . esc_html( $color ) . ' !important; }' . "\n";
 			}
+			?>
 
 			[data-bs-theme=light] {
 				--fold-primary-text: var(--fold-light-primary-text);

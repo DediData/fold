@@ -221,13 +221,15 @@ final class Theme_Filters {
 			$classes[] = 'fold-customizer';
 		}
 
-		// Design v2 (ADR-0087): the light canvas only without a custom background color or image.
-		if ( rest_sanitize_boolean( get_theme_mod( 'fold_light_canvas', true ) ) && '' === get_background_image() && in_array( strtolower( (string) get_background_color() ), array( '', 'ffffff', 'fff' ), true ) ) {
+		// Design v2 (ADR-0087): the light canvas only without a custom background color or image (off by default since ADR-0127).
+		if ( rest_sanitize_boolean( get_theme_mod( 'fold_light_canvas', false ) ) && '' === get_background_image() && in_array( strtolower( (string) get_background_color() ), array( '', 'ffffff', 'fff' ), true ) ) {
 			$classes[] = 'fold-light-canvas';
 		}
-		if ( rest_sanitize_boolean( get_theme_mod( 'fold_reading_width', false ) ) ) {
+		if ( rest_sanitize_boolean( get_theme_mod( 'fold_reading_width', true ) ) ) {
 			$classes[] = 'fold-reading-width';
 		}
+		// Boxless content by default (ADR-0127); the boxed look is opt-in.
+		$classes[] = Template_Tags::boxed_content() ? 'fold-boxed' : 'fold-boxless';
 		// Redesign phase 2 (ADR-0126): card grid listings and body-colored titles and sidebar links.
 		if ( Template_Tags::is_card_listing() ) {
 			$classes[] = 'fold-listing-cards';

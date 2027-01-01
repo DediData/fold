@@ -551,6 +551,48 @@ final class Template_Tags {
 	}
 
 	/**
+	 * Whether the main content keeps the earlier boxed look: a shadowed, rounded, padded card around the
+	 * breadcrumbs, the content, the comments, the content widget areas and the sidebar (ADR-0127). Off by
+	 * default; Customizer → Site Settings → "Boxed content (classic look)" turns it on.
+	 *
+	 * @return bool
+	 */
+	public static function boxed_content(): bool {
+		/**
+		 * Filters whether the main content is shown in boxes (the look before 5.70.0).
+		 *
+		 * @param bool $boxed True for the boxed look.
+		 */
+		return (bool) apply_filters( 'fold_boxed_content', (bool) get_theme_mod( 'fold_boxed_content', false ) );
+	}
+
+	/**
+	 * Classes of a main content container: the card classes in the boxed look, the plain classes otherwise.
+	 *
+	 * @param string $boxed Classes in the boxed look.
+	 * @param string $plain Classes without the box.
+	 * @return string Space-separated classes, not escaped.
+	 */
+	public static function box_class( string $boxed, string $plain ): string {
+		return self::boxed_content() ? $boxed : $plain;
+	}
+
+	/**
+	 * Classes of the article printed by the content templates (template-parts/post/content*.php): no box in
+	 * the full-width page template; classic listings keep their card; single posts and pages follow the
+	 * boxed-content setting.
+	 *
+	 * @return string Space-separated classes, not escaped.
+	 */
+	public static function entry_class(): string {
+		if ( false !== strpos( get_page_template(), 'template-fullwidth.php' ) ) {
+			return '';
+		}
+		$boxed = 'shadow rounded mb-3 p-3';
+		return is_singular() ? self::box_class( $boxed, 'fold-entry-plain mb-4' ) : $boxed;
+	}
+
+	/**
 	 * Plain-text excerpt of the current post for a listing card, without the "Continue reading" button the
 	 * theme adds to automatic excerpts (the whole card is the link).
 	 *

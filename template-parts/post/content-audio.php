@@ -7,7 +7,7 @@
  */
 
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class( 'shadow rounded mb-3 p-3' ); ?>>
+<article id="post-<?php the_ID(); ?>" <?php post_class( \Fold\Template_Tags::entry_class() ); ?>>
 	<?php get_template_part( 'template-parts/part/entry-header' ); ?>
 	<?php get_template_part( 'template-parts/part/entry-footer', null, array( 'position' => 'above' ) ); ?>
 	<div class="entry-content">

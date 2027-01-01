@@ -578,29 +578,33 @@
 	margin-block-end: 2rem;
 }
 
+/* The gallery and summary row (`.fold-product-main`, printed on WooCommerce's single product hooks). The
+   tabs, upsells and related products follow it at full width, so the sticky summary never reaches them. */
 @container fold-wc (min-width: 640px) {
 
-	:is(.woocommerce, .woocommerce-page) div.product {
+	:is(.woocommerce, .woocommerce-page) div.product .fold-product-main {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		column-gap: clamp(1.5rem, 4cqi, 3rem);
 		align-items: start;
+		margin-block-end: 2rem;
 	}
 
-	:is(.woocommerce, .woocommerce-page) div.product > * {
+	:is(.woocommerce, .woocommerce-page) div.product .fold-product-main > * {
 		grid-column: 1 / -1;
 		min-width: 0;
 	}
 
-	:is(.woocommerce, .woocommerce-page) div.product > div.images {
+	:is(.woocommerce, .woocommerce-page) div.product .fold-product-main > div.images {
 		grid-row: 1;
 		grid-column: 1;
-		margin-block-end: 2rem;
+		margin-block-end: 0;
 	}
 
-	:is(.woocommerce, .woocommerce-page) div.product > div.summary {
+	:is(.woocommerce, .woocommerce-page) div.product .fold-product-main > div.summary {
 		grid-row: 1;
 		grid-column: 2;
+		margin-block-end: 0;
 	}
 
 }
@@ -610,7 +614,7 @@
 
 	@container fold-wc (min-width: 640px) {
 
-		:is(.woocommerce, .woocommerce-page) div.product > div.summary {
+		:is(.woocommerce, .woocommerce-page) div.product .fold-product-main > div.summary {
 			position: sticky;
 			inset-block-start: calc(var(--fold-wc-sticky-offset, 1rem) + var(--wp-admin--admin-bar--height, 0px));
 		}
@@ -621,14 +625,15 @@
 
 @container fold-wc (min-width: 900px) {
 
-	:is(.woocommerce, .woocommerce-page) div.product {
+	:is(.woocommerce, .woocommerce-page) div.product .fold-product-main {
 		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
 	}
 
 }
 
 /* The sale flash sits on the gallery's start corner. */
-:is(.woocommerce, .woocommerce-page) div.product > span.onsale {
+:is(.woocommerce, .woocommerce-page) div.product > span.onsale,
+:is(.woocommerce, .woocommerce-page) div.product > .fold-product-main > span.onsale {
 	inset-block-start: 0.75rem;
 	inset-inline-start: 0.75rem;
 }

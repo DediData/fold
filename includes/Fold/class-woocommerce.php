@@ -33,6 +33,13 @@ final class WooCommerce {
 	private static $quantity_type = '';
 
 	/**
+	 * Whether the single product's gallery and summary wrapper is open (printed once per product).
+	 *
+	 * @var bool
+	 */
+	private static $product_main_open = false;
+
+	/**
 	 * Registers the hooks. Called only when WooCommerce is active.
 	 *
 	 * @return void
@@ -47,6 +54,13 @@ final class WooCommerce {
 		add_action( 'woocommerce_before_shop_loop_item_title', array( self::class, 'media_close' ), 15, 0 );
 		add_action( 'woocommerce_before_subcategory_title', array( self::class, 'media_open' ), 9, 0 );
 		add_action( 'woocommerce_before_subcategory_title', array( self::class, 'media_close' ), 15, 0 );
+
+		// Single product (Q148): the sale flash (10), gallery (20) and summary share one wrapper, the two-column
+		// row, so the sticky summary stops at the end of that row instead of sliding over the tabs (10), upsells
+		// (15) and related products (20). Closed again at the end of the product if a template skipped the hook.
+		add_action( 'woocommerce_before_single_product_summary', array( self::class, 'product_main_open' ), 1, 0 );
+		add_action( 'woocommerce_after_single_product_summary', array( self::class, 'product_main_close' ), 1, 0 );
+		add_action( 'woocommerce_after_single_product', array( self::class, 'product_main_close' ), 1, 0 );
 
 		// One row for the result count (20) and the ordering form (30).
 		add_action( 'woocommerce_before_shop_loop', array( self::class, 'toolbar_open' ), 19, 0 );
@@ -283,6 +297,32 @@ final class WooCommerce {
 	 */
 	public static function media_open(): void {
 		echo '<div class="fold-product-media">';
+	}
+
+	/**
+	 * Opens the wrapper of the single product's gallery and summary, once.
+	 *
+	 * @return void
+	 */
+	public static function product_main_open(): void {
+		if ( self::$product_main_open ) {
+			return;
+		}
+		self::$product_main_open = true;
+		echo '<div class="fold-product-main">';
+	}
+
+	/**
+	 * Closes the wrapper of the single product's gallery and summary when it is open.
+	 *
+	 * @return void
+	 */
+	public static function product_main_close(): void {
+		if ( ! self::$product_main_open ) {
+			return;
+		}
+		self::$product_main_open = false;
+		echo '</div>';
 	}
 
 	/**

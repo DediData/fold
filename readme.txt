@@ -101,6 +101,9 @@ https://github.com/lokesh/lightbox2
 
 == Changelog ==
 
+= 5.67.1 =
+* Fixed: on product pages the summary that stays in view beside the gallery no longer slides over the description tabs, upsells and related products while scrolling; the gallery and summary now share one row wrapper printed on WooCommerce hooks (no template override) (#772).
+
 = 5.65.0 =
 * WooCommerce design, step 3 (ADR-0122): cart and checkout pages (block and classic) use the full width without the sidebar (filter fold_woocommerce_hide_sidebar), classic cart as a card table with a one-row coupon and a totals card, classic checkout with a sticky order card and payment method cards, theme-styled form fields, My Account side menu with login/register and address cards, order received overview, mini cart, Cart/Checkout blocks, block notices and block product cards in the theme colors and dark mode, empty cart states; accessibility: coupon toggle name, product grid image alt, add-to-cart names with the visible text, privacy link contrast (#769).
 
